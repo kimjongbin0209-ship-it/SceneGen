@@ -1,0 +1,55 @@
+{
+  "camera": "E3",
+  "evaluated_rays": 263320,
+  "paired_depth": {
+    "before": {
+      "rays": 250311,
+      "mae_m": 0.09354047944483063,
+      "rmse_m": 0.1947068614144364,
+      "p90_m": 0.1672513484954834
+    },
+    "after": {
+      "rays": 250311,
+      "mae_m": 0.12037651262155463,
+      "rmse_m": 0.21564823957304113,
+      "p90_m": 0.18523216247558594
+    }
+  },
+  "covered": {
+    "before": 185801,
+    "after": 153643
+  },
+  "newly_covered_after": 10946,
+  "lost_coverage_after": 43104,
+  "loss_breakdown": {
+    "invalid_render": 1994,
+    "depth_too_near_and_point_support_ok": 6436,
+    "depth_too_far_and_point_support_ok": 29,
+    "depth_too_near_and_point_support_fails": 27221,
+    "depth_too_far_and_point_support_fails": 821,
+    "only_point_support_fails": 6603
+  },
+  "surface_breakdown": {
+    "floor": {
+      "evaluated_rays": 1391,
+      "before_covered": 1062,
+      "after_covered": 463,
+      "lost": 626,
+      "gained": 27
+    },
+    "wall x=1 m": {
+      "evaluated_rays": 62430,
+      "before_covered": 30095,
+      "after_covered": 17763,
+      "lost": 14994,
+      "gained": 2662
+    },
+    "wall z=0.5 m": {
+      "evaluated_rays": 199499,
+      "before_covered": 154644,
+      "after_covered": 135417,
+      "lost": 27484,
+      "gained": 8257
+    }
+  }
+}

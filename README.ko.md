@@ -4,7 +4,7 @@
 
 [English](README.md) · [통합 설계 PDF](docs/worldgen-design.pdf) · [LaTeX 소스](docs/worldgen-design.tex)
 
-1~6단계 설계를 확정했다. 첫 구현은 고정된 SDXL Base로 여섯 단계를 끝까지 실행해 기준 월드를 확보한다. 자체 LoRA와 최소 포즈 비교는 그다음 실험이다. 현재 검증 범위는 예시 기하와 합성 깊이의 규칙 점검이다. 실제 월드 품질과 GPU 메모리는 구현 후 검증한다.
+1~6단계 설계를 확정했다. 자작 실내 맵의 고정 뷰 예산으로 실험 1의 포즈 진단을 마쳤다. 실험 2는 고정 카메라에서 3D를 재구성한다. 고정된 SDXL Base로 만든 기준 월드를 자체 LoRA와 포즈 축소의 비교에 사용한다. 월드 품질과 GPU 메모리는 전체 파이프라인에서 측정할 계획이다.
 
 ## 입력과 결과
 
@@ -39,7 +39,7 @@ RE10K와 DL3DV의 실내 시점 쌍을 학습에 사용한다. 맵 기준이나 
 
 ## 실험 순서
 
-1. **카메라 포즈를 확정한다.** 데이터의 카메라를 공통 규약으로 옮기고 재투영과 겹침을 점검한다. 자작 맵에서 코너와 통로를 덮는 본샷·보조샷과 검사 포즈를 고정한다.
+1. **카메라 포즈를 검증한다.** 자작 출입구와 ㄱ자 코너에서 규칙 기반 선택과 학습 모델을 같은 뷰 예산으로 비교한다. 렌더 전에 포즈를 고정하고 보조샷으로 삼각측량한다. RE10K는 내부 점검에 사용한다.
 2. **3D 재구성을 검증한다.** 실제 RGB와 고정 포즈에서 DA3 깊이, 색 점군, 가우시안을 한 뷰씩 융합한다. Affine 정합 전후의 공유 면과 검사 뷰를 비교한다. 색 점군과 벽·바닥 메시 혼합은 같은 RGB-D로 비교한다.
 3. **이동하며 공백을 보완한다.** 같은 초기 월드에서 코너를 돌며 빈 면을 한 뷰씩 채운다. WonderWorld의 깊이 평가를 참고해 접합부에서 스케일·오프셋 보정과 affine 정합을 비교한다. [WonderWorld](https://kovenyu.com/wonderworld/)
 4. **전체 월드를 생성한다.** 기본 SDXL로 자작 맵의 왕복 경로와 자동 맵 생성 경로를 검증하고, 저장된 가우시안으로 검사 경로를 재생한다. 샷별 비교에서는 포즈, 가이드, 해상도와 샘플링 설정을 고정하고 기본 SDXL과 LoRA의 보존 RGB, 접합부 깊이 오차, 이미지당 지연 시간과 실제 U-Net 호출 수를 측정한다. 편집 영역의 RGB 오차는 보류한 촬영 프레임에서 잰다. 전체 월드 비교는 같은 입력과 포즈 예산에서 수행한다. 각 월드는 자체 관측으로 후속 가이드를 구성하며 피크 메모리를 기록한다.
@@ -49,13 +49,62 @@ RE10K와 DL3DV의 실내 시점 쌍을 학습에 사용한다. 맵 기준이나 
 
 검사 뷰에서 맵이 벽·바닥을 예측한 광선을 공통 분모로 두고 그 면의 깊이 지지가 확인된 비율을 잰다. 가려진 면, 렌더링 공백과 맵 충돌은 따로 기록한다.
 
+## 자작 맵 실험 1
+
+같은 뷰 수에서 학습 모델의 통과 연결은 **8/60에서 38/60**으로 늘었다. 두 방식의 전체 경로는 **0/12**였다. 최종 침실 9뷰는 새 렌더 시드 **6/6**에서 전체 경로를 통과했다. 별도의 미사용 복합 맵 4개에서 통과 연결은 **7/72에서 30/72**로 늘었고, 두 방식의 전체 경로는 **0/12**였다. 학습 플래너의 회전 접근 연결은 모든 시드에서 탈락했다. 반복 텍스처 오매칭과 화면의 좁은 겹침 분포를 확인했다. [실험 기록, SIFT 대응 그림, 고정 포즈](docs/experiment-01/README.md)
+
+실험 2는 확정한 침실 9뷰로 KCLOUD 단일 vGPU에서 DA3·gsplat을 실행했다. 검사 뷰 4개에서 affine 전후 깊이 MAE는 7.70 cm에서 8.80 cm로, 커버리지는 78.34%에서 74.61%로 바뀌었다. CUDA 기준 장치 메모리 피크는 5,543 MiB였다. [실험 2 결과와 비교 조건](docs/experiment-02/README.md)
+
+`requirements.txt`를 설치하고 월드 생성 프로젝트 폴더에서 실행한다.
+
+~~~sh
+python -m pose_selection runs/experiment-01/authored-poses-reproduction
+~~~
+
+학습 맵 6개, 개발 맵 2개, 평가 맵 4개를 사용하며 맵별 렌더 변형의 기본값은 3개다. 맵 구조로 본샷과 보조샷 후보를 만든다. 학습 맵에서 SIFT 검증 통과와 새롭게 삼각측량 가능한 표면 비율을 라벨로 구해 MLP를 학습한다. 체크포인트는 개발 손실로 고른다. [자작 맵 목록](pose_selection/layouts.json)
+
+두 방식에 같은 본샷 수와 총 뷰 수를 적용하며, 이번 실험에서는 연결마다 별도 보조샷 1개를 배정한다. 평가 렌더 전에 `frozen-plans.json`에 포즈를 저장한다. 기존 통과 기준으로 계산한 결과는 `metrics.json`, 학습 라벨은 `labels.npz`, 체크포인트는 `model.npz`에 저장한다.
+
+## RE10K 내부 포즈 점검
+
+[FineSplat 연구용 배포](https://huggingface.co/datasets/HyebinKim/RE10K-test)에서 [장면 목록](pose_validation/scenes.json)에 있는 RE10K 아카이브 두 개를 사용한다. 두 파일은 약 166 MB이며 `data/pose-validation/`에 둔다. 월드 생성 프로젝트 폴더에서 실행한다.
+
+~~~sh
+python3 -m venv .venv
+. .venv/bin/activate
+python -m pip install -r requirements.txt
+python -m pose_validation re10k-development data/pose-validation/test_000c3ab189999a83.tar runs/experiment-01/re10k-development.json
+python -m pose_validation re10k-holdout data/pose-validation/test_00d83c48cb78ec83.tar runs/experiment-01/re10k-holdout.json
+~~~
+
+문턱 전후의 지정 프레임을 유지하고 처음에는 24프레임 간격의 본샷을 사용한다. CPU에서 긴 변 640 px의 SIFT 특징점을 비교하고, 출발 뷰와 보조 뷰에서 삼각측량한 점을 목표 뷰에 투영한다. 연결의 통과 조건은 **중앙값 ≤ 1.5 px, 90백분위 ≤ 4 px, 삼각측량각 1.5° 이상인 트랙 중 95% 이상이 세 카메라에서 양의 깊이, 검증 트랙 60개 이상, 양쪽 영상 각각 48칸 중 17칸 이상**이다. JSON에 포즈, 중간 뷰 시도와 실패 이유를 남긴다. 미통과 연결이 있으면 종료 코드 2를 반환한다. [Structure-from-Motion Revisited](https://openaccess.thecvf.com/content_cvpr_2016/papers/Schonberger_Structure-From-Motion_Revisited_CVPR_2016_paper.pdf)
+
+| 장면 | 통과 연결 | 연결별 최대 중앙값 / P90 | 최소 트랙 / 겹침 셀 |
+|---|---:|---:|---:|
+| 거실 → 식당 | 14/14 | 0.50 / 1.19 px | 60 / 17 |
+| 출입구 → 침실 | 4/12 | 0.41 / 1.15 px | 38 / 11 |
+
+거실 경로는 중간 뷰 두 개를 추가해 통과했다. 본샷 15개와 보조샷의 합집합은 27개 포즈다. 출입구 경로의 8개 연결은 공통 특징점의 수와 분포가 부족했다. DL3DV-140은 후속 데이터 확장에 사용한다. 로더는 공식 장면의 `gaussian_splat/images_4`, `gaussian_splat/sparse/0`을 읽고, 바이너리 카메라 모델은 COLMAP으로 변환한다. [DL3DV-140 배포](https://huggingface.co/datasets/DL3DV/DL3DV-Benchmark)
+
+### 좌우 이동 보조샷
+
+`--prefer-lateral`은 공통 특징점과 격자 분포가 충분한 후보 가운데 시선 변화 15° 이내를 우선하고, 출발 카메라 기준 좌우 이동량이 큰 보조샷을 고른다. 같은 통과 기준을 적용한다. 기존 출입구의 미통과 연결 8개에서 각각 보조 프레임 276개를 검사했으며, 검증 트랙은 최대 58개였다.
+
+거실에서 문틀을 지나 식당으로 들어가는 진단용 클립 `test_0122933cf8ab3317`은 처음 경로에서 두 선택 방식 모두 30개 중 28개 연결을 통과했다. `00078 → 00084` 연결에서 좌우 이동을 우선하면 삼각측량각 중앙값이 2.37°에서 3.64°로 늘었다. 이 비교에서는 보조샷까지의 전진 거리도 함께 늘었다.
+
+~~~sh
+python -m pose_validation re10k-sideways-doorway data/pose-validation/test_0122933cf8ab3317.tar runs/experiment-01/re10k-sideways-doorway-lateral.json --prefer-lateral
+~~~
+
+문턱 앞 본샷 `00144`를 가까운 `00146`으로 옮기고 중간 뷰를 추가한 경로에서는 **54개 연결이 모두 통과**했다. 본샷 55개와 보조샷을 합해 서로 다른 포즈는 81개였고, 최악의 연결별 P90은 1.54 px였다. 검증한 포즈 조합과 카메라는 `runs/experiment-01/re10k-sideways-doorway-repaired.json`에 저장한다.
+
 ## KCLOUD 20 GB 추론
 
 단일 vGPU 한도는 포스터와 보고서 결과의 재현 추론에 적용된다. SDXL 생성, DA3, 뷰별 affine 정합과 최종 렌더까지 포함한다. LoRA를 쓰는 설정에서는 학습을 마친 어댑터를 불러오고 학습 자체는 별도로 측정한다. [CreativeGen 재현 규칙](https://generative-models.kaist.ac.kr/creativegen/#5-outputs-and-reproducibility)
 
 한 번에 이미지 한 장을 처리한다. U-Net은 FP16으로 실행하고 비활성 컴포넌트를 CPU에 둔다. 이어서 DA3 깊이를 구한 뒤 GPU에서 내리고 현재 뷰의 affine을 맞춘다. 전체 월드는 CPU나 디스크에 보관하고 최종 렌더에서도 화면에 필요한 공간 구역만 GPU에 올린다. SDXL의 FP16 U-Net 파일은 약 5.14 GB이고, DA3METRIC-LARGE의 3.5억 파라미터를 16비트로 두면 약 0.70 GB다. 실제 피크에는 활성값, CUDA 버퍼, 가시 가우시안과 타일 교차 비용이 더해진다. [SDXL U-Net 가중치](https://huggingface.co/stabilityai/stable-diffusion-xl-base-1.0/blob/main/unet/diffusion_pytorch_model.fp16.safetensors) · [DA3 모델 목록](https://github.com/ByteDance-Seed/Depth-Anything-3#-model-cards) · [Diffusers 오프로딩](https://huggingface.co/docs/diffusers/en/optimization/memory#model-offloading)
 
-첫 검증은 단일 KCLOUD vGPU에서 1024 × 1024로 시작한다. 모델 전환, 가우시안이 누적된 마지막 보완과 최종 렌더까지 GPU 총 사용량과 PyTorch의 최대 할당·예약량을 기록한다. 같은 프로세스에서 반복해 메모리 누적을 확인하고 제출에 사용하는 각 설정을 검증한다. 순차 실행과 국소 렌더를 전제로 20 GB 안에 들어갈 가능성이 있으며, KCLOUD 실측이 남았다. 같은 GPU에서 학습할 경우 배치 한 장, 혼합 정밀도와 gradient checkpointing으로 시작해 optimizer 갱신까지 따로 측정한다. [PyTorch CUDA 메모리](https://docs.pytorch.org/docs/2.9/torch_cuda_memory.html)
+전체 파이프라인 검증은 단일 KCLOUD vGPU에서 1024 × 1024로 시작한다. 모델 전환, 가우시안이 누적된 마지막 보완과 최종 렌더까지 GPU 총 사용량과 PyTorch의 최대 할당·예약량을 기록한다. 같은 프로세스에서 반복해 메모리 누적을 확인하고 제출에 사용하는 각 설정을 검증한다. 고정 포즈 재구성은 20 GB 이내로 완료했다. SDXL과 이동 중 보완을 포함한 전체 파이프라인의 측정이 남았다. 같은 GPU에서 학습할 경우 배치 한 장, 혼합 정밀도와 gradient checkpointing으로 시작해 optimizer 갱신까지 따로 측정한다. [PyTorch CUDA 메모리](https://docs.pytorch.org/docs/2.9/torch_cuda_memory.html)
 
 ㄱ자 통로의 카메라 배치 예시, 정합 수식, 보완 판정 규칙과 참고 문헌은 통합 설계에 수록했다.
 

@@ -1,0 +1,4450 @@
+{
+  "source_frozen_plan_sha256": "fccb65fedbe1ce2421ed70c87da346865d82ea34f5b8721e3f1201e302b7ac86",
+  "source_evaluation_sha256": "ac990fa631e171f2eafa8bfe5e473a9846f9701e307e4ad1299645d5ae7a0f86",
+  "thresholds": {
+    "long_edge_px": 640,
+    "median_px_max": 1.5,
+    "p90_px_max": 4.0,
+    "triangulation_angle_deg_min": 1.5,
+    "positive_depth_fraction_min": 0.95,
+    "verified_tracks_min": 60,
+    "overlap_grid": [
+      8,
+      6
+    ],
+    "occupied_cells_per_endpoint_min": 17
+  },
+  "method": "learned",
+  "total_views": 13,
+  "route_passed": 0,
+  "route_total": 12,
+  "by_link": [
+    {
+      "link": 1,
+      "passed": 4,
+      "failed": 8,
+      "failure_counts": {
+        "overlap": 7,
+        "reprojection": 1
+      },
+      "p90_failures_above_4px": 1,
+      "raw_ab_bound_blocks_c_replacement": 0,
+      "outlier_counts_for_p90_failed_observations": {
+        "tested_residuals_over_20px": 42,
+        "a_c_within_5cm_b_over_25cm_from_both": 42,
+        "a_b_within_2_wrapped_texels": 42,
+        "wrong_b_and_a_b_within_2_texels": 42
+      }
+    },
+    {
+      "link": 2,
+      "passed": 6,
+      "failed": 6,
+      "failure_counts": {
+        "positive_depth": 6,
+        "shared_tracks": 3,
+        "overlap": 6,
+        "reprojection": 3
+      },
+      "p90_failures_above_4px": 3,
+      "raw_ab_bound_blocks_c_replacement": 0,
+      "outlier_counts_for_p90_failed_observations": {
+        "tested_residuals_over_20px": 93,
+        "a_c_within_5cm_b_over_25cm_from_both": 93,
+        "a_b_within_2_wrapped_texels": 92,
+        "wrong_b_and_a_b_within_2_texels": 92
+      }
+    },
+    {
+      "link": 3,
+      "passed": 0,
+      "failed": 12,
+      "failure_counts": {
+        "reprojection": 9,
+        "positive_depth": 3,
+        "overlap": 6
+      },
+      "p90_failures_above_4px": 9,
+      "raw_ab_bound_blocks_c_replacement": 0,
+      "outlier_counts_for_p90_failed_observations": {
+        "tested_residuals_over_20px": 356,
+        "a_c_within_5cm_b_over_25cm_from_both": 356,
+        "a_b_within_2_wrapped_texels": 350,
+        "wrong_b_and_a_b_within_2_texels": 350
+      }
+    },
+    {
+      "link": 4,
+      "passed": 2,
+      "failed": 10,
+      "failure_counts": {
+        "reprojection": 6,
+        "overlap": 9,
+        "positive_depth": 4,
+        "shared_tracks": 1
+      },
+      "p90_failures_above_4px": 6,
+      "raw_ab_bound_blocks_c_replacement": 0,
+      "outlier_counts_for_p90_failed_observations": {
+        "tested_residuals_over_20px": 324,
+        "a_c_within_5cm_b_over_25cm_from_both": 324,
+        "a_b_within_2_wrapped_texels": 323,
+        "wrong_b_and_a_b_within_2_texels": 323
+      }
+    },
+    {
+      "link": 5,
+      "passed": 12,
+      "failed": 0,
+      "failure_counts": {},
+      "p90_failures_above_4px": 0,
+      "raw_ab_bound_blocks_c_replacement": 0,
+      "outlier_counts_for_p90_failed_observations": {
+        "tested_residuals_over_20px": 0,
+        "a_c_within_5cm_b_over_25cm_from_both": 0,
+        "a_b_within_2_wrapped_texels": 0,
+        "wrong_b_and_a_b_within_2_texels": 0
+      }
+    },
+    {
+      "link": 6,
+      "passed": 6,
+      "failed": 6,
+      "failure_counts": {
+        "overlap": 6,
+        "shared_tracks": 1
+      },
+      "p90_failures_above_4px": 0,
+      "raw_ab_bound_blocks_c_replacement": 1,
+      "outlier_counts_for_p90_failed_observations": {
+        "tested_residuals_over_20px": 0,
+        "a_c_within_5cm_b_over_25cm_from_both": 0,
+        "a_b_within_2_wrapped_texels": 0,
+        "wrong_b_and_a_b_within_2_texels": 0
+      }
+    }
+  ],
+  "cases": [
+    {
+      "layout_id": "heldout-north-tight",
+      "rows": [
+        {
+          "seed": 1746795146,
+          "route_passed": false,
+          "links": [
+            {
+              "index": 1,
+              "roles": [
+                "M1",
+                "M2",
+                "C1"
+              ],
+              "metrics": {
+                "passed": false,
+                "failures": [
+                  "overlap"
+                ],
+                "matched_tracks": 174,
+                "eligible_tracks": 174,
+                "tested_tracks": 172,
+                "positive_depth_fraction": 0.9885057471264368,
+                "median_px": 0.1446112495773978,
+                "p90_px": 1.138137346761008,
+                "shared_tracks": 167,
+                "source_cells": 13,
+                "target_cells": 25,
+                "median_triangulation_angle_deg": 2.9688810105217343
+              },
+              "raw_ab": {
+                "matches": 348,
+                "source_cells": 24,
+                "target_cells": 34
+              },
+              "raw_ab_true_surface_within_5cm": {
+                "matches": 322,
+                "source_cells": 17,
+                "target_cells": 34
+              },
+              "c_only_impossible_for_fixed_ab": false,
+              "visible_wall_floor_sample_cells": {
+                "ab": {
+                  "a": 16,
+                  "b": 33
+                },
+                "abc": {
+                  "a": 14,
+                  "b": 29
+                }
+              },
+              "reprojection_outlier_trace": {
+                "tested_residuals_over_20px": 5,
+                "a_c_within_5cm_b_over_25cm_from_both": 5,
+                "a_b_within_2_wrapped_texels": 5,
+                "wrong_b_and_a_b_within_2_texels": 5,
+                "median_ab_gap_m": 2.7886199314846576
+              },
+              "positive_depth_trace": {
+                "nonpositive_tracks": 2,
+                "nonpositive_tracks_with_over_25cm_surface_disagreement": 2
+              }
+            },
+            {
+              "index": 2,
+              "roles": [
+                "M2",
+                "M3",
+                "C2"
+              ],
+              "metrics": {
+                "passed": false,
+                "failures": [
+                  "positive_depth",
+                  "shared_tracks",
+                  "overlap"
+                ],
+                "matched_tracks": 58,
+                "eligible_tracks": 58,
+                "tested_tracks": 49,
+                "positive_depth_fraction": 0.8448275862068966,
+                "median_px": 0.29638489483299835,
+                "p90_px": 0.6724683711204155,
+                "shared_tracks": 49,
+                "source_cells": 4,
+                "target_cells": 11,
+                "median_triangulation_angle_deg": 5.844819858355326
+              },
+              "raw_ab": {
+                "matches": 336,
+                "source_cells": 23,
+                "target_cells": 34
+              },
+              "raw_ab_true_surface_within_5cm": {
+                "matches": 309,
+                "source_cells": 15,
+                "target_cells": 29
+              },
+              "c_only_impossible_for_fixed_ab": false,
+              "visible_wall_floor_sample_cells": {
+                "ab": {
+                  "a": 13,
+                  "b": 36
+                },
+                "abc": {
+                  "a": 4,
+                  "b": 15
+                }
+              },
+              "reprojection_outlier_trace": {
+                "tested_residuals_over_20px": 0,
+                "a_c_within_5cm_b_over_25cm_from_both": 0,
+                "a_b_within_2_wrapped_texels": 0,
+                "wrong_b_and_a_b_within_2_texels": 0,
+                "median_ab_gap_m": null
+              },
+              "positive_depth_trace": {
+                "nonpositive_tracks": 9,
+                "nonpositive_tracks_with_over_25cm_surface_disagreement": 9
+              }
+            },
+            {
+              "index": 3,
+              "roles": [
+                "M3",
+                "M4",
+                "C3"
+              ],
+              "metrics": {
+                "passed": false,
+                "failures": [
+                  "reprojection"
+                ],
+                "matched_tracks": 226,
+                "eligible_tracks": 226,
+                "tested_tracks": 225,
+                "positive_depth_fraction": 0.995575221238938,
+                "median_px": 0.2948408939788352,
+                "p90_px": 574.5318790566525,
+                "shared_tracks": 179,
+                "source_cells": 19,
+                "target_cells": 23,
+                "median_triangulation_angle_deg": 8.183759161538369
+              },
+              "raw_ab": {
+                "matches": 325,
+                "source_cells": 28,
+                "target_cells": 34
+              },
+              "raw_ab_true_surface_within_5cm": {
+                "matches": 261,
+                "source_cells": 20,
+                "target_cells": 27
+              },
+              "c_only_impossible_for_fixed_ab": false,
+              "visible_wall_floor_sample_cells": {
+                "ab": {
+                  "a": 20,
+                  "b": 25
+                },
+                "abc": {
+                  "a": 20,
+                  "b": 25
+                }
+              },
+              "reprojection_outlier_trace": {
+                "tested_residuals_over_20px": 46,
+                "a_c_within_5cm_b_over_25cm_from_both": 46,
+                "a_b_within_2_wrapped_texels": 45,
+                "wrong_b_and_a_b_within_2_texels": 45,
+                "median_ab_gap_m": 4.126854134543029
+              },
+              "positive_depth_trace": {
+                "nonpositive_tracks": 1,
+                "nonpositive_tracks_with_over_25cm_surface_disagreement": 1
+              }
+            },
+            {
+              "index": 4,
+              "roles": [
+                "M4",
+                "M5",
+                "C4"
+              ],
+              "metrics": {
+                "passed": false,
+                "failures": [
+                  "reprojection",
+                  "overlap"
+                ],
+                "matched_tracks": 132,
+                "eligible_tracks": 132,
+                "tested_tracks": 131,
+                "positive_depth_fraction": 0.9924242424242424,
+                "median_px": 0.7240589037075484,
+                "p90_px": 693.6507510202227,
+                "shared_tracks": 85,
+                "source_cells": 13,
+                "target_cells": 20,
+                "median_triangulation_angle_deg": 7.706892010213456
+              },
+              "raw_ab": {
+                "matches": 312,
+                "source_cells": 31,
+                "target_cells": 38
+              },
+              "raw_ab_true_surface_within_5cm": {
+                "matches": 248,
+                "source_cells": 18,
+                "target_cells": 30
+              },
+              "c_only_impossible_for_fixed_ab": false,
+              "visible_wall_floor_sample_cells": {
+                "ab": {
+                  "a": 22,
+                  "b": 33
+                },
+                "abc": {
+                  "a": 17,
+                  "b": 28
+                }
+              },
+              "reprojection_outlier_trace": {
+                "tested_residuals_over_20px": 45,
+                "a_c_within_5cm_b_over_25cm_from_both": 45,
+                "a_b_within_2_wrapped_texels": 44,
+                "wrong_b_and_a_b_within_2_texels": 44,
+                "median_ab_gap_m": 4.225123314011803
+              },
+              "positive_depth_trace": {
+                "nonpositive_tracks": 1,
+                "nonpositive_tracks_with_over_25cm_surface_disagreement": 1
+              }
+            },
+            {
+              "index": 5,
+              "roles": [
+                "M5",
+                "M6",
+                "C5"
+              ],
+              "metrics": {
+                "passed": true,
+                "failures": [],
+                "matched_tracks": 208,
+                "eligible_tracks": 208,
+                "tested_tracks": 203,
+                "positive_depth_fraction": 0.9759615384615384,
+                "median_px": 0.1770046811185047,
+                "p90_px": 0.7336898716940773,
+                "shared_tracks": 201,
+                "source_cells": 19,
+                "target_cells": 28,
+                "median_triangulation_angle_deg": 7.086911059155902
+              },
+              "raw_ab": {
+                "matches": 366,
+                "source_cells": 29,
+                "target_cells": 37
+              },
+              "raw_ab_true_surface_within_5cm": {
+                "matches": 354,
+                "source_cells": 20,
+                "target_cells": 35
+              },
+              "c_only_impossible_for_fixed_ab": false,
+              "visible_wall_floor_sample_cells": {
+                "ab": {
+                  "a": 23,
+                  "b": 38
+                },
+                "abc": {
+                  "a": 23,
+                  "b": 38
+                }
+              },
+              "reprojection_outlier_trace": {
+                "tested_residuals_over_20px": 1,
+                "a_c_within_5cm_b_over_25cm_from_both": 1,
+                "a_b_within_2_wrapped_texels": 0,
+                "wrong_b_and_a_b_within_2_texels": 0,
+                "median_ab_gap_m": 3.86396597185201
+              },
+              "positive_depth_trace": {
+                "nonpositive_tracks": 5,
+                "nonpositive_tracks_with_over_25cm_surface_disagreement": 5
+              }
+            },
+            {
+              "index": 6,
+              "roles": [
+                "M6",
+                "M7",
+                "C6"
+              ],
+              "metrics": {
+                "passed": false,
+                "failures": [
+                  "overlap"
+                ],
+                "matched_tracks": 123,
+                "eligible_tracks": 123,
+                "tested_tracks": 123,
+                "positive_depth_fraction": 1.0,
+                "median_px": 0.40732533712362134,
+                "p90_px": 1.2716439461473397,
+                "shared_tracks": 121,
+                "source_cells": 14,
+                "target_cells": 37,
+                "median_triangulation_angle_deg": 8.451980630303897
+              },
+              "raw_ab": {
+                "matches": 156,
+                "source_cells": 17,
+                "target_cells": 39
+              },
+              "raw_ab_true_surface_within_5cm": {
+                "matches": 154,
+                "source_cells": 16,
+                "target_cells": 39
+              },
+              "c_only_impossible_for_fixed_ab": false,
+              "visible_wall_floor_sample_cells": {
+                "ab": {
+                  "a": 20,
+                  "b": 48
+                },
+                "abc": {
+                  "a": 20,
+                  "b": 48
+                }
+              },
+              "reprojection_outlier_trace": {
+                "tested_residuals_over_20px": 0,
+                "a_c_within_5cm_b_over_25cm_from_both": 0,
+                "a_b_within_2_wrapped_texels": 0,
+                "wrong_b_and_a_b_within_2_texels": 0,
+                "median_ab_gap_m": null
+              },
+              "positive_depth_trace": {
+                "nonpositive_tracks": 0,
+                "nonpositive_tracks_with_over_25cm_surface_disagreement": 0
+              }
+            }
+          ]
+        },
+        {
+          "seed": 3294948901,
+          "route_passed": false,
+          "links": [
+            {
+              "index": 1,
+              "roles": [
+                "M1",
+                "M2",
+                "C1"
+              ],
+              "metrics": {
+                "passed": false,
+                "failures": [
+                  "overlap"
+                ],
+                "matched_tracks": 139,
+                "eligible_tracks": 139,
+                "tested_tracks": 139,
+                "positive_depth_fraction": 1.0,
+                "median_px": 0.207835329355559,
+                "p90_px": 1.6208390231175793,
+                "shared_tracks": 129,
+                "source_cells": 15,
+                "target_cells": 26,
+                "median_triangulation_angle_deg": 2.949955705903471
+              },
+              "raw_ab": {
+                "matches": 269,
+                "source_cells": 25,
+                "target_cells": 32
+              },
+              "raw_ab_true_surface_within_5cm": {
+                "matches": 247,
+                "source_cells": 17,
+                "target_cells": 32
+              },
+              "c_only_impossible_for_fixed_ab": false,
+              "visible_wall_floor_sample_cells": {
+                "ab": {
+                  "a": 16,
+                  "b": 31
+                },
+                "abc": {
+                  "a": 13,
+                  "b": 28
+                }
+              },
+              "reprojection_outlier_trace": {
+                "tested_residuals_over_20px": 10,
+                "a_c_within_5cm_b_over_25cm_from_both": 10,
+                "a_b_within_2_wrapped_texels": 9,
+                "wrong_b_and_a_b_within_2_texels": 9,
+                "median_ab_gap_m": 4.007124153514203
+              },
+              "positive_depth_trace": {
+                "nonpositive_tracks": 0,
+                "nonpositive_tracks_with_over_25cm_surface_disagreement": 0
+              }
+            },
+            {
+              "index": 2,
+              "roles": [
+                "M2",
+                "M3",
+                "C2"
+              ],
+              "metrics": {
+                "passed": false,
+                "failures": [
+                  "positive_depth",
+                  "shared_tracks",
+                  "overlap"
+                ],
+                "matched_tracks": 22,
+                "eligible_tracks": 22,
+                "tested_tracks": 19,
+                "positive_depth_fraction": 0.8636363636363636,
+                "median_px": 0.27711698947424945,
+                "p90_px": 2.487069554658293,
+                "shared_tracks": 18,
+                "source_cells": 3,
+                "target_cells": 6,
+                "median_triangulation_angle_deg": 6.201310880705573
+              },
+              "raw_ab": {
+                "matches": 210,
+                "source_cells": 22,
+                "target_cells": 33
+              },
+              "raw_ab_true_surface_within_5cm": {
+                "matches": 187,
+                "source_cells": 13,
+                "target_cells": 30
+              },
+              "c_only_impossible_for_fixed_ab": false,
+              "visible_wall_floor_sample_cells": {
+                "ab": {
+                  "a": 13,
+                  "b": 32
+                },
+                "abc": {
+                  "a": 4,
+                  "b": 12
+                }
+              },
+              "reprojection_outlier_trace": {
+                "tested_residuals_over_20px": 1,
+                "a_c_within_5cm_b_over_25cm_from_both": 1,
+                "a_b_within_2_wrapped_texels": 0,
+                "wrong_b_and_a_b_within_2_texels": 0,
+                "median_ab_gap_m": 1.4238018442614242
+              },
+              "positive_depth_trace": {
+                "nonpositive_tracks": 3,
+                "nonpositive_tracks_with_over_25cm_surface_disagreement": 3
+              }
+            },
+            {
+              "index": 3,
+              "roles": [
+                "M3",
+                "M4",
+                "C3"
+              ],
+              "metrics": {
+                "passed": false,
+                "failures": [
+                  "reprojection"
+                ],
+                "matched_tracks": 152,
+                "eligible_tracks": 152,
+                "tested_tracks": 152,
+                "positive_depth_fraction": 1.0,
+                "median_px": 0.3590800518931285,
+                "p90_px": 548.4587767597028,
+                "shared_tracks": 121,
+                "source_cells": 20,
+                "target_cells": 23,
+                "median_triangulation_angle_deg": 8.142268388931559
+              },
+              "raw_ab": {
+                "matches": 224,
+                "source_cells": 30,
+                "target_cells": 38
+              },
+              "raw_ab_true_surface_within_5cm": {
+                "matches": 177,
+                "source_cells": 21,
+                "target_cells": 29
+              },
+              "c_only_impossible_for_fixed_ab": false,
+              "visible_wall_floor_sample_cells": {
+                "ab": {
+                  "a": 20,
+                  "b": 25
+                },
+                "abc": {
+                  "a": 20,
+                  "b": 25
+                }
+              },
+              "reprojection_outlier_trace": {
+                "tested_residuals_over_20px": 30,
+                "a_c_within_5cm_b_over_25cm_from_both": 30,
+                "a_b_within_2_wrapped_texels": 29,
+                "wrong_b_and_a_b_within_2_texels": 29,
+                "median_ab_gap_m": 4.127304587225611
+              },
+              "positive_depth_trace": {
+                "nonpositive_tracks": 0,
+                "nonpositive_tracks_with_over_25cm_surface_disagreement": 0
+              }
+            },
+            {
+              "index": 4,
+              "roles": [
+                "M4",
+                "M5",
+                "C4"
+              ],
+              "metrics": {
+                "passed": false,
+                "failures": [
+                  "reprojection",
+                  "overlap"
+                ],
+                "matched_tracks": 110,
+                "eligible_tracks": 110,
+                "tested_tracks": 110,
+                "positive_depth_fraction": 1.0,
+                "median_px": 0.7563182111412527,
+                "p90_px": 643.1237633883069,
+                "shared_tracks": 70,
+                "source_cells": 12,
+                "target_cells": 22,
+                "median_triangulation_angle_deg": 7.95557979098459
+              },
+              "raw_ab": {
+                "matches": 228,
+                "source_cells": 26,
+                "target_cells": 37
+              },
+              "raw_ab_true_surface_within_5cm": {
+                "matches": 178,
+                "source_cells": 18,
+                "target_cells": 29
+              },
+              "c_only_impossible_for_fixed_ab": false,
+              "visible_wall_floor_sample_cells": {
+                "ab": {
+                  "a": 22,
+                  "b": 33
+                },
+                "abc": {
+                  "a": 17,
+                  "b": 28
+                }
+              },
+              "reprojection_outlier_trace": {
+                "tested_residuals_over_20px": 39,
+                "a_c_within_5cm_b_over_25cm_from_both": 39,
+                "a_b_within_2_wrapped_texels": 39,
+                "wrong_b_and_a_b_within_2_texels": 39,
+                "median_ab_gap_m": 4.154533933018848
+              },
+              "positive_depth_trace": {
+                "nonpositive_tracks": 0,
+                "nonpositive_tracks_with_over_25cm_surface_disagreement": 0
+              }
+            },
+            {
+              "index": 5,
+              "roles": [
+                "M5",
+                "M6",
+                "C5"
+              ],
+              "metrics": {
+                "passed": true,
+                "failures": [],
+                "matched_tracks": 132,
+                "eligible_tracks": 132,
+                "tested_tracks": 128,
+                "positive_depth_fraction": 0.9696969696969697,
+                "median_px": 0.24818472787030454,
+                "p90_px": 1.310147093040321,
+                "shared_tracks": 125,
+                "source_cells": 18,
+                "target_cells": 30,
+                "median_triangulation_angle_deg": 7.122102708964956
+              },
+              "raw_ab": {
+                "matches": 247,
+                "source_cells": 32,
+                "target_cells": 37
+              },
+              "raw_ab_true_surface_within_5cm": {
+                "matches": 228,
+                "source_cells": 21,
+                "target_cells": 37
+              },
+              "c_only_impossible_for_fixed_ab": false,
+              "visible_wall_floor_sample_cells": {
+                "ab": {
+                  "a": 23,
+                  "b": 38
+                },
+                "abc": {
+                  "a": 23,
+                  "b": 38
+                }
+              },
+              "reprojection_outlier_trace": {
+                "tested_residuals_over_20px": 3,
+                "a_c_within_5cm_b_over_25cm_from_both": 3,
+                "a_b_within_2_wrapped_texels": 3,
+                "wrong_b_and_a_b_within_2_texels": 3,
+                "median_ab_gap_m": 3.6104621171433853
+              },
+              "positive_depth_trace": {
+                "nonpositive_tracks": 4,
+                "nonpositive_tracks_with_over_25cm_surface_disagreement": 4
+              }
+            },
+            {
+              "index": 6,
+              "roles": [
+                "M6",
+                "M7",
+                "C6"
+              ],
+              "metrics": {
+                "passed": false,
+                "failures": [
+                  "overlap"
+                ],
+                "matched_tracks": 75,
+                "eligible_tracks": 75,
+                "tested_tracks": 75,
+                "positive_depth_fraction": 1.0,
+                "median_px": 0.41743974026707464,
+                "p90_px": 0.9415016639290046,
+                "shared_tracks": 75,
+                "source_cells": 15,
+                "target_cells": 33,
+                "median_triangulation_angle_deg": 8.441589932032851
+              },
+              "raw_ab": {
+                "matches": 91,
+                "source_cells": 17,
+                "target_cells": 37
+              },
+              "raw_ab_true_surface_within_5cm": {
+                "matches": 91,
+                "source_cells": 17,
+                "target_cells": 37
+              },
+              "c_only_impossible_for_fixed_ab": false,
+              "visible_wall_floor_sample_cells": {
+                "ab": {
+                  "a": 20,
+                  "b": 48
+                },
+                "abc": {
+                  "a": 20,
+                  "b": 48
+                }
+              },
+              "reprojection_outlier_trace": {
+                "tested_residuals_over_20px": 0,
+                "a_c_within_5cm_b_over_25cm_from_both": 0,
+                "a_b_within_2_wrapped_texels": 0,
+                "wrong_b_and_a_b_within_2_texels": 0,
+                "median_ab_gap_m": null
+              },
+              "positive_depth_trace": {
+                "nonpositive_tracks": 0,
+                "nonpositive_tracks_with_over_25cm_surface_disagreement": 0
+              }
+            }
+          ]
+        },
+        {
+          "seed": 1726483226,
+          "route_passed": false,
+          "links": [
+            {
+              "index": 1,
+              "roles": [
+                "M1",
+                "M2",
+                "C1"
+              ],
+              "metrics": {
+                "passed": false,
+                "failures": [
+                  "overlap"
+                ],
+                "matched_tracks": 226,
+                "eligible_tracks": 226,
+                "tested_tracks": 215,
+                "positive_depth_fraction": 0.9513274336283186,
+                "median_px": 0.20773567963932865,
+                "p90_px": 2.216796409063141,
+                "shared_tracks": 195,
+                "source_cells": 15,
+                "target_cells": 31,
+                "median_triangulation_angle_deg": 2.9930696247892725
+              },
+              "raw_ab": {
+                "matches": 430,
+                "source_cells": 29,
+                "target_cells": 41
+              },
+              "raw_ab_true_surface_within_5cm": {
+                "matches": 394,
+                "source_cells": 21,
+                "target_cells": 40
+              },
+              "c_only_impossible_for_fixed_ab": false,
+              "visible_wall_floor_sample_cells": {
+                "ab": {
+                  "a": 17,
+                  "b": 33
+                },
+                "abc": {
+                  "a": 14,
+                  "b": 29
+                }
+              },
+              "reprojection_outlier_trace": {
+                "tested_residuals_over_20px": 17,
+                "a_c_within_5cm_b_over_25cm_from_both": 17,
+                "a_b_within_2_wrapped_texels": 16,
+                "wrong_b_and_a_b_within_2_texels": 16,
+                "median_ab_gap_m": 2.7930440889681742
+              },
+              "positive_depth_trace": {
+                "nonpositive_tracks": 11,
+                "nonpositive_tracks_with_over_25cm_surface_disagreement": 11
+              }
+            },
+            {
+              "index": 2,
+              "roles": [
+                "M2",
+                "M3",
+                "C2"
+              ],
+              "metrics": {
+                "passed": false,
+                "failures": [
+                  "positive_depth",
+                  "shared_tracks",
+                  "overlap"
+                ],
+                "matched_tracks": 70,
+                "eligible_tracks": 70,
+                "tested_tracks": 58,
+                "positive_depth_fraction": 0.8285714285714286,
+                "median_px": 0.34206554226775,
+                "p90_px": 0.9340684609367083,
+                "shared_tracks": 58,
+                "source_cells": 4,
+                "target_cells": 13,
+                "median_triangulation_angle_deg": 5.994313910359577
+              },
+              "raw_ab": {
+                "matches": 382,
+                "source_cells": 26,
+                "target_cells": 38
+              },
+              "raw_ab_true_surface_within_5cm": {
+                "matches": 347,
+                "source_cells": 13,
+                "target_cells": 33
+              },
+              "c_only_impossible_for_fixed_ab": false,
+              "visible_wall_floor_sample_cells": {
+                "ab": {
+                  "a": 13,
+                  "b": 35
+                },
+                "abc": {
+                  "a": 4,
+                  "b": 16
+                }
+              },
+              "reprojection_outlier_trace": {
+                "tested_residuals_over_20px": 0,
+                "a_c_within_5cm_b_over_25cm_from_both": 0,
+                "a_b_within_2_wrapped_texels": 0,
+                "wrong_b_and_a_b_within_2_texels": 0,
+                "median_ab_gap_m": null
+              },
+              "positive_depth_trace": {
+                "nonpositive_tracks": 12,
+                "nonpositive_tracks_with_over_25cm_surface_disagreement": 12
+              }
+            },
+            {
+              "index": 3,
+              "roles": [
+                "M3",
+                "M4",
+                "C3"
+              ],
+              "metrics": {
+                "passed": false,
+                "failures": [
+                  "reprojection"
+                ],
+                "matched_tracks": 243,
+                "eligible_tracks": 243,
+                "tested_tracks": 243,
+                "positive_depth_fraction": 1.0,
+                "median_px": 0.2722315351316081,
+                "p90_px": 617.8100444949749,
+                "shared_tracks": 202,
+                "source_cells": 19,
+                "target_cells": 23,
+                "median_triangulation_angle_deg": 8.285656197866018
+              },
+              "raw_ab": {
+                "matches": 344,
+                "source_cells": 26,
+                "target_cells": 33
+              },
+              "raw_ab_true_surface_within_5cm": {
+                "matches": 276,
+                "source_cells": 19,
+                "target_cells": 27
+              },
+              "c_only_impossible_for_fixed_ab": false,
+              "visible_wall_floor_sample_cells": {
+                "ab": {
+                  "a": 19,
+                  "b": 23
+                },
+                "abc": {
+                  "a": 19,
+                  "b": 23
+                }
+              },
+              "reprojection_outlier_trace": {
+                "tested_residuals_over_20px": 40,
+                "a_c_within_5cm_b_over_25cm_from_both": 40,
+                "a_b_within_2_wrapped_texels": 40,
+                "wrong_b_and_a_b_within_2_texels": 40,
+                "median_ab_gap_m": 4.127466498560086
+              },
+              "positive_depth_trace": {
+                "nonpositive_tracks": 0,
+                "nonpositive_tracks_with_over_25cm_surface_disagreement": 0
+              }
+            },
+            {
+              "index": 4,
+              "roles": [
+                "M4",
+                "M5",
+                "C4"
+              ],
+              "metrics": {
+                "passed": false,
+                "failures": [
+                  "reprojection",
+                  "overlap"
+                ],
+                "matched_tracks": 188,
+                "eligible_tracks": 188,
+                "tested_tracks": 185,
+                "positive_depth_fraction": 0.9840425531914894,
+                "median_px": 0.4181760757295811,
+                "p90_px": 632.2280303358094,
+                "shared_tracks": 127,
+                "source_cells": 13,
+                "target_cells": 24,
+                "median_triangulation_angle_deg": 7.400205156054932
+              },
+              "raw_ab": {
+                "matches": 404,
+                "source_cells": 30,
+                "target_cells": 40
+              },
+              "raw_ab_true_surface_within_5cm": {
+                "matches": 318,
+                "source_cells": 17,
+                "target_cells": 32
+              },
+              "c_only_impossible_for_fixed_ab": false,
+              "visible_wall_floor_sample_cells": {
+                "ab": {
+                  "a": 22,
+                  "b": 32
+                },
+                "abc": {
+                  "a": 17,
+                  "b": 27
+                }
+              },
+              "reprojection_outlier_trace": {
+                "tested_residuals_over_20px": 57,
+                "a_c_within_5cm_b_over_25cm_from_both": 57,
+                "a_b_within_2_wrapped_texels": 57,
+                "wrong_b_and_a_b_within_2_texels": 57,
+                "median_ab_gap_m": 4.128873553054103
+              },
+              "positive_depth_trace": {
+                "nonpositive_tracks": 3,
+                "nonpositive_tracks_with_over_25cm_surface_disagreement": 3
+              }
+            },
+            {
+              "index": 5,
+              "roles": [
+                "M5",
+                "M6",
+                "C5"
+              ],
+              "metrics": {
+                "passed": true,
+                "failures": [],
+                "matched_tracks": 216,
+                "eligible_tracks": 216,
+                "tested_tracks": 211,
+                "positive_depth_fraction": 0.9768518518518519,
+                "median_px": 0.1672134110291238,
+                "p90_px": 0.6678057571630702,
+                "shared_tracks": 209,
+                "source_cells": 18,
+                "target_cells": 30,
+                "median_triangulation_angle_deg": 7.11429864258469
+              },
+              "raw_ab": {
+                "matches": 420,
+                "source_cells": 30,
+                "target_cells": 37
+              },
+              "raw_ab_true_surface_within_5cm": {
+                "matches": 400,
+                "source_cells": 21,
+                "target_cells": 36
+              },
+              "c_only_impossible_for_fixed_ab": false,
+              "visible_wall_floor_sample_cells": {
+                "ab": {
+                  "a": 23,
+                  "b": 38
+                },
+                "abc": {
+                  "a": 23,
+                  "b": 38
+                }
+              },
+              "reprojection_outlier_trace": {
+                "tested_residuals_over_20px": 1,
+                "a_c_within_5cm_b_over_25cm_from_both": 1,
+                "a_b_within_2_wrapped_texels": 1,
+                "wrong_b_and_a_b_within_2_texels": 1,
+                "median_ab_gap_m": 3.756471710611343
+              },
+              "positive_depth_trace": {
+                "nonpositive_tracks": 5,
+                "nonpositive_tracks_with_over_25cm_surface_disagreement": 5
+              }
+            },
+            {
+              "index": 6,
+              "roles": [
+                "M6",
+                "M7",
+                "C6"
+              ],
+              "metrics": {
+                "passed": true,
+                "failures": [],
+                "matched_tracks": 158,
+                "eligible_tracks": 158,
+                "tested_tracks": 158,
+                "positive_depth_fraction": 1.0,
+                "median_px": 0.3839241415587901,
+                "p90_px": 1.0229132492723363,
+                "shared_tracks": 156,
+                "source_cells": 17,
+                "target_cells": 36,
+                "median_triangulation_angle_deg": 8.4774371642458
+              },
+              "raw_ab": {
+                "matches": 200,
+                "source_cells": 21,
+                "target_cells": 38
+              },
+              "raw_ab_true_surface_within_5cm": {
+                "matches": 196,
+                "source_cells": 19,
+                "target_cells": 38
+              },
+              "c_only_impossible_for_fixed_ab": false,
+              "visible_wall_floor_sample_cells": {
+                "ab": {
+                  "a": 20,
+                  "b": 48
+                },
+                "abc": {
+                  "a": 20,
+                  "b": 48
+                }
+              },
+              "reprojection_outlier_trace": {
+                "tested_residuals_over_20px": 1,
+                "a_c_within_5cm_b_over_25cm_from_both": 1,
+                "a_b_within_2_wrapped_texels": 1,
+                "wrong_b_and_a_b_within_2_texels": 1,
+                "median_ab_gap_m": 0.45451160379228667
+              },
+              "positive_depth_trace": {
+                "nonpositive_tracks": 0,
+                "nonpositive_tracks_with_over_25cm_surface_disagreement": 0
+              }
+            }
+          ]
+        }
+      ],
+      "checkpoint_predictions": [
+        {
+          "index": 1,
+          "p_pass": 0.9197018106111824,
+          "predicted_surface_gain": 0.13733824067176015,
+          "observed_passed": 0,
+          "observed_total": 3
+        },
+        {
+          "index": 2,
+          "p_pass": 0.05068995932456274,
+          "predicted_surface_gain": 0.0029346588209870034,
+          "observed_passed": 0,
+          "observed_total": 3
+        },
+        {
+          "index": 3,
+          "p_pass": 0.7153526088894091,
+          "predicted_surface_gain": 0.04539358784561818,
+          "observed_passed": 0,
+          "observed_total": 3
+        },
+        {
+          "index": 4,
+          "p_pass": 0.7522543045716293,
+          "predicted_surface_gain": 0.06036452042736433,
+          "observed_passed": 0,
+          "observed_total": 3
+        },
+        {
+          "index": 5,
+          "p_pass": 0.9017637853833417,
+          "predicted_surface_gain": 0.044974873131620255,
+          "observed_passed": 3,
+          "observed_total": 3
+        },
+        {
+          "index": 6,
+          "p_pass": 0.7496578894293796,
+          "predicted_surface_gain": 0.019998056739678558,
+          "observed_passed": 1,
+          "observed_total": 3
+        }
+      ]
+    },
+    {
+      "layout_id": "heldout-south-offset",
+      "rows": [
+        {
+          "seed": 3919785670,
+          "route_passed": false,
+          "links": [
+            {
+              "index": 1,
+              "roles": [
+                "M1",
+                "M2",
+                "C1"
+              ],
+              "metrics": {
+                "passed": false,
+                "failures": [
+                  "overlap"
+                ],
+                "matched_tracks": 155,
+                "eligible_tracks": 155,
+                "tested_tracks": 154,
+                "positive_depth_fraction": 0.9935483870967742,
+                "median_px": 0.1883084366447914,
+                "p90_px": 1.1242868388308918,
+                "shared_tracks": 154,
+                "source_cells": 14,
+                "target_cells": 23,
+                "median_triangulation_angle_deg": 3.1087496058126387
+              },
+              "raw_ab": {
+                "matches": 307,
+                "source_cells": 21,
+                "target_cells": 30
+              },
+              "raw_ab_true_surface_within_5cm": {
+                "matches": 295,
+                "source_cells": 16,
+                "target_cells": 30
+              },
+              "c_only_impossible_for_fixed_ab": false,
+              "visible_wall_floor_sample_cells": {
+                "ab": {
+                  "a": 13,
+                  "b": 31
+                },
+                "abc": {
+                  "a": 13,
+                  "b": 30
+                }
+              },
+              "reprojection_outlier_trace": {
+                "tested_residuals_over_20px": 0,
+                "a_c_within_5cm_b_over_25cm_from_both": 0,
+                "a_b_within_2_wrapped_texels": 0,
+                "wrong_b_and_a_b_within_2_texels": 0,
+                "median_ab_gap_m": null
+              },
+              "positive_depth_trace": {
+                "nonpositive_tracks": 1,
+                "nonpositive_tracks_with_over_25cm_surface_disagreement": 1
+              }
+            },
+            {
+              "index": 2,
+              "roles": [
+                "M2",
+                "M3",
+                "C2"
+              ],
+              "metrics": {
+                "passed": true,
+                "failures": [],
+                "matched_tracks": 221,
+                "eligible_tracks": 221,
+                "tested_tracks": 218,
+                "positive_depth_fraction": 0.9864253393665159,
+                "median_px": 0.2312929852853735,
+                "p90_px": 1.205855083598999,
+                "shared_tracks": 208,
+                "source_cells": 17,
+                "target_cells": 31,
+                "median_triangulation_angle_deg": 4.870547022015209
+              },
+              "raw_ab": {
+                "matches": 343,
+                "source_cells": 24,
+                "target_cells": 40
+              },
+              "raw_ab_true_surface_within_5cm": {
+                "matches": 317,
+                "source_cells": 19,
+                "target_cells": 36
+              },
+              "c_only_impossible_for_fixed_ab": false,
+              "visible_wall_floor_sample_cells": {
+                "ab": {
+                  "a": 18,
+                  "b": 34
+                },
+                "abc": {
+                  "a": 18,
+                  "b": 34
+                }
+              },
+              "reprojection_outlier_trace": {
+                "tested_residuals_over_20px": 8,
+                "a_c_within_5cm_b_over_25cm_from_both": 8,
+                "a_b_within_2_wrapped_texels": 7,
+                "wrong_b_and_a_b_within_2_texels": 7,
+                "median_ab_gap_m": 4.12828546058986
+              },
+              "positive_depth_trace": {
+                "nonpositive_tracks": 3,
+                "nonpositive_tracks_with_over_25cm_surface_disagreement": 3
+              }
+            },
+            {
+              "index": 3,
+              "roles": [
+                "M3",
+                "M4",
+                "C3"
+              ],
+              "metrics": {
+                "passed": false,
+                "failures": [
+                  "positive_depth",
+                  "reprojection",
+                  "overlap"
+                ],
+                "matched_tracks": 140,
+                "eligible_tracks": 140,
+                "tested_tracks": 128,
+                "positive_depth_fraction": 0.9142857142857143,
+                "median_px": 0.5113060727804573,
+                "p90_px": 600.0922320659436,
+                "shared_tracks": 101,
+                "source_cells": 10,
+                "target_cells": 27,
+                "median_triangulation_angle_deg": 5.976490021399515
+              },
+              "raw_ab": {
+                "matches": 204,
+                "source_cells": 26,
+                "target_cells": 42
+              },
+              "raw_ab_true_surface_within_5cm": {
+                "matches": 150,
+                "source_cells": 16,
+                "target_cells": 34
+              },
+              "c_only_impossible_for_fixed_ab": false,
+              "visible_wall_floor_sample_cells": {
+                "ab": {
+                  "a": 14,
+                  "b": 34
+                },
+                "abc": {
+                  "a": 11,
+                  "b": 29
+                }
+              },
+              "reprojection_outlier_trace": {
+                "tested_residuals_over_20px": 27,
+                "a_c_within_5cm_b_over_25cm_from_both": 27,
+                "a_b_within_2_wrapped_texels": 27,
+                "wrong_b_and_a_b_within_2_texels": 27,
+                "median_ab_gap_m": 4.126698116648757
+              },
+              "positive_depth_trace": {
+                "nonpositive_tracks": 12,
+                "nonpositive_tracks_with_over_25cm_surface_disagreement": 12
+              }
+            },
+            {
+              "index": 4,
+              "roles": [
+                "M4",
+                "M5",
+                "C4"
+              ],
+              "metrics": {
+                "passed": true,
+                "failures": [],
+                "matched_tracks": 76,
+                "eligible_tracks": 76,
+                "tested_tracks": 74,
+                "positive_depth_fraction": 0.9736842105263158,
+                "median_px": 0.3335997698690298,
+                "p90_px": 1.6100939145866193,
+                "shared_tracks": 72,
+                "source_cells": 17,
+                "target_cells": 25,
+                "median_triangulation_angle_deg": 7.952929037758677
+              },
+              "raw_ab": {
+                "matches": 117,
+                "source_cells": 26,
+                "target_cells": 32
+              },
+              "raw_ab_true_surface_within_5cm": {
+                "matches": 100,
+                "source_cells": 18,
+                "target_cells": 27
+              },
+              "c_only_impossible_for_fixed_ab": false,
+              "visible_wall_floor_sample_cells": {
+                "ab": {
+                  "a": 19,
+                  "b": 28
+                },
+                "abc": {
+                  "a": 19,
+                  "b": 28
+                }
+              },
+              "reprojection_outlier_trace": {
+                "tested_residuals_over_20px": 2,
+                "a_c_within_5cm_b_over_25cm_from_both": 2,
+                "a_b_within_2_wrapped_texels": 2,
+                "wrong_b_and_a_b_within_2_texels": 2,
+                "median_ab_gap_m": 5.891671481736738
+              },
+              "positive_depth_trace": {
+                "nonpositive_tracks": 2,
+                "nonpositive_tracks_with_over_25cm_surface_disagreement": 2
+              }
+            },
+            {
+              "index": 5,
+              "roles": [
+                "M5",
+                "M6",
+                "C5"
+              ],
+              "metrics": {
+                "passed": true,
+                "failures": [],
+                "matched_tracks": 163,
+                "eligible_tracks": 163,
+                "tested_tracks": 163,
+                "positive_depth_fraction": 1.0,
+                "median_px": 0.3157326850632156,
+                "p90_px": 1.12083100455857,
+                "shared_tracks": 163,
+                "source_cells": 17,
+                "target_cells": 22,
+                "median_triangulation_angle_deg": 5.055298661933996
+              },
+              "raw_ab": {
+                "matches": 239,
+                "source_cells": 19,
+                "target_cells": 29
+              },
+              "raw_ab_true_surface_within_5cm": {
+                "matches": 234,
+                "source_cells": 18,
+                "target_cells": 26
+              },
+              "c_only_impossible_for_fixed_ab": false,
+              "visible_wall_floor_sample_cells": {
+                "ab": {
+                  "a": 16,
+                  "b": 23
+                },
+                "abc": {
+                  "a": 16,
+                  "b": 23
+                }
+              },
+              "reprojection_outlier_trace": {
+                "tested_residuals_over_20px": 0,
+                "a_c_within_5cm_b_over_25cm_from_both": 0,
+                "a_b_within_2_wrapped_texels": 0,
+                "wrong_b_and_a_b_within_2_texels": 0,
+                "median_ab_gap_m": null
+              },
+              "positive_depth_trace": {
+                "nonpositive_tracks": 0,
+                "nonpositive_tracks_with_over_25cm_surface_disagreement": 0
+              }
+            },
+            {
+              "index": 6,
+              "roles": [
+                "M6",
+                "M7",
+                "C6"
+              ],
+              "metrics": {
+                "passed": false,
+                "failures": [
+                  "overlap"
+                ],
+                "matched_tracks": 90,
+                "eligible_tracks": 90,
+                "tested_tracks": 88,
+                "positive_depth_fraction": 0.9777777777777777,
+                "median_px": 0.3407163952838438,
+                "p90_px": 0.6664025150005466,
+                "shared_tracks": 87,
+                "source_cells": 14,
+                "target_cells": 24,
+                "median_triangulation_angle_deg": 7.442201082559547
+              },
+              "raw_ab": {
+                "matches": 117,
+                "source_cells": 17,
+                "target_cells": 30
+              },
+              "raw_ab_true_surface_within_5cm": {
+                "matches": 112,
+                "source_cells": 15,
+                "target_cells": 28
+              },
+              "c_only_impossible_for_fixed_ab": false,
+              "visible_wall_floor_sample_cells": {
+                "ab": {
+                  "a": 16,
+                  "b": 38
+                },
+                "abc": {
+                  "a": 15,
+                  "b": 37
+                }
+              },
+              "reprojection_outlier_trace": {
+                "tested_residuals_over_20px": 1,
+                "a_c_within_5cm_b_over_25cm_from_both": 1,
+                "a_b_within_2_wrapped_texels": 1,
+                "wrong_b_and_a_b_within_2_texels": 1,
+                "median_ab_gap_m": 1.6611943983124025
+              },
+              "positive_depth_trace": {
+                "nonpositive_tracks": 2,
+                "nonpositive_tracks_with_over_25cm_surface_disagreement": 2
+              }
+            }
+          ]
+        },
+        {
+          "seed": 3200219257,
+          "route_passed": false,
+          "links": [
+            {
+              "index": 1,
+              "roles": [
+                "M1",
+                "M2",
+                "C1"
+              ],
+              "metrics": {
+                "passed": false,
+                "failures": [
+                  "overlap"
+                ],
+                "matched_tracks": 289,
+                "eligible_tracks": 289,
+                "tested_tracks": 288,
+                "positive_depth_fraction": 0.9965397923875432,
+                "median_px": 0.1318591044956008,
+                "p90_px": 0.7872839338175274,
+                "shared_tracks": 281,
+                "source_cells": 12,
+                "target_cells": 23,
+                "median_triangulation_angle_deg": 3.0241200427207366
+              },
+              "raw_ab": {
+                "matches": 497,
+                "source_cells": 22,
+                "target_cells": 33
+              },
+              "raw_ab_true_surface_within_5cm": {
+                "matches": 473,
+                "source_cells": 15,
+                "target_cells": 30
+              },
+              "c_only_impossible_for_fixed_ab": false,
+              "visible_wall_floor_sample_cells": {
+                "ab": {
+                  "a": 13,
+                  "b": 32
+                },
+                "abc": {
+                  "a": 13,
+                  "b": 32
+                }
+              },
+              "reprojection_outlier_trace": {
+                "tested_residuals_over_20px": 6,
+                "a_c_within_5cm_b_over_25cm_from_both": 6,
+                "a_b_within_2_wrapped_texels": 5,
+                "wrong_b_and_a_b_within_2_texels": 5,
+                "median_ab_gap_m": 4.135961518432078
+              },
+              "positive_depth_trace": {
+                "nonpositive_tracks": 1,
+                "nonpositive_tracks_with_over_25cm_surface_disagreement": 1
+              }
+            },
+            {
+              "index": 2,
+              "roles": [
+                "M2",
+                "M3",
+                "C2"
+              ],
+              "metrics": {
+                "passed": true,
+                "failures": [],
+                "matched_tracks": 366,
+                "eligible_tracks": 366,
+                "tested_tracks": 364,
+                "positive_depth_fraction": 0.994535519125683,
+                "median_px": 0.18963665400879426,
+                "p90_px": 0.761770086896561,
+                "shared_tracks": 356,
+                "source_cells": 17,
+                "target_cells": 31,
+                "median_triangulation_angle_deg": 4.844821416109812
+              },
+              "raw_ab": {
+                "matches": 501,
+                "source_cells": 22,
+                "target_cells": 43
+              },
+              "raw_ab_true_surface_within_5cm": {
+                "matches": 477,
+                "source_cells": 19,
+                "target_cells": 39
+              },
+              "c_only_impossible_for_fixed_ab": false,
+              "visible_wall_floor_sample_cells": {
+                "ab": {
+                  "a": 18,
+                  "b": 35
+                },
+                "abc": {
+                  "a": 18,
+                  "b": 35
+                }
+              },
+              "reprojection_outlier_trace": {
+                "tested_residuals_over_20px": 7,
+                "a_c_within_5cm_b_over_25cm_from_both": 7,
+                "a_b_within_2_wrapped_texels": 7,
+                "wrong_b_and_a_b_within_2_texels": 7,
+                "median_ab_gap_m": 4.129949723100839
+              },
+              "positive_depth_trace": {
+                "nonpositive_tracks": 2,
+                "nonpositive_tracks_with_over_25cm_surface_disagreement": 2
+              }
+            },
+            {
+              "index": 3,
+              "roles": [
+                "M3",
+                "M4",
+                "C3"
+              ],
+              "metrics": {
+                "passed": false,
+                "failures": [
+                  "reprojection",
+                  "overlap"
+                ],
+                "matched_tracks": 231,
+                "eligible_tracks": 231,
+                "tested_tracks": 221,
+                "positive_depth_fraction": 0.9567099567099567,
+                "median_px": 0.4858104508979112,
+                "p90_px": 578.7183560923822,
+                "shared_tracks": 167,
+                "source_cells": 10,
+                "target_cells": 27,
+                "median_triangulation_angle_deg": 5.958417713207342
+              },
+              "raw_ab": {
+                "matches": 322,
+                "source_cells": 29,
+                "target_cells": 44
+              },
+              "raw_ab_true_surface_within_5cm": {
+                "matches": 238,
+                "source_cells": 16,
+                "target_cells": 34
+              },
+              "c_only_impossible_for_fixed_ab": false,
+              "visible_wall_floor_sample_cells": {
+                "ab": {
+                  "a": 15,
+                  "b": 35
+                },
+                "abc": {
+                  "a": 13,
+                  "b": 30
+                }
+              },
+              "reprojection_outlier_trace": {
+                "tested_residuals_over_20px": 54,
+                "a_c_within_5cm_b_over_25cm_from_both": 54,
+                "a_b_within_2_wrapped_texels": 53,
+                "wrong_b_and_a_b_within_2_texels": 53,
+                "median_ab_gap_m": 4.128184799349615
+              },
+              "positive_depth_trace": {
+                "nonpositive_tracks": 10,
+                "nonpositive_tracks_with_over_25cm_surface_disagreement": 10
+              }
+            },
+            {
+              "index": 4,
+              "roles": [
+                "M4",
+                "M5",
+                "C4"
+              ],
+              "metrics": {
+                "passed": true,
+                "failures": [],
+                "matched_tracks": 129,
+                "eligible_tracks": 129,
+                "tested_tracks": 124,
+                "positive_depth_fraction": 0.9612403100775194,
+                "median_px": 0.29954734434359576,
+                "p90_px": 1.2962660630554605,
+                "shared_tracks": 123,
+                "source_cells": 17,
+                "target_cells": 29,
+                "median_triangulation_angle_deg": 8.070125592967644
+              },
+              "raw_ab": {
+                "matches": 183,
+                "source_cells": 28,
+                "target_cells": 34
+              },
+              "raw_ab_true_surface_within_5cm": {
+                "matches": 166,
+                "source_cells": 18,
+                "target_cells": 29
+              },
+              "c_only_impossible_for_fixed_ab": false,
+              "visible_wall_floor_sample_cells": {
+                "ab": {
+                  "a": 19,
+                  "b": 28
+                },
+                "abc": {
+                  "a": 19,
+                  "b": 28
+                }
+              },
+              "reprojection_outlier_trace": {
+                "tested_residuals_over_20px": 1,
+                "a_c_within_5cm_b_over_25cm_from_both": 1,
+                "a_b_within_2_wrapped_texels": 1,
+                "wrong_b_and_a_b_within_2_texels": 1,
+                "median_ab_gap_m": 6.64589763220557
+              },
+              "positive_depth_trace": {
+                "nonpositive_tracks": 5,
+                "nonpositive_tracks_with_over_25cm_surface_disagreement": 5
+              }
+            },
+            {
+              "index": 5,
+              "roles": [
+                "M5",
+                "M6",
+                "C5"
+              ],
+              "metrics": {
+                "passed": true,
+                "failures": [],
+                "matched_tracks": 249,
+                "eligible_tracks": 249,
+                "tested_tracks": 249,
+                "positive_depth_fraction": 1.0,
+                "median_px": 0.28195581528906577,
+                "p90_px": 1.0759402375930747,
+                "shared_tracks": 246,
+                "source_cells": 17,
+                "target_cells": 24,
+                "median_triangulation_angle_deg": 5.0507069696232225
+              },
+              "raw_ab": {
+                "matches": 339,
+                "source_cells": 18,
+                "target_cells": 29
+              },
+              "raw_ab_true_surface_within_5cm": {
+                "matches": 332,
+                "source_cells": 18,
+                "target_cells": 28
+              },
+              "c_only_impossible_for_fixed_ab": false,
+              "visible_wall_floor_sample_cells": {
+                "ab": {
+                  "a": 17,
+                  "b": 24
+                },
+                "abc": {
+                  "a": 17,
+                  "b": 24
+                }
+              },
+              "reprojection_outlier_trace": {
+                "tested_residuals_over_20px": 1,
+                "a_c_within_5cm_b_over_25cm_from_both": 1,
+                "a_b_within_2_wrapped_texels": 1,
+                "wrong_b_and_a_b_within_2_texels": 1,
+                "median_ab_gap_m": 1.9615002985701357
+              },
+              "positive_depth_trace": {
+                "nonpositive_tracks": 0,
+                "nonpositive_tracks_with_over_25cm_surface_disagreement": 0
+              }
+            },
+            {
+              "index": 6,
+              "roles": [
+                "M6",
+                "M7",
+                "C6"
+              ],
+              "metrics": {
+                "passed": false,
+                "failures": [
+                  "overlap"
+                ],
+                "matched_tracks": 163,
+                "eligible_tracks": 163,
+                "tested_tracks": 162,
+                "positive_depth_fraction": 0.9938650306748467,
+                "median_px": 0.32233639158260136,
+                "p90_px": 0.8226603001156708,
+                "shared_tracks": 162,
+                "source_cells": 16,
+                "target_cells": 33,
+                "median_triangulation_angle_deg": 7.521625081581536
+              },
+              "raw_ab": {
+                "matches": 212,
+                "source_cells": 18,
+                "target_cells": 37
+              },
+              "raw_ab_true_surface_within_5cm": {
+                "matches": 208,
+                "source_cells": 16,
+                "target_cells": 36
+              },
+              "c_only_impossible_for_fixed_ab": false,
+              "visible_wall_floor_sample_cells": {
+                "ab": {
+                  "a": 16,
+                  "b": 42
+                },
+                "abc": {
+                  "a": 16,
+                  "b": 42
+                }
+              },
+              "reprojection_outlier_trace": {
+                "tested_residuals_over_20px": 0,
+                "a_c_within_5cm_b_over_25cm_from_both": 0,
+                "a_b_within_2_wrapped_texels": 0,
+                "wrong_b_and_a_b_within_2_texels": 0,
+                "median_ab_gap_m": null
+              },
+              "positive_depth_trace": {
+                "nonpositive_tracks": 1,
+                "nonpositive_tracks_with_over_25cm_surface_disagreement": 1
+              }
+            }
+          ]
+        },
+        {
+          "seed": 2316935932,
+          "route_passed": false,
+          "links": [
+            {
+              "index": 1,
+              "roles": [
+                "M1",
+                "M2",
+                "C1"
+              ],
+              "metrics": {
+                "passed": false,
+                "failures": [
+                  "overlap"
+                ],
+                "matched_tracks": 273,
+                "eligible_tracks": 273,
+                "tested_tracks": 273,
+                "positive_depth_fraction": 1.0,
+                "median_px": 0.1386206215047958,
+                "p90_px": 0.8507770163517077,
+                "shared_tracks": 266,
+                "source_cells": 13,
+                "target_cells": 20,
+                "median_triangulation_angle_deg": 3.0431175786864726
+              },
+              "raw_ab": {
+                "matches": 485,
+                "source_cells": 24,
+                "target_cells": 33
+              },
+              "raw_ab_true_surface_within_5cm": {
+                "matches": 455,
+                "source_cells": 15,
+                "target_cells": 30
+              },
+              "c_only_impossible_for_fixed_ab": false,
+              "visible_wall_floor_sample_cells": {
+                "ab": {
+                  "a": 13,
+                  "b": 32
+                },
+                "abc": {
+                  "a": 13,
+                  "b": 31
+                }
+              },
+              "reprojection_outlier_trace": {
+                "tested_residuals_over_20px": 7,
+                "a_c_within_5cm_b_over_25cm_from_both": 7,
+                "a_b_within_2_wrapped_texels": 6,
+                "wrong_b_and_a_b_within_2_texels": 6,
+                "median_ab_gap_m": 4.1321427946519425
+              },
+              "positive_depth_trace": {
+                "nonpositive_tracks": 0,
+                "nonpositive_tracks_with_over_25cm_surface_disagreement": 0
+              }
+            },
+            {
+              "index": 2,
+              "roles": [
+                "M2",
+                "M3",
+                "C2"
+              ],
+              "metrics": {
+                "passed": true,
+                "failures": [],
+                "matched_tracks": 384,
+                "eligible_tracks": 384,
+                "tested_tracks": 381,
+                "positive_depth_fraction": 0.9921875,
+                "median_px": 0.19503233126920028,
+                "p90_px": 0.7460900478611757,
+                "shared_tracks": 371,
+                "source_cells": 18,
+                "target_cells": 32,
+                "median_triangulation_angle_deg": 4.901802166510242
+              },
+              "raw_ab": {
+                "matches": 578,
+                "source_cells": 25,
+                "target_cells": 41
+              },
+              "raw_ab_true_surface_within_5cm": {
+                "matches": 550,
+                "source_cells": 20,
+                "target_cells": 37
+              },
+              "c_only_impossible_for_fixed_ab": false,
+              "visible_wall_floor_sample_cells": {
+                "ab": {
+                  "a": 18,
+                  "b": 35
+                },
+                "abc": {
+                  "a": 18,
+                  "b": 35
+                }
+              },
+              "reprojection_outlier_trace": {
+                "tested_residuals_over_20px": 8,
+                "a_c_within_5cm_b_over_25cm_from_both": 8,
+                "a_b_within_2_wrapped_texels": 7,
+                "wrong_b_and_a_b_within_2_texels": 7,
+                "median_ab_gap_m": 4.1289387699038915
+              },
+              "positive_depth_trace": {
+                "nonpositive_tracks": 3,
+                "nonpositive_tracks_with_over_25cm_surface_disagreement": 3
+              }
+            },
+            {
+              "index": 3,
+              "roles": [
+                "M3",
+                "M4",
+                "C3"
+              ],
+              "metrics": {
+                "passed": false,
+                "failures": [
+                  "reprojection",
+                  "overlap"
+                ],
+                "matched_tracks": 254,
+                "eligible_tracks": 254,
+                "tested_tracks": 243,
+                "positive_depth_fraction": 0.9566929133858267,
+                "median_px": 0.4502968793575115,
+                "p90_px": 634.2810886359183,
+                "shared_tracks": 179,
+                "source_cells": 12,
+                "target_cells": 26,
+                "median_triangulation_angle_deg": 5.99505250844528
+              },
+              "raw_ab": {
+                "matches": 403,
+                "source_cells": 28,
+                "target_cells": 42
+              },
+              "raw_ab_true_surface_within_5cm": {
+                "matches": 265,
+                "source_cells": 15,
+                "target_cells": 32
+              },
+              "c_only_impossible_for_fixed_ab": false,
+              "visible_wall_floor_sample_cells": {
+                "ab": {
+                  "a": 14,
+                  "b": 32
+                },
+                "abc": {
+                  "a": 12,
+                  "b": 27
+                }
+              },
+              "reprojection_outlier_trace": {
+                "tested_residuals_over_20px": 64,
+                "a_c_within_5cm_b_over_25cm_from_both": 64,
+                "a_b_within_2_wrapped_texels": 63,
+                "wrong_b_and_a_b_within_2_texels": 63,
+                "median_ab_gap_m": 4.1280950809195005
+              },
+              "positive_depth_trace": {
+                "nonpositive_tracks": 11,
+                "nonpositive_tracks_with_over_25cm_surface_disagreement": 11
+              }
+            },
+            {
+              "index": 4,
+              "roles": [
+                "M4",
+                "M5",
+                "C4"
+              ],
+              "metrics": {
+                "passed": false,
+                "failures": [
+                  "positive_depth"
+                ],
+                "matched_tracks": 178,
+                "eligible_tracks": 178,
+                "tested_tracks": 167,
+                "positive_depth_fraction": 0.9382022471910112,
+                "median_px": 0.26643749877070383,
+                "p90_px": 0.790111655121863,
+                "shared_tracks": 166,
+                "source_cells": 18,
+                "target_cells": 26,
+                "median_triangulation_angle_deg": 8.29685706882319
+              },
+              "raw_ab": {
+                "matches": 248,
+                "source_cells": 27,
+                "target_cells": 32
+              },
+              "raw_ab_true_surface_within_5cm": {
+                "matches": 223,
+                "source_cells": 18,
+                "target_cells": 27
+              },
+              "c_only_impossible_for_fixed_ab": false,
+              "visible_wall_floor_sample_cells": {
+                "ab": {
+                  "a": 18,
+                  "b": 28
+                },
+                "abc": {
+                  "a": 18,
+                  "b": 28
+                }
+              },
+              "reprojection_outlier_trace": {
+                "tested_residuals_over_20px": 1,
+                "a_c_within_5cm_b_over_25cm_from_both": 1,
+                "a_b_within_2_wrapped_texels": 1,
+                "wrong_b_and_a_b_within_2_texels": 1,
+                "median_ab_gap_m": 5.428562415110692
+              },
+              "positive_depth_trace": {
+                "nonpositive_tracks": 11,
+                "nonpositive_tracks_with_over_25cm_surface_disagreement": 11
+              }
+            },
+            {
+              "index": 5,
+              "roles": [
+                "M5",
+                "M6",
+                "C5"
+              ],
+              "metrics": {
+                "passed": true,
+                "failures": [],
+                "matched_tracks": 317,
+                "eligible_tracks": 317,
+                "tested_tracks": 317,
+                "positive_depth_fraction": 1.0,
+                "median_px": 0.23437452361525465,
+                "p90_px": 0.8537079669857416,
+                "shared_tracks": 312,
+                "source_cells": 17,
+                "target_cells": 26,
+                "median_triangulation_angle_deg": 4.913682217233665
+              },
+              "raw_ab": {
+                "matches": 425,
+                "source_cells": 19,
+                "target_cells": 31
+              },
+              "raw_ab_true_surface_within_5cm": {
+                "matches": 412,
+                "source_cells": 18,
+                "target_cells": 29
+              },
+              "c_only_impossible_for_fixed_ab": false,
+              "visible_wall_floor_sample_cells": {
+                "ab": {
+                  "a": 17,
+                  "b": 24
+                },
+                "abc": {
+                  "a": 17,
+                  "b": 24
+                }
+              },
+              "reprojection_outlier_trace": {
+                "tested_residuals_over_20px": 4,
+                "a_c_within_5cm_b_over_25cm_from_both": 4,
+                "a_b_within_2_wrapped_texels": 4,
+                "wrong_b_and_a_b_within_2_texels": 4,
+                "median_ab_gap_m": 1.9164550770693942
+              },
+              "positive_depth_trace": {
+                "nonpositive_tracks": 0,
+                "nonpositive_tracks_with_over_25cm_surface_disagreement": 0
+              }
+            },
+            {
+              "index": 6,
+              "roles": [
+                "M6",
+                "M7",
+                "C6"
+              ],
+              "metrics": {
+                "passed": false,
+                "failures": [
+                  "overlap"
+                ],
+                "matched_tracks": 241,
+                "eligible_tracks": 241,
+                "tested_tracks": 238,
+                "positive_depth_fraction": 0.9875518672199171,
+                "median_px": 0.32933611591105283,
+                "p90_px": 0.6091029166208694,
+                "shared_tracks": 237,
+                "source_cells": 15,
+                "target_cells": 30,
+                "median_triangulation_angle_deg": 7.695746220022915
+              },
+              "raw_ab": {
+                "matches": 320,
+                "source_cells": 18,
+                "target_cells": 40
+              },
+              "raw_ab_true_surface_within_5cm": {
+                "matches": 311,
+                "source_cells": 15,
+                "target_cells": 35
+              },
+              "c_only_impossible_for_fixed_ab": false,
+              "visible_wall_floor_sample_cells": {
+                "ab": {
+                  "a": 16,
+                  "b": 42
+                },
+                "abc": {
+                  "a": 16,
+                  "b": 42
+                }
+              },
+              "reprojection_outlier_trace": {
+                "tested_residuals_over_20px": 1,
+                "a_c_within_5cm_b_over_25cm_from_both": 1,
+                "a_b_within_2_wrapped_texels": 1,
+                "wrong_b_and_a_b_within_2_texels": 1,
+                "median_ab_gap_m": 1.7069791342828688
+              },
+              "positive_depth_trace": {
+                "nonpositive_tracks": 3,
+                "nonpositive_tracks_with_over_25cm_surface_disagreement": 3
+              }
+            }
+          ]
+        }
+      ],
+      "checkpoint_predictions": [
+        {
+          "index": 1,
+          "p_pass": 0.29723456374683793,
+          "predicted_surface_gain": 0.0008671669957122883,
+          "observed_passed": 0,
+          "observed_total": 3
+        },
+        {
+          "index": 2,
+          "p_pass": 0.5630959107414069,
+          "predicted_surface_gain": 0.011789448948742154,
+          "observed_passed": 3,
+          "observed_total": 3
+        },
+        {
+          "index": 3,
+          "p_pass": 0.04822230406363326,
+          "predicted_surface_gain": 0.0016244334425021948,
+          "observed_passed": 0,
+          "observed_total": 3
+        },
+        {
+          "index": 4,
+          "p_pass": 0.084673881995753,
+          "predicted_surface_gain": 0.010944292041629798,
+          "observed_passed": 2,
+          "observed_total": 3
+        },
+        {
+          "index": 5,
+          "p_pass": 0.770547029991538,
+          "predicted_surface_gain": 0.06713654340114757,
+          "observed_passed": 3,
+          "observed_total": 3
+        },
+        {
+          "index": 6,
+          "p_pass": 0.5607845210526705,
+          "predicted_surface_gain": 0.0020135621795652056,
+          "observed_passed": 0,
+          "observed_total": 3
+        }
+      ]
+    },
+    {
+      "layout_id": "heldout-north-wide",
+      "rows": [
+        {
+          "seed": 2721527946,
+          "route_passed": false,
+          "links": [
+            {
+              "index": 1,
+              "roles": [
+                "M1",
+                "M2",
+                "C1"
+              ],
+              "metrics": {
+                "passed": true,
+                "failures": [],
+                "matched_tracks": 269,
+                "eligible_tracks": 222,
+                "tested_tracks": 220,
+                "positive_depth_fraction": 0.990990990990991,
+                "median_px": 0.23445557053353222,
+                "p90_px": 0.9119421181168136,
+                "shared_tracks": 213,
+                "source_cells": 22,
+                "target_cells": 26,
+                "median_triangulation_angle_deg": 2.747279570922079
+              },
+              "raw_ab": {
+                "matches": 524,
+                "source_cells": 30,
+                "target_cells": 30
+              },
+              "raw_ab_true_surface_within_5cm": {
+                "matches": 495,
+                "source_cells": 26,
+                "target_cells": 30
+              },
+              "c_only_impossible_for_fixed_ab": false,
+              "visible_wall_floor_sample_cells": {
+                "ab": {
+                  "a": 26,
+                  "b": 40
+                },
+                "abc": {
+                  "a": 26,
+                  "b": 40
+                }
+              },
+              "reprojection_outlier_trace": {
+                "tested_residuals_over_20px": 6,
+                "a_c_within_5cm_b_over_25cm_from_both": 6,
+                "a_b_within_2_wrapped_texels": 5,
+                "wrong_b_and_a_b_within_2_texels": 5,
+                "median_ab_gap_m": 2.582403044548659
+              },
+              "positive_depth_trace": {
+                "nonpositive_tracks": 2,
+                "nonpositive_tracks_with_over_25cm_surface_disagreement": 2
+              }
+            },
+            {
+              "index": 2,
+              "roles": [
+                "M2",
+                "M3",
+                "C2"
+              ],
+              "metrics": {
+                "passed": false,
+                "failures": [
+                  "positive_depth",
+                  "reprojection",
+                  "overlap"
+                ],
+                "matched_tracks": 157,
+                "eligible_tracks": 157,
+                "tested_tracks": 136,
+                "positive_depth_fraction": 0.8662420382165605,
+                "median_px": 0.3632633463973123,
+                "p90_px": 295.68505680245767,
+                "shared_tracks": 116,
+                "source_cells": 12,
+                "target_cells": 22,
+                "median_triangulation_angle_deg": 4.552021161108337
+              },
+              "raw_ab": {
+                "matches": 313,
+                "source_cells": 21,
+                "target_cells": 31
+              },
+              "raw_ab_true_surface_within_5cm": {
+                "matches": 270,
+                "source_cells": 15,
+                "target_cells": 29
+              },
+              "c_only_impossible_for_fixed_ab": false,
+              "visible_wall_floor_sample_cells": {
+                "ab": {
+                  "a": 12,
+                  "b": 25
+                },
+                "abc": {
+                  "a": 12,
+                  "b": 21
+                }
+              },
+              "reprojection_outlier_trace": {
+                "tested_residuals_over_20px": 18,
+                "a_c_within_5cm_b_over_25cm_from_both": 18,
+                "a_b_within_2_wrapped_texels": 18,
+                "wrong_b_and_a_b_within_2_texels": 18,
+                "median_ab_gap_m": 2.901730559861482
+              },
+              "positive_depth_trace": {
+                "nonpositive_tracks": 21,
+                "nonpositive_tracks_with_over_25cm_surface_disagreement": 21
+              }
+            },
+            {
+              "index": 3,
+              "roles": [
+                "M3",
+                "M4",
+                "C3"
+              ],
+              "metrics": {
+                "passed": false,
+                "failures": [
+                  "reprojection"
+                ],
+                "matched_tracks": 138,
+                "eligible_tracks": 138,
+                "tested_tracks": 138,
+                "positive_depth_fraction": 1.0,
+                "median_px": 0.39461780106981115,
+                "p90_px": 376.3639211517803,
+                "shared_tracks": 119,
+                "source_cells": 18,
+                "target_cells": 32,
+                "median_triangulation_angle_deg": 3.0046640843113153
+              },
+              "raw_ab": {
+                "matches": 268,
+                "source_cells": 25,
+                "target_cells": 40
+              },
+              "raw_ab_true_surface_within_5cm": {
+                "matches": 223,
+                "source_cells": 20,
+                "target_cells": 35
+              },
+              "c_only_impossible_for_fixed_ab": false,
+              "visible_wall_floor_sample_cells": {
+                "ab": {
+                  "a": 18,
+                  "b": 34
+                },
+                "abc": {
+                  "a": 18,
+                  "b": 34
+                }
+              },
+              "reprojection_outlier_trace": {
+                "tested_residuals_over_20px": 17,
+                "a_c_within_5cm_b_over_25cm_from_both": 17,
+                "a_b_within_2_wrapped_texels": 17,
+                "wrong_b_and_a_b_within_2_texels": 17,
+                "median_ab_gap_m": 4.129870364939567
+              },
+              "positive_depth_trace": {
+                "nonpositive_tracks": 0,
+                "nonpositive_tracks_with_over_25cm_surface_disagreement": 0
+              }
+            },
+            {
+              "index": 4,
+              "roles": [
+                "M4",
+                "M5",
+                "C4"
+              ],
+              "metrics": {
+                "passed": false,
+                "failures": [
+                  "positive_depth",
+                  "reprojection",
+                  "shared_tracks",
+                  "overlap"
+                ],
+                "matched_tracks": 49,
+                "eligible_tracks": 49,
+                "tested_tracks": 44,
+                "positive_depth_fraction": 0.8979591836734694,
+                "median_px": 0.7728204749290171,
+                "p90_px": 652.2751793047099,
+                "shared_tracks": 27,
+                "source_cells": 7,
+                "target_cells": 12,
+                "median_triangulation_angle_deg": 8.265542293349588
+              },
+              "raw_ab": {
+                "matches": 106,
+                "source_cells": 28,
+                "target_cells": 34
+              },
+              "raw_ab_true_surface_within_5cm": {
+                "matches": 62,
+                "source_cells": 12,
+                "target_cells": 22
+              },
+              "c_only_impossible_for_fixed_ab": false,
+              "visible_wall_floor_sample_cells": {
+                "ab": {
+                  "a": 13,
+                  "b": 27
+                },
+                "abc": {
+                  "a": 13,
+                  "b": 27
+                }
+              },
+              "reprojection_outlier_trace": {
+                "tested_residuals_over_20px": 17,
+                "a_c_within_5cm_b_over_25cm_from_both": 17,
+                "a_b_within_2_wrapped_texels": 17,
+                "wrong_b_and_a_b_within_2_texels": 17,
+                "median_ab_gap_m": 4.277303957475489
+              },
+              "positive_depth_trace": {
+                "nonpositive_tracks": 5,
+                "nonpositive_tracks_with_over_25cm_surface_disagreement": 5
+              }
+            },
+            {
+              "index": 5,
+              "roles": [
+                "M5",
+                "M6",
+                "C5"
+              ],
+              "metrics": {
+                "passed": true,
+                "failures": [],
+                "matched_tracks": 111,
+                "eligible_tracks": 111,
+                "tested_tracks": 111,
+                "positive_depth_fraction": 1.0,
+                "median_px": 0.30208215195059124,
+                "p90_px": 1.153385017976261,
+                "shared_tracks": 108,
+                "source_cells": 19,
+                "target_cells": 28,
+                "median_triangulation_angle_deg": 7.614050830806896
+              },
+              "raw_ab": {
+                "matches": 164,
+                "source_cells": 27,
+                "target_cells": 37
+              },
+              "raw_ab_true_surface_within_5cm": {
+                "matches": 157,
+                "source_cells": 21,
+                "target_cells": 33
+              },
+              "c_only_impossible_for_fixed_ab": false,
+              "visible_wall_floor_sample_cells": {
+                "ab": {
+                  "a": 23,
+                  "b": 38
+                },
+                "abc": {
+                  "a": 23,
+                  "b": 38
+                }
+              },
+              "reprojection_outlier_trace": {
+                "tested_residuals_over_20px": 3,
+                "a_c_within_5cm_b_over_25cm_from_both": 3,
+                "a_b_within_2_wrapped_texels": 3,
+                "wrong_b_and_a_b_within_2_texels": 3,
+                "median_ab_gap_m": 3.5740650031124264
+              },
+              "positive_depth_trace": {
+                "nonpositive_tracks": 0,
+                "nonpositive_tracks_with_over_25cm_surface_disagreement": 0
+              }
+            },
+            {
+              "index": 6,
+              "roles": [
+                "M6",
+                "M7",
+                "C6"
+              ],
+              "metrics": {
+                "passed": false,
+                "failures": [
+                  "shared_tracks",
+                  "overlap"
+                ],
+                "matched_tracks": 29,
+                "eligible_tracks": 29,
+                "tested_tracks": 29,
+                "positive_depth_fraction": 1.0,
+                "median_px": 0.5866738979685118,
+                "p90_px": 1.9926425286572294,
+                "shared_tracks": 28,
+                "source_cells": 13,
+                "target_cells": 21,
+                "median_triangulation_angle_deg": 8.966052187627934
+              },
+              "raw_ab": {
+                "matches": 39,
+                "source_cells": 14,
+                "target_cells": 26
+              },
+              "raw_ab_true_surface_within_5cm": {
+                "matches": 39,
+                "source_cells": 14,
+                "target_cells": 26
+              },
+              "c_only_impossible_for_fixed_ab": true,
+              "visible_wall_floor_sample_cells": {
+                "ab": {
+                  "a": 20,
+                  "b": 48
+                },
+                "abc": {
+                  "a": 20,
+                  "b": 48
+                }
+              },
+              "reprojection_outlier_trace": {
+                "tested_residuals_over_20px": 0,
+                "a_c_within_5cm_b_over_25cm_from_both": 0,
+                "a_b_within_2_wrapped_texels": 0,
+                "wrong_b_and_a_b_within_2_texels": 0,
+                "median_ab_gap_m": null
+              },
+              "positive_depth_trace": {
+                "nonpositive_tracks": 0,
+                "nonpositive_tracks_with_over_25cm_surface_disagreement": 0
+              }
+            }
+          ]
+        },
+        {
+          "seed": 2374001680,
+          "route_passed": false,
+          "links": [
+            {
+              "index": 1,
+              "roles": [
+                "M1",
+                "M2",
+                "C1"
+              ],
+              "metrics": {
+                "passed": true,
+                "failures": [],
+                "matched_tracks": 417,
+                "eligible_tracks": 331,
+                "tested_tracks": 316,
+                "positive_depth_fraction": 0.9546827794561934,
+                "median_px": 0.22216275793122336,
+                "p90_px": 0.884659078673603,
+                "shared_tracks": 314,
+                "source_cells": 26,
+                "target_cells": 34,
+                "median_triangulation_angle_deg": 2.5156134816930202
+              },
+              "raw_ab": {
+                "matches": 747,
+                "source_cells": 34,
+                "target_cells": 44
+              },
+              "raw_ab_true_surface_within_5cm": {
+                "matches": 720,
+                "source_cells": 31,
+                "target_cells": 44
+              },
+              "c_only_impossible_for_fixed_ab": false,
+              "visible_wall_floor_sample_cells": {
+                "ab": {
+                  "a": 26,
+                  "b": 40
+                },
+                "abc": {
+                  "a": 26,
+                  "b": 40
+                }
+              },
+              "reprojection_outlier_trace": {
+                "tested_residuals_over_20px": 2,
+                "a_c_within_5cm_b_over_25cm_from_both": 1,
+                "a_b_within_2_wrapped_texels": 2,
+                "wrong_b_and_a_b_within_2_texels": 1,
+                "median_ab_gap_m": 4.064252048959273
+              },
+              "positive_depth_trace": {
+                "nonpositive_tracks": 15,
+                "nonpositive_tracks_with_over_25cm_surface_disagreement": 15
+              }
+            },
+            {
+              "index": 2,
+              "roles": [
+                "M2",
+                "M3",
+                "C2"
+              ],
+              "metrics": {
+                "passed": false,
+                "failures": [
+                  "positive_depth",
+                  "reprojection",
+                  "overlap"
+                ],
+                "matched_tracks": 302,
+                "eligible_tracks": 300,
+                "tested_tracks": 264,
+                "positive_depth_fraction": 0.88,
+                "median_px": 0.27900905794998854,
+                "p90_px": 300.7983764658541,
+                "shared_tracks": 226,
+                "source_cells": 15,
+                "target_cells": 24,
+                "median_triangulation_angle_deg": 4.578429854845524
+              },
+              "raw_ab": {
+                "matches": 536,
+                "source_cells": 27,
+                "target_cells": 35
+              },
+              "raw_ab_true_surface_within_5cm": {
+                "matches": 447,
+                "source_cells": 16,
+                "target_cells": 30
+              },
+              "c_only_impossible_for_fixed_ab": false,
+              "visible_wall_floor_sample_cells": {
+                "ab": {
+                  "a": 12,
+                  "b": 24
+                },
+                "abc": {
+                  "a": 11,
+                  "b": 19
+                }
+              },
+              "reprojection_outlier_trace": {
+                "tested_residuals_over_20px": 38,
+                "a_c_within_5cm_b_over_25cm_from_both": 38,
+                "a_b_within_2_wrapped_texels": 37,
+                "wrong_b_and_a_b_within_2_texels": 37,
+                "median_ab_gap_m": 2.923572683912296
+              },
+              "positive_depth_trace": {
+                "nonpositive_tracks": 36,
+                "nonpositive_tracks_with_over_25cm_surface_disagreement": 36
+              }
+            },
+            {
+              "index": 3,
+              "roles": [
+                "M3",
+                "M4",
+                "C3"
+              ],
+              "metrics": {
+                "passed": false,
+                "failures": [
+                  "reprojection"
+                ],
+                "matched_tracks": 333,
+                "eligible_tracks": 333,
+                "tested_tracks": 327,
+                "positive_depth_fraction": 0.9819819819819819,
+                "median_px": 0.25026417006574336,
+                "p90_px": 388.3495126531795,
+                "shared_tracks": 290,
+                "source_cells": 18,
+                "target_cells": 28,
+                "median_triangulation_angle_deg": 2.773658757542568
+              },
+              "raw_ab": {
+                "matches": 558,
+                "source_cells": 29,
+                "target_cells": 40
+              },
+              "raw_ab_true_surface_within_5cm": {
+                "matches": 465,
+                "source_cells": 18,
+                "target_cells": 35
+              },
+              "c_only_impossible_for_fixed_ab": false,
+              "visible_wall_floor_sample_cells": {
+                "ab": {
+                  "a": 17,
+                  "b": 31
+                },
+                "abc": {
+                  "a": 17,
+                  "b": 30
+                }
+              },
+              "reprojection_outlier_trace": {
+                "tested_residuals_over_20px": 37,
+                "a_c_within_5cm_b_over_25cm_from_both": 37,
+                "a_b_within_2_wrapped_texels": 37,
+                "wrong_b_and_a_b_within_2_texels": 37,
+                "median_ab_gap_m": 4.128917675671228
+              },
+              "positive_depth_trace": {
+                "nonpositive_tracks": 6,
+                "nonpositive_tracks_with_over_25cm_surface_disagreement": 6
+              }
+            },
+            {
+              "index": 4,
+              "roles": [
+                "M4",
+                "M5",
+                "C4"
+              ],
+              "metrics": {
+                "passed": false,
+                "failures": [
+                  "positive_depth",
+                  "reprojection",
+                  "overlap"
+                ],
+                "matched_tracks": 179,
+                "eligible_tracks": 179,
+                "tested_tracks": 157,
+                "positive_depth_fraction": 0.8770949720670391,
+                "median_px": 589.4042618120449,
+                "p90_px": 713.3714714088704,
+                "shared_tracks": 73,
+                "source_cells": 11,
+                "target_cells": 15,
+                "median_triangulation_angle_deg": 8.208162702317546
+              },
+              "raw_ab": {
+                "matches": 345,
+                "source_cells": 31,
+                "target_cells": 35
+              },
+              "raw_ab_true_surface_within_5cm": {
+                "matches": 170,
+                "source_cells": 12,
+                "target_cells": 23
+              },
+              "c_only_impossible_for_fixed_ab": false,
+              "visible_wall_floor_sample_cells": {
+                "ab": {
+                  "a": 13,
+                  "b": 28
+                },
+                "abc": {
+                  "a": 13,
+                  "b": 28
+                }
+              },
+              "reprojection_outlier_trace": {
+                "tested_residuals_over_20px": 84,
+                "a_c_within_5cm_b_over_25cm_from_both": 84,
+                "a_b_within_2_wrapped_texels": 84,
+                "wrong_b_and_a_b_within_2_texels": 84,
+                "median_ab_gap_m": 4.316736470568101
+              },
+              "positive_depth_trace": {
+                "nonpositive_tracks": 22,
+                "nonpositive_tracks_with_over_25cm_surface_disagreement": 22
+              }
+            },
+            {
+              "index": 5,
+              "roles": [
+                "M5",
+                "M6",
+                "C5"
+              ],
+              "metrics": {
+                "passed": true,
+                "failures": [],
+                "matched_tracks": 384,
+                "eligible_tracks": 384,
+                "tested_tracks": 383,
+                "positive_depth_fraction": 0.9973958333333334,
+                "median_px": 0.23650143352348565,
+                "p90_px": 1.020294982144078,
+                "shared_tracks": 369,
+                "source_cells": 22,
+                "target_cells": 39,
+                "median_triangulation_angle_deg": 7.59870228530959
+              },
+              "raw_ab": {
+                "matches": 513,
+                "source_cells": 31,
+                "target_cells": 46
+              },
+              "raw_ab_true_surface_within_5cm": {
+                "matches": 487,
+                "source_cells": 23,
+                "target_cells": 42
+              },
+              "c_only_impossible_for_fixed_ab": false,
+              "visible_wall_floor_sample_cells": {
+                "ab": {
+                  "a": 23,
+                  "b": 38
+                },
+                "abc": {
+                  "a": 23,
+                  "b": 38
+                }
+              },
+              "reprojection_outlier_trace": {
+                "tested_residuals_over_20px": 13,
+                "a_c_within_5cm_b_over_25cm_from_both": 13,
+                "a_b_within_2_wrapped_texels": 13,
+                "wrong_b_and_a_b_within_2_texels": 13,
+                "median_ab_gap_m": 3.5726793217932737
+              },
+              "positive_depth_trace": {
+                "nonpositive_tracks": 1,
+                "nonpositive_tracks_with_over_25cm_surface_disagreement": 1
+              }
+            },
+            {
+              "index": 6,
+              "roles": [
+                "M6",
+                "M7",
+                "C6"
+              ],
+              "metrics": {
+                "passed": true,
+                "failures": [],
+                "matched_tracks": 151,
+                "eligible_tracks": 151,
+                "tested_tracks": 151,
+                "positive_depth_fraction": 1.0,
+                "median_px": 0.48742195420219564,
+                "p90_px": 1.4490744024450581,
+                "shared_tracks": 149,
+                "source_cells": 20,
+                "target_cells": 48,
+                "median_triangulation_angle_deg": 8.842230700741448
+              },
+              "raw_ab": {
+                "matches": 178,
+                "source_cells": 20,
+                "target_cells": 48
+              },
+              "raw_ab_true_surface_within_5cm": {
+                "matches": 177,
+                "source_cells": 20,
+                "target_cells": 48
+              },
+              "c_only_impossible_for_fixed_ab": false,
+              "visible_wall_floor_sample_cells": {
+                "ab": {
+                  "a": 20,
+                  "b": 48
+                },
+                "abc": {
+                  "a": 20,
+                  "b": 48
+                }
+              },
+              "reprojection_outlier_trace": {
+                "tested_residuals_over_20px": 0,
+                "a_c_within_5cm_b_over_25cm_from_both": 0,
+                "a_b_within_2_wrapped_texels": 0,
+                "wrong_b_and_a_b_within_2_texels": 0,
+                "median_ab_gap_m": null
+              },
+              "positive_depth_trace": {
+                "nonpositive_tracks": 0,
+                "nonpositive_tracks_with_over_25cm_surface_disagreement": 0
+              }
+            }
+          ]
+        },
+        {
+          "seed": 1828850213,
+          "route_passed": false,
+          "links": [
+            {
+              "index": 1,
+              "roles": [
+                "M1",
+                "M2",
+                "C1"
+              ],
+              "metrics": {
+                "passed": true,
+                "failures": [],
+                "matched_tracks": 410,
+                "eligible_tracks": 330,
+                "tested_tracks": 321,
+                "positive_depth_fraction": 0.9727272727272728,
+                "median_px": 0.16868421943987988,
+                "p90_px": 0.9483188089079595,
+                "shared_tracks": 312,
+                "source_cells": 24,
+                "target_cells": 30,
+                "median_triangulation_angle_deg": 2.333699110471305
+              },
+              "raw_ab": {
+                "matches": 743,
+                "source_cells": 31,
+                "target_cells": 42
+              },
+              "raw_ab_true_surface_within_5cm": {
+                "matches": 708,
+                "source_cells": 28,
+                "target_cells": 41
+              },
+              "c_only_impossible_for_fixed_ab": false,
+              "visible_wall_floor_sample_cells": {
+                "ab": {
+                  "a": 26,
+                  "b": 40
+                },
+                "abc": {
+                  "a": 26,
+                  "b": 40
+                }
+              },
+              "reprojection_outlier_trace": {
+                "tested_residuals_over_20px": 9,
+                "a_c_within_5cm_b_over_25cm_from_both": 8,
+                "a_b_within_2_wrapped_texels": 9,
+                "wrong_b_and_a_b_within_2_texels": 8,
+                "median_ab_gap_m": 2.0281957289806054
+              },
+              "positive_depth_trace": {
+                "nonpositive_tracks": 9,
+                "nonpositive_tracks_with_over_25cm_surface_disagreement": 9
+              }
+            },
+            {
+              "index": 2,
+              "roles": [
+                "M2",
+                "M3",
+                "C2"
+              ],
+              "metrics": {
+                "passed": false,
+                "failures": [
+                  "positive_depth",
+                  "reprojection",
+                  "overlap"
+                ],
+                "matched_tracks": 304,
+                "eligible_tracks": 304,
+                "tested_tracks": 251,
+                "positive_depth_fraction": 0.8256578947368421,
+                "median_px": 0.2805215635361765,
+                "p90_px": 288.29297000232634,
+                "shared_tracks": 213,
+                "source_cells": 12,
+                "target_cells": 25,
+                "median_triangulation_angle_deg": 4.388912152353728
+              },
+              "raw_ab": {
+                "matches": 578,
+                "source_cells": 26,
+                "target_cells": 35
+              },
+              "raw_ab_true_surface_within_5cm": {
+                "matches": 464,
+                "source_cells": 16,
+                "target_cells": 30
+              },
+              "c_only_impossible_for_fixed_ab": false,
+              "visible_wall_floor_sample_cells": {
+                "ab": {
+                  "a": 12,
+                  "b": 25
+                },
+                "abc": {
+                  "a": 12,
+                  "b": 21
+                }
+              },
+              "reprojection_outlier_trace": {
+                "tested_residuals_over_20px": 37,
+                "a_c_within_5cm_b_over_25cm_from_both": 37,
+                "a_b_within_2_wrapped_texels": 37,
+                "wrong_b_and_a_b_within_2_texels": 37,
+                "median_ab_gap_m": 2.859984878386383
+              },
+              "positive_depth_trace": {
+                "nonpositive_tracks": 53,
+                "nonpositive_tracks_with_over_25cm_surface_disagreement": 53
+              }
+            },
+            {
+              "index": 3,
+              "roles": [
+                "M3",
+                "M4",
+                "C3"
+              ],
+              "metrics": {
+                "passed": false,
+                "failures": [
+                  "reprojection"
+                ],
+                "matched_tracks": 337,
+                "eligible_tracks": 337,
+                "tested_tracks": 332,
+                "positive_depth_fraction": 0.9851632047477745,
+                "median_px": 0.3003691556541616,
+                "p90_px": 456.8341573885518,
+                "shared_tracks": 290,
+                "source_cells": 17,
+                "target_cells": 31,
+                "median_triangulation_angle_deg": 2.7661771471712644
+              },
+              "raw_ab": {
+                "matches": 563,
+                "source_cells": 31,
+                "target_cells": 41
+              },
+              "raw_ab_true_surface_within_5cm": {
+                "matches": 470,
+                "source_cells": 20,
+                "target_cells": 36
+              },
+              "c_only_impossible_for_fixed_ab": false,
+              "visible_wall_floor_sample_cells": {
+                "ab": {
+                  "a": 18,
+                  "b": 34
+                },
+                "abc": {
+                  "a": 18,
+                  "b": 34
+                }
+              },
+              "reprojection_outlier_trace": {
+                "tested_residuals_over_20px": 41,
+                "a_c_within_5cm_b_over_25cm_from_both": 41,
+                "a_b_within_2_wrapped_texels": 39,
+                "wrong_b_and_a_b_within_2_texels": 39,
+                "median_ab_gap_m": 4.129418055543175
+              },
+              "positive_depth_trace": {
+                "nonpositive_tracks": 5,
+                "nonpositive_tracks_with_over_25cm_surface_disagreement": 5
+              }
+            },
+            {
+              "index": 4,
+              "roles": [
+                "M4",
+                "M5",
+                "C4"
+              ],
+              "metrics": {
+                "passed": false,
+                "failures": [
+                  "positive_depth",
+                  "reprojection",
+                  "overlap"
+                ],
+                "matched_tracks": 191,
+                "eligible_tracks": 191,
+                "tested_tracks": 166,
+                "positive_depth_fraction": 0.8691099476439791,
+                "median_px": 3.6419904701153407,
+                "p90_px": 702.2783082717791,
+                "shared_tracks": 84,
+                "source_cells": 10,
+                "target_cells": 18,
+                "median_triangulation_angle_deg": 8.164659757770185
+              },
+              "raw_ab": {
+                "matches": 384,
+                "source_cells": 27,
+                "target_cells": 37
+              },
+              "raw_ab_true_surface_within_5cm": {
+                "matches": 183,
+                "source_cells": 11,
+                "target_cells": 23
+              },
+              "c_only_impossible_for_fixed_ab": false,
+              "visible_wall_floor_sample_cells": {
+                "ab": {
+                  "a": 13,
+                  "b": 28
+                },
+                "abc": {
+                  "a": 13,
+                  "b": 28
+                }
+              },
+              "reprojection_outlier_trace": {
+                "tested_residuals_over_20px": 82,
+                "a_c_within_5cm_b_over_25cm_from_both": 82,
+                "a_b_within_2_wrapped_texels": 82,
+                "wrong_b_and_a_b_within_2_texels": 82,
+                "median_ab_gap_m": 4.301853685899739
+              },
+              "positive_depth_trace": {
+                "nonpositive_tracks": 25,
+                "nonpositive_tracks_with_over_25cm_surface_disagreement": 25
+              }
+            },
+            {
+              "index": 5,
+              "roles": [
+                "M5",
+                "M6",
+                "C5"
+              ],
+              "metrics": {
+                "passed": true,
+                "failures": [],
+                "matched_tracks": 402,
+                "eligible_tracks": 402,
+                "tested_tracks": 401,
+                "positive_depth_fraction": 0.9975124378109452,
+                "median_px": 0.23610601363501857,
+                "p90_px": 0.9088760244531967,
+                "shared_tracks": 388,
+                "source_cells": 23,
+                "target_cells": 34,
+                "median_triangulation_angle_deg": 7.578773594533132
+              },
+              "raw_ab": {
+                "matches": 564,
+                "source_cells": 31,
+                "target_cells": 42
+              },
+              "raw_ab_true_surface_within_5cm": {
+                "matches": 543,
+                "source_cells": 23,
+                "target_cells": 38
+              },
+              "c_only_impossible_for_fixed_ab": false,
+              "visible_wall_floor_sample_cells": {
+                "ab": {
+                  "a": 23,
+                  "b": 38
+                },
+                "abc": {
+                  "a": 23,
+                  "b": 38
+                }
+              },
+              "reprojection_outlier_trace": {
+                "tested_residuals_over_20px": 12,
+                "a_c_within_5cm_b_over_25cm_from_both": 12,
+                "a_b_within_2_wrapped_texels": 12,
+                "wrong_b_and_a_b_within_2_texels": 12,
+                "median_ab_gap_m": 3.5675983106979614
+              },
+              "positive_depth_trace": {
+                "nonpositive_tracks": 1,
+                "nonpositive_tracks_with_over_25cm_surface_disagreement": 1
+              }
+            },
+            {
+              "index": 6,
+              "roles": [
+                "M6",
+                "M7",
+                "C6"
+              ],
+              "metrics": {
+                "passed": true,
+                "failures": [],
+                "matched_tracks": 150,
+                "eligible_tracks": 150,
+                "tested_tracks": 150,
+                "positive_depth_fraction": 1.0,
+                "median_px": 0.5100546122483995,
+                "p90_px": 1.401999947845975,
+                "shared_tracks": 149,
+                "source_cells": 19,
+                "target_cells": 47,
+                "median_triangulation_angle_deg": 8.880463180686384
+              },
+              "raw_ab": {
+                "matches": 176,
+                "source_cells": 19,
+                "target_cells": 48
+              },
+              "raw_ab_true_surface_within_5cm": {
+                "matches": 176,
+                "source_cells": 19,
+                "target_cells": 48
+              },
+              "c_only_impossible_for_fixed_ab": false,
+              "visible_wall_floor_sample_cells": {
+                "ab": {
+                  "a": 20,
+                  "b": 48
+                },
+                "abc": {
+                  "a": 20,
+                  "b": 48
+                }
+              },
+              "reprojection_outlier_trace": {
+                "tested_residuals_over_20px": 0,
+                "a_c_within_5cm_b_over_25cm_from_both": 0,
+                "a_b_within_2_wrapped_texels": 0,
+                "wrong_b_and_a_b_within_2_texels": 0,
+                "median_ab_gap_m": null
+              },
+              "positive_depth_trace": {
+                "nonpositive_tracks": 0,
+                "nonpositive_tracks_with_over_25cm_surface_disagreement": 0
+              }
+            }
+          ]
+        }
+      ],
+      "checkpoint_predictions": [
+        {
+          "index": 1,
+          "p_pass": 0.9915917015507179,
+          "predicted_surface_gain": 0.12746331810676387,
+          "observed_passed": 3,
+          "observed_total": 3
+        },
+        {
+          "index": 2,
+          "p_pass": 0.6685253180641967,
+          "predicted_surface_gain": 0.024567785552623796,
+          "observed_passed": 0,
+          "observed_total": 3
+        },
+        {
+          "index": 3,
+          "p_pass": 0.5199095955672812,
+          "predicted_surface_gain": 0.11780239659487796,
+          "observed_passed": 0,
+          "observed_total": 3
+        },
+        {
+          "index": 4,
+          "p_pass": 0.011944845396441016,
+          "predicted_surface_gain": 0.05110282637102587,
+          "observed_passed": 0,
+          "observed_total": 3
+        },
+        {
+          "index": 5,
+          "p_pass": 0.7946573217752517,
+          "predicted_surface_gain": 0.025882279644068286,
+          "observed_passed": 3,
+          "observed_total": 3
+        },
+        {
+          "index": 6,
+          "p_pass": 0.2763850562030044,
+          "predicted_surface_gain": 0.010613927833123983,
+          "observed_passed": 2,
+          "observed_total": 3
+        }
+      ]
+    },
+    {
+      "layout_id": "heldout-south-shallow",
+      "rows": [
+        {
+          "seed": 3045492539,
+          "route_passed": false,
+          "links": [
+            {
+              "index": 1,
+              "roles": [
+                "M1",
+                "M2",
+                "C1"
+              ],
+              "metrics": {
+                "passed": false,
+                "failures": [
+                  "overlap"
+                ],
+                "matched_tracks": 199,
+                "eligible_tracks": 199,
+                "tested_tracks": 198,
+                "positive_depth_fraction": 0.9949748743718593,
+                "median_px": 0.15762455959598287,
+                "p90_px": 0.9173278533119167,
+                "shared_tracks": 188,
+                "source_cells": 16,
+                "target_cells": 21,
+                "median_triangulation_angle_deg": 2.739392632236246
+              },
+              "raw_ab": {
+                "matches": 412,
+                "source_cells": 34,
+                "target_cells": 37
+              },
+              "raw_ab_true_surface_within_5cm": {
+                "matches": 387,
+                "source_cells": 23,
+                "target_cells": 31
+              },
+              "c_only_impossible_for_fixed_ab": false,
+              "visible_wall_floor_sample_cells": {
+                "ab": {
+                  "a": 18,
+                  "b": 36
+                },
+                "abc": {
+                  "a": 15,
+                  "b": 32
+                }
+              },
+              "reprojection_outlier_trace": {
+                "tested_residuals_over_20px": 10,
+                "a_c_within_5cm_b_over_25cm_from_both": 10,
+                "a_b_within_2_wrapped_texels": 10,
+                "wrong_b_and_a_b_within_2_texels": 10,
+                "median_ab_gap_m": 5.886282206523285
+              },
+              "positive_depth_trace": {
+                "nonpositive_tracks": 1,
+                "nonpositive_tracks_with_over_25cm_surface_disagreement": 1
+              }
+            },
+            {
+              "index": 2,
+              "roles": [
+                "M2",
+                "M3",
+                "C2"
+              ],
+              "metrics": {
+                "passed": true,
+                "failures": [],
+                "matched_tracks": 290,
+                "eligible_tracks": 290,
+                "tested_tracks": 285,
+                "positive_depth_fraction": 0.9827586206896551,
+                "median_px": 0.1931403454397756,
+                "p90_px": 0.9252988090262498,
+                "shared_tracks": 283,
+                "source_cells": 21,
+                "target_cells": 27,
+                "median_triangulation_angle_deg": 4.492657310981352
+              },
+              "raw_ab": {
+                "matches": 484,
+                "source_cells": 27,
+                "target_cells": 40
+              },
+              "raw_ab_true_surface_within_5cm": {
+                "matches": 466,
+                "source_cells": 25,
+                "target_cells": 35
+              },
+              "c_only_impossible_for_fixed_ab": false,
+              "visible_wall_floor_sample_cells": {
+                "ab": {
+                  "a": 23,
+                  "b": 25
+                },
+                "abc": {
+                  "a": 20,
+                  "b": 21
+                }
+              },
+              "reprojection_outlier_trace": {
+                "tested_residuals_over_20px": 2,
+                "a_c_within_5cm_b_over_25cm_from_both": 2,
+                "a_b_within_2_wrapped_texels": 2,
+                "wrong_b_and_a_b_within_2_texels": 2,
+                "median_ab_gap_m": 4.054131680153077
+              },
+              "positive_depth_trace": {
+                "nonpositive_tracks": 5,
+                "nonpositive_tracks_with_over_25cm_surface_disagreement": 5
+              }
+            },
+            {
+              "index": 3,
+              "roles": [
+                "M3",
+                "M4",
+                "C3"
+              ],
+              "metrics": {
+                "passed": false,
+                "failures": [
+                  "overlap"
+                ],
+                "matched_tracks": 105,
+                "eligible_tracks": 105,
+                "tested_tracks": 102,
+                "positive_depth_fraction": 0.9714285714285714,
+                "median_px": 0.39203675985455044,
+                "p90_px": 1.7798489976348721,
+                "shared_tracks": 97,
+                "source_cells": 11,
+                "target_cells": 23,
+                "median_triangulation_angle_deg": 5.0154373601842845
+              },
+              "raw_ab": {
+                "matches": 310,
+                "source_cells": 26,
+                "target_cells": 34
+              },
+              "raw_ab_true_surface_within_5cm": {
+                "matches": 294,
+                "source_cells": 18,
+                "target_cells": 33
+              },
+              "c_only_impossible_for_fixed_ab": false,
+              "visible_wall_floor_sample_cells": {
+                "ab": {
+                  "a": 17,
+                  "b": 28
+                },
+                "abc": {
+                  "a": 10,
+                  "b": 21
+                }
+              },
+              "reprojection_outlier_trace": {
+                "tested_residuals_over_20px": 5,
+                "a_c_within_5cm_b_over_25cm_from_both": 5,
+                "a_b_within_2_wrapped_texels": 2,
+                "wrong_b_and_a_b_within_2_texels": 2,
+                "median_ab_gap_m": 4.141159041457868
+              },
+              "positive_depth_trace": {
+                "nonpositive_tracks": 3,
+                "nonpositive_tracks_with_over_25cm_surface_disagreement": 3
+              }
+            },
+            {
+              "index": 4,
+              "roles": [
+                "M4",
+                "M5",
+                "C4"
+              ],
+              "metrics": {
+                "passed": false,
+                "failures": [
+                  "overlap"
+                ],
+                "matched_tracks": 153,
+                "eligible_tracks": 153,
+                "tested_tracks": 152,
+                "positive_depth_fraction": 0.9934640522875817,
+                "median_px": 0.2849425058091116,
+                "p90_px": 0.9854520433899087,
+                "shared_tracks": 151,
+                "source_cells": 13,
+                "target_cells": 22,
+                "median_triangulation_angle_deg": 4.940406175887086
+              },
+              "raw_ab": {
+                "matches": 284,
+                "source_cells": 22,
+                "target_cells": 33
+              },
+              "raw_ab_true_surface_within_5cm": {
+                "matches": 278,
+                "source_cells": 18,
+                "target_cells": 31
+              },
+              "c_only_impossible_for_fixed_ab": false,
+              "visible_wall_floor_sample_cells": {
+                "ab": {
+                  "a": 16,
+                  "b": 26
+                },
+                "abc": {
+                  "a": 13,
+                  "b": 22
+                }
+              },
+              "reprojection_outlier_trace": {
+                "tested_residuals_over_20px": 1,
+                "a_c_within_5cm_b_over_25cm_from_both": 1,
+                "a_b_within_2_wrapped_texels": 0,
+                "wrong_b_and_a_b_within_2_texels": 0,
+                "median_ab_gap_m": 3.9059808388282917
+              },
+              "positive_depth_trace": {
+                "nonpositive_tracks": 1,
+                "nonpositive_tracks_with_over_25cm_surface_disagreement": 1
+              }
+            },
+            {
+              "index": 5,
+              "roles": [
+                "M5",
+                "M6",
+                "C5"
+              ],
+              "metrics": {
+                "passed": true,
+                "failures": [],
+                "matched_tracks": 157,
+                "eligible_tracks": 157,
+                "tested_tracks": 154,
+                "positive_depth_fraction": 0.9808917197452229,
+                "median_px": 0.2207927513719908,
+                "p90_px": 0.6046257293289296,
+                "shared_tracks": 154,
+                "source_cells": 17,
+                "target_cells": 31,
+                "median_triangulation_angle_deg": 7.624937327390854
+              },
+              "raw_ab": {
+                "matches": 210,
+                "source_cells": 24,
+                "target_cells": 34
+              },
+              "raw_ab_true_surface_within_5cm": {
+                "matches": 201,
+                "source_cells": 18,
+                "target_cells": 34
+              },
+              "c_only_impossible_for_fixed_ab": false,
+              "visible_wall_floor_sample_cells": {
+                "ab": {
+                  "a": 16,
+                  "b": 41
+                },
+                "abc": {
+                  "a": 16,
+                  "b": 41
+                }
+              },
+              "reprojection_outlier_trace": {
+                "tested_residuals_over_20px": 0,
+                "a_c_within_5cm_b_over_25cm_from_both": 0,
+                "a_b_within_2_wrapped_texels": 0,
+                "wrong_b_and_a_b_within_2_texels": 0,
+                "median_ab_gap_m": null
+              },
+              "positive_depth_trace": {
+                "nonpositive_tracks": 3,
+                "nonpositive_tracks_with_over_25cm_surface_disagreement": 3
+              }
+            },
+            {
+              "index": 6,
+              "roles": [
+                "M6",
+                "M7",
+                "C6"
+              ],
+              "metrics": {
+                "passed": true,
+                "failures": [],
+                "matched_tracks": 106,
+                "eligible_tracks": 106,
+                "tested_tracks": 106,
+                "positive_depth_fraction": 1.0,
+                "median_px": 0.31421324530989647,
+                "p90_px": 0.7600119172603544,
+                "shared_tracks": 105,
+                "source_cells": 20,
+                "target_cells": 39,
+                "median_triangulation_angle_deg": 7.772423517098487
+              },
+              "raw_ab": {
+                "matches": 136,
+                "source_cells": 20,
+                "target_cells": 42
+              },
+              "raw_ab_true_surface_within_5cm": {
+                "matches": 136,
+                "source_cells": 20,
+                "target_cells": 42
+              },
+              "c_only_impossible_for_fixed_ab": false,
+              "visible_wall_floor_sample_cells": {
+                "ab": {
+                  "a": 20,
+                  "b": 48
+                },
+                "abc": {
+                  "a": 20,
+                  "b": 48
+                }
+              },
+              "reprojection_outlier_trace": {
+                "tested_residuals_over_20px": 0,
+                "a_c_within_5cm_b_over_25cm_from_both": 0,
+                "a_b_within_2_wrapped_texels": 0,
+                "wrong_b_and_a_b_within_2_texels": 0,
+                "median_ab_gap_m": null
+              },
+              "positive_depth_trace": {
+                "nonpositive_tracks": 0,
+                "nonpositive_tracks_with_over_25cm_surface_disagreement": 0
+              }
+            }
+          ]
+        },
+        {
+          "seed": 1583747337,
+          "route_passed": false,
+          "links": [
+            {
+              "index": 1,
+              "roles": [
+                "M1",
+                "M2",
+                "C1"
+              ],
+              "metrics": {
+                "passed": false,
+                "failures": [
+                  "reprojection"
+                ],
+                "matched_tracks": 365,
+                "eligible_tracks": 365,
+                "tested_tracks": 358,
+                "positive_depth_fraction": 0.9808219178082191,
+                "median_px": 0.15119894148347346,
+                "p90_px": 283.2677260615468,
+                "shared_tracks": 316,
+                "source_cells": 18,
+                "target_cells": 32,
+                "median_triangulation_angle_deg": 2.7129960531144244
+              },
+              "raw_ab": {
+                "matches": 714,
+                "source_cells": 40,
+                "target_cells": 44
+              },
+              "raw_ab_true_surface_within_5cm": {
+                "matches": 619,
+                "source_cells": 24,
+                "target_cells": 40
+              },
+              "c_only_impossible_for_fixed_ab": false,
+              "visible_wall_floor_sample_cells": {
+                "ab": {
+                  "a": 19,
+                  "b": 37
+                },
+                "abc": {
+                  "a": 16,
+                  "b": 33
+                }
+              },
+              "reprojection_outlier_trace": {
+                "tested_residuals_over_20px": 42,
+                "a_c_within_5cm_b_over_25cm_from_both": 42,
+                "a_b_within_2_wrapped_texels": 42,
+                "wrong_b_and_a_b_within_2_texels": 42,
+                "median_ab_gap_m": 5.886195753253789
+              },
+              "positive_depth_trace": {
+                "nonpositive_tracks": 7,
+                "nonpositive_tracks_with_over_25cm_surface_disagreement": 7
+              }
+            },
+            {
+              "index": 2,
+              "roles": [
+                "M2",
+                "M3",
+                "C2"
+              ],
+              "metrics": {
+                "passed": true,
+                "failures": [],
+                "matched_tracks": 388,
+                "eligible_tracks": 388,
+                "tested_tracks": 377,
+                "positive_depth_fraction": 0.9716494845360825,
+                "median_px": 0.12237579443741163,
+                "p90_px": 0.6010455911738196,
+                "shared_tracks": 370,
+                "source_cells": 20,
+                "target_cells": 31,
+                "median_triangulation_angle_deg": 4.438633097664791
+              },
+              "raw_ab": {
+                "matches": 686,
+                "source_cells": 30,
+                "target_cells": 40
+              },
+              "raw_ab_true_surface_within_5cm": {
+                "matches": 648,
+                "source_cells": 25,
+                "target_cells": 35
+              },
+              "c_only_impossible_for_fixed_ab": false,
+              "visible_wall_floor_sample_cells": {
+                "ab": {
+                  "a": 23,
+                  "b": 26
+                },
+                "abc": {
+                  "a": 20,
+                  "b": 22
+                }
+              },
+              "reprojection_outlier_trace": {
+                "tested_residuals_over_20px": 7,
+                "a_c_within_5cm_b_over_25cm_from_both": 7,
+                "a_b_within_2_wrapped_texels": 7,
+                "wrong_b_and_a_b_within_2_texels": 7,
+                "median_ab_gap_m": 4.129260056249995
+              },
+              "positive_depth_trace": {
+                "nonpositive_tracks": 11,
+                "nonpositive_tracks_with_over_25cm_surface_disagreement": 11
+              }
+            },
+            {
+              "index": 3,
+              "roles": [
+                "M3",
+                "M4",
+                "C3"
+              ],
+              "metrics": {
+                "passed": false,
+                "failures": [
+                  "positive_depth",
+                  "overlap"
+                ],
+                "matched_tracks": 205,
+                "eligible_tracks": 205,
+                "tested_tracks": 192,
+                "positive_depth_fraction": 0.9365853658536586,
+                "median_px": 0.3290629442774333,
+                "p90_px": 0.983980204276862,
+                "shared_tracks": 186,
+                "source_cells": 9,
+                "target_cells": 20,
+                "median_triangulation_angle_deg": 4.871191455885577
+              },
+              "raw_ab": {
+                "matches": 483,
+                "source_cells": 22,
+                "target_cells": 32
+              },
+              "raw_ab_true_surface_within_5cm": {
+                "matches": 460,
+                "source_cells": 18,
+                "target_cells": 29
+              },
+              "c_only_impossible_for_fixed_ab": false,
+              "visible_wall_floor_sample_cells": {
+                "ab": {
+                  "a": 17,
+                  "b": 28
+                },
+                "abc": {
+                  "a": 10,
+                  "b": 21
+                }
+              },
+              "reprojection_outlier_trace": {
+                "tested_residuals_over_20px": 6,
+                "a_c_within_5cm_b_over_25cm_from_both": 6,
+                "a_b_within_2_wrapped_texels": 6,
+                "wrong_b_and_a_b_within_2_texels": 6,
+                "median_ab_gap_m": 3.976739363938793
+              },
+              "positive_depth_trace": {
+                "nonpositive_tracks": 13,
+                "nonpositive_tracks_with_over_25cm_surface_disagreement": 13
+              }
+            },
+            {
+              "index": 4,
+              "roles": [
+                "M4",
+                "M5",
+                "C4"
+              ],
+              "metrics": {
+                "passed": false,
+                "failures": [
+                  "overlap"
+                ],
+                "matched_tracks": 304,
+                "eligible_tracks": 304,
+                "tested_tracks": 301,
+                "positive_depth_fraction": 0.9901315789473685,
+                "median_px": 0.24297101529041634,
+                "p90_px": 0.8810560254182656,
+                "shared_tracks": 300,
+                "source_cells": 12,
+                "target_cells": 25,
+                "median_triangulation_angle_deg": 4.877229545887458
+              },
+              "raw_ab": {
+                "matches": 570,
+                "source_cells": 28,
+                "target_cells": 37
+              },
+              "raw_ab_true_surface_within_5cm": {
+                "matches": 554,
+                "source_cells": 20,
+                "target_cells": 34
+              },
+              "c_only_impossible_for_fixed_ab": false,
+              "visible_wall_floor_sample_cells": {
+                "ab": {
+                  "a": 17,
+                  "b": 28
+                },
+                "abc": {
+                  "a": 14,
+                  "b": 24
+                }
+              },
+              "reprojection_outlier_trace": {
+                "tested_residuals_over_20px": 1,
+                "a_c_within_5cm_b_over_25cm_from_both": 1,
+                "a_b_within_2_wrapped_texels": 1,
+                "wrong_b_and_a_b_within_2_texels": 1,
+                "median_ab_gap_m": 1.5997602772051331
+              },
+              "positive_depth_trace": {
+                "nonpositive_tracks": 3,
+                "nonpositive_tracks_with_over_25cm_surface_disagreement": 3
+              }
+            },
+            {
+              "index": 5,
+              "roles": [
+                "M5",
+                "M6",
+                "C5"
+              ],
+              "metrics": {
+                "passed": true,
+                "failures": [],
+                "matched_tracks": 354,
+                "eligible_tracks": 354,
+                "tested_tracks": 349,
+                "positive_depth_fraction": 0.9858757062146892,
+                "median_px": 0.20266995159858547,
+                "p90_px": 0.4933960650602252,
+                "shared_tracks": 349,
+                "source_cells": 18,
+                "target_cells": 32,
+                "median_triangulation_angle_deg": 7.606306794808492
+              },
+              "raw_ab": {
+                "matches": 469,
+                "source_cells": 24,
+                "target_cells": 39
+              },
+              "raw_ab_true_surface_within_5cm": {
+                "matches": 450,
+                "source_cells": 19,
+                "target_cells": 38
+              },
+              "c_only_impossible_for_fixed_ab": false,
+              "visible_wall_floor_sample_cells": {
+                "ab": {
+                  "a": 17,
+                  "b": 42
+                },
+                "abc": {
+                  "a": 17,
+                  "b": 42
+                }
+              },
+              "reprojection_outlier_trace": {
+                "tested_residuals_over_20px": 0,
+                "a_c_within_5cm_b_over_25cm_from_both": 0,
+                "a_b_within_2_wrapped_texels": 0,
+                "wrong_b_and_a_b_within_2_texels": 0,
+                "median_ab_gap_m": null
+              },
+              "positive_depth_trace": {
+                "nonpositive_tracks": 5,
+                "nonpositive_tracks_with_over_25cm_surface_disagreement": 5
+              }
+            },
+            {
+              "index": 6,
+              "roles": [
+                "M6",
+                "M7",
+                "C6"
+              ],
+              "metrics": {
+                "passed": true,
+                "failures": [],
+                "matched_tracks": 291,
+                "eligible_tracks": 291,
+                "tested_tracks": 288,
+                "positive_depth_fraction": 0.9896907216494846,
+                "median_px": 0.2568819716462361,
+                "p90_px": 0.6710167356078605,
+                "shared_tracks": 288,
+                "source_cells": 20,
+                "target_cells": 48,
+                "median_triangulation_angle_deg": 7.956407868611469
+              },
+              "raw_ab": {
+                "matches": 351,
+                "source_cells": 20,
+                "target_cells": 48
+              },
+              "raw_ab_true_surface_within_5cm": {
+                "matches": 350,
+                "source_cells": 20,
+                "target_cells": 48
+              },
+              "c_only_impossible_for_fixed_ab": false,
+              "visible_wall_floor_sample_cells": {
+                "ab": {
+                  "a": 20,
+                  "b": 48
+                },
+                "abc": {
+                  "a": 20,
+                  "b": 48
+                }
+              },
+              "reprojection_outlier_trace": {
+                "tested_residuals_over_20px": 0,
+                "a_c_within_5cm_b_over_25cm_from_both": 0,
+                "a_b_within_2_wrapped_texels": 0,
+                "wrong_b_and_a_b_within_2_texels": 0,
+                "median_ab_gap_m": null
+              },
+              "positive_depth_trace": {
+                "nonpositive_tracks": 3,
+                "nonpositive_tracks_with_over_25cm_surface_disagreement": 3
+              }
+            }
+          ]
+        },
+        {
+          "seed": 2210088036,
+          "route_passed": false,
+          "links": [
+            {
+              "index": 1,
+              "roles": [
+                "M1",
+                "M2",
+                "C1"
+              ],
+              "metrics": {
+                "passed": true,
+                "failures": [],
+                "matched_tracks": 242,
+                "eligible_tracks": 242,
+                "tested_tracks": 240,
+                "positive_depth_fraction": 0.9917355371900827,
+                "median_px": 0.18975228936774696,
+                "p90_px": 1.081222677533989,
+                "shared_tracks": 225,
+                "source_cells": 18,
+                "target_cells": 22,
+                "median_triangulation_angle_deg": 2.767208101963295
+              },
+              "raw_ab": {
+                "matches": 465,
+                "source_cells": 32,
+                "target_cells": 36
+              },
+              "raw_ab_true_surface_within_5cm": {
+                "matches": 431,
+                "source_cells": 22,
+                "target_cells": 31
+              },
+              "c_only_impossible_for_fixed_ab": false,
+              "visible_wall_floor_sample_cells": {
+                "ab": {
+                  "a": 17,
+                  "b": 35
+                },
+                "abc": {
+                  "a": 15,
+                  "b": 32
+                }
+              },
+              "reprojection_outlier_trace": {
+                "tested_residuals_over_20px": 14,
+                "a_c_within_5cm_b_over_25cm_from_both": 14,
+                "a_b_within_2_wrapped_texels": 14,
+                "wrong_b_and_a_b_within_2_texels": 14,
+                "median_ab_gap_m": 5.886214952597382
+              },
+              "positive_depth_trace": {
+                "nonpositive_tracks": 2,
+                "nonpositive_tracks_with_over_25cm_surface_disagreement": 2
+              }
+            },
+            {
+              "index": 2,
+              "roles": [
+                "M2",
+                "M3",
+                "C2"
+              ],
+              "metrics": {
+                "passed": true,
+                "failures": [],
+                "matched_tracks": 325,
+                "eligible_tracks": 325,
+                "tested_tracks": 323,
+                "positive_depth_fraction": 0.9938461538461538,
+                "median_px": 0.19218399333613362,
+                "p90_px": 0.7812541820053317,
+                "shared_tracks": 316,
+                "source_cells": 23,
+                "target_cells": 30,
+                "median_triangulation_angle_deg": 4.547926512305102
+              },
+              "raw_ab": {
+                "matches": 551,
+                "source_cells": 27,
+                "target_cells": 41
+              },
+              "raw_ab_true_surface_within_5cm": {
+                "matches": 529,
+                "source_cells": 26,
+                "target_cells": 36
+              },
+              "c_only_impossible_for_fixed_ab": false,
+              "visible_wall_floor_sample_cells": {
+                "ab": {
+                  "a": 21,
+                  "b": 24
+                },
+                "abc": {
+                  "a": 19,
+                  "b": 21
+                }
+              },
+              "reprojection_outlier_trace": {
+                "tested_residuals_over_20px": 6,
+                "a_c_within_5cm_b_over_25cm_from_both": 6,
+                "a_b_within_2_wrapped_texels": 5,
+                "wrong_b_and_a_b_within_2_texels": 5,
+                "median_ab_gap_m": 3.977196742454876
+              },
+              "positive_depth_trace": {
+                "nonpositive_tracks": 2,
+                "nonpositive_tracks_with_over_25cm_surface_disagreement": 2
+              }
+            },
+            {
+              "index": 3,
+              "roles": [
+                "M3",
+                "M4",
+                "C3"
+              ],
+              "metrics": {
+                "passed": false,
+                "failures": [
+                  "positive_depth",
+                  "overlap"
+                ],
+                "matched_tracks": 117,
+                "eligible_tracks": 117,
+                "tested_tracks": 110,
+                "positive_depth_fraction": 0.9401709401709402,
+                "median_px": 0.3525324099693717,
+                "p90_px": 1.6170274272187055,
+                "shared_tracks": 105,
+                "source_cells": 11,
+                "target_cells": 20,
+                "median_triangulation_angle_deg": 5.0234829986058855
+              },
+              "raw_ab": {
+                "matches": 303,
+                "source_cells": 28,
+                "target_cells": 38
+              },
+              "raw_ab_true_surface_within_5cm": {
+                "matches": 286,
+                "source_cells": 19,
+                "target_cells": 32
+              },
+              "c_only_impossible_for_fixed_ab": false,
+              "visible_wall_floor_sample_cells": {
+                "ab": {
+                  "a": 17,
+                  "b": 28
+                },
+                "abc": {
+                  "a": 10,
+                  "b": 21
+                }
+              },
+              "reprojection_outlier_trace": {
+                "tested_residuals_over_20px": 5,
+                "a_c_within_5cm_b_over_25cm_from_both": 5,
+                "a_b_within_2_wrapped_texels": 4,
+                "wrong_b_and_a_b_within_2_texels": 4,
+                "median_ab_gap_m": 3.9749050137852757
+              },
+              "positive_depth_trace": {
+                "nonpositive_tracks": 7,
+                "nonpositive_tracks_with_over_25cm_surface_disagreement": 7
+              }
+            },
+            {
+              "index": 4,
+              "roles": [
+                "M4",
+                "M5",
+                "C4"
+              ],
+              "metrics": {
+                "passed": false,
+                "failures": [
+                  "overlap"
+                ],
+                "matched_tracks": 134,
+                "eligible_tracks": 134,
+                "tested_tracks": 133,
+                "positive_depth_fraction": 0.9925373134328358,
+                "median_px": 0.23670880851259035,
+                "p90_px": 0.8069041663870881,
+                "shared_tracks": 132,
+                "source_cells": 11,
+                "target_cells": 22,
+                "median_triangulation_angle_deg": 4.864985224253543
+              },
+              "raw_ab": {
+                "matches": 307,
+                "source_cells": 22,
+                "target_cells": 34
+              },
+              "raw_ab_true_surface_within_5cm": {
+                "matches": 300,
+                "source_cells": 18,
+                "target_cells": 31
+              },
+              "c_only_impossible_for_fixed_ab": false,
+              "visible_wall_floor_sample_cells": {
+                "ab": {
+                  "a": 16,
+                  "b": 27
+                },
+                "abc": {
+                  "a": 13,
+                  "b": 23
+                }
+              },
+              "reprojection_outlier_trace": {
+                "tested_residuals_over_20px": 1,
+                "a_c_within_5cm_b_over_25cm_from_both": 0,
+                "a_b_within_2_wrapped_texels": 0,
+                "wrong_b_and_a_b_within_2_texels": 0,
+                "median_ab_gap_m": 2.8199327568623005
+              },
+              "positive_depth_trace": {
+                "nonpositive_tracks": 1,
+                "nonpositive_tracks_with_over_25cm_surface_disagreement": 1
+              }
+            },
+            {
+              "index": 5,
+              "roles": [
+                "M5",
+                "M6",
+                "C5"
+              ],
+              "metrics": {
+                "passed": true,
+                "failures": [],
+                "matched_tracks": 153,
+                "eligible_tracks": 153,
+                "tested_tracks": 152,
+                "positive_depth_fraction": 0.9934640522875817,
+                "median_px": 0.21690056977436112,
+                "p90_px": 0.7514734980907903,
+                "shared_tracks": 151,
+                "source_cells": 19,
+                "target_cells": 31,
+                "median_triangulation_angle_deg": 7.6705612762950475
+              },
+              "raw_ab": {
+                "matches": 218,
+                "source_cells": 21,
+                "target_cells": 37
+              },
+              "raw_ab_true_surface_within_5cm": {
+                "matches": 213,
+                "source_cells": 20,
+                "target_cells": 37
+              },
+              "c_only_impossible_for_fixed_ab": false,
+              "visible_wall_floor_sample_cells": {
+                "ab": {
+                  "a": 17,
+                  "b": 42
+                },
+                "abc": {
+                  "a": 17,
+                  "b": 42
+                }
+              },
+              "reprojection_outlier_trace": {
+                "tested_residuals_over_20px": 0,
+                "a_c_within_5cm_b_over_25cm_from_both": 0,
+                "a_b_within_2_wrapped_texels": 0,
+                "wrong_b_and_a_b_within_2_texels": 0,
+                "median_ab_gap_m": null
+              },
+              "positive_depth_trace": {
+                "nonpositive_tracks": 1,
+                "nonpositive_tracks_with_over_25cm_surface_disagreement": 1
+              }
+            },
+            {
+              "index": 6,
+              "roles": [
+                "M6",
+                "M7",
+                "C6"
+              ],
+              "metrics": {
+                "passed": true,
+                "failures": [],
+                "matched_tracks": 112,
+                "eligible_tracks": 112,
+                "tested_tracks": 111,
+                "positive_depth_fraction": 0.9910714285714286,
+                "median_px": 0.28716025902315173,
+                "p90_px": 1.046767879796727,
+                "shared_tracks": 111,
+                "source_cells": 20,
+                "target_cells": 44,
+                "median_triangulation_angle_deg": 7.988487788468409
+              },
+              "raw_ab": {
+                "matches": 139,
+                "source_cells": 20,
+                "target_cells": 46
+              },
+              "raw_ab_true_surface_within_5cm": {
+                "matches": 139,
+                "source_cells": 20,
+                "target_cells": 46
+              },
+              "c_only_impossible_for_fixed_ab": false,
+              "visible_wall_floor_sample_cells": {
+                "ab": {
+                  "a": 20,
+                  "b": 48
+                },
+                "abc": {
+                  "a": 20,
+                  "b": 48
+                }
+              },
+              "reprojection_outlier_trace": {
+                "tested_residuals_over_20px": 0,
+                "a_c_within_5cm_b_over_25cm_from_both": 0,
+                "a_b_within_2_wrapped_texels": 0,
+                "wrong_b_and_a_b_within_2_texels": 0,
+                "median_ab_gap_m": null
+              },
+              "positive_depth_trace": {
+                "nonpositive_tracks": 1,
+                "nonpositive_tracks_with_over_25cm_surface_disagreement": 1
+              }
+            }
+          ]
+        }
+      ],
+      "checkpoint_predictions": [
+        {
+          "index": 1,
+          "p_pass": 0.9115728002321126,
+          "predicted_surface_gain": 0.06741740242459245,
+          "observed_passed": 1,
+          "observed_total": 3
+        },
+        {
+          "index": 2,
+          "p_pass": 0.9578001891551681,
+          "predicted_surface_gain": 0.05538960770509746,
+          "observed_passed": 3,
+          "observed_total": 3
+        },
+        {
+          "index": 3,
+          "p_pass": 0.25003810493074136,
+          "predicted_surface_gain": 0.020041001375630283,
+          "observed_passed": 0,
+          "observed_total": 3
+        },
+        {
+          "index": 4,
+          "p_pass": 0.27792029059127815,
+          "predicted_surface_gain": 0.0066625791400275955,
+          "observed_passed": 0,
+          "observed_total": 3
+        },
+        {
+          "index": 5,
+          "p_pass": 0.9492558621665395,
+          "predicted_surface_gain": 0.005588120295441483,
+          "observed_passed": 3,
+          "observed_total": 3
+        },
+        {
+          "index": 6,
+          "p_pass": 0.8930722600858982,
+          "predicted_surface_gain": 0.015063929447877754,
+          "observed_passed": 3,
+          "observed_total": 3
+        }
+      ]
+    }
+  ],
+  "original_checkpoint": {
+    "sha256": "f437c0d6099e9ca34d4c69737a8072a872358b5eb140ef8cb525ab89d2ac5a0e",
+    "gain_weight": 0.25,
+    "layouts_by_kind": {
+      "train": {
+        "doorway": 3,
+        "corner": 3
+      },
+      "validation": {
+        "doorway": 1,
+        "corner": 1
+      }
+    },
+    "p_pass_by_link": [
+      {
+        "link": 1,
+        "mean": 0.7800252190352127,
+        "min": 0.29723456374683793,
+        "max": 0.9915917015507179
+      },
+      {
+        "link": 2,
+        "mean": 0.5600278443213336,
+        "min": 0.05068995932456274,
+        "max": 0.9578001891551681
+      },
+      {
+        "link": 3,
+        "mean": 0.3833806533627663,
+        "min": 0.04822230406363326,
+        "max": 0.7153526088894091
+      },
+      {
+        "link": 4,
+        "mean": 0.28169833063877536,
+        "min": 0.011944845396441016,
+        "max": 0.7522543045716293
+      },
+      {
+        "link": 5,
+        "mean": 0.8540559998291677,
+        "min": 0.770547029991538,
+        "max": 0.9492558621665395
+      },
+      {
+        "link": 6,
+        "mean": 0.6199749316927382,
+        "min": 0.2763850562030044,
+        "max": 0.8930722600858982
+      }
+    ]
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "os": "Linux",
+  "machine": "x86_64",
+  "python": "3.10.21",
+  "da3_code_commit": "3d835ec1a5802d64a8b8b15f817a1ab54809bfe4",
+  "da3_model_revision": "4010e39f3634a45bc60553321fb49fb760bd594e",
+  "kernel_driver": "550.90.07",
+  "driver_mode": "matching installed libraries in experiment-local LD_LIBRARY_PATH",
+  "packages": {
+    "torch": "2.6.0+cu124",
+    "torchvision": "0.21.0+cu124",
+    "gsplat": "1.5.3",
+    "numpy": "2.2.6",
+    "opencv-python-headless": "4.12.0.88",
+    "omegaconf": "2.3.0",
+    "addict": "2.4.0",
+    "ninja": "1.13.2"
+  },
+  "nvidia_smi_samples": 2319,
+  "nvidia_smi_peak_mib": 3991,
+  "code_sha256": {
+    "reconstruction/__init__.py": "5ac7211194bbda700c4fbf869f9bbce136033673b114192fdd39092a96d70ada",
+    "reconstruction/__main__.py": "4203031f3c1330553f73d9067a29ca8540478a7daea5aa1698fcee95a0c62b0e",
+    "reconstruction/bundle.py": "22770c6030ca08c5741f8bdd8e7d6822a5f500ba4fbbe7cd678ee8705d313d2b",
+    "reconstruction/cuda.py": "70df13a217205d85a4c543a696b822019f7dbe9952f6d5f4b286b619c5efd312",
+    "reconstruction/geometry.py": "c9dcf7582d8842eecc61e80bc03ea344c96c447539bcadaca06a42d053ed816a",
+    "reconstruction/metrics.py": "c53e974e194d02b11bcee0ad9bfa066174bd91a3b5266fa6af6aa862b02acac4"
+  }
+}

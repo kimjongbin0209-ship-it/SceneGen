@@ -1,0 +1,1741 @@
+{
+  "status": "completed",
+  "inspection": "E3",
+  "input_manifest_sha256": "90b1cefd67990162bec11a3345ac1937da6c13b21eac414f897ff5ac18119160",
+  "source_metrics_sha256": "33e6ce83c11dea388a06deb5c3d16a901c20a60ee1237bc74f0caaf2b8a4dcb3",
+  "denominator": 263320,
+  "controls": {
+    "before_covered_rays": 185801,
+    "after_covered_rays": 153643,
+    "exact_coverage_masks": true,
+    "exact_gaussian_arrays": true
+  },
+  "method": "reuse saved calibrated depths, transforms and order; rerun fusion per ablation",
+  "trials": {
+    "remove_one": [
+      {
+        "id": "C1",
+        "enabled": [
+          "M2",
+          "C2",
+          "M3",
+          "C3",
+          "M4",
+          "C4",
+          "M5"
+        ],
+        "covered_rays": 157882,
+        "coverage": 0.599582257329485,
+        "newly_covered_vs_reference": 7973,
+        "lost_coverage_vs_reference": 3734,
+        "candidate_on_paired_rays": {
+          "rays": 252542,
+          "mae_m": 0.12012702936276341,
+          "rmse_m": 0.21863376302901769,
+          "p90_m": 0.19608563184738156
+        },
+        "reference_on_paired_rays": {
+          "rays": 252542,
+          "mae_m": 0.12439746848726181,
+          "rmse_m": 0.22359528965862493,
+          "p90_m": 0.2095362663269037
+        },
+        "originally_lost_rays_covered": 6649,
+        "fusion": [
+          {
+            "id": "M1",
+            "merged": 0,
+            "added": 34080,
+            "held_conflicts": 0,
+            "world_gaussians": 34080
+          },
+          {
+            "id": "C1",
+            "merged": 21106,
+            "added": 9044,
+            "held_conflicts": 3930,
+            "world_gaussians": 43124
+          },
+          {
+            "id": "M2",
+            "merged": 26657,
+            "added": 3918,
+            "held_conflicts": 3505,
+            "world_gaussians": 47042
+          },
+          {
+            "id": "C2",
+            "merged": 22165,
+            "added": 7272,
+            "held_conflicts": 4643,
+            "world_gaussians": 54314
+          },
+          {
+            "id": "M3",
+            "merged": 16224,
+            "added": 11105,
+            "held_conflicts": 6751,
+            "world_gaussians": 65419
+          },
+          {
+            "id": "C3",
+            "merged": 13719,
+            "added": 13587,
+            "held_conflicts": 6774,
+            "world_gaussians": 79006
+          },
+          {
+            "id": "M4",
+            "merged": 21868,
+            "added": 10816,
+            "held_conflicts": 1396,
+            "world_gaussians": 89822
+          },
+          {
+            "id": "C4",
+            "merged": 26929,
+            "added": 6671,
+            "held_conflicts": 480,
+            "world_gaussians": 96493
+          },
+          {
+            "id": "M5",
+            "merged": 25239,
+            "added": 8112,
+            "held_conflicts": 729,
+            "world_gaussians": 104605
+          }
+        ],
+        "uploaded_gaussians": 50398,
+        "visible_gaussians": 43613,
+        "tile_intersections": 167300
+      },
+      {
+        "id": "M2",
+        "enabled": [
+          "C1",
+          "C2",
+          "M3",
+          "C3",
+          "M4",
+          "C4",
+          "M5"
+        ],
+        "covered_rays": 154698,
+        "coverage": 0.5874905058483973,
+        "newly_covered_vs_reference": 3126,
+        "lost_coverage_vs_reference": 2071,
+        "candidate_on_paired_rays": {
+          "rays": 252765,
+          "mae_m": 0.12239073055956769,
+          "rmse_m": 0.22218361421287514,
+          "p90_m": 0.2082596302032471
+        },
+        "reference_on_paired_rays": {
+          "rays": 252765,
+          "mae_m": 0.12421422159933769,
+          "rmse_m": 0.22296607432085622,
+          "p90_m": 0.20955107212066654
+        },
+        "originally_lost_rays_covered": 2799,
+        "fusion": [
+          {
+            "id": "M1",
+            "merged": 0,
+            "added": 34080,
+            "held_conflicts": 0,
+            "world_gaussians": 34080
+          },
+          {
+            "id": "C1",
+            "merged": 25457,
+            "added": 8061,
+            "held_conflicts": 562,
+            "world_gaussians": 42141
+          },
+          {
+            "id": "M2",
+            "merged": 23678,
+            "added": 6434,
+            "held_conflicts": 3968,
+            "world_gaussians": 48575
+          },
+          {
+            "id": "C2",
+            "merged": 21078,
+            "added": 9027,
+            "held_conflicts": 3975,
+            "world_gaussians": 57602
+          },
+          {
+            "id": "M3",
+            "merged": 15522,
+            "added": 12926,
+            "held_conflicts": 5632,
+            "world_gaussians": 70528
+          },
+          {
+            "id": "C3",
+            "merged": 14599,
+            "added": 13219,
+            "held_conflicts": 6262,
+            "world_gaussians": 83747
+          },
+          {
+            "id": "M4",
+            "merged": 21104,
+            "added": 11611,
+            "held_conflicts": 1365,
+            "world_gaussians": 95358
+          },
+          {
+            "id": "C4",
+            "merged": 26890,
+            "added": 6859,
+            "held_conflicts": 331,
+            "world_gaussians": 102217
+          },
+          {
+            "id": "M5",
+            "merged": 24673,
+            "added": 8958,
+            "held_conflicts": 449,
+            "world_gaussians": 111175
+          }
+        ],
+        "uploaded_gaussians": 54770,
+        "visible_gaussians": 48805,
+        "tile_intersections": 186812
+      },
+      {
+        "id": "C2",
+        "enabled": [
+          "C1",
+          "M2",
+          "M3",
+          "C3",
+          "M4",
+          "C4",
+          "M5"
+        ],
+        "covered_rays": 155026,
+        "coverage": 0.5887361385386601,
+        "newly_covered_vs_reference": 6558,
+        "lost_coverage_vs_reference": 5175,
+        "candidate_on_paired_rays": {
+          "rays": 251694,
+          "mae_m": 0.1151745783490968,
+          "rmse_m": 0.21148775342416998,
+          "p90_m": 0.16996300220489502
+        },
+        "reference_on_paired_rays": {
+          "rays": 251694,
+          "mae_m": 0.12207478795738183,
+          "rmse_m": 0.2188113279008099,
+          "p90_m": 0.1954732894897461
+        },
+        "originally_lost_rays_covered": 5316,
+        "fusion": [
+          {
+            "id": "M1",
+            "merged": 0,
+            "added": 34080,
+            "held_conflicts": 0,
+            "world_gaussians": 34080
+          },
+          {
+            "id": "C1",
+            "merged": 25457,
+            "added": 8061,
+            "held_conflicts": 562,
+            "world_gaussians": 42141
+          },
+          {
+            "id": "M2",
+            "merged": 27018,
+            "added": 3621,
+            "held_conflicts": 3441,
+            "world_gaussians": 45762
+          },
+          {
+            "id": "C2",
+            "merged": 16969,
+            "added": 10940,
+            "held_conflicts": 6171,
+            "world_gaussians": 56702
+          },
+          {
+            "id": "M3",
+            "merged": 16031,
+            "added": 12573,
+            "held_conflicts": 5476,
+            "world_gaussians": 69275
+          },
+          {
+            "id": "C3",
+            "merged": 14246,
+            "added": 13435,
+            "held_conflicts": 6399,
+            "world_gaussians": 82710
+          },
+          {
+            "id": "M4",
+            "merged": 21185,
+            "added": 11640,
+            "held_conflicts": 1255,
+            "world_gaussians": 94350
+          },
+          {
+            "id": "C4",
+            "merged": 26568,
+            "added": 7201,
+            "held_conflicts": 311,
+            "world_gaussians": 101551
+          },
+          {
+            "id": "M5",
+            "merged": 24856,
+            "added": 8835,
+            "held_conflicts": 389,
+            "world_gaussians": 110386
+          }
+        ],
+        "uploaded_gaussians": 55210,
+        "visible_gaussians": 49383,
+        "tile_intersections": 188455
+      },
+      {
+        "id": "M3",
+        "enabled": [
+          "C1",
+          "M2",
+          "C2",
+          "C3",
+          "M4",
+          "C4",
+          "M5"
+        ],
+        "covered_rays": 152188,
+        "coverage": 0.5779583776393742,
+        "newly_covered_vs_reference": 3144,
+        "lost_coverage_vs_reference": 4599,
+        "candidate_on_paired_rays": {
+          "rays": 250789,
+          "mae_m": 0.11915637200745204,
+          "rmse_m": 0.21250022427713025,
+          "p90_m": 0.1826025485992432
+        },
+        "reference_on_paired_rays": {
+          "rays": 250789,
+          "mae_m": 0.12021965369179863,
+          "rmse_m": 0.21502810944202297,
+          "p90_m": 0.18490400314331085
+        },
+        "originally_lost_rays_covered": 2334,
+        "fusion": [
+          {
+            "id": "M1",
+            "merged": 0,
+            "added": 34080,
+            "held_conflicts": 0,
+            "world_gaussians": 34080
+          },
+          {
+            "id": "C1",
+            "merged": 25457,
+            "added": 8061,
+            "held_conflicts": 562,
+            "world_gaussians": 42141
+          },
+          {
+            "id": "M2",
+            "merged": 27018,
+            "added": 3621,
+            "held_conflicts": 3441,
+            "world_gaussians": 45762
+          },
+          {
+            "id": "C2",
+            "merged": 22408,
+            "added": 7531,
+            "held_conflicts": 4141,
+            "world_gaussians": 53293
+          },
+          {
+            "id": "M3",
+            "merged": 15680,
+            "added": 11022,
+            "held_conflicts": 7378,
+            "world_gaussians": 64315
+          },
+          {
+            "id": "C3",
+            "merged": 13593,
+            "added": 14041,
+            "held_conflicts": 6446,
+            "world_gaussians": 78356
+          },
+          {
+            "id": "M4",
+            "merged": 21201,
+            "added": 11531,
+            "held_conflicts": 1348,
+            "world_gaussians": 89887
+          },
+          {
+            "id": "C4",
+            "merged": 26604,
+            "added": 7158,
+            "held_conflicts": 318,
+            "world_gaussians": 97045
+          },
+          {
+            "id": "M5",
+            "merged": 25818,
+            "added": 7232,
+            "held_conflicts": 1030,
+            "world_gaussians": 104277
+          }
+        ],
+        "uploaded_gaussians": 49360,
+        "visible_gaussians": 43486,
+        "tile_intersections": 164542
+      },
+      {
+        "id": "C3",
+        "enabled": [
+          "C1",
+          "M2",
+          "C2",
+          "M3",
+          "M4",
+          "C4",
+          "M5"
+        ],
+        "covered_rays": 165550,
+        "coverage": 0.628702719125019,
+        "newly_covered_vs_reference": 12888,
+        "lost_coverage_vs_reference": 981,
+        "candidate_on_paired_rays": {
+          "rays": 251918,
+          "mae_m": 0.11696189065184509,
+          "rmse_m": 0.21943364175663918,
+          "p90_m": 0.1866924166679384
+        },
+        "reference_on_paired_rays": {
+          "rays": 251918,
+          "mae_m": 0.12456168185548855,
+          "rmse_m": 0.22424795200695966,
+          "p90_m": 0.20986191034317045
+        },
+        "originally_lost_rays_covered": 10541,
+        "fusion": [
+          {
+            "id": "M1",
+            "merged": 0,
+            "added": 34080,
+            "held_conflicts": 0,
+            "world_gaussians": 34080
+          },
+          {
+            "id": "C1",
+            "merged": 25457,
+            "added": 8061,
+            "held_conflicts": 562,
+            "world_gaussians": 42141
+          },
+          {
+            "id": "M2",
+            "merged": 27018,
+            "added": 3621,
+            "held_conflicts": 3441,
+            "world_gaussians": 45762
+          },
+          {
+            "id": "C2",
+            "merged": 22408,
+            "added": 7531,
+            "held_conflicts": 4141,
+            "world_gaussians": 53293
+          },
+          {
+            "id": "M3",
+            "merged": 16639,
+            "added": 11818,
+            "held_conflicts": 5623,
+            "world_gaussians": 65111
+          },
+          {
+            "id": "C3",
+            "merged": 11119,
+            "added": 15229,
+            "held_conflicts": 7732,
+            "world_gaussians": 80340
+          },
+          {
+            "id": "M4",
+            "merged": 21959,
+            "added": 10785,
+            "held_conflicts": 1336,
+            "world_gaussians": 91125
+          },
+          {
+            "id": "C4",
+            "merged": 26720,
+            "added": 7122,
+            "held_conflicts": 238,
+            "world_gaussians": 98247
+          },
+          {
+            "id": "M5",
+            "merged": 26494,
+            "added": 7119,
+            "held_conflicts": 467,
+            "world_gaussians": 105366
+          }
+        ],
+        "uploaded_gaussians": 49697,
+        "visible_gaussians": 43678,
+        "tile_intersections": 164878
+      },
+      {
+        "id": "M4",
+        "enabled": [
+          "C1",
+          "M2",
+          "C2",
+          "M3",
+          "C3",
+          "C4",
+          "M5"
+        ],
+        "covered_rays": 161499,
+        "coverage": 0.6133183958681452,
+        "newly_covered_vs_reference": 10363,
+        "lost_coverage_vs_reference": 2507,
+        "candidate_on_paired_rays": {
+          "rays": 253006,
+          "mae_m": 0.11770192183538919,
+          "rmse_m": 0.22304547187625046,
+          "p90_m": 0.21876120567321777
+        },
+        "reference_on_paired_rays": {
+          "rays": 253006,
+          "mae_m": 0.12488268441112,
+          "rmse_m": 0.22435546741829865,
+          "p90_m": 0.21381497383117676
+        },
+        "originally_lost_rays_covered": 9418,
+        "fusion": [
+          {
+            "id": "M1",
+            "merged": 0,
+            "added": 34080,
+            "held_conflicts": 0,
+            "world_gaussians": 34080
+          },
+          {
+            "id": "C1",
+            "merged": 25457,
+            "added": 8061,
+            "held_conflicts": 562,
+            "world_gaussians": 42141
+          },
+          {
+            "id": "M2",
+            "merged": 27018,
+            "added": 3621,
+            "held_conflicts": 3441,
+            "world_gaussians": 45762
+          },
+          {
+            "id": "C2",
+            "merged": 22408,
+            "added": 7531,
+            "held_conflicts": 4141,
+            "world_gaussians": 53293
+          },
+          {
+            "id": "M3",
+            "merged": 16639,
+            "added": 11818,
+            "held_conflicts": 5623,
+            "world_gaussians": 65111
+          },
+          {
+            "id": "C3",
+            "merged": 14974,
+            "added": 12892,
+            "held_conflicts": 6214,
+            "world_gaussians": 78003
+          },
+          {
+            "id": "M4",
+            "merged": 10999,
+            "added": 17585,
+            "held_conflicts": 5496,
+            "world_gaussians": 95588
+          },
+          {
+            "id": "C4",
+            "merged": 18635,
+            "added": 15221,
+            "held_conflicts": 224,
+            "world_gaussians": 110809
+          },
+          {
+            "id": "M5",
+            "merged": 23146,
+            "added": 10618,
+            "held_conflicts": 316,
+            "world_gaussians": 121427
+          }
+        ],
+        "uploaded_gaussians": 66545,
+        "visible_gaussians": 60684,
+        "tile_intersections": 215717
+      },
+      {
+        "id": "C4",
+        "enabled": [
+          "C1",
+          "M2",
+          "C2",
+          "M3",
+          "C3",
+          "M4",
+          "M5"
+        ],
+        "covered_rays": 155286,
+        "coverage": 0.5897235303053319,
+        "newly_covered_vs_reference": 4135,
+        "lost_coverage_vs_reference": 2492,
+        "candidate_on_paired_rays": {
+          "rays": 253160,
+          "mae_m": 0.11963912708195376,
+          "rmse_m": 0.22387293033401515,
+          "p90_m": 0.2185127973556519
+        },
+        "reference_on_paired_rays": {
+          "rays": 253160,
+          "mae_m": 0.12488988674464883,
+          "rmse_m": 0.22431258147676825,
+          "p90_m": 0.21352686882019045
+        },
+        "originally_lost_rays_covered": 3169,
+        "fusion": [
+          {
+            "id": "M1",
+            "merged": 0,
+            "added": 34080,
+            "held_conflicts": 0,
+            "world_gaussians": 34080
+          },
+          {
+            "id": "C1",
+            "merged": 25457,
+            "added": 8061,
+            "held_conflicts": 562,
+            "world_gaussians": 42141
+          },
+          {
+            "id": "M2",
+            "merged": 27018,
+            "added": 3621,
+            "held_conflicts": 3441,
+            "world_gaussians": 45762
+          },
+          {
+            "id": "C2",
+            "merged": 22408,
+            "added": 7531,
+            "held_conflicts": 4141,
+            "world_gaussians": 53293
+          },
+          {
+            "id": "M3",
+            "merged": 16639,
+            "added": 11818,
+            "held_conflicts": 5623,
+            "world_gaussians": 65111
+          },
+          {
+            "id": "C3",
+            "merged": 14974,
+            "added": 12892,
+            "held_conflicts": 6214,
+            "world_gaussians": 78003
+          },
+          {
+            "id": "M4",
+            "merged": 21447,
+            "added": 11230,
+            "held_conflicts": 1403,
+            "world_gaussians": 89233
+          },
+          {
+            "id": "C4",
+            "merged": 14599,
+            "added": 18573,
+            "held_conflicts": 908,
+            "world_gaussians": 107806
+          },
+          {
+            "id": "M5",
+            "merged": 21054,
+            "added": 12704,
+            "held_conflicts": 322,
+            "world_gaussians": 120510
+          }
+        ],
+        "uploaded_gaussians": 65166,
+        "visible_gaussians": 59256,
+        "tile_intersections": 210455
+      },
+      {
+        "id": "M5",
+        "enabled": [
+          "C1",
+          "M2",
+          "C2",
+          "M3",
+          "C3",
+          "M4",
+          "C4"
+        ],
+        "covered_rays": 153413,
+        "coverage": 0.5826105119246544,
+        "newly_covered_vs_reference": 4375,
+        "lost_coverage_vs_reference": 4605,
+        "candidate_on_paired_rays": {
+          "rays": 253160,
+          "mae_m": 0.12100002823809836,
+          "rmse_m": 0.22329744761931644,
+          "p90_m": 0.2137690067291262
+        },
+        "reference_on_paired_rays": {
+          "rays": 253160,
+          "mae_m": 0.12488988674464883,
+          "rmse_m": 0.22431258147676825,
+          "p90_m": 0.21352686882019045
+        },
+        "originally_lost_rays_covered": 3849,
+        "fusion": [
+          {
+            "id": "M1",
+            "merged": 0,
+            "added": 34080,
+            "held_conflicts": 0,
+            "world_gaussians": 34080
+          },
+          {
+            "id": "C1",
+            "merged": 25457,
+            "added": 8061,
+            "held_conflicts": 562,
+            "world_gaussians": 42141
+          },
+          {
+            "id": "M2",
+            "merged": 27018,
+            "added": 3621,
+            "held_conflicts": 3441,
+            "world_gaussians": 45762
+          },
+          {
+            "id": "C2",
+            "merged": 22408,
+            "added": 7531,
+            "held_conflicts": 4141,
+            "world_gaussians": 53293
+          },
+          {
+            "id": "M3",
+            "merged": 16639,
+            "added": 11818,
+            "held_conflicts": 5623,
+            "world_gaussians": 65111
+          },
+          {
+            "id": "C3",
+            "merged": 14974,
+            "added": 12892,
+            "held_conflicts": 6214,
+            "world_gaussians": 78003
+          },
+          {
+            "id": "M4",
+            "merged": 21447,
+            "added": 11230,
+            "held_conflicts": 1403,
+            "world_gaussians": 89233
+          },
+          {
+            "id": "C4",
+            "merged": 26590,
+            "added": 7157,
+            "held_conflicts": 333,
+            "world_gaussians": 96390
+          },
+          {
+            "id": "M5",
+            "merged": 21535,
+            "added": 10126,
+            "held_conflicts": 2419,
+            "world_gaussians": 106516
+          }
+        ],
+        "uploaded_gaussians": 51172,
+        "visible_gaussians": 45262,
+        "tile_intersections": 169483
+      }
+    ],
+    "enable_one": [
+      {
+        "id": "C1",
+        "enabled": [
+          "C1"
+        ],
+        "covered_rays": 183923,
+        "coverage": 0.6984771380829409,
+        "newly_covered_vs_reference": 5446,
+        "lost_coverage_vs_reference": 7324,
+        "candidate_on_paired_rays": {
+          "rays": 251835,
+          "mae_m": 0.09270428277388373,
+          "rmse_m": 0.1928542557993698,
+          "p90_m": 0.16244115829467776
+        },
+        "reference_on_paired_rays": {
+          "rays": 251835,
+          "mae_m": 0.0921603451654749,
+          "rmse_m": 0.1911896438083667,
+          "p90_m": 0.1650612592697144
+        },
+        "originally_lost_rays_covered": 37835,
+        "fusion": [
+          {
+            "id": "M1",
+            "merged": 0,
+            "added": 34080,
+            "held_conflicts": 0,
+            "world_gaussians": 34080
+          },
+          {
+            "id": "C1",
+            "merged": 25457,
+            "added": 8061,
+            "held_conflicts": 562,
+            "world_gaussians": 42141
+          },
+          {
+            "id": "M2",
+            "merged": 23678,
+            "added": 6434,
+            "held_conflicts": 3968,
+            "world_gaussians": 48575
+          },
+          {
+            "id": "C2",
+            "merged": 18551,
+            "added": 9148,
+            "held_conflicts": 6381,
+            "world_gaussians": 57723
+          },
+          {
+            "id": "M3",
+            "merged": 13125,
+            "added": 13504,
+            "held_conflicts": 7451,
+            "world_gaussians": 71227
+          },
+          {
+            "id": "C3",
+            "merged": 12584,
+            "added": 14101,
+            "held_conflicts": 7395,
+            "world_gaussians": 85328
+          },
+          {
+            "id": "M4",
+            "merged": 13065,
+            "added": 15549,
+            "held_conflicts": 5466,
+            "world_gaussians": 100877
+          },
+          {
+            "id": "C4",
+            "merged": 23766,
+            "added": 8536,
+            "held_conflicts": 1778,
+            "world_gaussians": 109413
+          },
+          {
+            "id": "M5",
+            "merged": 25310,
+            "added": 6519,
+            "held_conflicts": 2251,
+            "world_gaussians": 115932
+          }
+        ],
+        "uploaded_gaussians": 61458,
+        "visible_gaussians": 55734,
+        "tile_intersections": 214972
+      },
+      {
+        "id": "M2",
+        "enabled": [
+          "M2"
+        ],
+        "covered_rays": 175974,
+        "coverage": 0.6682895336472733,
+        "newly_covered_vs_reference": 1294,
+        "lost_coverage_vs_reference": 11121,
+        "candidate_on_paired_rays": {
+          "rays": 253768,
+          "mae_m": 0.09875156651400313,
+          "rmse_m": 0.19891660116076076,
+          "p90_m": 0.16988133192062385
+        },
+        "reference_on_paired_rays": {
+          "rays": 253768,
+          "mae_m": 0.09485014819825666,
+          "rmse_m": 0.19640872670159748,
+          "p90_m": 0.17003279924392703
+        },
+        "originally_lost_rays_covered": 32087,
+        "fusion": [
+          {
+            "id": "M1",
+            "merged": 0,
+            "added": 34080,
+            "held_conflicts": 0,
+            "world_gaussians": 34080
+          },
+          {
+            "id": "C1",
+            "merged": 21106,
+            "added": 9044,
+            "held_conflicts": 3930,
+            "world_gaussians": 43124
+          },
+          {
+            "id": "M2",
+            "merged": 26657,
+            "added": 3918,
+            "held_conflicts": 3505,
+            "world_gaussians": 47042
+          },
+          {
+            "id": "C2",
+            "merged": 17948,
+            "added": 10268,
+            "held_conflicts": 5864,
+            "world_gaussians": 57310
+          },
+          {
+            "id": "M3",
+            "merged": 14200,
+            "added": 11069,
+            "held_conflicts": 8811,
+            "world_gaussians": 68379
+          },
+          {
+            "id": "C3",
+            "merged": 13311,
+            "added": 12833,
+            "held_conflicts": 7936,
+            "world_gaussians": 81212
+          },
+          {
+            "id": "M4",
+            "merged": 12705,
+            "added": 15638,
+            "held_conflicts": 5737,
+            "world_gaussians": 96850
+          },
+          {
+            "id": "C4",
+            "merged": 24122,
+            "added": 8494,
+            "held_conflicts": 1464,
+            "world_gaussians": 105344
+          },
+          {
+            "id": "M5",
+            "merged": 25568,
+            "added": 6501,
+            "held_conflicts": 2011,
+            "world_gaussians": 111845
+          }
+        ],
+        "uploaded_gaussians": 60011,
+        "visible_gaussians": 53392,
+        "tile_intersections": 206336
+      },
+      {
+        "id": "C2",
+        "enabled": [
+          "C2"
+        ],
+        "covered_rays": 183164,
+        "coverage": 0.6955947136563877,
+        "newly_covered_vs_reference": 5596,
+        "lost_coverage_vs_reference": 8233,
+        "candidate_on_paired_rays": {
+          "rays": 251845,
+          "mae_m": 0.09686316294497713,
+          "rmse_m": 0.20033949872669196,
+          "p90_m": 0.1704184055328369
+        },
+        "reference_on_paired_rays": {
+          "rays": 251845,
+          "mae_m": 0.09465038660523123,
+          "rmse_m": 0.19666091655043116,
+          "p90_m": 0.16937198638916018
+        },
+        "originally_lost_rays_covered": 35693,
+        "fusion": [
+          {
+            "id": "M1",
+            "merged": 0,
+            "added": 34080,
+            "held_conflicts": 0,
+            "world_gaussians": 34080
+          },
+          {
+            "id": "C1",
+            "merged": 21106,
+            "added": 9044,
+            "held_conflicts": 3930,
+            "world_gaussians": 43124
+          },
+          {
+            "id": "M2",
+            "merged": 24210,
+            "added": 6016,
+            "held_conflicts": 3854,
+            "world_gaussians": 49140
+          },
+          {
+            "id": "C2",
+            "merged": 20997,
+            "added": 8648,
+            "held_conflicts": 4435,
+            "world_gaussians": 57788
+          },
+          {
+            "id": "M3",
+            "merged": 13771,
+            "added": 11646,
+            "held_conflicts": 8663,
+            "world_gaussians": 69434
+          },
+          {
+            "id": "C3",
+            "merged": 13401,
+            "added": 13107,
+            "held_conflicts": 7572,
+            "world_gaussians": 82541
+          },
+          {
+            "id": "M4",
+            "merged": 13595,
+            "added": 15959,
+            "held_conflicts": 4526,
+            "world_gaussians": 98500
+          },
+          {
+            "id": "C4",
+            "merged": 24305,
+            "added": 8608,
+            "held_conflicts": 1167,
+            "world_gaussians": 107108
+          },
+          {
+            "id": "M5",
+            "merged": 25526,
+            "added": 6717,
+            "held_conflicts": 1837,
+            "world_gaussians": 113825
+          }
+        ],
+        "uploaded_gaussians": 60944,
+        "visible_gaussians": 54095,
+        "tile_intersections": 208759
+      },
+      {
+        "id": "M3",
+        "enabled": [
+          "M3"
+        ],
+        "covered_rays": 190038,
+        "coverage": 0.7216998329029318,
+        "newly_covered_vs_reference": 9577,
+        "lost_coverage_vs_reference": 5340,
+        "candidate_on_paired_rays": {
+          "rays": 251010,
+          "mae_m": 0.09416909068662575,
+          "rmse_m": 0.19725580702556514,
+          "p90_m": 0.16251542568206787
+        },
+        "reference_on_paired_rays": {
+          "rays": 251010,
+          "mae_m": 0.09384879823424588,
+          "rmse_m": 0.19494677645867098,
+          "p90_m": 0.16830260753631596
+        },
+        "originally_lost_rays_covered": 38910,
+        "fusion": [
+          {
+            "id": "M1",
+            "merged": 0,
+            "added": 34080,
+            "held_conflicts": 0,
+            "world_gaussians": 34080
+          },
+          {
+            "id": "C1",
+            "merged": 21106,
+            "added": 9044,
+            "held_conflicts": 3930,
+            "world_gaussians": 43124
+          },
+          {
+            "id": "M2",
+            "merged": 24210,
+            "added": 6016,
+            "held_conflicts": 3854,
+            "world_gaussians": 49140
+          },
+          {
+            "id": "C2",
+            "merged": 19088,
+            "added": 8974,
+            "held_conflicts": 6018,
+            "world_gaussians": 58114
+          },
+          {
+            "id": "M3",
+            "merged": 14551,
+            "added": 12531,
+            "held_conflicts": 6998,
+            "world_gaussians": 70645
+          },
+          {
+            "id": "C3",
+            "merged": 12487,
+            "added": 13653,
+            "held_conflicts": 7940,
+            "world_gaussians": 84298
+          },
+          {
+            "id": "M4",
+            "merged": 14003,
+            "added": 15883,
+            "held_conflicts": 4194,
+            "world_gaussians": 100181
+          },
+          {
+            "id": "C4",
+            "merged": 24968,
+            "added": 8080,
+            "held_conflicts": 1032,
+            "world_gaussians": 108261
+          },
+          {
+            "id": "M5",
+            "merged": 26038,
+            "added": 6693,
+            "held_conflicts": 1349,
+            "world_gaussians": 114954
+          }
+        ],
+        "uploaded_gaussians": 62323,
+        "visible_gaussians": 55564,
+        "tile_intersections": 214689
+      },
+      {
+        "id": "C3",
+        "enabled": [
+          "C3"
+        ],
+        "covered_rays": 172810,
+        "coverage": 0.6562737353790066,
+        "newly_covered_vs_reference": 1274,
+        "lost_coverage_vs_reference": 14265,
+        "candidate_on_paired_rays": {
+          "rays": 252607,
+          "mae_m": 0.10141392476479205,
+          "rmse_m": 0.20210192141341213,
+          "p90_m": 0.1778972148895263
+        },
+        "reference_on_paired_rays": {
+          "rays": 252607,
+          "mae_m": 0.0946215658964319,
+          "rmse_m": 0.19638837708090878,
+          "p90_m": 0.169371223449707
+        },
+        "originally_lost_rays_covered": 30576,
+        "fusion": [
+          {
+            "id": "M1",
+            "merged": 0,
+            "added": 34080,
+            "held_conflicts": 0,
+            "world_gaussians": 34080
+          },
+          {
+            "id": "C1",
+            "merged": 21106,
+            "added": 9044,
+            "held_conflicts": 3930,
+            "world_gaussians": 43124
+          },
+          {
+            "id": "M2",
+            "merged": 24210,
+            "added": 6016,
+            "held_conflicts": 3854,
+            "world_gaussians": 49140
+          },
+          {
+            "id": "C2",
+            "merged": 19088,
+            "added": 8974,
+            "held_conflicts": 6018,
+            "world_gaussians": 58114
+          },
+          {
+            "id": "M3",
+            "merged": 12638,
+            "added": 12544,
+            "held_conflicts": 8898,
+            "world_gaussians": 70658
+          },
+          {
+            "id": "C3",
+            "merged": 11519,
+            "added": 15244,
+            "held_conflicts": 7317,
+            "world_gaussians": 85902
+          },
+          {
+            "id": "M4",
+            "merged": 13813,
+            "added": 15345,
+            "held_conflicts": 4922,
+            "world_gaussians": 101247
+          },
+          {
+            "id": "C4",
+            "merged": 23965,
+            "added": 8653,
+            "held_conflicts": 1462,
+            "world_gaussians": 109900
+          },
+          {
+            "id": "M5",
+            "merged": 25260,
+            "added": 6762,
+            "held_conflicts": 2058,
+            "world_gaussians": 116662
+          }
+        ],
+        "uploaded_gaussians": 63119,
+        "visible_gaussians": 56398,
+        "tile_intersections": 219296
+      },
+      {
+        "id": "M4",
+        "enabled": [
+          "M4"
+        ],
+        "covered_rays": 173600,
+        "coverage": 0.6592738872854321,
+        "newly_covered_vs_reference": 3967,
+        "lost_coverage_vs_reference": 16168,
+        "candidate_on_paired_rays": {
+          "rays": 253824,
+          "mae_m": 0.1002349954030833,
+          "rmse_m": 0.19819594405700797,
+          "p90_m": 0.1706684708595276
+        },
+        "reference_on_paired_rays": {
+          "rays": 253824,
+          "mae_m": 0.09485661522619167,
+          "rmse_m": 0.19639931115648235,
+          "p90_m": 0.17003219127655028
+        },
+        "originally_lost_rays_covered": 28291,
+        "fusion": [
+          {
+            "id": "M1",
+            "merged": 0,
+            "added": 34080,
+            "held_conflicts": 0,
+            "world_gaussians": 34080
+          },
+          {
+            "id": "C1",
+            "merged": 21106,
+            "added": 9044,
+            "held_conflicts": 3930,
+            "world_gaussians": 43124
+          },
+          {
+            "id": "M2",
+            "merged": 24210,
+            "added": 6016,
+            "held_conflicts": 3854,
+            "world_gaussians": 49140
+          },
+          {
+            "id": "C2",
+            "merged": 19088,
+            "added": 8974,
+            "held_conflicts": 6018,
+            "world_gaussians": 58114
+          },
+          {
+            "id": "M3",
+            "merged": 12638,
+            "added": 12544,
+            "held_conflicts": 8898,
+            "world_gaussians": 70658
+          },
+          {
+            "id": "C3",
+            "merged": 13417,
+            "added": 12889,
+            "held_conflicts": 7774,
+            "world_gaussians": 83547
+          },
+          {
+            "id": "M4",
+            "merged": 19732,
+            "added": 13137,
+            "held_conflicts": 1211,
+            "world_gaussians": 96684
+          },
+          {
+            "id": "C4",
+            "merged": 17732,
+            "added": 15041,
+            "held_conflicts": 1307,
+            "world_gaussians": 111725
+          },
+          {
+            "id": "M5",
+            "merged": 25673,
+            "added": 6384,
+            "held_conflicts": 2023,
+            "world_gaussians": 118109
+          }
+        ],
+        "uploaded_gaussians": 65707,
+        "visible_gaussians": 58988,
+        "tile_intersections": 225738
+      },
+      {
+        "id": "C4",
+        "enabled": [
+          "C4"
+        ],
+        "covered_rays": 184876,
+        "coverage": 0.7020963086738569,
+        "newly_covered_vs_reference": 3779,
+        "lost_coverage_vs_reference": 4704,
+        "candidate_on_paired_rays": {
+          "rays": 253824,
+          "mae_m": 0.09586201739308213,
+          "rmse_m": 0.19641896412533008,
+          "p90_m": 0.1708991765975953
+        },
+        "reference_on_paired_rays": {
+          "rays": 253824,
+          "mae_m": 0.09485661522619167,
+          "rmse_m": 0.19639931115648235,
+          "p90_m": 0.17003219127655028
+        },
+        "originally_lost_rays_covered": 39783,
+        "fusion": [
+          {
+            "id": "M1",
+            "merged": 0,
+            "added": 34080,
+            "held_conflicts": 0,
+            "world_gaussians": 34080
+          },
+          {
+            "id": "C1",
+            "merged": 21106,
+            "added": 9044,
+            "held_conflicts": 3930,
+            "world_gaussians": 43124
+          },
+          {
+            "id": "M2",
+            "merged": 24210,
+            "added": 6016,
+            "held_conflicts": 3854,
+            "world_gaussians": 49140
+          },
+          {
+            "id": "C2",
+            "merged": 19088,
+            "added": 8974,
+            "held_conflicts": 6018,
+            "world_gaussians": 58114
+          },
+          {
+            "id": "M3",
+            "merged": 12638,
+            "added": 12544,
+            "held_conflicts": 8898,
+            "world_gaussians": 70658
+          },
+          {
+            "id": "C3",
+            "merged": 13417,
+            "added": 12889,
+            "held_conflicts": 7774,
+            "world_gaussians": 83547
+          },
+          {
+            "id": "M4",
+            "merged": 13615,
+            "added": 15409,
+            "held_conflicts": 5056,
+            "world_gaussians": 98956
+          },
+          {
+            "id": "C4",
+            "merged": 19495,
+            "added": 14078,
+            "held_conflicts": 507,
+            "world_gaussians": 113034
+          },
+          {
+            "id": "M5",
+            "merged": 24345,
+            "added": 7204,
+            "held_conflicts": 2531,
+            "world_gaussians": 120238
+          }
+        ],
+        "uploaded_gaussians": 68298,
+        "visible_gaussians": 61628,
+        "tile_intersections": 233203
+      },
+      {
+        "id": "M5",
+        "enabled": [
+          "M5"
+        ],
+        "covered_rays": 188797,
+        "coverage": 0.7169869360473948,
+        "newly_covered_vs_reference": 4903,
+        "lost_coverage_vs_reference": 1907,
+        "candidate_on_paired_rays": {
+          "rays": 253714,
+          "mae_m": 0.09535642036367788,
+          "rmse_m": 0.19694260503675887,
+          "p90_m": 0.17116258144378665
+        },
+        "reference_on_paired_rays": {
+          "rays": 253714,
+          "mae_m": 0.09486799558083306,
+          "rmse_m": 0.19643613735956608,
+          "p90_m": 0.17007637023925795
+        },
+        "originally_lost_rays_covered": 42193,
+        "fusion": [
+          {
+            "id": "M1",
+            "merged": 0,
+            "added": 34080,
+            "held_conflicts": 0,
+            "world_gaussians": 34080
+          },
+          {
+            "id": "C1",
+            "merged": 21106,
+            "added": 9044,
+            "held_conflicts": 3930,
+            "world_gaussians": 43124
+          },
+          {
+            "id": "M2",
+            "merged": 24210,
+            "added": 6016,
+            "held_conflicts": 3854,
+            "world_gaussians": 49140
+          },
+          {
+            "id": "C2",
+            "merged": 19088,
+            "added": 8974,
+            "held_conflicts": 6018,
+            "world_gaussians": 58114
+          },
+          {
+            "id": "M3",
+            "merged": 12638,
+            "added": 12544,
+            "held_conflicts": 8898,
+            "world_gaussians": 70658
+          },
+          {
+            "id": "C3",
+            "merged": 13417,
+            "added": 12889,
+            "held_conflicts": 7774,
+            "world_gaussians": 83547
+          },
+          {
+            "id": "M4",
+            "merged": 13615,
+            "added": 15409,
+            "held_conflicts": 5056,
+            "world_gaussians": 98956
+          },
+          {
+            "id": "C4",
+            "merged": 24017,
+            "added": 8586,
+            "held_conflicts": 1477,
+            "world_gaussians": 107542
+          },
+          {
+            "id": "M5",
+            "merged": 19953,
+            "added": 13221,
+            "held_conflicts": 906,
+            "world_gaussians": 120763
+          }
+        ],
+        "uploaded_gaussians": 68823,
+        "visible_gaussians": 62153,
+        "tile_intersections": 233047
+      }
+    ]
+  },
+  "best_removal": "C3",
+  "all_affine_fusion": [
+    {
+      "id": "M1",
+      "merged": 0,
+      "added": 34080,
+      "held_conflicts": 0,
+      "world_gaussians": 34080
+    },
+    {
+      "id": "C1",
+      "merged": 25457,
+      "added": 8061,
+      "held_conflicts": 562,
+      "world_gaussians": 42141
+    },
+    {
+      "id": "M2",
+      "merged": 27018,
+      "added": 3621,
+      "held_conflicts": 3441,
+      "world_gaussians": 45762
+    },
+    {
+      "id": "C2",
+      "merged": 22408,
+      "added": 7531,
+      "held_conflicts": 4141,
+      "world_gaussians": 53293
+    },
+    {
+      "id": "M3",
+      "merged": 16639,
+      "added": 11818,
+      "held_conflicts": 5623,
+      "world_gaussians": 65111
+    },
+    {
+      "id": "C3",
+      "merged": 14974,
+      "added": 12892,
+      "held_conflicts": 6214,
+      "world_gaussians": 78003
+    },
+    {
+      "id": "M4",
+      "merged": 21447,
+      "added": 11230,
+      "held_conflicts": 1403,
+      "world_gaussians": 89233
+    },
+    {
+      "id": "C4",
+      "merged": 26590,
+      "added": 7157,
+      "held_conflicts": 333,
+      "world_gaussians": 96390
+    },
+    {
+      "id": "M5",
+      "merged": 25482,
+      "added": 8129,
+      "held_conflicts": 469,
+      "world_gaussians": 104519
+    }
+  ],
+  "undo_after_fusion": {
+    "id": "C3",
+    "transformed_gaussians": 12892,
+    "covered_rays": 164567,
+    "coverage": 0.6249696187148717,
+    "newly_covered_vs_reference": 12213,
+    "lost_coverage_vs_reference": 1289,
+    "candidate_on_paired_rays": {
+      "rays": 249589,
+      "mae_m": 0.11894900377634979,
+      "rmse_m": 0.22132448982953717,
+      "p90_m": 0.19173841476440495
+    },
+    "reference_on_paired_rays": {
+      "rays": 249589,
+      "mae_m": 0.12462230893767752,
+      "rmse_m": 0.22495350693912114,
+      "p90_m": 0.21120154857635545
+    }
+  },
+  "vram": {
+    "gpu": "GRID A100D-20C",
+    "visible_devices": 1,
+    "nvidia_smi_start": "GRID A100D-20C, 20480, 1479, 550.90.07",
+    "device_total_bytes": 21470511104,
+    "budget_bytes": 20000000000,
+    "allocator_limit_bytes": 16285091840,
+    "device_used_at_start_bytes": 3178037248,
+    "device_used_peak_bytes": 3291480064,
+    "sample_count": 181,
+    "sample_interval_s": 0.075,
+    "torch_version": "2.6.0+cu124",
+    "cuda_version": "12.4",
+    "stages": {
+      "control_before": {
+        "sampled_device_peak_bytes": 3289382912,
+        "allocated_peak_bytes": 25214976,
+        "reserved_peak_bytes": 31457280,
+        "seconds": 0.15772452019155025
+      },
+      "control_after": {
+        "sampled_device_peak_bytes": 3289382912,
+        "allocated_peak_bytes": 22386176,
+        "reserved_peak_bytes": 31457280,
+        "seconds": 0.053894469514489174
+      },
+      "remove_one_C1": {
+        "sampled_device_peak_bytes": 3289382912,
+        "allocated_peak_bytes": 22579712,
+        "reserved_peak_bytes": 31457280,
+        "seconds": 0.050950863398611546
+      },
+      "remove_one_M2": {
+        "sampled_device_peak_bytes": 3289382912,
+        "allocated_peak_bytes": 23654912,
+        "reserved_peak_bytes": 31457280,
+        "seconds": 0.055334621109068394
+      },
+      "remove_one_C2": {
+        "sampled_device_peak_bytes": 3289382912,
+        "allocated_peak_bytes": 23762944,
+        "reserved_peak_bytes": 31457280,
+        "seconds": 0.057092959992587566
+      },
+      "remove_one_M3": {
+        "sampled_device_peak_bytes": 3289382912,
+        "allocated_peak_bytes": 22442496,
+        "reserved_peak_bytes": 31457280,
+        "seconds": 0.05445162020623684
+      },
+      "remove_one_C3": {
+        "sampled_device_peak_bytes": 3289382912,
+        "allocated_peak_bytes": 22494720,
+        "reserved_peak_bytes": 31457280,
+        "seconds": 0.10477304272353649
+      },
+      "remove_one_M4": {
+        "sampled_device_peak_bytes": 3289382912,
+        "allocated_peak_bytes": 26084864,
+        "reserved_peak_bytes": 31457280,
+        "seconds": 0.06245959270745516
+      },
+      "remove_one_C4": {
+        "sampled_device_peak_bytes": 3291480064,
+        "allocated_peak_bytes": 25771520,
+        "reserved_peak_bytes": 33554432,
+        "seconds": 0.06486960407346487
+      },
+      "remove_one_M5": {
+        "sampled_device_peak_bytes": 3291480064,
+        "allocated_peak_bytes": 22819840,
+        "reserved_peak_bytes": 33554432,
+        "seconds": 0.05478502810001373
+      },
+      "enable_one_C1": {
+        "sampled_device_peak_bytes": 3291480064,
+        "allocated_peak_bytes": 25190400,
+        "reserved_peak_bytes": 33554432,
+        "seconds": 0.06359299086034298
+      },
+      "enable_one_M2": {
+        "sampled_device_peak_bytes": 3291480064,
+        "allocated_peak_bytes": 24755200,
+        "reserved_peak_bytes": 33554432,
+        "seconds": 0.0595109174028039
+      },
+      "enable_one_C2": {
+        "sampled_device_peak_bytes": 3291480064,
+        "allocated_peak_bytes": 24927744,
+        "reserved_peak_bytes": 33554432,
+        "seconds": 0.060731977224349976
+      },
+      "enable_one_M3": {
+        "sampled_device_peak_bytes": 3291480064,
+        "allocated_peak_bytes": 25250816,
+        "reserved_peak_bytes": 33554432,
+        "seconds": 0.06052322871983051
+      },
+      "enable_one_C3": {
+        "sampled_device_peak_bytes": 3291480064,
+        "allocated_peak_bytes": 25448960,
+        "reserved_peak_bytes": 33554432,
+        "seconds": 0.062389252707362175
+      },
+      "enable_one_M4": {
+        "sampled_device_peak_bytes": 3291480064,
+        "allocated_peak_bytes": 25980928,
+        "reserved_peak_bytes": 33554432,
+        "seconds": 0.061355821788311005
+      },
+      "enable_one_C4": {
+        "sampled_device_peak_bytes": 3291480064,
+        "allocated_peak_bytes": 26528768,
+        "reserved_peak_bytes": 33554432,
+        "seconds": 0.06354446057230234
+      },
+      "enable_one_M5": {
+        "sampled_device_peak_bytes": 3291480064,
+        "allocated_peak_bytes": 26622976,
+        "reserved_peak_bytes": 33554432,
+        "seconds": 0.06334420572966337
+      },
+      "undo_after_fusion": {
+        "sampled_device_peak_bytes": 3291480064,
+        "allocated_peak_bytes": 22391296,
+        "reserved_peak_bytes": 33554432,
+        "seconds": 0.05276264622807503
+      }
+    },
+    "measurement_error": null
+  }
+}
