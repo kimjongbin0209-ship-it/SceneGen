@@ -2,9 +2,9 @@
 
 Generate a single-floor world that stays spatially and visually coherent as the camera moves through corridors, turns corners, and revisits a location. World generation is a separate CreativeGen project from the 360° panorama viewer.
 
-[한국어](README.ko.md) · [Integrated design PDF (Korean)](docs/worldgen-design.pdf) · [LaTeX source](docs/worldgen-design.tex)
+[한국어](README.ko.md) · [Design and implementation PDF](docs/worldgen-design.pdf) · [Experiments 1–3 PDF](docs/worldgen-experiments.pdf) · [Design LaTeX](docs/worldgen-design.tex) · [Experiments LaTeX](docs/worldgen-experiments.tex)
 
-All six design stages are approved. The fixed-budget pose diagnostics in Experiment 1 are complete. Experiment 2 starts with fixed-camera 3D reconstruction. A full world built with frozen SDXL Base is the reference for the later LoRA and pose-budget comparisons. World quality and GPU measurements remain part of that full pipeline evaluation.
+Experiments 1–3 cover fixed-budget pose diagnostics, fixed-camera reconstruction, and SDXL completion, including replication on Replica RGB-D. Experiment 4 will evaluate a full world initialized with SDXL Base references and an out-and-back route. That world is the baseline for the standard LoRA and pose-budget comparisons.
 
 ## Inputs and output
 
@@ -25,15 +25,15 @@ Run stages 4 and 5 together for each reference and reuse the registered surfaces
 
 ## Experiment data
 
-- **RE10K.** Sample view pairs from indoor clips in the official training split. Use held-out videos to verify cameras and sparse-view reconstruction. The released camera metadata carries CC BY 4.0. Verify training permissions for each source video and record its frame IDs and terms. [RealEstate10K](https://google.github.io/realestate10k/download.html)
-- **DL3DV-10K.** Build training pairs from RGB and COLMAP poses in indoor scenes outside DL3DV-140. Use indoor scenes in DL3DV-140 for reconstruction and completion during movement. [DL3DV-140](https://huggingface.co/datasets/DL3DV/DL3DV-Benchmark) · [Terms of use](https://github.com/DL3DV-10K/Dataset/blob/main/License.md)
-- **Replica RGB-D.** Use as a supplementary dataset. Rendered ground-truth depths and camera trajectories help diagnose DA3 depth, registration, and occlusion errors. [Replica RGB-D data and evaluation](https://github.com/cvg/nice-slam#reconstruction-error)
+- **RE10K.** Held-out videos supplied an internal check of camera poses and sparse-view reconstruction. [RealEstate10K](https://google.github.io/realestate10k/download.html)
+- **DL3DV-10K.** Use eligible indoor RGB and COLMAP pose pairs outside DL3DV-140 for the planned standard LoRA. Use scene-level training and evaluation splits. [DL3DV-140](https://huggingface.co/datasets/DL3DV/DL3DV-Benchmark) · [Terms of use](https://github.com/DL3DV-10K/Dataset/blob/main/License.md)
+- **Replica RGB-D.** Ground-truth depth and camera trajectories in Apartment-0 and Hotel-0 supported internal reconstruction, doorway completion, and occlusion checks. [Replica RGB-D results](docs/experiment-03/replica/README.md)
 
 Experiments that take public RGB or RGB-D as input are independent research benchmarks. Split data by source video or scene ID. Fine-tune on captured frames whose terms permit training, and use held-out frames only to compute metrics. Reproduce CreativeGen submission worlds from team-authored prompts, seeds, and rough maps and the pipeline's own observations. [CreativeGen rules](https://generative-models.kaist.ac.kr/creativegen/#4-data-and-inputs)
 
 ## SDXL LoRA training
 
-Use indoor RE10K and DL3DV training pairs. Calibrate DA3 depth with map anchors or by triangulating between the reference and a separate input frame. Use the target frame as supervision and retain pairs with reliable depth support. Reproject source RGB and calibrated depth into the target camera to build the preservation mask.
+Use eligible indoor DL3DV training pairs. Calibrate DA3 depth with map anchors or by triangulating between the reference and a separate input frame. Use the target frame as supervision and retain pairs with reliable depth support. Reproject source RGB and calibrated depth into the target camera to build the preservation mask.
 
 At a sampled noise level, use the captured target latent in the editable region and the reprojected latent in the preserved region. Train a standard U-Net attention LoRA with SDXL's noise-prediction loss on the editable region, including the seam. Freeze the base weights, VAE, and both text encoders. Once the reference world works, test the adapter on reference and completion shots that use earlier views, with the same map initialization, mask, scheduler, steps, strength, and seed as the base. Keep automatic map generation and the first reference on SDXL Base. [Diffusers SDXL LoRA example](https://github.com/huggingface/diffusers/blob/v0.35.2/examples/text_to_image/train_text_to_image_lora_sdxl.py) · [CreativeGen rules](https://generative-models.kaist.ac.kr/creativegen/#faq)
 
@@ -54,6 +54,8 @@ Measure coverage on the same rays to expected walls and floors in the evaluation
 At matching view budgets, learned selection increased passing links from **8/60 to 38/60**. Both methods passed **0/12 full routes**. The final bedroom plan passed **6/6** new render seeds with nine views. On four additional maps, learned selection increased passing links from **7/72 to 30/72**. Both planners again passed **0/12 full routes**, and the learned planner's pre-turn link failed in every run. Repeated-texture mismatches and concentrated screen coverage explain the two recurring failure modes. These are SIFT diagnostics on authored renders. [Experiment record, SIFT overlays, and frozen poses](docs/experiment-01/README.md)
 
 Experiment 2 ran DA3 and gsplat on one KCLOUD vGPU with the nine confirmed bedroom cameras. On four held-out views, affine alignment changed paired depth MAE from 7.70 cm to 8.80 cm and coverage from 78.34% to 74.61%. The CUDA device memory peak was 5,543 MiB. [Experiment 2 results and controls](docs/experiment-02/README.md)
+
+Experiment 3 used the same nine-camera initialization and generated one SDXL completion view at a time. Held-out doorway coverage rose from 70.56% to 71.35% with depth calibration and to 73.28% with affine alignment. Route-wide coverage fell in both arms. [Experiment 3 results and failure analysis](docs/experiment-03/README.md)
 
 Run this command from the WorldGen project directory after installing `requirements.txt`.
 
@@ -104,18 +106,20 @@ The single-vGPU limit applies to reproducing the poster and write-up outputs. Th
 
 Run one image at a time. Use an FP16 U-Net and Diffusers' model CPU offload, then run DA3 and release its GPU tensors before fitting the current affine transform. Keep the full world on CPU or disk. Load only relevant spatial regions for gsplat, including for final renders. The FP16 U-Net weights occupy about 5.14 GB on disk and DA3METRIC-LARGE's 350M parameters correspond to about 0.70 GB in 16-bit precision. Peak memory also depends on activations, CUDA buffers, and the number of visible splats and tile intersections. [SDXL U-Net weights](https://huggingface.co/stabilityai/stable-diffusion-xl-base-1.0/blob/main/unet/diffusion_pytorch_model.fp16.safetensors) · [DA3 models](https://github.com/ByteDance-Seed/Depth-Anything-3#-model-cards) · [Diffusers offload](https://huggingface.co/docs/diffusers/en/optimization/memory#model-offloading)
 
-Start full-pipeline verification at 1024 × 1024 on one KCLOUD vGPU. Measure device usage and PyTorch's allocation and reservation peaks through model switches, late completion, and the final render. Repeat the run to check memory accumulation, and verify each configuration used for submission. The fixed-pose reconstruction completed within the memory budget. The full-pipeline measurement with SDXL and completion is pending. If training on the same GPU, start with a single-image microbatch, mixed precision, and gradient checkpointing and measure through an optimizer update. [PyTorch CUDA memory](https://docs.pytorch.org/docs/2.9/torch_cuda_memory.html)
+Fixed-pose reconstruction and SDXL completion ran within 20 GB on one KCLOUD vGPU. Start full-world verification at 1024 × 1024 and record device usage and PyTorch allocation and reservation peaks from SDXL reference generation through late completion and the final render. Repeat the run to check memory accumulation. If training on the same GPU, start with a single-image microbatch, mixed precision, and gradient checkpointing and measure through an optimizer update. [PyTorch CUDA memory](https://docs.pytorch.org/docs/2.9/torch_cuda_memory.html)
 
 The integrated design includes the L-corridor camera example, the registration equations, the completion rules, and references.
 
-## Build the design PDF
+## Build the report PDFs
 
 Use TeX Live with XeLaTeX, `latexmk`, and the Korean language collection (`collection-langkorean`), which provides the UnDotum font. Run from the repository root.
 
 ~~~sh
 cd worldgen
-latexmk -xelatex -interaction=nonstopmode -halt-on-error -outdir=build docs/worldgen-design.tex &&
-  cp build/worldgen-design.pdf docs/worldgen-design.pdf
+for report in worldgen-design worldgen-experiments; do
+  latexmk -xelatex -interaction=nonstopmode -halt-on-error -outdir=build "docs/$report.tex" &&
+    cp "build/$report.pdf" "docs/$report.pdf" || exit $?
+done
 ~~~
 
-Store final report PDFs and their LaTeX sources under `docs/`.
+Store final report PDFs and their LaTeX sources under `docs/`. The combined experiments report reads `docs/experiment-01/results.tex`, `docs/experiment-02/results.tex`, and `docs/experiment-03/results.tex`.

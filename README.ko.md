@@ -2,9 +2,9 @@
 
 통로를 따라 움직이고 코너를 돌거나 같은 장소로 돌아와도 구조와 외관이 이어지는 단일 층 월드를 생성한다. 월드 생성은 360도 파노라마 뷰어와 별개의 CreativeGen 프로젝트다.
 
-[English](README.md) · [통합 설계 PDF](docs/worldgen-design.pdf) · [LaTeX 소스](docs/worldgen-design.tex)
+[English](README.md) · [설계 및 구현 PDF](docs/worldgen-design.pdf) · [실험 1–3 보고서 PDF](docs/worldgen-experiments.pdf) · [설계 LaTeX](docs/worldgen-design.tex) · [실험 LaTeX](docs/worldgen-experiments.tex)
 
-1~6단계 설계를 확정했다. 자작 실내 맵의 고정 뷰 예산으로 실험 1의 포즈 진단을 마쳤다. 실험 2는 고정 카메라에서 3D를 재구성한다. 고정된 SDXL Base로 만든 기준 월드를 자체 LoRA와 포즈 축소의 비교에 사용한다. 월드 품질과 GPU 메모리는 전체 파이프라인에서 측정할 계획이다.
+실험 1의 포즈 진단, 실험 2의 고정 카메라 재구성, 실험 3의 SDXL 이동 보완과 Replica 재검증을 마쳤다. 실험 4는 기본 SDXL로 초기 기준샷부터 만드는 전체 월드와 왕복 경로를 평가한다. 그 월드를 일반 LoRA와 포즈 축소의 비교 기준으로 사용한다.
 
 ## 입력과 결과
 
@@ -25,15 +25,15 @@
 
 ## 실험 데이터
 
-- **RE10K.** 공식 학습 분할의 실내 클립에서 시점 쌍을 만든다. 보류한 영상으로 카메라와 소수 뷰 재구성을 확인한다. 배포 카메라 메타데이터는 CC BY 4.0이다. 학습에 쓸 원본 영상별로 이용 조건과 프레임 ID를 확인해 기록한다. [RealEstate10K](https://google.github.io/realestate10k/download.html)
-- **DL3DV-10K.** DL3DV-140 밖의 실내 장면에서 RGB와 COLMAP 포즈로 학습 쌍을 만든다. DL3DV-140의 실내 장면은 재구성과 이동 중 보완 평가에 사용한다. [DL3DV-140](https://huggingface.co/datasets/DL3DV/DL3DV-Benchmark) · [이용 조건](https://github.com/DL3DV-10K/Dataset/blob/main/License.md)
-- **Replica RGB-D.** 보조 데이터다. 렌더링한 정답 깊이와 카메라 궤적으로 DA3 오차, 정합, 가림 판정을 진단한다. [Replica RGB-D 배포 및 평가](https://github.com/cvg/nice-slam#reconstruction-error)
+- **RE10K.** 보류한 영상으로 카메라 포즈와 소수 뷰 재구성을 내부에서 진단했다. [RealEstate10K](https://google.github.io/realestate10k/download.html)
+- **DL3DV-10K.** 이용 조건을 확인한 DL3DV-140 밖의 실내 장면에서 RGB와 COLMAP 포즈로 일반 LoRA 학습 쌍을 만든다. 장면 단위로 학습과 평가를 구분한다. [DL3DV-140](https://huggingface.co/datasets/DL3DV/DL3DV-Benchmark) · [이용 조건](https://github.com/DL3DV-10K/Dataset/blob/main/License.md)
+- **Replica RGB-D.** Apartment-0과 Hotel-0의 정답 깊이와 카메라 궤적으로 재구성, 문턱 너머 보완과 가림을 내부 검증했다. [Replica RGB-D 재검증](docs/experiment-03/replica/README.md)
 
 공개 RGB·RGB-D를 입력으로 하는 실험은 독립 연구 벤치마크다. 원본 영상과 장면 ID로 학습과 평가를 구분한다. 파인튜닝에는 이용 조건이 확인된 촬영 프레임을 사용하고, 검사 프레임은 평가값 계산에만 쓴다. CreativeGen 제출 월드는 팀이 만든 프롬프트, 시드, 러프 맵과 파이프라인이 생성한 관측으로 재현한다. [CreativeGen 과제 규칙](https://generative-models.kaist.ac.kr/creativegen/#4-data-and-inputs)
 
 ## SDXL LoRA 학습
 
-RE10K와 DL3DV의 실내 시점 쌍을 학습에 사용한다. 맵 기준이나 기준 뷰와 별도 입력 프레임 사이의 삼각측량으로 DA3 깊이 단위를 맞춘다. 목표 프레임은 학습 타깃으로 쓰고, 신뢰할 깊이 기준을 확보한 쌍을 사용한다. 기준 RGB와 보정 깊이를 목표 카메라에 재투영해 보존 마스크를 만든다.
+이용 조건을 확인한 DL3DV 실내 시점 쌍을 학습에 사용한다. 맵 기준이나 기준 뷰와 별도 입력 프레임 사이의 삼각측량으로 DA3 깊이 단위를 맞춘다. 목표 프레임은 학습 타깃으로 쓰고, 신뢰할 깊이 기준을 확보한 쌍을 사용한다. 기준 RGB와 보정 깊이를 목표 카메라에 재투영해 보존 마스크를 만든다.
 
 노이즈 시점 하나에서 편집 영역에는 촬영한 목표 RGB의 latent를, 보존 영역에는 재투영 latent를 사용한다. 기본 가중치, VAE와 두 텍스트 인코더는 고정하고, 편집 영역과 접합부의 노이즈 예측 손실로 U-Net 어텐션의 일반 LoRA를 학습한다. 기준 월드가 확보되면 이전 뷰를 참조하는 기준샷과 보완샷에서 맵 초기화, 마스크, 스케줄러, 스텝, 강도, 시드를 고정해 비교한다. 자동 맵과 첫 기준샷은 SDXL Base로 생성한다. [Diffusers SDXL LoRA 예제](https://github.com/huggingface/diffusers/blob/v0.35.2/examples/text_to_image/train_text_to_image_lora_sdxl.py) · [CreativeGen 과제 규칙](https://generative-models.kaist.ac.kr/creativegen/#faq)
 
@@ -54,6 +54,8 @@ RE10K와 DL3DV의 실내 시점 쌍을 학습에 사용한다. 맵 기준이나 
 같은 뷰 수에서 학습 모델의 통과 연결은 **8/60에서 38/60**으로 늘었다. 두 방식의 전체 경로는 **0/12**였다. 최종 침실 9뷰는 새 렌더 시드 **6/6**에서 전체 경로를 통과했다. 별도의 미사용 복합 맵 4개에서 통과 연결은 **7/72에서 30/72**로 늘었고, 두 방식의 전체 경로는 **0/12**였다. 학습 플래너의 회전 접근 연결은 모든 시드에서 탈락했다. 반복 텍스처 오매칭과 화면의 좁은 겹침 분포를 확인했다. [실험 기록, SIFT 대응 그림, 고정 포즈](docs/experiment-01/README.md)
 
 실험 2는 확정한 침실 9뷰로 KCLOUD 단일 vGPU에서 DA3·gsplat을 실행했다. 검사 뷰 4개에서 affine 전후 깊이 MAE는 7.70 cm에서 8.80 cm로, 커버리지는 78.34%에서 74.61%로 바뀌었다. CUDA 기준 장치 메모리 피크는 5,543 MiB였다. [실험 2 결과와 비교 조건](docs/experiment-02/README.md)
+
+실험 3은 같은 9뷰 월드에서 SDXL 보완샷을 한 장씩 만들었다. 문턱 검사 커버리지는 70.56%에서 깊이 보정 71.35%, affine 적용 73.28%로 높아졌다. 검사 경로 전체의 커버리지는 두 조건에서 하락했다. [실험 3 결과와 원인 분석](docs/experiment-03/README.md)
 
 `requirements.txt`를 설치하고 월드 생성 프로젝트 폴더에서 실행한다.
 
@@ -104,18 +106,20 @@ python -m pose_validation re10k-sideways-doorway data/pose-validation/test_01229
 
 한 번에 이미지 한 장을 처리한다. U-Net은 FP16으로 실행하고 비활성 컴포넌트를 CPU에 둔다. 이어서 DA3 깊이를 구한 뒤 GPU에서 내리고 현재 뷰의 affine을 맞춘다. 전체 월드는 CPU나 디스크에 보관하고 최종 렌더에서도 화면에 필요한 공간 구역만 GPU에 올린다. SDXL의 FP16 U-Net 파일은 약 5.14 GB이고, DA3METRIC-LARGE의 3.5억 파라미터를 16비트로 두면 약 0.70 GB다. 실제 피크에는 활성값, CUDA 버퍼, 가시 가우시안과 타일 교차 비용이 더해진다. [SDXL U-Net 가중치](https://huggingface.co/stabilityai/stable-diffusion-xl-base-1.0/blob/main/unet/diffusion_pytorch_model.fp16.safetensors) · [DA3 모델 목록](https://github.com/ByteDance-Seed/Depth-Anything-3#-model-cards) · [Diffusers 오프로딩](https://huggingface.co/docs/diffusers/en/optimization/memory#model-offloading)
 
-전체 파이프라인 검증은 단일 KCLOUD vGPU에서 1024 × 1024로 시작한다. 모델 전환, 가우시안이 누적된 마지막 보완과 최종 렌더까지 GPU 총 사용량과 PyTorch의 최대 할당·예약량을 기록한다. 같은 프로세스에서 반복해 메모리 누적을 확인하고 제출에 사용하는 각 설정을 검증한다. 고정 포즈 재구성은 20 GB 이내로 완료했다. SDXL과 이동 중 보완을 포함한 전체 파이프라인의 측정이 남았다. 같은 GPU에서 학습할 경우 배치 한 장, 혼합 정밀도와 gradient checkpointing으로 시작해 optimizer 갱신까지 따로 측정한다. [PyTorch CUDA 메모리](https://docs.pytorch.org/docs/2.9/torch_cuda_memory.html)
+고정 포즈 재구성과 SDXL 이동 보완은 단일 KCLOUD vGPU에서 20 GB 이내로 완료했다. 전체 월드 검증은 1024 × 1024로 시작해 SDXL 초기 기준샷 생성부터 가우시안이 누적된 마지막 보완과 최종 렌더까지 GPU 총 사용량과 PyTorch의 최대 할당·예약량을 기록한다. 같은 프로세스에서 반복해 메모리 누적을 확인한다. 같은 GPU에서 학습할 경우 배치 한 장, 혼합 정밀도와 gradient checkpointing으로 시작해 optimizer 갱신까지 따로 측정한다. [PyTorch CUDA 메모리](https://docs.pytorch.org/docs/2.9/torch_cuda_memory.html)
 
 ㄱ자 통로의 카메라 배치 예시, 정합 수식, 보완 판정 규칙과 참고 문헌은 통합 설계에 수록했다.
 
-## 설계 PDF 빌드
+## 보고서 PDF 빌드
 
 XeLaTeX와 `latexmk`, UnDotum 글꼴이 포함된 한글 컬렉션(`collection-langkorean`)을 갖춘 TeX Live를 사용한다. 저장소 루트에서 실행한다.
 
 ~~~sh
 cd worldgen
-latexmk -xelatex -interaction=nonstopmode -halt-on-error -outdir=build docs/worldgen-design.tex &&
-  cp build/worldgen-design.pdf docs/worldgen-design.pdf
+for report in worldgen-design worldgen-experiments; do
+  latexmk -xelatex -interaction=nonstopmode -halt-on-error -outdir=build "docs/$report.tex" &&
+    cp "build/$report.pdf" "docs/$report.pdf" || exit $?
+done
 ~~~
 
-보고서 PDF와 LaTeX 원본은 모두 `docs/` 아래에 보관한다.
+보고서 PDF와 LaTeX 원본은 모두 `docs/` 아래에 보관한다. 통합 실험 보고서는 `docs/experiment-01/results.tex`, `docs/experiment-02/results.tex`, `docs/experiment-03/results.tex`를 불러온다.

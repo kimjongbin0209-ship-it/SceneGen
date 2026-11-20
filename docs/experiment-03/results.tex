@@ -1,0 +1,126 @@
+\section{실험 3. 문턱 너머 미관측 표면 보완}\label{exp:completion}
+
+\subsection{공통 실험 조건}
+깊이 보정으로 만든 초기 월드에서 출발해, 기존 표면이 충분히 겹치고
+미관측 영역이 드러나는 보완 포즈를 고른다. 기존 월드의 재투영 RGB와
+편집 마스크를 SDXL Base 4채널 인페인트에 입력하고, 편집 마스크 바깥의
+latent를 매 스텝 복원했다. 생성한 RGB와 마스크는 깊이 보정 조건과
+깊이 보정에 affine을 더한 조건에서 공유했다. DA3 깊이를 맞추고
+원래 구멍에서 나온 후보를 역투영한 뒤, 이전 관측을 가리는 점을 검사했다.
+별도 검사 RGB와 깊이는 융합을 끝낸 뒤 평가에 사용했다.
+
+\subsection{자작 침실}
+고정한 초기 9뷰를 재사용했다. SDXL 이미지 4장 중 양 조건에서 S1, S3, S4를
+융합했다. S2는 새 면의 깊이 지지에 실패했다. S2와 S3의 가이드와 포즈가
+같았고, 깊이 보정 후 구멍 안 중심의 맵 대비 깊이 차이 중앙값은 시드 교체로
+74.96\,cm에서 3.58\,cm로 변했다.
+
+\begin{table}[htbp]
+\centering
+\caption{자작 침실의 동일 검사 포즈 커버리지}
+\begin{tabularx}{\linewidth}{@{}Yrrr@{}}
+\toprule
+검사 뷰 & 초기 (\%) & 깊이 보정 (\%) & 깊이 보정 및 affine (\%)\\
+\midrule
+E1 접근 & 85.09 & 83.31 & 82.35\\
+E2 접근 & 77.30 & 73.49 & 71.24\\
+E3 문턱 & 70.56 & 71.35 & 73.28\\
+E4 방 안쪽 & 80.05 & 80.05 & 80.05\\
+\midrule
+4뷰 합계 & 78.34 & 77.15 & 76.82\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+E3에서 원래 9뷰에서 관측되지 않은 구조면 543광선 중, 두 조건 모두
+커버된 광선이 84개에서 439개로 늘었다. 기존 표면의 공통 검사 광선
+948{,}139개에서 깊이 MAE는 3.73, 3.67, 3.65\,cm였다. RGB MAE는
+0.031615, 0.031636, 0.031645였다. 신규 앞쪽 가림은 0건이었다.
+E1·E2의 기존 커버리지 탈락은 대부분 뒤쪽의 S4 가우시안이 화면상
+지지점으로 선택된 결과였다. 두 보완 조건 모두에서 이 경우는 탈락
+광선의 99.7\% 이상이었다.
+
+같은 생성 RGB를 사용한 S3·S4의 보류 접합부 7{,}007개 공통 광선에서
+affine은 깊이 MAE를 9.09\,cm에서 7.09\,cm로 낮췄다. CUDA 장치
+피크는 9{,}082\,MiB(9.52\,GB)였다.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=.98\linewidth,height=.63\textheight,keepaspectratio]{experiment-03/evidence/doorway-e3-comparison.png}
+\caption{자작 침실 E3. 같은 검사 포즈의 gsplat RGB, 벽·바닥 커버리지와 신규 앞쪽 가림을 비교했다.}
+\end{figure}
+
+\subsection{가구가 있는 Replica RGB-D 두 장면}
+ReplicaMultiAgent Plus의 Apartment-0과 Hotel-0에서 실제 문턱을 지나는
+배포 궤적 두 개를 골랐다. Apartment-0은 복도에서 두 번째 침실로 진입하고
+Hotel-0은 욕실에서 객실로 이동한다. 장면마다 입력 9뷰와 검사 4뷰,
+별도 보완 후보를 먼저 고정했다. 초기 가우시안은 입력 RGB에서 추정한
+DA3 깊이로 만들고, 입력 RGB-D의 정답 깊이는 미터 스케일 보정과 입력
+가시성, 빈 공간 검사에 사용했다.
+\href{https://mags-slam.github.io/dataset/}{ReplicaMultiAgent Plus 공개 배포}에서
+원래 RGB-D와 카메라 궤적을 가져왔다.
+
+\begin{table}[htbp]
+\centering
+\caption{Replica에서 초기, 깊이 보정 후 보완, affine 추가 순의 커버리지}
+\begin{tabularx}{\linewidth}{@{}Yrr@{}}
+\toprule
+검사 구간 & 새 표면 (\%) & 전체 (\%)\\
+\midrule
+Apartment-0 E3 문턱 직후 & $2.01\to3.96\to5.60$ & $69.90\to67.21\to68.67$\\
+Apartment-0 E4 침실 & $0.93\to2.38\to3.38$ & $40.54\to41.29\to41.77$\\
+Apartment-0 4뷰 합계 & $1.28\to2.85\to3.99$ & $64.86\to64.08\to64.56$\\
+\addlinespace
+Hotel-0 E3 문턱 직후 & $21.13\to21.13\to21.13$ & $75.99\to75.99\to75.99$\\
+Hotel-0 E4 객실 쪽 회전 & $5.22\to5.36\to5.42$ & $52.04\to51.47\to51.92$\\
+Hotel-0 4뷰 합계 & $5.28\to5.40\to5.45$ & $67.90\to67.75\to67.87$\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Apartment-0 E3의 새 표면 43{,}403광선 중 871, 1{,}720, 2{,}430개를,
+Hotel-0 E4의 새 표면 94{,}473광선 중 4{,}928, 5{,}061, 5{,}123개를
+커버했다. 보완 뒤에도 방의 가장자리에는 불완전한 형상과 색 띠가 보였다.
+
+\begin{table}[htbp]
+\centering
+\caption{Replica 기존 표면과 정답 깊이 경계의 오차}
+\small
+\begin{tabularx}{\linewidth}{@{}Yrr@{}}
+\toprule
+4뷰 합계 & Apartment-0 & Hotel-0\\
+\midrule
+기존 표면 공통 광선 & 797{,}059 & 834{,}303\\
+기존 표면 RGB MAE & $0.011714{\to}0.011697{\to}0.011739$ & $0.015601{\to}0.015618{\to}0.015605$\\
+기존 표면 깊이 MAE (cm) & $4.16\to4.24\to4.23$ & $3.21\to3.23\to3.22$\\
+신규 앞쪽 가림 (광선) & $0\to184\to232$ & $0\to139\to107$\\
+검사 정답 경계 MAE (cm) & $24.10\to24.36\to24.29$ & $17.40\to17.63\to17.48$\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+생성 뷰에서 공통으로 융합한 층의 접합부 깊이 MAE는 affine으로
+Apartment-0에서 11.83\,cm에서 7.22\,cm, Hotel-0에서 26.48\,cm에서
+18.57\,cm로 낮아졌다. 별도 검사 뷰의 정답 경계 MAE는 두 장면 모두
+초기 대비 소폭 높았다. 기존 커버리지 탈락의 67--80\%는 렌더와 알파를
+통과한 광선에서 선택된 가우시안 중심 깊이가 허용 범위를 벗어난 사례다.
+나머지는 렌더 깊이 실패였다. 기존 커버리지 광선의 알파 탈락은 0건이었다.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=.98\linewidth,height=.70\textheight,keepaspectratio]{experiment-03/replica/apartment/inspection.png}
+\caption{Apartment-0의 보류 RGB와 세 조건의 E1--E4 검사 렌더.}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=.98\linewidth,height=.70\textheight,keepaspectratio]{experiment-03/replica/hotel/inspection.png}
+\caption{Hotel-0의 보류 RGB와 세 조건의 E1--E4 검사 렌더.}
+\end{figure}
+
+두 장면을 한 KCLOUD GRID A100D-20C에서 순차 처리했다. 두 조건 모두
+장면당 같은 SDXL 출력 3장을 융합했다. 시드는 378031--378033,
+이미지당 실제 U-Net 호출은 22회였다. CUDA 장치 피크는 Apartment-0
+9{,}028\,MiB, Hotel-0 9{,}020\,MiB였다. 전체 검사 뷰별 마스크와 탈락
+원인, 포즈 분할, 생성 RGB, 메모리 로그는
+\nolinkurl{docs/experiment-03/replica/README.md}에 연결했다.

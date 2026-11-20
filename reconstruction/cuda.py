@@ -187,11 +187,15 @@ class Renderer:
             }
 
 
-def fit_affine(old, layer, camera, renderer):
+def fit_affine(old, layer, camera, renderer, *, fit_mask=None):
     screen, _ = nearest_observations(old, camera, 4.5)
     src, dst, _ = correspondences(old, layer, camera, screen)
     uv, _ = camera.project(layer.means)
     pixels, _ = pixels_at(uv, camera)
+    if fit_mask is not None:
+        eligible = fit_mask[pixels[:, 1], pixels[:, 0]]
+        keep = eligible[src]
+        src, dst = src[keep], dst[keep]
     check_points = ((pixels[:, 0] // 12 + 2 * (pixels[:, 1] // 12)) % 5) == 0
     vs, vd = src[check_points[src]], dst[check_points[src]]
     train = ~check_points[src]
@@ -233,7 +237,10 @@ def fit_affine(old, layer, camera, renderer):
         with torch.no_grad():
             mat, move, _ = transform()
             candidate = layer.transform(mat.cpu().numpy(), move.cpu().numpy(), pivot)
-        src, dst, _ = correspondences(old, candidate, camera, screen)
+        src, dst, proposed_pixels = correspondences(old, candidate, camera, screen)
+        if fit_mask is not None:
+            keep = eligible[src] & fit_mask[proposed_pixels[:, 1], proposed_pixels[:, 0]]
+            src, dst = src[keep], dst[keep]
         a, b = src[~check_points[src]], dst[~check_points[src]]
         if len(a) < 80:
             break
@@ -248,6 +255,8 @@ def fit_affine(old, layer, camera, renderer):
         native_x = ((coarse_x + 0.5) * camera.width / cam.width - 0.5).round().astype(int)
         native_y = ((coarse_y + 0.5) * camera.height / cam.height - 0.5).round().astype(int)
         stable = mask & (reference_alpha > 0.35) & (((native_x // 12 + 2 * (native_y // 12)) % 5) != 0)
+        if fit_mask is not None:
+            stable &= fit_mask[native_y, native_x]
         anchor_normals = to_gpu(old.normals[b])
         anchor_points = to_gpu(old.means[b])
         original = to_gpu(uv[a])

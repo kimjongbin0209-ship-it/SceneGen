@@ -1,0 +1,59 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{kotex}
+\usepackage{amsmath,booktabs,graphicx,tabularx}
+\usepackage{xurl}
+\usepackage[unicode,hidelinks]{hyperref}
+
+\setmainhangulfont{UnDotum.ttf}[
+  BoldFont=UnDotumBold.ttf,
+  ItalicFont=UnDotum.ttf,
+  BoldItalicFont=UnDotumBold.ttf]
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\renewcommand{\abstractname}{초록}
+\renewcommand{\tablename}{표}
+\renewcommand{\figurename}{그림}
+\IfFileExists{docs/experiment-01/results.tex}{\def\docsroot{docs/}}{\def\docsroot{}}
+\graphicspath{{docs/}{./}}
+
+\title{러프 맵 기반 3D 월드 생성 실험 보고서}
+\author{}
+\date{2026년 11월 20일}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+자작 실내 맵의 카메라 포즈 선택, 고정 카메라에서 DA3와 gsplat을 이용한 재구성,
+SDXL을 이용한 이동 중 미관측 표면 보완을 순서대로 평가했다. 학습 포즈 선택은
+동일 뷰 예산에서 연결 통과율을 높였다. 뷰별 affine 정합은 자작 침실의 초기
+재구성에서 검사 깊이 오차를 높였고, 보완에서는 새 층과 기존 월드가 만나는
+공유 면의 깊이 오차를 줄였다. 자작 침실과 Replica 두 장면에서 새 표면의
+커버리지가 늘어난 검사 뷰를 확인했다. 전체 검사 커버리지와 정답 깊이
+경계 오차를 함께 보고한다.
+\end{abstract}
+
+\paragraph{보고 범위.}
+실험 1--3의 실행을 정리했다. 자작 침실 실험 2와 3의 최초 RGB는 같은
+절차 렌더 9장이다. 실험 3의 SDXL은 이 초기 월드가 관측하지 못한 영역을
+보완했다. Replica 재검증은 공개 배포의 RGB-D를 사용한 내부 실험이다.
+상세 구현과 실험 4--5의 설계는 \nolinkurl{docs/worldgen-design.tex}에 수록했다.
+
+\input{\docsroot experiment-01/results.tex}
+\clearpage
+\input{\docsroot experiment-02/results.tex}
+\clearpage
+\input{\docsroot experiment-03/results.tex}
+
+\section{실험 결과의 연결}
+확정한 침실 9뷰를 자작 맵 기준의 재구성과 보완에 공통으로 사용했다.
+실험 2의 초기 월드는 깊이 보정 상태를 실험 3의 출발점으로 제공했다.
+접합부에서 affine이 이득을 준 경우에도 보류 카메라에서 기존 가우시안의
+지지와 렌더 깊이를 각각 확인해야 한다. Replica 두 장면에서는 기존 표면
+평균 깊이 MAE 변화가 0.08\,cm 이내였으며, 동일 분모의 전체 검사 커버리지는
+두 보완 조건에서 소폭 하락했다.
+
+실험 4의 비교 대상은 자작 맵과 프롬프트에서 SDXL로 초기 기준 RGB까지
+만든 월드다. 이 월드의 개구부, 가구 일관성과 왕복 경로를 평가하는 설계가
+남아 있다. 일반 LoRA와 포즈 예산의 비교는 해당 기본 SDXL 기준선을 사용한다.
+
+\end{document}

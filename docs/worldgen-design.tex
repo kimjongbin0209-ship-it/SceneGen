@@ -1,6 +1,7 @@
 \documentclass[11pt,a4paper]{article}
 \usepackage{kotex}
 \usepackage{amsmath,tabularx}
+\usepackage{xurl}
 \usepackage[unicode,hidelinks]{hyperref}
 
 \setmainhangulfont{UnDotum.ttf}[
@@ -38,9 +39,13 @@
 실패 연결의 대응점을 검사하고 대체 포즈를 같은 예산에서 재검증했다. 최종 침실 9뷰
 계획은 새 렌더 시드 6개에서 전체 경로를 통과했다. 별도의 미사용 복합 맵 4개에서는
 학습 기반의 통과 연결이 늘었고 전체 경로는 두 방식 모두 12개 중 0개였다.
-기본 SDXL로 기준 월드를 확보한 뒤 SDXL의 일반 LoRA를 학습하고, 동일한 생성 조건에서
-편집 영역과 접합부 품질을 비교한다. 품질 기준을 충족하는 최소 포즈 수와
-단일 20\,GB KCLOUD vGPU에서의 전체 추론 피크를 측정할 계획이다.
+DA3와 gsplat으로 재구성한 자작 침실에서 초기 affine 정합의 깊이 MAE는
+7.70\,cm에서 8.80\,cm로 증가했다. SDXL을 사용한 이동 중 보완은 자작 침실과
+Replica 두 장면에서 점검했다. 두 Replica 장면 모두에서 추가 관측이 드러낸 표면의
+커버리지는 증가했고, 생성 뷰의 접합부 깊이 오차는 affine으로 감소했다. 별도
+검사 뷰의 전체 커버리지와 정답 경계 오차에는 손실이 남았다. 실험 2와 3의
+실측은 단일 20\,GB KCLOUD vGPU에서 완료했다. 프롬프트와 맵으로 초기 RGB까지
+생성하는 기준 월드, 일반 LoRA와 포즈 축소의 비교는 후속 실험으로 둔다.
 \end{abstract}
 
 \section{서론}\label{sec:introduction}
@@ -113,6 +118,11 @@ FLAGS는 깊이와 법선으로 초기화한 얇은 가우시안 서펠을 전�
 논문 표 6의 겹침 영역에서 Shift+Scale과 깊이 가이던스의 SI-RMSE는 각각 0.21과
 0.08이었다. 이 결과를 근거로 \ref{sec:experiment-order}절의 이동 실험에서
 보완 경계의 깊이 오차를 측정한다.~\cite{wonderworld}
+
+HouseCrafter는 평면도에 따라 이전 RGB-D를 조건으로 다음 뷰 묶음을 생성한다.
+G4Splat은 희소 뷰 복원에서 평면과 3D 가시성 격자로 이미 관측한 영역을
+판정하고, 비디오 확산으로 여러 뷰를 함께 보완한다. 각각 전체 실내
+생성과 미관측 마스크 구성에 대한 비교 사례다.~\cite{housecrafter,g4splat}
 
 \section{제안 방법}\label{sec:method}
 
@@ -261,7 +271,7 @@ U-Net의 어텐션에 일반 LoRA를 붙인다. VAE, 두 텍스트 인코더와 
 고정하고 저랭크 갱신만 학습한다.~\cite{course,lora,sdxllora}
 
 \begin{enumerate}
-  \item \textbf{시점 쌍 선택.} \ref{sec:datasets}절의 RE10K와 DL3DV 학습 장면마다 기준
+  \item \textbf{시점 쌍 선택.} \ref{sec:datasets}절에서 이용 조건을 확인한 DL3DV 실내 학습 장면마다 기준
     RGB, 목표 RGB, 두 뷰의 $K$와 포즈를 묶는다. 겹침과 시차, 새로 보이는 면적을
     기록해 작은 이동과 가림이 풀리는 이동을 함께 표집한다.
   \item \textbf{입력 구성.} 기준 관측에서 얻은 3D 대응에 DA3 깊이의 스케일을 맞춘다.
@@ -410,12 +420,212 @@ $D_{\mathrm{obs}}$와 출처, gsplat RGB와 알파를 조회하고 표~\ref{tab:
 완성 월드는 정규화 맵, 색 점군과 관측 출처, 가우시안 매개변수, 카메라 규약과 검사
 경로를 저장한다. 통행 가능한 새 위치나 기존 경로에서는 저장한 가우시안을 렌더한다.
 
+\section{실험 1--3의 구현}\label{sec:implementation}
+이 절은 자작 맵 포즈 선택, 고정 RGB 재구성, 미관측 영역 보완에 사용한
+실행 코드를 기술한다. 맵과 프롬프트에서 초기 기준샷을 생성하는 설계는
+\ref{sec:guidance}절과 실험 4에 둔다. 실험별 측정표, 실패 사례와 이미지는
+\nolinkurl{docs/worldgen-experiments.tex}에 수록했다.
+
+\subsection{포즈 후보, 학습과 사전 동결}\label{sec:impl-poses}
+\nolinkurl{pose_selection/maps.py}는 자작 격자의 한 칸을 0.5\,m로 두고,
+카메라와 벽 높이를 각각 1.5\,m와 2.5\,m로 둔다. 카메라 중심은 벽에서
+0.375\,m 이상 떨어진 연결 가능한 바닥에 놓는다. 수평 화각은 $80^\circ$,
+맵 가시성 확인에는 수평 광선 81개를 쓴다. \nolinkurl{pose_selection/planner.py}는
+첫 본샷의 시작 칸과 이후 기준 경유점 주변 칸에서 기본 방향과 $\pm15^\circ$를
+만든다. 벽과 충돌하지 않고 경로가 앞으로 진행하며, 공유 벽 조건 또는 공통
+바닥이 있는 본샷 쌍만 연결한다. 공유 벽 조건은 공통 벽 선분 2개 이상과
+목표 뷰의 공유 벽 광선 20\% 이상이다.
+
+보조샷은 출발 뷰 기준 앞뒤 $\pm0.25$\,m와 양옆으로 이동한다. 좌우 길이는
+공유 표면까지의 대표 전방 거리에 $\tan 8^\circ$를 곱한다. 대표 표면을
+바라보도록 방향을 바꾸되 출발 뷰와의 각도 변화는 $15^\circ$ 이내로 제한한다.
+공유 표면의 50\% 이상이 보이는 후보를 남기고, 규칙 기반 점수에서 예상
+삼각측량각 $5^\circ$--$12^\circ$를 우선한다.
+
+\nolinkurl{pose_selection/labels.py}는 규칙 경로, 동일 경로 문맥의 다른 보조샷,
+고정 시드로 표집한 경로에서 후보 문맥을 모은다. 각 렌더 변형의 통과 지표
+$p_r$과 새로 삼각측량 가능한 표면 증가 $g_r$의 평균이 두 학습 타깃이다.
+미통과 변형은 $p_r=g_r=0$으로 둔다.
+\nolinkurl{pose_selection/model.py}는 17개 표준화 맵 특징, ReLU 은닉층
+$48+48$, 시그모이드 출력 두 개를 사용한다. 손실은 통과 확률의 이진
+교차 엔트로피와 표면 증가의 Smooth L1($\beta=0.10$) 합이다.
+고정 예산 경로를 빔 폭 32로 계속 확장하며, 학습 경로의 점수는
+$\sum_i(\log \hat p_i+0.25\hat g_i)$다. 저장한 \code{frozen-plans.json}에서
+포즈를 읽어 평가 RGB를 렌더한다.
+
+\nolinkurl{pose_validation/geometry.py}는 최대 2{,}500개 SIFT 특징을
+얻고 같은 픽셀의 중복 방향을 제거한다. 양방향 L2 최근접 매칭과 0.8 비율
+검사에서 합의한 대응 중 A--B--C의 세 쌍이 닫히는 트랙을 검증기로 넘긴다.
+출발 본샷 A와 보조샷 C로 삼각측량하고, 두 뷰의 오차가 각각 4\,px 이내인
+점에 대해 B의 재투영 중앙값과 P90을 구한다. B의 잔차 분포 측정에는
+4\,px를 넘긴 점도 포함한다. 세 뷰 모두에서 깊이가 양수이고 오차가
+4\,px 이내인 트랙을 화면 격자 검사에 쓴다.
+
+\subsection{카메라와 초기 재구성}\label{sec:impl-initial}
+\nolinkurl{reconstruction/bundle.py}가 자작 침실의 확정 계획, 맵, 입력 번들,
+RGB와 깊이의 SHA-256을 확인한다. 포즈 순서는 M1, C1, M2, C2, M3, C3,
+M4, C4, M5다. 검사 E1--E4는 인접 본샷 사이의 중점과 최단 방위각 보간으로
+고정했다. 내부 규약은 OpenCV world-to-camera, 맵의 위쪽이 $+Y$, 미터 단위의
+양의 광축 깊이 $Z$다. 해상도를 바꿀 때 초점거리와 주점을 같은 픽셀 중심
+규약으로 바꾼다. \nolinkurl{reconstruction/__main__.py}는 두 조건에 같은
+입력 순서와 보정 깊이를 공급한다.
+
+DA3METRIC-LARGE를 단안 추론으로 불러오고, 자작 침실의 640$\times$480
+입력을 504$\times$378에서 처리한다. 모델 출력에 처리 좌표계의
+$(f_x+f_y)/(2\cdot300)$을 한 번 곱한 뒤 카메라 크기로 돌린다.
+스케일과 오프셋 피팅은 유효하며 깊이 단차가 작은 영역에서 가로세로
+6픽셀마다 샘플을 잡는다. 12픽셀 블록의
+$b(x,y)=(\lfloor x/12\rfloor+2\lfloor y/12\rfloor)\bmod5$가 0인
+표본은 피팅 보류에 쓴다. 강건 최소제곱은 Huber 전환점 0.12\,m로
+최대 9회 재가중한다. 지지 깊이의 범위가 좁을 때는 오프셋을 0으로
+두고 양의 스케일만 맞춘다.
+
+\nolinkurl{reconstruction/geometry.py}은 3픽셀 간격으로 색과 양의 깊이를
+선택해 역투영한다. 안정된 깊이 이웃으로 법선 $n$을 구하고, 초기
+공분산을 $(0.68\cdot 3Z/f)^2(I-0.94\,nn^\mathsf{T})$로 둔다.
+법선을 구하기 어려운 곳은 등방성 크기를 사용한다. 초기 불투명도는
+0.78이다. 기존 중심과 6.5\,cm 이내이면 중복 표면에 출처 비트를 더한다.
+현재 또는 이전 관측의 전면 깊이와 융합 허용 오차 0.14\,m를 기준으로
+충돌을 확인한다. 각 월드는 중심, 법선, 공분산, RGB, 불투명도와 출처
+비트 배열을 NPZ에 저장한다.
+
+\subsection{고정 카메라에서의 affine 최적화}\label{sec:impl-affine}
+\nolinkurl{reconstruction/cuda.py}의 \code{fit_affine}은 새 층의 12개
+변수만 Adam으로 최적화한다. 화면상 4.5픽셀 이내에서 기존 중심을 찾고,
+중심과의 거리가 0.28\,m 이내이며 법선 내적 절댓값이 0.65 이상인
+대응을 사용한다. 훈련 대응 80개, $b=0$ 보류 대응 25개 이상을 요구한다.
+점-평면 야코비안의 특이값이 최댓값의 2.5\% 이상인 방향으로 갱신을
+투영한다. 투영 변수 $\delta$를 $1+\|\delta\|_2$로 나눠, 항등행렬에 더하는
+성분을 0.15, 이동은 0.18\,m 스케일로 제한한다. 피벗은 훈련 중심의
+중앙값이며, 중심과 공분산의 변환은 식~\eqref{eq:affine}에 따른다.
+
+대응을 최대 세 번 갱신하고 각 대응 집합에서 학습률 0.065로 Adam
+여덟 스텝을 적용한다. 손실은 강건 점-평면 잔차, 원래 픽셀로의
+재투영 잔차(가중치 0.0015), 항등과 영 이동에 대한 L2 제한(0.024)이다.
+신뢰 영역이 있으면 224$\times$168의 gsplat 렌더 깊이(0.19), 알파를
+정규화한 RGB(0.045), 낮은 커버리지(0.02)의 손실을 더한다.
+보류 점-평면 중앙값이 0.1\,mm보다 더 감소하고 P90 증가가
+0.01\,m 이내이며 $\det A>0$일 때 채택한다. 다른 경우는 보정 깊이의
+원래 층을 융합 검사에 넘긴다.
+
+\subsection{한 장씩 수행하는 SDXL 보완}\label{sec:impl-completion}
+\nolinkurl{reconstruction/completion_geometry.py}는 거친 맵의 벽·바닥,
+이전 중심의 재투영 깊이와 현재 렌더의 알파·깊이로 광선을 나눈다.
+맵에 표면이 있고 재투영 중심 지지가 없으며 $\alpha<0.35$인 광선이
+원래 구멍 $H$다. 맵과 관측이 충돌하거나 중심은 있는데 래스터가 비는
+광선은 별도 상태로 기록한다. 자작 침실은 M3에서 M4를 지나 M5로
+이어지는 구간에서 위치를 보간하고 방위각을 조정해 34개 후보를 만든다.
+320$\times$240 검사에서 겹침이 충분한 후보를 미관측 벽 선분·바닥
+패치의 화면 비율 합으로 순위화하고, 원래 해상도에서 겹침 20\%와
+$H$의 최소 25픽셀을 다시 확인한다.
+
+\nolinkurl{reconstruction/completion.py}는 신뢰 재투영 RGB와 맵 색을
+합성한다. 마스크는 $H$에서 같은 벽 또는 바닥 평면으로 5픽셀
+확장한다. 1024$\times$768의 SDXL Base FP16 4채널 인페인트에
+합성과 편집 마스크, 프롬프트를 전달한다. 강도 0.70, CFG 5,
+요청 32스텝이며, 기록된 실행의 U-Net 호출은 이미지당 22회였다.
+Diffusers 0.35.2의 마스크 복원은 식~\eqref{eq:latent-update}와 같다.
+자작 침실의 첫 시드는 378003이다. 최대 호출은 6회, 깊이 보정 조건의
+최대 승인 포즈는 3개다. 실제 실행은 4회 생성과 3개 포즈 승인으로
+종료했다.
+
+두 조건의 보완 후보 순서와 다음 SDXL 가이드는 깊이 보정 월드에서
+정한다. 같은 보완 RGB, 편집 마스크, DA3 보정 깊이와 카메라로
+깊이 보정 및 affine 조건을 비교하며, 각 조건에서 기존 세계의 보존을
+따로 검사한다. 원래 $H$에 있던 픽셀에서 유래한 점만 병합이나 추가
+후보다. 자작 맵으로 예측한 깊이와 점 간격, 입력 보류 보정 오차를
+사용해 후보를 거른다. 기존 카메라별 평균 깊이 변화 2.5\,cm,
+RGB 채널 평균 변화 0.025, 신규 앞쪽 가림 비율 0.5\%를 임시 월드의
+승인 상한으로 둔다. 생성 뷰 접합부 평가는 $H$의 32픽셀 이내
+공유 표면에서, 깊이 및 affine 피팅에서 제외한 $b=1$ 블록의 공통
+렌더 광선을 쓴다. 동일 위치의 기존 렌더와 새 층의 광축 깊이를 비교한다.
+
+\subsection{Replica와 RE10K의 자료 경계}\label{sec:impl-datasets}
+\nolinkurl{reconstruction/replica_source.py}는 ReplicaMultiAgent Plus
+아카이브에서 탐색 프레임과 고정 분할에 해당하는 RGB-D를 가져온다.
+
+\nolinkurl{reconstruction/replica_completion.py}는 640$\times$480 RGB,
+16비트 PNG 밀리미터 깊이와 TUM 포즈의 카메라-to-월드 회전을 읽는다.
+OpenGL 포즈의 $Y,Z$ 카메라 축을 뒤집고 행렬을 역변환한다.
+입력 9장으로 각각 DA3 깊이를 추정하고, 입력 RGB-D의 깊이는
+스케일·오프셋 피팅의 목표와 기존 가시성, 빈 공간 검사의 근거로 쓴다.
+검사 4장의 RGB와 깊이는 두 월드의 융합이 끝난 뒤 읽는다.
+
+Replica는 입력 깊이의 안정된 표본을 2픽셀 간격으로 3D에 올려
+후보 카메라에 재투영한다. 2픽셀 이내 측정 깊이와 렌더 깊이가 일치한
+화면 면적이 20\% 이상이어야 한다. 낮은 알파와 측정·가우시안 중심
+지지 부재가 겹친 64픽셀 이상 연결 성분을 $H$로 둔다. 구멍의 가이드
+색은 신뢰 재투영 RGB의 가까운 색을 부드럽게 이어 만든다. SDXL과
+비교 조건은 자작 실행과 같으며 시드는 378031부터 시작한다.
+새 중심이 입력에서 확인된 빈 공간에 있게 되면 보류한다.
+
+RE10K는 입력 두 뷰의 SIFT 공통 대응을 삼각측량해 클립의 공통
+스케일과 DA3 깊이 배율을 맞춘다. 균등한 시간 인덱스의 13개
+카메라를 9개 입력과 4개 검사로 배정한다. \nolinkurl{reconstruction/re10k_test.py}는
+공식 test 목록과 고정 리비전 전처리 RGB를 대조하고, 완료 또는 평가
+불가 상태를 SQLite에 기록한다. 검사용 RGB가 입력 삼각측량점과
+대응하는 고정 희소 트랙에서 재투영 P90과 깊이 지지를 비교한다.
+중단 시점의 기록과 문턱 표본은 내부 연구에 사용한다.
+
+\subsection{커버리지, 손실 원인과 재현}\label{sec:impl-metrics}
+평가 분모를 자작 맵의 예상 구조 광선, Replica의 유효 RGB-D 광선,
+RE10K의 고정 검사 트랙으로 각각 고정한다. 기준 깊이 $Z_*$에 대한
+허용 범위는 다음과 같다.
+\[
+  \tau(Z_*)=\max(0.10\,\mathrm{m},\,0.035Z_*).
+\]
+렌더 깊이가 유효하고 $\alpha\ge 0.35$이며, 렌더 깊이와 화면상
+선택된 중심 깊이 모두 $Z_*$에서 $\tau(Z_*)$ 이내일 때 커버된 것으로
+센다. 재투영 중심은 정수 픽셀마다 먼저
+가장 가까운 깊이를 남기고, 주변 4.5픽셀 이내에서 화면상 가장 가까운
+유효 픽셀로 전파한다. 이 방식에서 뒤쪽 새 중심이 가까운 픽셀을
+차지하면 원래 렌더 깊이가 유효한 광선도 점 지지 판정에서 탈락할 수
+있다. 탈락 원인은 알파, 렌더 깊이, 중심 지지 순으로 겹치지 않게
+집계한다.
+
+Replica의 새 표면은 기준 깊이로 복원한 검사 표면을 입력 카메라
+9개에 투영해, 어느 입력에서도 깊이가 $\max(0.025\,\mathrm{m},0.01Z)$
+이내에서 일치하지 않는 경우다. 기존 표면 RGB 및 깊이 MAE는 초기
+월드에서 커버되고 세 조건의 렌더가 공통으로 유효한 광선에서 잰다.
+신규 가림은 초기 커버리지 광선에서 새 렌더가 허용 오차를 넘어
+앞으로 이동한 경우다. \nolinkurl{reconstruction/replica_metrics.py}는
+추가로 검사 뷰에서 기존 면과 새 면의 양쪽 8픽셀 경계 중 정답
+깊이가 연속인 곳을 고르고, 공통 유효 광선의 깊이 MAE를 잰다.
+
+\begin{table}[htbp]
+\centering
+\caption{실행 진입점과 출력}
+\begin{tabularx}{\linewidth}{@{}lY@{}}
+\textbf{진입점} & \textbf{고정 입력과 출력}\\
+\hline
+\code{python -m pose_selection} & 맵 목록에서 라벨, MLP, 동결 포즈 및 SIFT 평가 JSON을 생성한다.\\
+\code{python -m reconstruction} & 자작 9+4뷰에서 보정 깊이, 두 초기 월드, 검사 마스크 및 VRAM을 저장한다.\\
+\code{reconstruction.re10k_test} & test 카탈로그와 RGB 조각으로 SQLite 및 검사용 RGB 접촉표를 저장한다.\\
+\code{reconstruction.completion} & 자작 입력 번들과 초기 월드로 보완 가이드, 마스크, RGB, 두 월드와 검사 배열을 저장한다.\\
+\code{reconstruction.replica_completion} & 고정 Replica 계획으로 같은 산출물을 얻고
+  \code{replica_metrics}가 검사 경계 오차를 집계한다.\\
+\end{tabularx}
+\end{table}
+
+정합과 렌더는 gsplat 1.5.3의 \code{packed=True}와 \code{RGB+ED}를
+사용한다. 메모리는 \code{MemoryBudget}에서 감시한다. 장치 한도와
+$20\cdot10^9$바이트 중 작은
+값을 기준으로 시작 장치 사용량과 여유 512\,MiB를 빼서 PyTorch 할당
+상한을 적용한다. CUDA 장치 사용량을 75\,ms마다 표집하고 단계마다
+할당 및 예약량의 피크를 기록한다. SDXL은 CPU 오프로딩을 적용하고
+이미지 저장 후 해제한다. 이어서 DA3를 단안 추론 모드로 올렸다 내리고,
+gsplat은 현재 카메라의 활성 영역을 렌더한다. 실행 명령과 각 비교의
+원본 산출물은 \nolinkurl{docs/experiment-01/README.md},
+\nolinkurl{docs/experiment-02/README.md}, \nolinkurl{docs/experiment-03/README.md}에
+연결했다.
+
 \section{검증 계획과 예비 점검}\label{sec:validation}
 
 \subsection{실험 데이터와 분할}\label{sec:datasets}
-포즈 선택은 자작 격자와 절차적 렌더로 평가한다. RealEstate10K(RE10K)와 DL3DV-10K는
-SDXL 학습과 내부 진단에 사용한다. Replica RGB-D는 정답 깊이와 카메라 궤적이 필요한
-경우에 사용하는 보조 데이터다. 각 데이터의 역할은 표~\ref{tab:datasets}에 제시한다.
+포즈 선택은 자작 격자와 절차적 렌더로 평가한다. RealEstate10K(RE10K)는 내부
+진단, 이용 조건을 확인한 DL3DV-10K 실내 시점 쌍은 이후 SDXL 일반 LoRA 학습의
+입력이다. Replica RGB-D는 정답 깊이와 카메라 궤적을 사용한 내부 평가에
+활용한다. 각 데이터의 역할은 표~\ref{tab:datasets}에 제시한다.
 
 \begin{table}[htbp]
 \centering
@@ -424,19 +634,19 @@ SDXL 학습과 내부 진단에 사용한다. Replica RGB-D는 정답 깊이와 
 \textbf{데이터} & \textbf{사용 목적}\\
 \hline
 자작 격자와 렌더 & 포즈 선택 모델의 학습과 고정 뷰 예산 평가, 오매칭 진단에 사용한다.\\
-RE10K & 공식 학습 분할의 실내 RGB와 추정 궤적으로 학습 쌍을 구성한다. 보류된
-  영상은 인접 뷰의 겹침과 소수 관측의 재구성을 내부에서 점검하는 데 사용한다.~\cite{re10k}\\
+RE10K & RGB와 추정 궤적으로 인접 뷰의 겹침과 소수 관측의 재구성을 내부에서
+  점검한다. 완료된 재구성 비교는 공식 test 중 접근 가능했던 클립의 중단 시점까지다.~\cite{re10k}\\
 DL3DV-10K & RGB와 COLMAP 포즈로 학습 쌍을 구성한다. DL3DV-140 밖의 실내 장면을
   학습에 쓰고 DL3DV-140의 실내 장면에서 이동 중 재구성과 보완을 평가한다.~\cite{dl3dv}\\
-Replica RGB-D & 렌더링한 RGB-D와 정답 카메라 궤적으로 DA3 깊이 오차, 정합과 가림
-  판정을 점검한다. 깊이 원인을 분리하는 진단에서는 입력 뷰의 정답 깊이도 사용한다.~\cite{replica,imap}\\
+Replica RGB-D & ReplicaMultiAgent Plus의 Apartment-0과 Hotel-0으로 깊이 보정,
+  문턱 너머 보완과 가림을 점검했다. 입력 깊이로 스케일과 관측 범위를 정하고
+  검사 RGB-D로 결과를 평가했다.~\cite{replica,replicamags}\\
 \end{tabularx}
 \end{table}
 
-RE10K의 원본 영상 ID와 DL3DV의 장면 ID를 기준으로 학습, 개발과 최종 평가를 나눈다.
-RE10K에서 배포하는 카메라 메타데이터의 CC BY 4.0과 별도로 원본 영상마다 학습에
-쓸 수 있는지 확인한다. DL3DV는 공식 이용 조건에 따라 사용한다. 학습 장면 목록에
-원본 ID, 촬영 프레임과 이용 조건을 기록한다. 각 평가 장면에 입력 프레임과 검사용
+RE10K의 내부 평가 단위는 원본 영상 ID다. DL3DV의 학습, 개발과 평가는
+장면 ID 단위로 분리하며 공식 이용 조건에 따라 접근한 실내 장면의 원본 ID,
+촬영 프레임과 이용 조건을 기록한다. 각 평가 장면에 입력 프레임과 검사용
 카메라를 고정하고 검사용 RGB·깊이는 평가값 계산에만 사용한다.
 공개 RGB·RGB-D를 입력으로 하는 실험은 독립 연구 벤치마크다. 이 실험에서 맵이 필요하면
 입력 관측으로 작성한 공통 러프 격자를 모든 비교군에 적용한다. CreativeGen 제출용
@@ -541,6 +751,14 @@ CUDA의 장치 사용량 표집 피크는 5{,}543\,MiB였고, \code{nvidia-smi}�
 3{,}991\,MiB였다. 뷰별 결과, 실행 버전과 메모리 로그는
 \nolinkurl{docs/experiment-02/README.md}에 정리했다.
 
+RE10K 내부 test는 접근 가능했던 7{,}286개 클립 중 중단 시점까지
+3{,}916개를 처리했고, 3{,}740개 클립에서 점수를 얻었다. 공통 희소
+트랙 커버리지는 34.50\%에서 34.75\%로, 뷰별 평균 재투영 P90은
+4.67\,px에서 4.78\,px로 바뀌었다. 문턱 16뷰의 커버리지는
+41.69\%에서 37.83\%로 낮아졌다. 동일 클립의 일반 구간에서도
+비슷한 감소를 관측했다. 이 비교의 분모와 선정 범위는
+\nolinkurl{docs/experiment-02/re10k-test-affine-report.tex}에 수록했다.
+
 \paragraph{실험 3. 이동 중 미관측 영역 보완.}
 실험 2의 월드에서 같은 초기 관측으로 출발해 코너나 출입구를 지나는 짧은 경로를 따라간다.
 가려졌던 표면이 보이면 \ref{sec:completion}절에 따라 한 뷰를 인페인팅하고 새 관측을
@@ -549,6 +767,14 @@ CUDA의 장치 사용량 표집 피크는 5{,}543\,MiB였고, \code{nvidia-smi}�
 범위에 남는 조건에서 계속 진행한다. WonderWorld의 겹침 깊이 평가를 참고해, 같은 RGB
 보완 결과로 깊이 스케일·오프셋만 보정한 경우와 affine 정합한 경우의 접합부를 비교한다.
 정합에 쓰지 않은 공통 표면에서 광축 깊이 오차를 잰다.~\cite{wonderworld}
+
+자작 침실 9뷰의 깊이 보정 월드에서 SDXL 보완 이미지 4장을 생성하고
+두 조건에 같은 3장을 융합했다. 검사 E3의 커버리지는 초기, 깊이 보정 후
+보완, affine 추가 순으로 70.56\%, 71.35\%, 73.28\%였다. Replica에서
+Apartment-0 E3의 새 표면 커버리지는 2.01\%, 3.96\%, 5.60\%, Hotel-0
+E4에서는 5.22\%, 5.36\%, 5.42\%였다. 두 Replica 장면의 초기 대비
+전체 검사 커버리지는 하락했다. 생성 뷰의 공통 접합부 깊이 오차 개선과
+검사 정답 경계의 오차 변화는 별도로 기록했다.
 
 \paragraph{실험 4. 전체 월드 생성.}
 팀이 작성한 맵과 프롬프트에서 기본 SDXL로 포즈 선정부터 보완까지 실행한다. 코너를
@@ -603,14 +829,17 @@ LoRA 파인튜닝은 별도 작업으로 측정하며, 재현 실행은 학습�
 DA3METRIC-LARGE는 약 3.5억 파라미터로, 16비트 가중치는 약 0.70\,GB다.
 이 수치는 가중치 크기이며 실제 피크에는 활성값, 작업 버퍼와 CUDA 메모리가 더해진다.
 단계별로 모델을 교체하면 전체 피크는 모델 전환을 포함해 어느 한 시점에 동시에
-상주하는 메모리로 결정된다. 실험 2의 고정 포즈 재구성은 KCLOUD에서 20\,GB
-이내에 완료했다. SDXL 생성과 이동 중 보완을 포함한 전체 경로의 실측이
-남아 있다.~\cite{sdxl,sdxlsizes,da3doc,torchmem}
+상주하는 메모리로 결정된다. 실험 2의 고정 포즈 재구성과 실험 3의
+SDXL 이동 보완을 단일 KCLOUD vGPU에서 20\,GB 이내로 실행했다.
+실험 3의 CUDA 장치 피크는 자작 침실 9.52\,GB, Replica Apartment-0
+9.47\,GB, Hotel-0 9.46\,GB였다. SDXL 기준샷 생성부터 마지막 보완까지
+연결한 전체 월드의 메모리는 실험 4에서 측정한다.~\cite{sdxl,sdxlsizes,da3doc,torchmem}
 
 \begin{itemize}
   \item \textbf{SDXL.} 한 번에 한 장을 처리하며 U-Net은 FP16으로 실행한다.
-    Diffusers의 모델 CPU 오프로딩으로 비활성 컴포넌트를 내린다. U-Net 디노이징과
-    VAE 디코딩의 피크를 각각 확인한다.~\cite{diffusersmem}
+    Diffusers의 모델 CPU 오프로딩으로 비활성 컴포넌트를 내린다. 실험 3은
+    인페인트 호출 전체의 피크를 기록했다. 실험 4에서 U-Net 디노이징과 VAE
+    디코딩의 피크를 확인한다.~\cite{diffusersmem}
   \item \textbf{DA3.} SDXL 사용을 마친 뒤 비활성화하고 DA3로 이미지 한 장의 깊이를
     기울기 계산 없이 추정한다. 추정한 깊이를 저장한 뒤 DA3와 중간 텐서를 GPU에서 내린다.
   \item \textbf{gsplat.} 카메라 한 대의 활성 영역만 올리고, 정합에서는 현재 뷰의
@@ -685,7 +914,7 @@ C \, 안쪽 통로 & $(10.5,9.5)$ & $-75^\circ$ & B에서 33/81\\
 광선 일곱 사례와 기존 뷰에 역투영한 점 네 사례에 표~\ref{tab:ray-categories}와 표~\ref{tab:fusion-rules}의 규칙을 적용했다.
 예를 들어 기존 광축 깊이 4.0과 허용 범위 0.08에서 깊이 3.4는 가림 충돌,
 4.04는 같은 깊이 범위, 5.0은 기존 뷰에서 가려진 후보였다.
-모델을 실행한 장면 품질, 실제 메모리와 실행 시간은 구현 후 측정한다.
+단안 깊이 재구성과 순차 보완의 실측 결과는 실험 2와 3에 수록했다.
 
 \subsection{재현 설정과 실행 기록}
 데이터 버전, 원본 영상과 장면 ID, 입력·스케일 보정·검사 프레임 인덱스를 기록한다.
@@ -700,9 +929,12 @@ C \, 안쪽 통로 & $(10.5,9.5)$ & $-75^\circ$ & B에서 33/81\\
 \section{결론}\label{sec:conclusion}
 제안한 절차에서 맵은 기준 뷰의 위치를 정하고, 관측이 빠진 표면의 범위를 한정한다.
 관측 출처를 저장하고 새 층 단위로 정합하므로 기준 이미지 한 장을 교체할 때 영향을
-받은 부분부터 다시 융합할 수 있도록 설계했다. 포즈, 재구성, 보완과 전체 월드를 차례로
-검증한 뒤, 같은 품질 기준을 달성하는 데 필요한 포즈 수가 배치와 정합 전략에 따라
-얼마나 달라지는지 측정한다.
+받은 부분부터 다시 융합할 수 있도록 설계했다. 고정 뷰 예산 포즈 평가,
+DA3와 gsplat 재구성, SDXL 기반 미관측 표면 보완까지 실행했다.
+초기 재구성과 보완에서 affine의 효과는 입력 겹침, 새 표면과 검사 뷰의
+기존 표면 보존을 함께 측정해야 해석할 수 있었다. 기본 SDXL로 초기
+기준샷부터 생성하는 전체 월드의 왕복 평가를 바탕으로 일반 LoRA와
+포즈 예산을 비교한다.
 
 \begin{thebibliography}{99}
 
@@ -744,6 +976,12 @@ C \, 안쪽 통로 & $(10.5,9.5)$ & $-75^\circ$ & B에서 33/81\\
 \href{https://arxiv.org/html/2406.09394v4}{논문}.
 \href{https://kovenyu.com/wonderworld/}{프로젝트}.
 \href{https://github.com/KovenYu/WonderWorld}{공개 구현}.
+
+\bibitem{housecrafter} Chen et al. \emph{HouseCrafter: Lifting Floorplans to 3D Scenes with 2D Diffusion Models}, ICCV 2025.
+\href{https://openaccess.thecvf.com/content/ICCV2025/html/Chen_HouseCrafter_Lifting_Floorplans_to_3D_Scenes_with_2D_Diffusion_Models_ICCV_2025_paper.html}{논문}.
+
+\bibitem{g4splat} Ni et al. \emph{G4Splat: Geometry-Guided Gaussian Splatting with Generative Prior}, 2026.
+\href{https://arxiv.org/html/2510.12099v2}{논문, \S3.3}.
 
 \bibitem{hybrid} \emph{Hybrid Mesh-Gaussian Representation for Efficient Indoor Scene Reconstruction}, 2025.
 \href{https://arxiv.org/html/2506.06988}{논문, 표 1}.
@@ -821,6 +1059,10 @@ C \, 안쪽 통로 & $(10.5,9.5)$ & $-75^\circ$ & B에서 33/81\\
 
 \bibitem{replica} Straub et al. \emph{The Replica Dataset: A Digital Replica of Indoor Spaces}, 2019.
 \href{https://arxiv.org/abs/1906.05797}{논문}.
+
+\bibitem{replicamags} Cao et al. \emph{MAGS-SLAM: Monocular Multi-Agent Gaussian Splatting SLAM for Geometrically and Photometrically Consistent Reconstruction}, IEEE T-ASE, 2026.
+\href{https://doi.org/10.1109/TASE.2026.3746179}{논문}.
+\href{https://mags-slam.github.io/dataset/}{ReplicaMultiAgent Plus RGB-D 배포}.
 
 \bibitem{imap} Sucar et al. \emph{iMAP: Implicit Mapping and Positioning in Real-Time}, ICCV 2021.
 \href{https://openaccess.thecvf.com/content/ICCV2021/html/Sucar_iMAP_Implicit_Mapping_and_Positioning_in_Real-Time_ICCV_2021_paper.html}{논문}.
