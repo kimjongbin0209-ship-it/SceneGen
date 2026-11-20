@@ -114,7 +114,8 @@ XeLaTeX와 `latexmk`, UnDotum 글꼴이 포함된 한글 컬렉션(`collection-l
 
 ~~~sh
 cd worldgen
-latexmk -xelatex -interaction=nonstopmode -halt-on-error -outdir=build docs/worldgen-design.tex
+latexmk -xelatex -interaction=nonstopmode -halt-on-error -outdir=build docs/worldgen-design.tex &&
+  cp build/worldgen-design.pdf docs/worldgen-design.pdf
 ~~~
 
-컴파일하면 `build/worldgen-design.pdf`가 생성된다.
+보고서 PDF와 LaTeX 원본은 모두 `docs/` 아래에 보관한다.

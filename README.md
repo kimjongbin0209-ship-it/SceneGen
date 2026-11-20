@@ -114,7 +114,8 @@ Use TeX Live with XeLaTeX, `latexmk`, and the Korean language collection (`colle
 
 ~~~sh
 cd worldgen
-latexmk -xelatex -interaction=nonstopmode -halt-on-error -outdir=build docs/worldgen-design.tex
+latexmk -xelatex -interaction=nonstopmode -halt-on-error -outdir=build docs/worldgen-design.tex &&
+  cp build/worldgen-design.pdf docs/worldgen-design.pdf
 ~~~
 
-The build writes `build/worldgen-design.pdf`.
+Store final report PDFs and their LaTeX sources under `docs/`.

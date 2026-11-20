@@ -100,7 +100,9 @@ python -m reconstruction.re10k_strata <existing-run>/results.sqlite \
   --index <audit-index.json> --labels <manual-labels.json> --output <report.json>
 ~~~
 
-중단 시점의 RE10K 내부 보고서, LaTeX 원본, SQLite 체크포인트와 집계 파일은 `runs/experiment-02/re10k/test-report/`에 보존했다. RGB 검토 표본의 인덱스와 라벨은 인접한 `test-audit-sample/`에 있다.
+중단 시점의 RE10K 내부 보고서와 LaTeX 원본을 이 디렉터리에 보존했다. [내부 보고서 PDF](re10k-test-affine-report.pdf) · [LaTeX 원본](re10k-test-affine-report.tex)
+
+SQLite 체크포인트와 집계 파일은 `runs/experiment-02/re10k/test-report/`에 있고, RGB 검토 표본의 인덱스와 라벨은 `runs/experiment-02/re10k/test-audit-sample/`에 있다.
 
 전처리본에서 빠진 클립은 공식 메타데이터의 원본 영상별로 묶는다. 공개로 재생 가능한 영상을 한 편씩 받아, 공식 타임스탬프와 디코딩한 프레임 시각이 일치하는 경우 같은 9뷰·4뷰 비교를 수행한다. 복구 결과는 별도 폴더에 기록한다. 비공개·삭제 영상과 다운로드 오류는 원본별 상태 파일에 담긴다.
 
