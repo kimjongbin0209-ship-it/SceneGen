@@ -1,0 +1,53 @@
+{
+  "id": "small-town-corner",
+  "ground_bounds_m": [-7, -7.5, 25, 16],
+  "roads_m": [[-7, -1.55, 24, 1.55], [9.05, -1.55, 12.15, 13.6]],
+  "sidewalks_m": [[-7, -2.45, 24, 2.45], [8.4, -1.55, 12.85, 14.3]],
+  "buildings": [
+    {"id": "corner-cafe", "footprint_m": [1.5, 2.45, 8.32, 8.3], "height_m": 3.72, "rgb": [179, 120, 97]},
+    {"id": "cream-shop", "footprint_m": [-3.8, -6.2, 3.1, -2.48], "height_m": 3.55, "rgb": [212, 197, 170]},
+    {"id": "sage-shop", "footprint_m": [3.28, -6.3, 9.05, -2.49], "height_m": 3.9, "rgb": [155, 169, 150]},
+    {"id": "end-shop", "footprint_m": [9.45, -6.35, 16.7, -2.51], "height_m": 3.51, "rgb": [199, 168, 135]},
+    {"id": "corner-bookshop", "footprint_m": [12.87, 2.47, 19.10, 9.38], "height_m": 4.30, "rgb": [211, 196, 171]},
+    {"id": "side-storefront", "footprint_m": [3.08, 8.55, 8.36, 13.5], "height_m": 3.52, "rgb": [164, 176, 161]},
+    {"id": "far-storefront", "footprint_m": [12.88, 9.62, 18.36, 13.9], "height_m": 3.30, "rgb": [171, 134, 107]},
+    {"id": "townhall", "footprint_m": [6.6, 14.3, 15.0, 15.8], "height_m": 4.18, "rgb": [190, 171, 152]},
+    {"id": "street-end", "footprint_m": [22.4, -2.8, 24.7, 4.14], "height_m": 4.1, "rgb": [180, 157, 139]},
+    {"id": "start-end", "footprint_m": [-6.9, -2.85, -5.4, 5.82], "height_m": 3.46, "rgb": [194, 177, 157]}
+  ],
+  "references": [
+    ["M1", 0.8, -0.24, 3],
+    ["C1", 1.55, 0.25, 6],
+    ["M2", 4.15, -0.16, 12],
+    ["M3", 7.15, 0.03, 25],
+    ["C3", 8.83, 0.37, 43],
+    ["M4", 10.26, 0.97, 62],
+    ["M5", 10.58, 2.69, 85],
+    ["M6", 10.65, 5.42, 91],
+    ["T1", 10.78, 5.73, 134],
+    ["T2", 10.78, 5.73, 179],
+    ["T3", 10.78, 5.73, 224],
+    ["R1", 10.67, 5.18, 266],
+    ["R2", 10.20, 1.42, 236],
+    ["R3", 6.72, -0.10, 191],
+    ["R4", 2.51, -0.28, 178]
+  ],
+  "path": [
+    [0.0, 0.91, -0.19, 0],
+    [2.8, 4.56, -0.10, 13],
+    [5.1, 8.05, 0.08, 32],
+    [6.5, 10.17, 0.94, 61],
+    [8.2, 10.51, 3.65, 87],
+    [9.7, 10.62, 5.55, 96],
+    [12.0, 10.74, 5.72, 270],
+    [13.6, 10.42, 2.84, 250],
+    [15.0, 9.08, 0.33, 215],
+    [16.8, 6.09, -0.15, 186],
+    [19.6, 0.91, -0.19, 180]
+  ],
+  "inspection_seconds": [1.25, 4.33, 6.03, 8.77, 11.25, 14.55, 18.05],
+  "prompt": "Architectural street photograph, eye level, quiet small town. Warm red brick corner cafe, cream and sage shopfronts, detailed glazing and doors, stone paving, afternoon sunlight. Follow the supplied perspective, rooflines, facade openings, and street edges. Keep the walkway clear. Real materials, fine detail.",
+  "negative": "people, vehicles, lettering, text, watermark, signs with words, utility wires, blocked road, indoor, blurry, fisheye, tilted horizon",
+  "seed": 378101,
+  "video_fps": 12
+}

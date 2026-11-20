@@ -1,3 +1,4 @@
+% !TeX program = xelatex
 \documentclass[11pt,a4paper]{article}
 \usepackage{kotex}
 \usepackage{amsmath,booktabs,graphicx,tabularx}
@@ -17,7 +18,7 @@
 
 \title{러프 맵 기반 3D 월드 생성 실험 보고서}
 \author{}
-\date{2026년 11월 20일}
+\date{2026년 11월 21일}
 
 \begin{document}
 \maketitle
@@ -29,31 +30,51 @@ SDXL을 이용한 이동 중 미관측 표면 보완을 순서대로 평가했�
 재구성에서 검사 깊이 오차를 높였고, 보완에서는 새 층과 기존 월드가 만나는
 공유 면의 깊이 오차를 줄였다. 자작 침실과 Replica 두 장면에서 새 표면의
 커버리지가 늘어난 검사 뷰를 확인했다. 전체 검사 커버리지와 정답 깊이
-경계 오차를 함께 보고한다.
+경계 오차를 함께 보고한다. 실험 4의 내부 점검에서는 일반 LoRA의 학습과
+재로딩을 검증했고, 보류 시점에서 RGB 개선과 깊이 지표의 혼재를 확인했다.
+30스텝 학습률 warmup은 초기 개발 손실이 더 천천히 감소했고, 보류
+편집 RGB 및 깊이의 평균 절대 오차는 무적용이 낮았다.
+DL3DV 실외 표본에서는 가까운 기준 뷰와 LightGlue가 대응점 통과 수를 높였다.
+자작 소도시에서는 프롬프트 네 가지를 비교하고 두 조건의 SDXL Base
+월드를 생성했다. 저장한 가우시안에서 각각 19.7초의 경로를
+렌더하고, 회차의 깊이 합성과 근접 벽면의 실사 프롬프트 효과를 진단했다.
 \end{abstract}
 
 \paragraph{보고 범위.}
-실험 1--3의 실행을 정리했다. 자작 침실 실험 2와 3의 최초 RGB는 같은
+실험 1--3, 실험 4의 시점 쌍 검증과 전체 월드 기준선을 정리했다. 자작 침실 실험 2와 3의 최초 RGB는 같은
 절차 렌더 9장이다. 실험 3의 SDXL은 이 초기 월드가 관측하지 못한 영역을
 보완했다. Replica 재검증은 공개 배포의 RGB-D를 사용한 내부 실험이다.
-상세 구현과 실험 4--5의 설계는 \nolinkurl{docs/worldgen-design.tex}에 수록했다.
+상세 구현과 전체 월드 및 포즈 축소의 설계는 \nolinkurl{docs/worldgen-design.tex}에 수록했다.
 
 \input{\docsroot experiment-01/results.tex}
 \clearpage
 \input{\docsroot experiment-02/results.tex}
 \clearpage
 \input{\docsroot experiment-03/results.tex}
+\clearpage
+\input{\docsroot experiment-04/results.tex}
 
+\clearpage
 \section{실험 결과의 연결}
-확정한 침실 9뷰를 자작 맵 기준의 재구성과 보완에 공통으로 사용했다.
-실험 2의 초기 월드는 깊이 보정 상태를 실험 3의 출발점으로 제공했다.
-접합부에서 affine이 이득을 준 경우에도 보류 카메라에서 기존 가우시안의
-지지와 렌더 깊이를 각각 확인해야 한다. Replica 두 장면에서는 기존 표면
-평균 깊이 MAE 변화가 0.08\,cm 이내였으며, 동일 분모의 전체 검사 커버리지는
-두 보완 조건에서 소폭 하락했다.
+깊이를 보정한 침실 9뷰 월드를 이동 보완의 출발점으로 썼다.
+Replica에서 접합 깊이 개선과 전체 커버리지 하락이 함께 나타났다.
+소도시의 회차에서는 앞뒤 가우시안이 섞인 깊이가 주요 실패 원인이었다.
+보완의 효과를 판단하려면 새 표면의 생성, 기존 면의 지지와 가림 깊이를
+같은 검사 카메라에서 확인해야 한다.
 
-실험 4의 비교 대상은 자작 맵과 프롬프트에서 SDXL로 초기 기준 RGB까지
-만든 월드다. 이 월드의 개구부, 가구 일관성과 왕복 경로를 평가하는 설계가
-남아 있다. 일반 LoRA와 포즈 예산의 비교는 해당 기본 SDXL 기준선을 사용한다.
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=.95\linewidth]{experiment-04/evidence/town-realism-world.jpg}
+\caption{두 월드의 고정 검사 카메라 E3과 E5. 왼쪽은 흐린 날 사진풍 B,
+오른쪽은 실사 D다.}
+\end{figure}
+
+\paragraph{다음 비교에서 확인할 부분.}
+현재의 맵은 표면 위치를 줘 보행 경로를 제어할 수 있다. 창 유리나
+출입구처럼 벽 안으로 들어간 면에는 서로 다른 카메라에서 일치하는
+국소 깊이 대응이 필요하다. 생성한 새 배경은 기존 앞면과 깊이 순서를
+검사한 뒤 융합한다. 지지만 부족한 기존 면은 앞면을 선택하는 렌더
+조건부터 비교한다. 카메라, 프롬프트, 생성 호출 수와 보류 경로를
+고정해 가림 해제, 표면 일관성과 계산 비용을 함께 잰다.
 
 \end{document}

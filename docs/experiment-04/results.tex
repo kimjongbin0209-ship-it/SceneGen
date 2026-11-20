@@ -1,0 +1,295 @@
+\section{실험 4. SDXL 시점 쌍과 자작 소도시 월드}
+
+\subsection{기존 자료의 일반 LoRA 점검}
+
+공식 DL3DV-480P 다운로드가 인증 없이 HTTP 401을 반환했다.
+내부 시점 쌍 점검은 접근 가능한 Replica RGB-D로 실행했다. NICE-SLAM 배포의
+room0, room1, office0, office2에서 학습 111쌍, office3과 office4에서 개발
+24쌍을 사용했다. 검사는 ReplicaMultiAgent Plus의 Apartment-0과 Hotel-0의
+각 E1--E4에서 했다. 기준 RGB와 깊이로 가이드와 마스크를 만들고, 두 조건에
+$512\times384$ 영상과 같은 시드 두 개를 사용했다. 세 분할의 장면은 서로 다르다.
+
+일반 LoRA의 학습 대상은 11,612,160개로 U-Net 파라미터의 0.45\%다.
+개발 노이즈 MSE는 0스텝의 0.19239에서 100, 200, 300스텝에 각각
+0.17153, 0.17004, 0.16931이었다. 300스텝 어댑터를 저장한 뒤 새 인페인트
+파이프라인에 불러왔다. 두 조건 모두 EulerDiscreteScheduler의 652에서
+시작해 U-Net을 22회 호출했다.
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{Replica 보류 8뷰와 2시드의 짝지은 결과. 개선 횟수는 16개 비교 중 LoRA가 나은 수다.}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+지표 & SDXL Base & SDXL + LoRA & 개선 횟수 \\
+\midrule
+편집 RGB MAE & 0.2025 & 0.1908 & 15 \\
+편집 PSNR (dB) & 12.08 & 12.55 & 14 \\
+접합부 RGB MAE & 0.1796 & 0.1620 & 14 \\
+보존 RGB MAE & 0.0174 & 0.0164 & 14 \\
+편집 깊이 MAE (m) & 1.045 & 0.996 & 7 \\
+접합부 깊이 MAE (m) & 0.721 & 0.650 & 9 \\
+편집 깊이 통과율 (\%) & 12.41 & 10.07 & 6 \\
+추론 시간 (s/장) & 5.62 & 7.36 & 1 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+편집 깊이 MAE는 Apartment-0에서 $1.292\to1.358$,m, Hotel-0에서
+$0.798\to0.633$,m였다. RGB는 두 장면에서 개선됐고, 깊이 평균과 허용 범위
+통과율은 서로 다른 결과를 보였다. 단일 KCLOUD 20,GB vGPU에서 관측한 장치
+피크는 학습 9.13,GB, 추론과 DA3 평가 9.10,GB였다. 검사 뷰별 수치와
+가이드·마스크 비교는 \nolinkurl{docs/experiment-04/README.md}에 있다.
+전체 월드의 개구부와 가구 일관성은 저장한 3DGS의 왕복 경로에서 평가한다.
+
+\clearpage
+\subsection{일반 LoRA 학습률 warmup 비교}
+
+동일한 Replica 학습 111쌍과 개발 24쌍에서 rank-8 LoRA를 각각
+300스텝 다시 학습했다. 초기화와 입력 순서, 학습 노이즈의 시드를
+같게 했다. 대조군은 첫 갱신부터 학습률 $10^{-4}$를 썼다. 비교군은
+첫 30스텝에서 $3.33\times10^{-6}$부터 $10^{-4}$로 선형 상승시켰다.
+이후 두 조건 모두 학습률 $10^{-4}$를 사용했다.
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{같은 개발 쌍에서의 노이즈 MSE.}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+조건 & 0 & 10 & 30 & 100 & 200 & 300 \\
+\midrule
+무적용  & 0.192392 & 0.183396 & 0.176545 & 0.171531 & 0.170083 & 0.169336 \\
+warmup  & 0.192392 & 0.191184 & 0.181262 & 0.171960 & 0.170275 & 0.169381 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+첫 30스텝의 기울기 노름 중앙값은 각각 0.0597, 0.0858이었다.
+두 조건의 이 구간 클리핑 횟수는 0회였다. 무적용의 초반 개발
+손실이 더 빨리 감소했고 300스텝의 차이는 0.000046이었다.
+
+두 300스텝 어댑터를 다시 불러왔다. 보류 8뷰와 같은 시드 두 개에서
+시작 확산 시점 652, U-Net 22회 호출로 비교했다.
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{동일한 Replica 보류 뷰와 시드의 짝지은 비교.}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+지표 & 무적용 & warmup & 개선 횟수 \\
+\midrule
+편집 RGB MAE & 0.19035 & 0.19093 & 4/16 \\
+편집 PSNR (dB) & 12.574 & 12.551 & 3/16 \\
+접합부 RGB MAE & 0.16139 & 0.16206 & 5/16 \\
+보존 RGB MAE & 0.01638 & 0.01651 & 5/16 \\
+편집 깊이 MAE (m) & 0.9754 & 0.9955 & 5/16 \\
+접합부 깊이 MAE (m) & 0.6449 & 0.6386 & 7/16 \\
+편집 깊이 통과율 (\%) & 9.41 & 10.21 & 10/16 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+warmup의 접합부 깊이 MAE는 Apartment-0에서 0.6779에서
+0.6833\,m로, Hotel-0에서는 0.6118에서 0.5940\,m로 변했다.
+편집 RGB MAE는 두 장면 모두에서 무적용이 더 낮았다.
+학습 시드 하나와 보류 장면 두 개의 결과다. 후속 LoRA 비교는
+무적용을 기준으로 한다.
+
+첫 학습 시도는 장치 사용량 21.47\,GB에서 중단됐다. 재실행 학습
+두 조건의 장치 피크는 각각 19.43과 19.40\,GB, 보류 평가 피크는
+19.36\,GB였다. 비교에는 재실행을 사용했다.
+원본 기록과 대표 이미지 두 쌍은
+\nolinkurl{docs/experiment-04/README.md}에 있다.
+
+\clearpage
+\subsection{DL3DV 실외 시점 선택과 특징점 매칭}
+
+실외 7장면의 목표 21뷰를 고정했다. 각 실행은 기준과 보조 한 장씩을 사용하고
+같은 640픽셀 장변과 기하 기준에서 비교했다. 기존 A는 저장한 24프레임
+삼중항을 그대로 재현했다. B는 목표보다 앞선 기준 후보와 보조 후보의
+가시성과 시차를 평가했다. 선택한 포즈와 DA3 보존 마스크를 동결한 후 목표
+RGB를 읽었다. C는 B의 포즈, 마스크와 SIFT 키포인트에 공식 LightGlue를
+적용했다. 아래는 유효 트랙 60개, 양쪽 화면의 점유 격자 17칸, 기존 재투영
+및 양의 깊이 기준과 함께 보존 20\%, 편집 8\%를 통과한 수다.
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{DL3DV의 동일 목표에서 측정한 기하와 마스크 동시 통과 수}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+조건 & 학습 & 개발 & 보류 & 전체 \\
+\midrule
+A, 기존 고정 24와 SIFT       & 2/12 & 1/3 & 0/6 & 3/21 \\
+고정 24와 입력 전용 보조      & 0/12 & 0/3 & 0/6 & 0/21 \\
+B, 적응형과 SIFT              & 2/12 & 2/3 & 2/6 & 6/21 \\
+C, B 포즈에 SIFT/LightGlue    & 5/12 & 2/3 & 3/6 & 10/21 \\
+고정 8과 입력 전용 보조       & 2/12 & 2/3 & 2/6 & 6/21 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+유효 트랙 중앙값은 A/B/C에서 16, 49, 117개였다. 두 화면 중 작은
+점유 칸 수의 중앙값은 8, 13, 19였다. A와 B에서 함께 계산 가능한
+16개 보존 면적은 평균 $47.2\%\to63.9\%$였다. B는 21개 중 18개에서
+8프레임을 골랐다. 고정 8프레임의 사후 대조에서도 B의 통과 집합과 같았다.
+모든 조건에서 비교한 입력은 두 장이다.
+
+LightGlue는 B의 통과 6개를 유지했고 4개를 추가로 통과시켰다. 도로변 상가의
+보류 목표는 A/B/C에서 $0/3\to2/3\to3/3$이었다. 벽돌 입구는 계속 0/3이었다.
+벽돌 입구의 94번 목표는 C에서 트랙 157개와 P90 4.13\,px였다. 전체 21개 중
+C 탈락 11개에서 격자 점유 미달은 9개, 재투영 실패는 5개였다.
+KCLOUD 장치 피크는 DA3가 포함된 시점 선택과 검사 5.63\,GB, LightGlue
+비교 3.54\,GB였다. 보존 면적은 입력 깊이에서 추정했다. 이 실외 실험은
+시점 선택과 매칭까지 수행했다. 원본과 재현 명령은
+\nolinkurl{docs/experiment-04/README.md}에 있다.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{experiment-04/evidence/dl3dv-pair-projections.png}
+\caption{보류 목표 RGB, 고정 및 적응형의 입력 RGB 재투영, 적응형의 보존 마스크.
+LightGlue는 적응형에서 선택한 카메라와 마스크를 사용했다.}
+\end{figure}
+
+\clearpage
+\subsection{자작 소도시의 전체 월드 생성}
+
+32\,m $\times$ 23.5\,m의 자작 맵에 벽돌 카페, 저층 건물 아홉 채,
+포장도로와 보도를 배치했다. 카메라는 카페 모서리를 돌아 골목에
+진입한 뒤 출발 위치로 돌아온다. 초기 생성 카메라 15개와 검사
+카메라 E1--E7을 고정했다. 팀이 작성한 맵의 투영과 생성한 이전 뷰를
+입력으로 썼다. 맵에서 창과 출입구 및 포장 이음새를 투영하고,
+SDXL Base가 $1024\times576$ RGB를 그린 뒤 DA3로 깊이를 추정했다.
+맵과 맞는 표본을 한 장씩 가우시안으로 융합했다.
+
+프롬프트는 A, 따뜻한 건축 사진, B, 흐린 날의 다큐멘터리 사진,
+C, 페인터리 게임 환경과 D, 창·문 요철을 명시한 실사 35\,mm 사진을
+비교했다. 맵, 가이드 규칙, 카메라와
+시드는 같았다. M1은 378101, M1을 융합한 뒤 생성하는 C3은 378105를
+사용했다. 초기 세 조건 중 B에서 코너 창과 차양이 이어져 전체 경로에
+사용했다. 실사 D도 같은 경로에서 재현했다.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=.46\linewidth]{experiment-04/evidence/town-map.png}
+\hfill
+\includegraphics[width=.52\linewidth]{experiment-04/evidence/town-prompt-comparison.jpg}
+\caption{자작 맵과 왕복 카메라 경로, 그리고 같은 시작·코너 카메라의
+네 프롬프트 비교.}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{experiment-04/evidence/town-input.jpg}
+\caption{첫 본샷의 맵 가이드, SDXL Base 출력, 가우시안에 쓴 RGB.}
+\end{figure}
+
+맵 좌표에서 6\,cm 간격으로 표면 중심을 등록하고, DA3 보정 깊이가
+맵과 맞는 벽과 지붕은 법선 방향으로 최대 3\,cm 보정했다. 깊이
+스케일·오프셋을 보정하고 색을 가이드와 혼합했다. 선택한 기준선의
+초기 15뷰와 보완 S1은 시드 378101--378116에서 전부 채택했다.
+S1은 되돌아오는 14.008초 지점이며 679표본을 추가했다. 전체
+가우시안 139,768개 중 27,295개는 가이드 색을 사용했다.
+전체 표본의 생성 RGB 가중치 평균은 0.778이다.
+
+\clearpage
+\subsubsection{저장 월드와 검사 렌더}
+
+가우시안을 NPZ로 저장한 뒤 디스크에서 다시 읽어, gsplat 1.5.3에서
+$640\times360$ 경로 영상 236프레임을 생성했다. 단일 KCLOUD GRID A100D-20C의
+관측 장치 피크는 9.24\,GB였다. 왕복 19.7초 영상에서 맵 표면 광선
+커버리지의 프레임 평균은 98.28\%, 최저는 11.17초의 86.41\%였다.
+커버리지는 알파 0.35 이상과 맵 대비 광축 깊이 차이
+$\max(0.10\,\mathrm{m},0.035Z)$ 이내를 동시에 만족한 비율이다.
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{생성에 쓰지 않은 같은 검사 카메라의 보완 전후 맵 커버리지와
+보완 후 유효 렌더 깊이의 MAE.}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+검사 & 시간 (s) & 초기 (\%) & 보완 (\%) & 깊이 (cm) \\
+\midrule
+E1 & 1.25 & 97.83 & 97.83 & 7.31 \\
+E2 & 4.33 & 97.79 & 97.79 & 9.87 \\
+E3 & 6.03 & 99.66 & 99.66 & 4.47 \\
+E4 & 8.77 & 99.25 & 99.25 & 4.42 \\
+E5 & 11.25 & 88.21 & 88.21 & 7.31 \\
+E6 & 14.55 & 99.53 & 99.53 & 4.59 \\
+E7 & 18.05 & 99.93 & 99.93 & 4.78 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{experiment-04/evidence/town-world.jpg}
+\caption{저장한 3DGS를 새 카메라에서 렌더한 왕복 경로.}
+\end{figure}
+
+보완 S1은 검사 일곱 뷰의 통과 광선을 늘리지 않았고 E5에서 광선 한 개를
+잃었다. E5의 탈락 24,981광선은 모두 알파를 통과했다. 그중 22,936개는
+깊이가 맵보다 멀었고 카페 벽에 해당하는 가우시안 표본이 있었다. 그
+카페 벽만 그린 진단에서 이 광선은 전부 통과했으며, 같은 광선의 깊이
+MAE는 21.83\,cm에서 0.76\,cm로 줄었다. 회차 구간의 근접 텍스처가
+흐리고 생성 범위가 바뀌는 곳에는 포장·입면의 접합선이 남았다.
+
+\clearpage
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=.90\linewidth]{experiment-04/evidence/town-e5-depth.jpg}
+\caption{회차 E5의 렌더와 깊이 탈락 영역. 파랑은 맵보다 먼 깊이, 빨강은 가까운 깊이다.}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=.94\linewidth]{experiment-04/evidence/town-references.jpg}
+\caption{초기 15장과 보완 S1의 융합 RGB와 시드.}
+\end{figure}
+
+실행 계획과 샷별 설정, 전체 가이드·마스크, 영상과 원본 측정값은
+\nolinkurl{docs/experiment-04/README.md}에 연결했다. CAT3D 및 가림 해제
+관련 새 시점 합성 연구와 적용 설계는 \nolinkurl{docs/worldgen-design.tex}에
+정리했다.
+
+\clearpage
+\subsubsection{실사 프롬프트의 근접 벽 깊이}
+
+실사 D는 깊게 들어간 창과 문을 요청했다. 같은 경로에서 B와 D의
+평균 커버리지는 98.28\%와 98.32\%, 최저는 86.41\%와 87.30\%였다.
+두 실행의 관측 장치 피크는 9.24\,GB였다.
+
+카페 벽에서 1.30\,m와 1.50\,m에 W1과 W2를 두었다.
+두 카메라는 위치 0.41\,m, 방위 $6^\circ$ 차이다. W1을 융합한 뒤
+W2를 생성했다. 같은 벽 위치 8,090개에서 DA3와 맵의 법선 깊이
+차이를 재고, 최종 가우시안에서도 벽 기준 오프셋을 계산했다.
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{근접 포즈의 깊이 비교(cm). 폭은 5--95백분위 범위이며
+보정 차이는 두 뷰 잔차 차이에서 중앙값을 제거한 뒤의 절대 차이 중앙값이다.}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+프롬프트 & W1 폭 & W2 폭 & 뷰 간 차이 & 보정 차이 & 가우시안 폭 \\
+\midrule
+B, 흐린 날 & 27.11 & 4.22 & 11.68 & 3.89 & 1.92 \\
+C, 게임풍 & 38.74 & 6.75 & 11.37 & 7.73 & 1.53 \\
+D, 실사 & 20.12 & 13.88 & 2.86 & 2.86 & 2.22 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=.87\linewidth]{experiment-04/evidence/town-wall-comparison.jpg}
+\caption{근접 샷의 생성 RGB와 DA3 법선 잔차. 파랑은 벽 뒤쪽,
+빨강은 카메라 쪽이다.}
+\end{figure}
+
+실사 조건의 깊이는 두 뷰에서 더 일치했다. 한 입면·시드의
+비교다. 융합은 중심 변위를 3\,cm까지 허용하므로 창과 문의
+요철은 주로 색과 그림자에 남았다.

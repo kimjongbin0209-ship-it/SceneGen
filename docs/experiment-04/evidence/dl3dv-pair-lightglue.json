@@ -1,0 +1,879 @@
+{
+  "pose_results_sha256": "2e182a109e4a68b3676048ebf9083e7afb6da87d1be8b20210dcd9c5ac1327db",
+  "model_code_sha256": "dcb75b9cad1985c5e7a537c512d4318d47fbcc99df75b39a513de60e027c039f",
+  "weights_sha256": "5b52b8d9982d43532dc042606b346bb9594c9f5a4bd6f64362c63866287b4ac0",
+  "scenes": [
+    {
+      "scene": "b9d47240a5f20a584376863db6eb8ad572d9be12229d94dbc1f8a8cef46bc204",
+      "split": "train",
+      "targets": [
+        {
+          "target": "frame_00094.png",
+          "frames": [
+            "frame_00078.png",
+            "frame_00094.png",
+            "frame_00070.png"
+          ],
+          "indices": [
+            77,
+            93,
+            69
+          ],
+          "matches": {
+            "source_target": 97,
+            "source_support": 173,
+            "support_target": 74
+          },
+          "metrics": {
+            "passed": false,
+            "failures": [
+              "shared_tracks",
+              "overlap"
+            ],
+            "matched_tracks": 48,
+            "eligible_tracks": 37,
+            "tested_tracks": 37,
+            "positive_depth_fraction": 1.0,
+            "median_px": 0.7074614967390729,
+            "p90_px": 2.1802297334848153,
+            "shared_tracks": 36,
+            "source_cells": 14,
+            "target_cells": 13,
+            "median_triangulation_angle_deg": 5.519152464074638
+          },
+          "preserved_fraction": 0.4975,
+          "mask_in_range": true,
+          "passes_with_mask": false
+        },
+        {
+          "target": "frame_00203.png",
+          "frames": [
+            "frame_00195.png",
+            "frame_00203.png",
+            "frame_00199.png"
+          ],
+          "indices": [
+            194,
+            202,
+            198
+          ],
+          "matches": {
+            "source_target": 206,
+            "source_support": 237,
+            "support_target": 243
+          },
+          "metrics": {
+            "passed": false,
+            "failures": [
+              "overlap"
+            ],
+            "matched_tracks": 161,
+            "eligible_tracks": 90,
+            "tested_tracks": 89,
+            "positive_depth_fraction": 1.0,
+            "median_px": 0.29300133952467544,
+            "p90_px": 0.9983515041588559,
+            "shared_tracks": 87,
+            "source_cells": 19,
+            "target_cells": 15,
+            "median_triangulation_angle_deg": 3.2263232676188767
+          },
+          "preserved_fraction": 0.7263932291666667,
+          "mask_in_range": true,
+          "passes_with_mask": false
+        },
+        {
+          "target": "frame_00311.png",
+          "frames": [
+            "frame_00303.png",
+            "frame_00311.png",
+            "frame_00279.png"
+          ],
+          "indices": [
+            302,
+            310,
+            278
+          ],
+          "matches": {
+            "source_target": 131,
+            "source_support": 159,
+            "support_target": 108
+          },
+          "metrics": {
+            "passed": false,
+            "failures": [
+              "shared_tracks",
+              "overlap"
+            ],
+            "matched_tracks": 66,
+            "eligible_tracks": 32,
+            "tested_tracks": 32,
+            "positive_depth_fraction": 1.0,
+            "median_px": 0.841611019205418,
+            "p90_px": 1.9254256773863898,
+            "shared_tracks": 31,
+            "source_cells": 12,
+            "target_cells": 12,
+            "median_triangulation_angle_deg": 3.5692275695710745
+          },
+          "preserved_fraction": 0.33057725694444445,
+          "mask_in_range": true,
+          "passes_with_mask": false
+        }
+      ]
+    },
+    {
+      "scene": "16433dba9fd1e2057a13ff128c09d3eba00e8000095383bafae5a4e3dff10f69",
+      "split": "train",
+      "targets": [
+        {
+          "target": "frame_00085.png",
+          "frames": [
+            "frame_00077.png",
+            "frame_00085.png",
+            "frame_00073.png"
+          ],
+          "indices": [
+            76,
+            84,
+            72
+          ],
+          "matches": {
+            "source_target": 402,
+            "source_support": 757,
+            "support_target": 317
+          },
+          "metrics": {
+            "passed": false,
+            "failures": [
+              "overlap"
+            ],
+            "matched_tracks": 85,
+            "eligible_tracks": 74,
+            "tested_tracks": 74,
+            "positive_depth_fraction": 1.0,
+            "median_px": 0.8275413249520432,
+            "p90_px": 2.8068173349408663,
+            "shared_tracks": 69,
+            "source_cells": 9,
+            "target_cells": 10,
+            "median_triangulation_angle_deg": 8.060754998334012
+          },
+          "preserved_fraction": 0.4369921875,
+          "mask_in_range": true,
+          "passes_with_mask": false
+        },
+        {
+          "target": "frame_00180.png",
+          "frames": [
+            "frame_00172.png",
+            "frame_00180.png",
+            "frame_00176.png"
+          ],
+          "indices": [
+            171,
+            179,
+            175
+          ],
+          "matches": {
+            "source_target": 575,
+            "source_support": 792,
+            "support_target": 1015
+          },
+          "metrics": {
+            "passed": true,
+            "failures": [],
+            "matched_tracks": 361,
+            "eligible_tracks": 303,
+            "tested_tracks": 303,
+            "positive_depth_fraction": 1.0,
+            "median_px": 0.4397471706106077,
+            "p90_px": 1.6941051443699595,
+            "shared_tracks": 301,
+            "source_cells": 25,
+            "target_cells": 23,
+            "median_triangulation_angle_deg": 4.444447138105941
+          },
+          "preserved_fraction": 0.44471354166666666,
+          "mask_in_range": true,
+          "passes_with_mask": true
+        },
+        {
+          "target": "frame_00274.png",
+          "frames": [
+            "frame_00266.png",
+            "frame_00274.png",
+            "frame_00270.png"
+          ],
+          "indices": [
+            265,
+            273,
+            269
+          ],
+          "matches": {
+            "source_target": 330,
+            "source_support": 678,
+            "support_target": 655
+          },
+          "metrics": {
+            "passed": false,
+            "failures": [
+              "overlap"
+            ],
+            "matched_tracks": 124,
+            "eligible_tracks": 78,
+            "tested_tracks": 78,
+            "positive_depth_fraction": 1.0,
+            "median_px": 0.6290721067310852,
+            "p90_px": 2.529476232447535,
+            "shared_tracks": 74,
+            "source_cells": 14,
+            "target_cells": 14,
+            "median_triangulation_angle_deg": 6.129756882956629
+          },
+          "preserved_fraction": 0.6842317708333333,
+          "mask_in_range": true,
+          "passes_with_mask": false
+        }
+      ]
+    },
+    {
+      "scene": "54679e253ba810c6131990b7aac4c638108c3645b110128f86ba18ded41175ed",
+      "split": "dev",
+      "targets": [
+        {
+          "target": "frame_00080.png",
+          "frames": [
+            "frame_00072.png",
+            "frame_00080.png",
+            "frame_00064.png"
+          ],
+          "indices": [
+            71,
+            79,
+            63
+          ],
+          "matches": {
+            "source_target": 605,
+            "source_support": 751,
+            "support_target": 483
+          },
+          "metrics": {
+            "passed": true,
+            "failures": [],
+            "matched_tracks": 294,
+            "eligible_tracks": 281,
+            "tested_tracks": 281,
+            "positive_depth_fraction": 1.0,
+            "median_px": 0.30880746570261663,
+            "p90_px": 1.3613235124482572,
+            "shared_tracks": 266,
+            "source_cells": 29,
+            "target_cells": 30,
+            "median_triangulation_angle_deg": 5.758352850460316
+          },
+          "preserved_fraction": 0.6124739583333333,
+          "mask_in_range": true,
+          "passes_with_mask": true
+        },
+        {
+          "target": "frame_00167.png",
+          "frames": [
+            "frame_00159.png",
+            "frame_00167.png",
+            "frame_00143.png"
+          ],
+          "indices": [
+            158,
+            166,
+            142
+          ],
+          "matches": {
+            "source_target": 827,
+            "source_support": 666,
+            "support_target": 596
+          },
+          "metrics": {
+            "passed": true,
+            "failures": [],
+            "matched_tracks": 446,
+            "eligible_tracks": 332,
+            "tested_tracks": 332,
+            "positive_depth_fraction": 1.0,
+            "median_px": 0.21221449771099665,
+            "p90_px": 0.7059086061956524,
+            "shared_tracks": 331,
+            "source_cells": 31,
+            "target_cells": 29,
+            "median_triangulation_angle_deg": 4.022771726564932
+          },
+          "preserved_fraction": 0.7111501736111111,
+          "mask_in_range": true,
+          "passes_with_mask": true
+        },
+        {
+          "target": "frame_00253.png",
+          "frames": [
+            "frame_00229.png",
+            "frame_00253.png",
+            "frame_00237.png"
+          ],
+          "indices": [
+            228,
+            252,
+            236
+          ],
+          "matches": {
+            "source_target": 269,
+            "source_support": 497,
+            "support_target": 384
+          },
+          "metrics": {
+            "passed": false,
+            "failures": [
+              "reprojection"
+            ],
+            "matched_tracks": 137,
+            "eligible_tracks": 129,
+            "tested_tracks": 129,
+            "positive_depth_fraction": 1.0,
+            "median_px": 0.8163297467070922,
+            "p90_px": 10.201961797824787,
+            "shared_tracks": 105,
+            "source_cells": 19,
+            "target_cells": 28,
+            "median_triangulation_angle_deg": 6.459225398954081
+          },
+          "preserved_fraction": 0.7087369791666667,
+          "mask_in_range": true,
+          "passes_with_mask": false
+        }
+      ]
+    },
+    {
+      "scene": "0156d8c81ba89fecd5aa20eab63b3da01b8259f878899c891aee6e7a26ebd9e3",
+      "split": "train",
+      "targets": [
+        {
+          "target": "frame_00080.png",
+          "frames": [
+            "frame_00072.png",
+            "frame_00080.png",
+            "frame_00056.png"
+          ],
+          "indices": [
+            71,
+            79,
+            55
+          ],
+          "matches": {
+            "source_target": 400,
+            "source_support": 285,
+            "support_target": 212
+          },
+          "metrics": {
+            "passed": false,
+            "failures": [
+              "reprojection",
+              "overlap"
+            ],
+            "matched_tracks": 124,
+            "eligible_tracks": 114,
+            "tested_tracks": 114,
+            "positive_depth_fraction": 1.0,
+            "median_px": 1.0103588727755186,
+            "p90_px": 4.917171347696908,
+            "shared_tracks": 99,
+            "source_cells": 18,
+            "target_cells": 16,
+            "median_triangulation_angle_deg": 5.693735735761776
+          },
+          "preserved_fraction": 0.7339322916666666,
+          "mask_in_range": true,
+          "passes_with_mask": false
+        },
+        {
+          "target": "frame_00164.png",
+          "frames": [
+            "frame_00156.png",
+            "frame_00164.png",
+            "frame_00160.png"
+          ],
+          "indices": [
+            155,
+            163,
+            159
+          ],
+          "matches": {
+            "source_target": 288,
+            "source_support": 294,
+            "support_target": 318
+          },
+          "metrics": {
+            "passed": true,
+            "failures": [],
+            "matched_tracks": 180,
+            "eligible_tracks": 124,
+            "tested_tracks": 122,
+            "positive_depth_fraction": 1.0,
+            "median_px": 0.7333936291372782,
+            "p90_px": 1.8299285312837101,
+            "shared_tracks": 117,
+            "source_cells": 23,
+            "target_cells": 26,
+            "median_triangulation_angle_deg": 3.3535971718997435
+          },
+          "preserved_fraction": 0.7013454861111111,
+          "mask_in_range": true,
+          "passes_with_mask": true
+        },
+        {
+          "target": "frame_00249.png",
+          "frames": [
+            "frame_00241.png",
+            "frame_00249.png",
+            "frame_00237.png"
+          ],
+          "indices": [
+            240,
+            248,
+            236
+          ],
+          "matches": {
+            "source_target": 335,
+            "source_support": 444,
+            "support_target": 290
+          },
+          "metrics": {
+            "passed": false,
+            "failures": [
+              "reprojection",
+              "shared_tracks",
+              "overlap"
+            ],
+            "matched_tracks": 207,
+            "eligible_tracks": 17,
+            "tested_tracks": 17,
+            "positive_depth_fraction": 1.0,
+            "median_px": 1.4004381593027462,
+            "p90_px": 8.79711373193545,
+            "shared_tracks": 13,
+            "source_cells": 5,
+            "target_cells": 4,
+            "median_triangulation_angle_deg": 3.437219977210295
+          },
+          "preserved_fraction": 0.5781684027777778,
+          "mask_in_range": true,
+          "passes_with_mask": false
+        }
+      ]
+    },
+    {
+      "scene": "02e1b7e01f25636af445d36f6a4235cd9e8d4dc681bb0ec7e44212b5f9f5c0e1",
+      "split": "train",
+      "targets": [
+        {
+          "target": "frame_00090.png",
+          "frames": [
+            "frame_00082.png",
+            "frame_00090.png",
+            "frame_00066.png"
+          ],
+          "indices": [
+            81,
+            89,
+            65
+          ],
+          "matches": {
+            "source_target": 472,
+            "source_support": 358,
+            "support_target": 329
+          },
+          "metrics": {
+            "passed": true,
+            "failures": [],
+            "matched_tracks": 251,
+            "eligible_tracks": 249,
+            "tested_tracks": 249,
+            "positive_depth_fraction": 1.0,
+            "median_px": 0.21991417568588464,
+            "p90_px": 0.781065286023842,
+            "shared_tracks": 247,
+            "source_cells": 22,
+            "target_cells": 23,
+            "median_triangulation_angle_deg": 9.216435082776716
+          },
+          "preserved_fraction": 0.8699609375,
+          "mask_in_range": true,
+          "passes_with_mask": true
+        },
+        {
+          "target": "frame_00191.png",
+          "frames": [
+            "frame_00183.png",
+            "frame_00191.png",
+            "frame_00179.png"
+          ],
+          "indices": [
+            182,
+            190,
+            178
+          ],
+          "matches": {
+            "source_target": 356,
+            "source_support": 432,
+            "support_target": 295
+          },
+          "metrics": {
+            "passed": true,
+            "failures": [],
+            "matched_tracks": 228,
+            "eligible_tracks": 165,
+            "tested_tracks": 165,
+            "positive_depth_fraction": 1.0,
+            "median_px": 0.5463370832393448,
+            "p90_px": 1.8908129941621619,
+            "shared_tracks": 159,
+            "source_cells": 20,
+            "target_cells": 19,
+            "median_triangulation_angle_deg": 4.307843388285103
+          },
+          "preserved_fraction": 0.6649739583333333,
+          "mask_in_range": true,
+          "passes_with_mask": true
+        },
+        {
+          "target": "frame_00292.png",
+          "frames": [
+            "frame_00284.png",
+            "frame_00292.png",
+            "frame_00276.png"
+          ],
+          "indices": [
+            283,
+            291,
+            275
+          ],
+          "matches": {
+            "source_target": 527,
+            "source_support": 509,
+            "support_target": 468
+          },
+          "metrics": {
+            "passed": true,
+            "failures": [],
+            "matched_tracks": 345,
+            "eligible_tracks": 332,
+            "tested_tracks": 332,
+            "positive_depth_fraction": 1.0,
+            "median_px": 0.3346535396479353,
+            "p90_px": 0.9645220071131025,
+            "shared_tracks": 329,
+            "source_cells": 19,
+            "target_cells": 19,
+            "median_triangulation_angle_deg": 4.408303200553642
+          },
+          "preserved_fraction": 0.5977430555555555,
+          "mask_in_range": true,
+          "passes_with_mask": true
+        }
+      ]
+    },
+    {
+      "scene": "286239bd0d4436b747987c40f8cbfc0675bb69435d4ab19a3f73b9d816d0c09a",
+      "split": "test",
+      "targets": [
+        {
+          "target": "frame_00094.png",
+          "frames": [
+            "frame_00086.png",
+            "frame_00094.png",
+            "frame_00090.png"
+          ],
+          "indices": [
+            85,
+            93,
+            89
+          ],
+          "matches": {
+            "source_target": 308,
+            "source_support": 475,
+            "support_target": 525
+          },
+          "metrics": {
+            "passed": false,
+            "failures": [
+              "reprojection"
+            ],
+            "matched_tracks": 179,
+            "eligible_tracks": 177,
+            "tested_tracks": 176,
+            "positive_depth_fraction": 0.9943502824858758,
+            "median_px": 0.8403889355727934,
+            "p90_px": 4.126927772019565,
+            "shared_tracks": 157,
+            "source_cells": 22,
+            "target_cells": 34,
+            "median_triangulation_angle_deg": 5.539414397193367
+          },
+          "preserved_fraction": 0.6452821180555556,
+          "mask_in_range": true,
+          "passes_with_mask": false
+        },
+        {
+          "target": "frame_00200.png",
+          "frames": [
+            "frame_00192.png",
+            "frame_00200.png",
+            "frame_00188.png"
+          ],
+          "indices": [
+            191,
+            199,
+            187
+          ],
+          "matches": {
+            "source_target": 359,
+            "source_support": 656,
+            "support_target": 283
+          },
+          "metrics": {
+            "passed": false,
+            "failures": [
+              "shared_tracks",
+              "overlap"
+            ],
+            "matched_tracks": 189,
+            "eligible_tracks": 46,
+            "tested_tracks": 46,
+            "positive_depth_fraction": 1.0,
+            "median_px": 1.0170685034692626,
+            "p90_px": 2.2198329405907558,
+            "shared_tracks": 43,
+            "source_cells": 11,
+            "target_cells": 12,
+            "median_triangulation_angle_deg": 5.786866368833107
+          },
+          "preserved_fraction": 0.6568880208333333,
+          "mask_in_range": true,
+          "passes_with_mask": false
+        },
+        {
+          "target": "frame_00307.png",
+          "frames": [
+            "frame_00283.png",
+            "frame_00307.png",
+            "frame_00279.png"
+          ],
+          "indices": [
+            282,
+            306,
+            278
+          ],
+          "matches": {
+            "source_target": 154,
+            "source_support": 304,
+            "support_target": 276
+          },
+          "metrics": {
+            "passed": false,
+            "failures": [
+              "reprojection",
+              "overlap"
+            ],
+            "matched_tracks": 99,
+            "eligible_tracks": 99,
+            "tested_tracks": 99,
+            "positive_depth_fraction": 1.0,
+            "median_px": 2.3580970386381375,
+            "p90_px": 8.04584422611509,
+            "shared_tracks": 64,
+            "source_cells": 21,
+            "target_cells": 15,
+            "median_triangulation_angle_deg": 10.392526183583687
+          },
+          "preserved_fraction": 0.5855989583333333,
+          "mask_in_range": true,
+          "passes_with_mask": false
+        }
+      ]
+    },
+    {
+      "scene": "565553aa894be621e8b4773cac288e60ad0c2cf7edb621be62b348c9a0f78380",
+      "split": "test",
+      "targets": [
+        {
+          "target": "frame_00086.png",
+          "frames": [
+            "frame_00078.png",
+            "frame_00086.png",
+            "frame_00082.png"
+          ],
+          "indices": [
+            77,
+            85,
+            81
+          ],
+          "matches": {
+            "source_target": 629,
+            "source_support": 784,
+            "support_target": 866
+          },
+          "metrics": {
+            "passed": true,
+            "failures": [],
+            "matched_tracks": 453,
+            "eligible_tracks": 328,
+            "tested_tracks": 328,
+            "positive_depth_fraction": 1.0,
+            "median_px": 0.49447541673363915,
+            "p90_px": 1.906781680726178,
+            "shared_tracks": 322,
+            "source_cells": 37,
+            "target_cells": 34,
+            "median_triangulation_angle_deg": 3.7717541510356893
+          },
+          "preserved_fraction": 0.6933984375,
+          "mask_in_range": true,
+          "passes_with_mask": true
+        },
+        {
+          "target": "frame_00181.png",
+          "frames": [
+            "frame_00173.png",
+            "frame_00181.png",
+            "frame_00165.png"
+          ],
+          "indices": [
+            172,
+            180,
+            164
+          ],
+          "matches": {
+            "source_target": 794,
+            "source_support": 657,
+            "support_target": 528
+          },
+          "metrics": {
+            "passed": true,
+            "failures": [],
+            "matched_tracks": 368,
+            "eligible_tracks": 368,
+            "tested_tracks": 368,
+            "positive_depth_fraction": 1.0,
+            "median_px": 0.3660841097358728,
+            "p90_px": 1.2019647813015761,
+            "shared_tracks": 358,
+            "source_cells": 31,
+            "target_cells": 36,
+            "median_triangulation_angle_deg": 6.599469545088686
+          },
+          "preserved_fraction": 0.6636111111111112,
+          "mask_in_range": true,
+          "passes_with_mask": true
+        },
+        {
+          "target": "frame_00276.png",
+          "frames": [
+            "frame_00268.png",
+            "frame_00276.png",
+            "frame_00272.png"
+          ],
+          "indices": [
+            267,
+            275,
+            271
+          ],
+          "matches": {
+            "source_target": 627,
+            "source_support": 757,
+            "support_target": 781
+          },
+          "metrics": {
+            "passed": true,
+            "failures": [],
+            "matched_tracks": 401,
+            "eligible_tracks": 300,
+            "tested_tracks": 300,
+            "positive_depth_fraction": 1.0,
+            "median_px": 0.4482763914371346,
+            "p90_px": 1.6324520362214834,
+            "shared_tracks": 296,
+            "source_cells": 30,
+            "target_cells": 26,
+            "median_triangulation_angle_deg": 4.546726668845993
+          },
+          "preserved_fraction": 0.5355902777777778,
+          "mask_in_range": true,
+          "passes_with_mask": true
+        }
+      ]
+    }
+  ],
+  "seconds": 8.973755924962461,
+  "vram": {
+    "gpu": "GRID A100D-20C",
+    "visible_devices": 1,
+    "nvidia_smi_start": "GRID A100D-20C, 20480, 1479, 550.90.07",
+    "device_total_bytes": 21470511104,
+    "budget_bytes": 20000000000,
+    "allocator_limit_bytes": 16285091840,
+    "device_used_at_start_bytes": 3178037248,
+    "device_used_peak_bytes": 3536846848,
+    "sample_count": 130,
+    "sample_interval_s": 0.075,
+    "torch_version": "2.6.0+cu124",
+    "cuda_version": "12.4",
+    "stages": {
+      "load_lightglue": {
+        "sampled_device_peak_bytes": 3226271744,
+        "allocated_peak_bytes": 47547904,
+        "reserved_peak_bytes": 48234496,
+        "seconds": 0.2656140299513936
+      },
+      "match_b9d47240a5": {
+        "sampled_device_peak_bytes": 3350200320,
+        "allocated_peak_bytes": 65365504,
+        "reserved_peak_bytes": 81788928,
+        "seconds": 1.227215657941997
+      },
+      "match_16433dba9f": {
+        "sampled_device_peak_bytes": 3528458240,
+        "allocated_peak_bytes": 157555712,
+        "reserved_peak_bytes": 260046848,
+        "seconds": 1.4542946750298142
+      },
+      "match_54679e253b": {
+        "sampled_device_peak_bytes": 3536846848,
+        "allocated_peak_bytes": 123163648,
+        "reserved_peak_bytes": 268435456,
+        "seconds": 1.0688977455720305
+      },
+      "match_0156d8c81b": {
+        "sampled_device_peak_bytes": 3536846848,
+        "allocated_peak_bytes": 85230592,
+        "reserved_peak_bytes": 268435456,
+        "seconds": 0.9460816131904721
+      },
+      "match_02e1b7e01f": {
+        "sampled_device_peak_bytes": 3536846848,
+        "allocated_peak_bytes": 86930944,
+        "reserved_peak_bytes": 268435456,
+        "seconds": 0.9243924878537655
+      },
+      "match_286239bd0d": {
+        "sampled_device_peak_bytes": 3536846848,
+        "allocated_peak_bytes": 127485952,
+        "reserved_peak_bytes": 268435456,
+        "seconds": 1.137693646363914
+      },
+      "match_565553aa89": {
+        "sampled_device_peak_bytes": 3536846848,
+        "allocated_peak_bytes": 135159808,
+        "reserved_peak_bytes": 268435456,
+        "seconds": 1.254491925239563
+      }
+    },
+    "measurement_error": null
+  }
+}

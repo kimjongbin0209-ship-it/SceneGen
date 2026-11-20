@@ -1,0 +1,2278 @@
+{
+  "status": "completed",
+  "model": "sdxl-base-1.0",
+  "settings": {
+    "seed": 378040,
+    "rank": 8,
+    "learning_rate": 0.0001,
+    "warmup_steps": 0,
+    "learning_rate_schedule": "constant",
+    "size_px": [
+      512,
+      384
+    ],
+    "steps": 300,
+    "development_interval": 100,
+    "effective_batch_size": 1,
+    "development_checkpoints": [
+      10,
+      30,
+      100,
+      200,
+      300
+    ],
+    "target_modules": [
+      "to_q",
+      "to_k",
+      "to_v",
+      "to_out.0"
+    ],
+    "training_unet_dtype": "bfloat16",
+    "latent_posterior": "mode",
+    "seam_weight": 1.5,
+    "manifest_sha256": "96d599a2d0f77c685422fa90273333f95ad19fbedde12a0da70e4f69ac6113e0",
+    "train_pairs": 111,
+    "development_pairs": 24
+  },
+  "development": [
+    {
+      "step": 0,
+      "development_noise_mse": 0.19239181373268366
+    },
+    {
+      "step": 10,
+      "development_noise_mse": 0.18339648641025028,
+      "training_noise_mse": 0.15466728317551315
+    },
+    {
+      "step": 30,
+      "development_noise_mse": 0.1765446555800736,
+      "training_noise_mse": 0.16802297732792795
+    },
+    {
+      "step": 100,
+      "development_noise_mse": 0.1715313090632359,
+      "training_noise_mse": 0.19270005187718198
+    },
+    {
+      "step": 200,
+      "development_noise_mse": 0.17008277719529966,
+      "training_noise_mse": 0.13638773393584416
+    },
+    {
+      "step": 300,
+      "development_noise_mse": 0.1693356397251288,
+      "training_noise_mse": 0.13876225921092555
+    }
+  ],
+  "updates": [
+    {
+      "step": 1,
+      "pair": "train/office2/001037-001079",
+      "learning_rate": 0.0001,
+      "noise_mse": 0.47080424427986145,
+      "gradient_l2": 0.28373098373413086
+    },
+    {
+      "step": 2,
+      "pair": "train/office2/001037-001068",
+      "learning_rate": 0.0001,
+      "noise_mse": 0.0872274786233902,
+      "gradient_l2": 0.11367557942867279
+    },
+    {
+      "step": 3,
+      "pair": "train/room0/001636-001647",
+      "learning_rate": 0.0001,
+      "noise_mse": 0.026275169104337692,
+      "gradient_l2": 0.05227072909474373
+    },
+    {
+      "step": 4,
+      "pair": "train/room1/000439-000452",
+      "learning_rate": 0.0001,
+      "noise_mse": 0.49808695912361145,
+      "gradient_l2": 0.22955681383609772
+    },
+    {
+      "step": 5,
+      "pair": "train/room0/000439-000472",
+      "learning_rate": 0.0001,
+      "noise_mse": 0.07023916393518448,
+      "gradient_l2": 0.05541139096021652
+    },
+    {
+      "step": 6,
+      "pair": "train/office2/001936-001947",
+      "learning_rate": 0.0001,
+      "noise_mse": 0.005414752755314112,
+      "gradient_l2": 0.009859822690486908
+    },
+    {
+      "step": 7,
+      "pair": "train/office0/001037-001052",
+      "learning_rate": 0.0001,
+      "noise_mse": 0.19742821156978607,
+      "gradient_l2": 0.17521925270557404
+    },
+    {
+      "step": 8,
+      "pair": "train/room1/000339-000388",
+      "learning_rate": 0.0001,
+      "noise_mse": 0.15605279803276062,
+      "gradient_l2": 0.11312535405158997
+    },
+    {
+      "step": 9,
+      "pair": "train/office0/001636-001651",
+      "learning_rate": 0.0001,
+      "noise_mse": 0.008350485004484653,
+      "gradient_l2": 0.024101532995700836
+    },
+    {
+      "step": 10,
+      "pair": "train/office2/000239-000267",
+      "learning_rate": 0.0001,
+      "noise_mse": 0.026793569326400757,
+      "gradient_l2": 0.05838415399193764
+    },
+    {
+      "step": 11,
+      "pair": "train/office2/000239-000281",
+      "learning_rate": 0.0001,
+      "noise_mse": 0.1087484359741211,
+      "gradient_l2": 0.0707915723323822
+    },
+    {
+      "step": 12,
+      "pair": "train/office2/001636-001661",
+      "learning_rate": 0.0001,
+      "noise_mse": 0.5929422378540039,
+      "gradient_l2": 0.2475721687078476
+    },
+    {
+      "step": 13,
+      "pair": "train/room1/001936-001954",
+      "learning_rate": 0.0001,
+      "noise_mse": 0.34255874156951904,
+      "gradient_l2": 0.2631351947784424
+    },
+    {
+      "step": 14,
+      "pair": "train/office2/001037-001049",
+      "learning_rate": 0.0001,
+      "noise_mse": 0.5801056623458862,
+      "gradient_l2": 0.20698979496955872
+    },
+    {
+      "step": 15,
+      "pair": "train/office0/001337-001352",
+      "learning_rate": 0.0001,
+      "noise_mse": 0.010136482305824757,
+      "gradient_l2": 0.010711701586842537
+    },
+    {
+      "step": 16,
+      "pair": "train/office2/000439-000468",
+      "learning_rate": 0.0001,
+      "noise_mse": 0.4146980941295624,
+      "gradient_l2": 0.14602428674697876
+    },
+    {
+      "step": 17,
+      "pair": "train/room1/001037-001097",
+      "learning_rate": 0.0001,
+      "noise_mse": 0.14844582974910736,
+      "gradient_l2": 0.06754208356142044
+    },
+    {
+      "step": 18,
+      "pair": "train/room1/001636-001696",
+      "learning_rate": 0.0001,
+      "noise_mse": 0.04761580005288124,
+      "gradient_l2": 0.06773266941308975
+    },
+    {
+      "step": 19,
+      "pair": "train/room1/000239-000252",
+      "learning_rate": 0.0001,
+      "noise_mse": 0.005546405911445618,
+      "gradient_l2": 0.011250977404415607
+    },
+    {
+      "step": 20,
+      "pair": "train/office2/000339-000363",
+      "learning_rate": 0.0001,
+      "noise_mse": 0.009081157855689526,
+      "gradient_l2": 0.019385436549782753
+    },
+    {
+      "step": 21,
+      "pair": "train/office2/001337-001377",
+      "learning_rate": 0.0001,
+      "noise_mse": 0.2481856644153595,
+      "gradient_l2": 0.080490842461586
+    },
+    {
+      "step": 22,
+      "pair": "train/office2/000239-000250",
+      "learning_rate": 0.0001,
+      "noise_mse": 0.0654040202498436,
+      "gradient_l2": 0.028394313529133797
+    },
+    {
+      "step": 23,
+      "pair": "train/office2/000040-000069",
+      "learning_rate": 0.0001,
+      "noise_mse": 0.054859258234500885,
+      "gradient_l2": 0.05109725892543793
+    },
+    {
+      "step": 24,
+      "pair": "train/office2/001636-001678",
+      "learning_rate": 0.0001,
+      "noise_mse": 0.4619942605495453,
+      "gradient_l2": 0.13118699193000793
+    },
+    {
+      "step": 25,
+      "pair": "train/office0/000738-000749",
+      "learning_rate": 0.0001,
+      "noise_mse": 0.005138016305863857,
+      "gradient_l2": 0.004067601636052132
+    },
+    {
+      "step": 26,
+      "pair": "train/office0/001636-001696",
+      "learning_rate": 0.0001,
+      "noise_mse": 0.0407143272459507,
+      "gradient_l2": 0.03114950656890869
+    },
+    {
+      "step": 27,
+      "pair": "train/room0/001936-001975",
+      "learning_rate": 0.0001,
+      "noise_mse": 0.016586415469646454,
+      "gradient_l2": 0.06101136654615402
+    },
+    {
+      "step": 28,
+      "pair": "train/room1/001337-001397",
+      "learning_rate": 0.0001,
+      "noise_mse": 0.08709712326526642,
+      "gradient_l2": 0.05680638179183006
+    },
+    {
+      "step": 29,
+      "pair": "train/room1/001936-001979",
+      "learning_rate": 0.0001,
+      "noise_mse": 0.04142167046666145,
+      "gradient_l2": 0.025608055293560028
+    },
+    {
+      "step": 30,
+      "pair": "train/office2/000738-000770",
+      "learning_rate": 0.0001,
+      "noise_mse": 0.07917994260787964,
+      "gradient_l2": 0.04684678092598915
+    },
+    {
+      "step": 31,
+      "pair": "train/room0/000439-000458",
+      "learning_rate": 0.0001,
+      "noise_mse": 0.2840510904788971,
+      "gradient_l2": 0.16654501855373383
+    },
+    {
+      "step": 32,
+      "pair": "train/room0/001636-001682",
+      "learning_rate": 0.0001,
+      "noise_mse": 0.5292391180992126,
+      "gradient_l2": 0.1272670179605484
+    },
+    {
+      "step": 33,
+      "pair": "train/office2/000339-000379",
+      "learning_rate": 0.0001,
+      "noise_mse": 0.22227074205875397,
+      "gradient_l2": 0.06995544582605362
+    },
+    {
+      "step": 34,
+      "pair": "train/room0/001337-001347",
+      "learning_rate": 0.0001,
+      "noise_mse": 0.6091980934143066,
+      "gradient_l2": 0.21943561732769012
+    },
+    {
+      "step": 35,
+      "pair": "train/office0/000040-000055",
+      "learning_rate": 0.0001,
+      "noise_mse": 0.500689685344696,
+      "gradient_l2": 0.14602044224739075
+    },
+    {
+      "step": 36,
+      "pair": "train/room1/000040-000057",
+      "learning_rate": 0.0001,
+      "noise_mse": 0.004210202489048243,
+      "gradient_l2": 0.002552609657868743
+    },
+    {
+      "step": 37,
+      "pair": "train/room0/000139-000152",
+      "learning_rate": 0.0001,
+      "noise_mse": 0.012152646668255329,
+      "gradient_l2": 0.016116632148623466
+    },
+    {
+      "step": 38,
+      "pair": "train/room0/000239-000278",
+      "learning_rate": 0.0001,
+      "noise_mse": 0.020206565037369728,
+      "gradient_l2": 0.011019717901945114
+    },
+    {
+      "step": 39,
+      "pair": "train/room0/000738-000766",
+      "learning_rate": 0.0001,
+      "noise_mse": 0.1726064234972,
+      "gradient_l2": 0.1208309531211853
+    },
+    {
+      "step": 40,
+      "pair": "train/room1/000139-000160",
+      "learning_rate": 0.0001,
+      "noise_mse": 0.12130258977413177,
+      "gradient_l2": 0.033110491931438446
+    },
+    {
+      "step": 41,
+      "pair": "train/room1/000738-000798",
+      "learning_rate": 0.0001,
+      "noise_mse": 0.05765838176012039,
+      "gradient_l2": 0.036941271275281906
+    },
+    {
+      "step": 42,
+      "pair": "train/office2/000738-000751",
+      "learning_rate": 0.0001,
+      "noise_mse": 0.18804378807544708,
+      "gradient_l2": 0.06061670556664467
+    },
+    {
+      "step": 43,
+      "pair": "train/room1/000738-000754",
+      "learning_rate": 0.0001,
+      "noise_mse": 0.25231853127479553,
+      "gradient_l2": 0.06433407217264175
+    },
+    {
+      "step": 44,
+      "pair": "train/room1/000439-000477",
+      "learning_rate": 0.0001,
+      "noise_mse": 0.00785719696432352,
+      "gradient_l2": 0.0106210857629776
+    },
+    {
+      "step": 45,
+      "pair": "train/room0/000139-000188",
+      "learning_rate": 0.0001,
+      "noise_mse": 0.038636621087789536,
+      "gradient_l2": 0.03418252617120743
+    },
+    {
+      "step": 46,
+      "pair": "train/office0/001936-001973",
+      "learning_rate": 0.0001,
+      "noise_mse": 0.5611898899078369,
+      "gradient_l2": 0.19369907677173615
+    },
+    {
+      "step": 47,
+      "pair": "train/room1/001037-001091",
+      "learning_rate": 0.0001,
+      "noise_mse": 0.28414496779441833,
+      "gradient_l2": 0.06228133291006088
+    },
+    {
+      "step": 48,
+      "pair": "train/room1/000239-000253",
+      "learning_rate": 0.0001,
+      "noise_mse": 0.3692408502101898,
+      "gradient_l2": 0.08176662027835846
+    },
+    {
+      "step": 49,
+      "pair": "train/room1/001337-001375",
+      "learning_rate": 0.0001,
+      "noise_mse": 0.23897197842597961,
+      "gradient_l2": 0.05292767286300659
+    },
+    {
+      "step": 50,
+      "pair": "train/room1/001337-001350",
+      "learning_rate": 0.0001,
+      "noise_mse": 0.016559690237045288,
+      "gradient_l2": 0.014119747094810009
+    },
+    {
+      "step": 51,
+      "pair": "train/room0/001037-001079",
+      "learning_rate": 0.0001,
+      "noise_mse": 0.012286265380680561,
+      "gradient_l2": 0.006505968049168587
+    },
+    {
+      "step": 52,
+      "pair": "train/office0/000339-000374",
+      "learning_rate": 0.0001,
+      "noise_mse": 0.14349530637264252,
+      "gradient_l2": 0.04369295760989189
+    },
+    {
+      "step": 53,
+      "pair": "train/room1/001636-001694",
+      "learning_rate": 0.0001,
+      "noise_mse": 0.09969848394393921,
+      "gradient_l2": 0.024806568399071693
+    },
+    {
+      "step": 54,
+      "pair": "train/office2/001337-001360",
+      "learning_rate": 0.0001,
+      "noise_mse": 0.04860550910234451,
+      "gradient_l2": 0.024177540093660355
+    },
+    {
+      "step": 55,
+      "pair": "train/room1/000040-000100",
+      "learning_rate": 0.0001,
+      "noise_mse": 0.005752988625317812,
+      "gradient_l2": 0.0039660073816776276
+    },
+    {
+      "step": 56,
+      "pair": "train/room0/001337-001362",
+      "learning_rate": 0.0001,
+      "noise_mse": 0.5595163106918335,
+      "gradient_l2": 0.13505655527114868
+    },
+    {
+      "step": 57,
+      "pair": "train/room0/001636-001666",
+      "learning_rate": 0.0001,
+      "noise_mse": 0.28419023752212524,
+      "gradient_l2": 0.045472752302885056
+    },
+    {
+      "step": 58,
+      "pair": "train/room0/000738-000750",
+      "learning_rate": 0.0001,
+      "noise_mse": 0.03238917142152786,
+      "gradient_l2": 0.00838489830493927
+    },
+    {
+      "step": 59,
+      "pair": "train/office0/000738-000780",
+      "learning_rate": 0.0001,
+      "noise_mse": 0.006605236791074276,
+      "gradient_l2": 0.007284592837095261
+    },
+    {
+      "step": 60,
+      "pair": "train/room0/001037-001059",
+      "learning_rate": 0.0001,
+      "noise_mse": 0.04358668252825737,
+      "gradient_l2": 0.01270624902099371
+    },
+    {
+      "step": 61,
+      "pair": "train/room0/000139-000173",
+      "learning_rate": 0.0001,
+      "noise_mse": 0.0529458224773407,
+      "gradient_l2": 0.013258230872452259
+    },
+    {
+      "step": 62,
+      "pair": "train/room1/000239-000254",
+      "learning_rate": 0.0001,
+      "noise_mse": 0.33675771951675415,
+      "gradient_l2": 0.09199147671461105
+    },
+    {
+      "step": 63,
+      "pair": "train/office2/001936-001957",
+      "learning_rate": 0.0001,
+      "noise_mse": 0.05917101725935936,
+      "gradient_l2": 0.019674688577651978
+    },
+    {
+      "step": 64,
+      "pair": "train/room0/001337-001375",
+      "learning_rate": 0.0001,
+      "noise_mse": 0.6006317138671875,
+      "gradient_l2": 0.1489570289850235
+    },
+    {
+      "step": 65,
+      "pair": "train/room1/000439-000478",
+      "learning_rate": 0.0001,
+      "noise_mse": 0.3237522840499878,
+      "gradient_l2": 0.058777451515197754
+    },
+    {
+      "step": 66,
+      "pair": "train/room1/000139-000151",
+      "learning_rate": 0.0001,
+      "noise_mse": 0.12314411252737045,
+      "gradient_l2": 0.033827442675828934
+    },
+    {
+      "step": 67,
+      "pair": "train/office0/000439-000452",
+      "learning_rate": 0.0001,
+      "noise_mse": 0.0018490062793716788,
+      "gradient_l2": 0.0030908524058759212
+    },
+    {
+      "step": 68,
+      "pair": "train/room1/000139-000159",
+      "learning_rate": 0.0001,
+      "noise_mse": 0.05227930098772049,
+      "gradient_l2": 0.017879659309983253
+    },
+    {
+      "step": 69,
+      "pair": "train/room0/000439-000485",
+      "learning_rate": 0.0001,
+      "noise_mse": 0.221480593085289,
+      "gradient_l2": 0.05571646988391876
+    },
+    {
+      "step": 70,
+      "pair": "train/office0/000139-000152",
+      "learning_rate": 0.0001,
+      "noise_mse": 0.29605841636657715,
+      "gradient_l2": 0.043779559433460236
+    },
+    {
+      "step": 71,
+      "pair": "train/office2/001936-001958",
+      "learning_rate": 0.0001,
+      "noise_mse": 0.003348176833242178,
+      "gradient_l2": 0.004682875704020262
+    },
+    {
+      "step": 72,
+      "pair": "train/room1/001936-001994",
+      "learning_rate": 0.0001,
+      "noise_mse": 0.040137287229299545,
+      "gradient_l2": 0.020867642015218735
+    },
+    {
+      "step": 73,
+      "pair": "train/office2/000439-000477",
+      "learning_rate": 0.0001,
+      "noise_mse": 0.011874327436089516,
+      "gradient_l2": 0.014958586543798447
+    },
+    {
+      "step": 74,
+      "pair": "train/office0/001636-001675",
+      "learning_rate": 0.0001,
+      "noise_mse": 0.24062156677246094,
+      "gradient_l2": 0.029605301097035408
+    },
+    {
+      "step": 75,
+      "pair": "train/office0/000239-000253",
+      "learning_rate": 0.0001,
+      "noise_mse": 0.02410566620528698,
+      "gradient_l2": 0.009261381812393665
+    },
+    {
+      "step": 76,
+      "pair": "train/room0/000339-000382",
+      "learning_rate": 0.0001,
+      "noise_mse": 0.41685524582862854,
+      "gradient_l2": 0.07281234860420227
+    },
+    {
+      "step": 77,
+      "pair": "train/room1/000339-000353",
+      "learning_rate": 0.0001,
+      "noise_mse": 0.0034593918826431036,
+      "gradient_l2": 0.0034234400372952223
+    },
+    {
+      "step": 78,
+      "pair": "train/room1/000738-000775",
+      "learning_rate": 0.0001,
+      "noise_mse": 0.002416578819975257,
+      "gradient_l2": 0.00334280077368021
+    },
+    {
+      "step": 79,
+      "pair": "train/office0/001337-001397",
+      "learning_rate": 0.0001,
+      "noise_mse": 0.36315327882766724,
+      "gradient_l2": 0.06101572513580322
+    },
+    {
+      "step": 80,
+      "pair": "train/room0/001037-001045",
+      "learning_rate": 0.0001,
+      "noise_mse": 0.3310156464576721,
+      "gradient_l2": 0.09000956267118454
+    },
+    {
+      "step": 81,
+      "pair": "train/office0/000239-000278",
+      "learning_rate": 0.0001,
+      "noise_mse": 0.43538448214530945,
+      "gradient_l2": 0.12384765595197678
+    },
+    {
+      "step": 82,
+      "pair": "train/room0/001936-001960",
+      "learning_rate": 0.0001,
+      "noise_mse": 0.33072027564048767,
+      "gradient_l2": 0.0926366001367569
+    },
+    {
+      "step": 83,
+      "pair": "train/office2/001337-001389",
+      "learning_rate": 0.0001,
+      "noise_mse": 0.007308115717023611,
+      "gradient_l2": 0.006146771367639303
+    },
+    {
+      "step": 84,
+      "pair": "train/room0/000040-000068",
+      "learning_rate": 0.0001,
+      "noise_mse": 0.16943632066249847,
+      "gradient_l2": 0.06936012953519821
+    },
+    {
+      "step": 85,
+      "pair": "train/office0/000339-000351",
+      "learning_rate": 0.0001,
+      "noise_mse": 0.39459705352783203,
+      "gradient_l2": 0.16005371510982513
+    },
+    {
+      "step": 86,
+      "pair": "train/room0/000339-000363",
+      "learning_rate": 0.0001,
+      "noise_mse": 0.28129905462265015,
+      "gradient_l2": 0.051646243780851364
+    },
+    {
+      "step": 87,
+      "pair": "train/office2/000439-000450",
+      "learning_rate": 0.0001,
+      "noise_mse": 0.10587113350629807,
+      "gradient_l2": 0.02742103300988674
+    },
+    {
+      "step": 88,
+      "pair": "train/office2/000139-000166",
+      "learning_rate": 0.0001,
+      "noise_mse": 0.02340814098715782,
+      "gradient_l2": 0.012987766414880753
+    },
+    {
+      "step": 89,
+      "pair": "train/office2/000339-000349",
+      "learning_rate": 0.0001,
+      "noise_mse": 0.0038260354194790125,
+      "gradient_l2": 0.0029616644605994225
+    },
+    {
+      "step": 90,
+      "pair": "train/room1/001636-001666",
+      "learning_rate": 0.0001,
+      "noise_mse": 0.32527869939804077,
+      "gradient_l2": 0.06362061202526093
+    },
+    {
+      "step": 91,
+      "pair": "train/room1/000339-000399",
+      "learning_rate": 0.0001,
+      "noise_mse": 0.04117102548480034,
+      "gradient_l2": 0.0585281066596508
+    },
+    {
+      "step": 92,
+      "pair": "train/room0/000040-000050",
+      "learning_rate": 0.0001,
+      "noise_mse": 0.2721578776836395,
+      "gradient_l2": 0.08112625777721405
+    },
+    {
+      "step": 93,
+      "pair": "train/room0/000738-000789",
+      "learning_rate": 0.0001,
+      "noise_mse": 0.435555100440979,
+      "gradient_l2": 0.10085462778806686
+    },
+    {
+      "step": 94,
+      "pair": "train/office0/001337-001372",
+      "learning_rate": 0.0001,
+      "noise_mse": 0.060151658952236176,
+      "gradient_l2": 0.017762111499905586
+    },
+    {
+      "step": 95,
+      "pair": "train/office2/000040-000086",
+      "learning_rate": 0.0001,
+      "noise_mse": 0.16594207286834717,
+      "gradient_l2": 0.05399307236075401
+    },
+    {
+      "step": 96,
+      "pair": "train/office0/000738-000768",
+      "learning_rate": 0.0001,
+      "noise_mse": 0.22757889330387115,
+      "gradient_l2": 0.05994964390993118
+    },
+    {
+      "step": 97,
+      "pair": "train/room1/000040-000082",
+      "learning_rate": 0.0001,
+      "noise_mse": 0.40316641330718994,
+      "gradient_l2": 0.11464694142341614
+    },
+    {
+      "step": 98,
+      "pair": "train/office2/000040-000051",
+      "learning_rate": 0.0001,
+      "noise_mse": 0.24106711149215698,
+      "gradient_l2": 0.08103047311306
+    },
+    {
+      "step": 99,
+      "pair": "train/room1/001037-001051",
+      "learning_rate": 0.0001,
+      "noise_mse": 0.03561670333147049,
+      "gradient_l2": 0.01773783750832081
+    },
+    {
+      "step": 100,
+      "pair": "train/office2/000139-000149",
+      "learning_rate": 0.0001,
+      "noise_mse": 0.2977350652217865,
+      "gradient_l2": 0.0682511255145073
+    },
+    {
+      "step": 101,
+      "pair": "train/office2/000139-000189",
+      "learning_rate": 0.0001,
+      "noise_mse": 0.06815145164728165,
+      "gradient_l2": 0.045186858624219894
+    },
+    {
+      "step": 102,
+      "pair": "train/room0/000339-000349",
+      "learning_rate": 0.0001,
+      "noise_mse": 0.11044720560312271,
+      "gradient_l2": 0.03887699171900749
+    },
+    {
+      "step": 103,
+      "pair": "train/room0/000239-000267",
+      "learning_rate": 0.0001,
+      "noise_mse": 0.4991949498653412,
+      "gradient_l2": 0.13270367681980133
+    },
+    {
+      "step": 104,
+      "pair": "train/room0/001936-001945",
+      "learning_rate": 0.0001,
+      "noise_mse": 0.0076395622454583645,
+      "gradient_l2": 0.006788135040551424
+    },
+    {
+      "step": 105,
+      "pair": "train/office0/000139-000174",
+      "learning_rate": 0.0001,
+      "noise_mse": 0.032958634197711945,
+      "gradient_l2": 0.01976696029305458
+    },
+    {
+      "step": 106,
+      "pair": "train/office2/001636-001645",
+      "learning_rate": 0.0001,
+      "noise_mse": 0.09817098081111908,
+      "gradient_l2": 0.03855995833873749
+    },
+    {
+      "step": 107,
+      "pair": "train/office0/001936-001950",
+      "learning_rate": 0.0001,
+      "noise_mse": 0.042231619358062744,
+      "gradient_l2": 0.014179949648678303
+    },
+    {
+      "step": 108,
+      "pair": "train/office0/000339-000399",
+      "learning_rate": 0.0001,
+      "noise_mse": 0.016839908435940742,
+      "gradient_l2": 0.012178361415863037
+    },
+    {
+      "step": 109,
+      "pair": "train/room0/000040-000087",
+      "learning_rate": 0.0001,
+      "noise_mse": 0.3762438893318176,
+      "gradient_l2": 0.13562069833278656
+    },
+    {
+      "step": 110,
+      "pair": "train/room0/000239-000253",
+      "learning_rate": 0.0001,
+      "noise_mse": 0.15409374237060547,
+      "gradient_l2": 0.06395578384399414
+    },
+    {
+      "step": 111,
+      "pair": "train/office0/001936-001996",
+      "learning_rate": 0.0001,
+      "noise_mse": 0.140128955245018,
+      "gradient_l2": 0.1145910993218422
+    },
+    {
+      "step": 112,
+      "pair": "train/room1/000239-000253",
+      "learning_rate": 0.0001,
+      "noise_mse": 0.22488340735435486,
+      "gradient_l2": 0.04209611564874649
+    },
+    {
+      "step": 113,
+      "pair": "train/office2/001936-001957",
+      "learning_rate": 0.0001,
+      "noise_mse": 0.15798968076705933,
+      "gradient_l2": 0.028415625914931297
+    },
+    {
+      "step": 114,
+      "pair": "train/room1/000139-000159",
+      "learning_rate": 0.0001,
+      "noise_mse": 0.29881414771080017,
+      "gradient_l2": 0.09473437070846558
+    },
+    {
+      "step": 115,
+      "pair": "train/office0/000139-000174",
+      "learning_rate": 0.0001,
+      "noise_mse": 0.008952298201620579,
+      "gradient_l2": 0.010185977444052696
+    },
+    {
+      "step": 116,
+      "pair": "train/office2/001337-001389",
+      "learning_rate": 0.0001,
+      "noise_mse": 0.45594680309295654,
+      "gradient_l2": 0.1515674889087677
+    },
+    {
+      "step": 117,
+      "pair": "train/office2/000040-000051",
+      "learning_rate": 0.0001,
+      "noise_mse": 0.01193676795810461,
+      "gradient_l2": 0.007575263734906912
+    },
+    {
+      "step": 118,
+      "pair": "train/office2/001636-001678",
+      "learning_rate": 0.0001,
+      "noise_mse": 0.00488898903131485,
+      "gradient_l2": 0.002589115174487233
+    },
+    {
+      "step": 119,
+      "pair": "train/office2/000439-000450",
+      "learning_rate": 0.0001,
+      "noise_mse": 0.26861995458602905,
+      "gradient_l2": 0.06081480160355568
+    },
+    {
+      "step": 120,
+      "pair": "train/office0/000738-000749",
+      "learning_rate": 0.0001,
+      "noise_mse": 0.15355759859085083,
+      "gradient_l2": 0.04314091056585312
+    },
+    {
+      "step": 121,
+      "pair": "train/room0/000439-000472",
+      "learning_rate": 0.0001,
+      "noise_mse": 0.14510712027549744,
+      "gradient_l2": 0.03414025157690048
+    },
+    {
+      "step": 122,
+      "pair": "train/room0/000738-000766",
+      "learning_rate": 0.0001,
+      "noise_mse": 0.5685173273086548,
+      "gradient_l2": 0.2509155869483948
+    },
+    {
+      "step": 123,
+      "pair": "train/room1/000339-000399",
+      "learning_rate": 0.0001,
+      "noise_mse": 0.05929180979728699,
+      "gradient_l2": 0.025678642094135284
+    },
+    {
+      "step": 124,
+      "pair": "train/office2/001337-001360",
+      "learning_rate": 0.0001,
+      "noise_mse": 0.11124569922685623,
+      "gradient_l2": 0.02502954751253128
+    },
+    {
+      "step": 125,
+      "pair": "train/room0/000139-000173",
+      "learning_rate": 0.0001,
+      "noise_mse": 0.05036361142992973,
+      "gradient_l2": 0.02123691886663437
+    },
+    {
+      "step": 126,
+      "pair": "train/room0/001037-001079",
+      "learning_rate": 0.0001,
+      "noise_mse": 0.15690091252326965,
+      "gradient_l2": 0.05013565346598625
+    },
+    {
+      "step": 127,
+      "pair": "train/room0/000139-000152",
+      "learning_rate": 0.0001,
+      "noise_mse": 0.25907790660858154,
+      "gradient_l2": 0.08942393213510513
+    },
+    {
+      "step": 128,
+      "pair": "train/office0/000439-000452",
+      "learning_rate": 0.0001,
+      "noise_mse": 0.20094524323940277,
+      "gradient_l2": 0.06887888163328171
+    },
+    {
+      "step": 129,
+      "pair": "train/room0/001636-001682",
+      "learning_rate": 0.0001,
+      "noise_mse": 0.042631786316633224,
+      "gradient_l2": 0.01495853066444397
+    },
+    {
+      "step": 130,
+      "pair": "train/room1/001037-001091",
+      "learning_rate": 0.0001,
+      "noise_mse": 0.09353170543909073,
+      "gradient_l2": 0.02409028820693493
+    },
+    {
+      "step": 131,
+      "pair": "train/room1/000139-000160",
+      "learning_rate": 0.0001,
+      "noise_mse": 0.08430305123329163,
+      "gradient_l2": 0.0283808670938015
+    },
+    {
+      "step": 132,
+      "pair": "train/office0/001337-001352",
+      "learning_rate": 0.0001,
+      "noise_mse": 0.12314076721668243,
+      "gradient_l2": 0.03326364979147911
+    },
+    {
+      "step": 133,
+      "pair": "train/office2/000040-000069",
+      "learning_rate": 0.0001,
+      "noise_mse": 0.14926616847515106,
+      "gradient_l2": 0.06665864586830139
+    },
+    {
+      "step": 134,
+      "pair": "train/room0/000738-000789",
+      "learning_rate": 0.0001,
+      "noise_mse": 0.26343682408332825,
+      "gradient_l2": 0.09906730055809021
+    },
+    {
+      "step": 135,
+      "pair": "train/room1/000439-000452",
+      "learning_rate": 0.0001,
+      "noise_mse": 0.1369277536869049,
+      "gradient_l2": 0.056383825838565826
+    },
+    {
+      "step": 136,
+      "pair": "train/room1/000040-000057",
+      "learning_rate": 0.0001,
+      "noise_mse": 0.011801636777818203,
+      "gradient_l2": 0.005730382166802883
+    },
+    {
+      "step": 137,
+      "pair": "train/office0/000040-000055",
+      "learning_rate": 0.0001,
+      "noise_mse": 0.022519048303365707,
+      "gradient_l2": 0.010529444552958012
+    },
+    {
+      "step": 138,
+      "pair": "train/office0/000339-000374",
+      "learning_rate": 0.0001,
+      "noise_mse": 0.1410868763923645,
+      "gradient_l2": 0.06172899529337883
+    },
+    {
+      "step": 139,
+      "pair": "train/office2/000139-000166",
+      "learning_rate": 0.0001,
+      "noise_mse": 0.2320585399866104,
+      "gradient_l2": 0.07607819885015488
+    },
+    {
+      "step": 140,
+      "pair": "train/room1/000040-000082",
+      "learning_rate": 0.0001,
+      "noise_mse": 0.2877258062362671,
+      "gradient_l2": 0.22767233848571777
+    },
+    {
+      "step": 141,
+      "pair": "train/room0/000239-000267",
+      "learning_rate": 0.0001,
+      "noise_mse": 0.07886652648448944,
+      "gradient_l2": 0.0374014675617218
+    },
+    {
+      "step": 142,
+      "pair": "train/room1/001936-001954",
+      "learning_rate": 0.0001,
+      "noise_mse": 0.006011764984577894,
+      "gradient_l2": 0.0065420265309512615
+    },
+    {
+      "step": 143,
+      "pair": "train/room1/001337-001397",
+      "learning_rate": 0.0001,
+      "noise_mse": 0.01440880261361599,
+      "gradient_l2": 0.011457865126430988
+    },
+    {
+      "step": 144,
+      "pair": "train/office0/000139-000152",
+      "learning_rate": 0.0001,
+      "noise_mse": 0.39890021085739136,
+      "gradient_l2": 0.42137783765792847
+    },
+    {
+      "step": 145,
+      "pair": "train/office0/000738-000768",
+      "learning_rate": 0.0001,
+      "noise_mse": 0.003282058285549283,
+      "gradient_l2": 0.004033672157675028
+    },
+    {
+      "step": 146,
+      "pair": "train/room0/000040-000087",
+      "learning_rate": 0.0001,
+      "noise_mse": 0.15917398035526276,
+      "gradient_l2": 0.07974053919315338
+    },
+    {
+      "step": 147,
+      "pair": "train/office2/000239-000281",
+      "learning_rate": 0.0001,
+      "noise_mse": 0.1694163978099823,
+      "gradient_l2": 0.04496345296502113
+    },
+    {
+      "step": 148,
+      "pair": "train/room0/000040-000068",
+      "learning_rate": 0.0001,
+      "noise_mse": 0.03246236965060234,
+      "gradient_l2": 0.016948536038398743
+    },
+    {
+      "step": 149,
+      "pair": "train/office0/000239-000278",
+      "learning_rate": 0.0001,
+      "noise_mse": 0.1464579552412033,
+      "gradient_l2": 0.03524529188871384
+    },
+    {
+      "step": 150,
+      "pair": "train/room0/000040-000050",
+      "learning_rate": 0.0001,
+      "noise_mse": 0.15592846274375916,
+      "gradient_l2": 0.07029511034488678
+    },
+    {
+      "step": 151,
+      "pair": "train/room1/000439-000477",
+      "learning_rate": 0.0001,
+      "noise_mse": 0.2411694973707199,
+      "gradient_l2": 0.06529778242111206
+    },
+    {
+      "step": 152,
+      "pair": "train/room0/001337-001375",
+      "learning_rate": 0.0001,
+      "noise_mse": 0.008408806286752224,
+      "gradient_l2": 0.012609109282493591
+    },
+    {
+      "step": 153,
+      "pair": "train/office2/000139-000189",
+      "learning_rate": 0.0001,
+      "noise_mse": 0.28399693965911865,
+      "gradient_l2": 0.14661307632923126
+    },
+    {
+      "step": 154,
+      "pair": "train/office0/001936-001950",
+      "learning_rate": 0.0001,
+      "noise_mse": 0.007059960626065731,
+      "gradient_l2": 0.00572561752051115
+    },
+    {
+      "step": 155,
+      "pair": "train/office2/000040-000086",
+      "learning_rate": 0.0001,
+      "noise_mse": 0.1373341977596283,
+      "gradient_l2": 0.036194849759340286
+    },
+    {
+      "step": 156,
+      "pair": "train/room0/000439-000458",
+      "learning_rate": 0.0001,
+      "noise_mse": 0.41896623373031616,
+      "gradient_l2": 0.14674904942512512
+    },
+    {
+      "step": 157,
+      "pair": "train/room1/000738-000775",
+      "learning_rate": 0.0001,
+      "noise_mse": 0.08296449482440948,
+      "gradient_l2": 0.03572236746549606
+    },
+    {
+      "step": 158,
+      "pair": "train/room0/000738-000750",
+      "learning_rate": 0.0001,
+      "noise_mse": 0.16890573501586914,
+      "gradient_l2": 0.039524856954813004
+    },
+    {
+      "step": 159,
+      "pair": "train/office0/001337-001372",
+      "learning_rate": 0.0001,
+      "noise_mse": 0.03960025683045387,
+      "gradient_l2": 0.014274908229708672
+    },
+    {
+      "step": 160,
+      "pair": "train/office2/000439-000468",
+      "learning_rate": 0.0001,
+      "noise_mse": 0.004888894036412239,
+      "gradient_l2": 0.0035683673340827227
+    },
+    {
+      "step": 161,
+      "pair": "train/office2/001037-001079",
+      "learning_rate": 0.0001,
+      "noise_mse": 0.11955414712429047,
+      "gradient_l2": 0.04299767315387726
+    },
+    {
+      "step": 162,
+      "pair": "train/room0/001337-001347",
+      "learning_rate": 0.0001,
+      "noise_mse": 0.0026991195045411587,
+      "gradient_l2": 0.0019200757378712296
+    },
+    {
+      "step": 163,
+      "pair": "train/office2/001936-001958",
+      "learning_rate": 0.0001,
+      "noise_mse": 0.10935575515031815,
+      "gradient_l2": 0.027270061895251274
+    },
+    {
+      "step": 164,
+      "pair": "train/room1/000339-000353",
+      "learning_rate": 0.0001,
+      "noise_mse": 0.18177202343940735,
+      "gradient_l2": 0.06921303272247314
+    },
+    {
+      "step": 165,
+      "pair": "train/room0/000439-000485",
+      "learning_rate": 0.0001,
+      "noise_mse": 0.002585762646049261,
+      "gradient_l2": 0.0022969155106693506
+    },
+    {
+      "step": 166,
+      "pair": "train/office0/001636-001651",
+      "learning_rate": 0.0001,
+      "noise_mse": 0.03817159682512283,
+      "gradient_l2": 0.009173284284770489
+    },
+    {
+      "step": 167,
+      "pair": "train/room0/000339-000382",
+      "learning_rate": 0.0001,
+      "noise_mse": 0.09392481297254562,
+      "gradient_l2": 0.03676540032029152
+    },
+    {
+      "step": 168,
+      "pair": "train/office2/000339-000363",
+      "learning_rate": 0.0001,
+      "noise_mse": 0.4872634708881378,
+      "gradient_l2": 0.31312593817710876
+    },
+    {
+      "step": 169,
+      "pair": "train/room0/001936-001975",
+      "learning_rate": 0.0001,
+      "noise_mse": 0.02069922722876072,
+      "gradient_l2": 0.01574210450053215
+    },
+    {
+      "step": 170,
+      "pair": "train/room0/001037-001059",
+      "learning_rate": 0.0001,
+      "noise_mse": 0.05777692422270775,
+      "gradient_l2": 0.01709805242717266
+    },
+    {
+      "step": 171,
+      "pair": "train/room1/000239-000254",
+      "learning_rate": 0.0001,
+      "noise_mse": 0.05897403135895729,
+      "gradient_l2": 0.028282877057790756
+    },
+    {
+      "step": 172,
+      "pair": "train/room1/001037-001051",
+      "learning_rate": 0.0001,
+      "noise_mse": 0.2583777904510498,
+      "gradient_l2": 0.07530215382575989
+    },
+    {
+      "step": 173,
+      "pair": "train/office2/001936-001947",
+      "learning_rate": 0.0001,
+      "noise_mse": 0.37191876769065857,
+      "gradient_l2": 0.10082253813743591
+    },
+    {
+      "step": 174,
+      "pair": "train/room0/000339-000349",
+      "learning_rate": 0.0001,
+      "noise_mse": 0.005701230838894844,
+      "gradient_l2": 0.003925901837646961
+    },
+    {
+      "step": 175,
+      "pair": "train/room1/000738-000798",
+      "learning_rate": 0.0001,
+      "noise_mse": 0.005228550173342228,
+      "gradient_l2": 0.0037707872688770294
+    },
+    {
+      "step": 176,
+      "pair": "train/office2/000139-000149",
+      "learning_rate": 0.0001,
+      "noise_mse": 0.13260790705680847,
+      "gradient_l2": 0.06060052290558815
+    },
+    {
+      "step": 177,
+      "pair": "train/room1/001037-001097",
+      "learning_rate": 0.0001,
+      "noise_mse": 0.04085787758231163,
+      "gradient_l2": 0.010464460588991642
+    },
+    {
+      "step": 178,
+      "pair": "train/office0/001936-001996",
+      "learning_rate": 0.0001,
+      "noise_mse": 0.15553171932697296,
+      "gradient_l2": 0.03654885292053223
+    },
+    {
+      "step": 179,
+      "pair": "train/office2/000339-000349",
+      "learning_rate": 0.0001,
+      "noise_mse": 0.04463435336947441,
+      "gradient_l2": 0.02779439464211464
+    },
+    {
+      "step": 180,
+      "pair": "train/room1/001636-001666",
+      "learning_rate": 0.0001,
+      "noise_mse": 0.014381269924342632,
+      "gradient_l2": 0.007410741876810789
+    },
+    {
+      "step": 181,
+      "pair": "train/room1/001636-001694",
+      "learning_rate": 0.0001,
+      "noise_mse": 0.08524759858846664,
+      "gradient_l2": 0.05099423602223396
+    },
+    {
+      "step": 182,
+      "pair": "train/office0/001936-001973",
+      "learning_rate": 0.0001,
+      "noise_mse": 0.0806584358215332,
+      "gradient_l2": 0.04757263511419296
+    },
+    {
+      "step": 183,
+      "pair": "train/room1/001936-001979",
+      "learning_rate": 0.0001,
+      "noise_mse": 0.020523766055703163,
+      "gradient_l2": 0.022480210289359093
+    },
+    {
+      "step": 184,
+      "pair": "train/office0/000239-000253",
+      "learning_rate": 0.0001,
+      "noise_mse": 0.018157292157411575,
+      "gradient_l2": 0.004979290533810854
+    },
+    {
+      "step": 185,
+      "pair": "train/room0/000339-000363",
+      "learning_rate": 0.0001,
+      "noise_mse": 0.19641216099262238,
+      "gradient_l2": 0.051008306443691254
+    },
+    {
+      "step": 186,
+      "pair": "train/office0/001636-001675",
+      "learning_rate": 0.0001,
+      "noise_mse": 0.026126395910978317,
+      "gradient_l2": 0.0102646229788661
+    },
+    {
+      "step": 187,
+      "pair": "train/room0/001636-001666",
+      "learning_rate": 0.0001,
+      "noise_mse": 0.5862812995910645,
+      "gradient_l2": 0.23332060873508453
+    },
+    {
+      "step": 188,
+      "pair": "train/room0/001936-001960",
+      "learning_rate": 0.0001,
+      "noise_mse": 0.3045157194137573,
+      "gradient_l2": 0.11981526017189026
+    },
+    {
+      "step": 189,
+      "pair": "train/office2/001636-001661",
+      "learning_rate": 0.0001,
+      "noise_mse": 0.18141567707061768,
+      "gradient_l2": 0.06281182169914246
+    },
+    {
+      "step": 190,
+      "pair": "train/room1/001337-001350",
+      "learning_rate": 0.0001,
+      "noise_mse": 0.006107734516263008,
+      "gradient_l2": 0.007226652465760708
+    },
+    {
+      "step": 191,
+      "pair": "train/room1/000139-000151",
+      "learning_rate": 0.0001,
+      "noise_mse": 0.08900759369134903,
+      "gradient_l2": 0.020569024607539177
+    },
+    {
+      "step": 192,
+      "pair": "train/room1/000339-000388",
+      "learning_rate": 0.0001,
+      "noise_mse": 0.027099255472421646,
+      "gradient_l2": 0.010582607239484787
+    },
+    {
+      "step": 193,
+      "pair": "train/office0/000738-000780",
+      "learning_rate": 0.0001,
+      "noise_mse": 0.059681691229343414,
+      "gradient_l2": 0.01208027359098196
+    },
+    {
+      "step": 194,
+      "pair": "train/office0/000339-000351",
+      "learning_rate": 0.0001,
+      "noise_mse": 0.08257186412811279,
+      "gradient_l2": 0.03577353060245514
+    },
+    {
+      "step": 195,
+      "pair": "train/room1/001936-001994",
+      "learning_rate": 0.0001,
+      "noise_mse": 0.015567130409181118,
+      "gradient_l2": 0.004584253299981356
+    },
+    {
+      "step": 196,
+      "pair": "train/office2/001037-001049",
+      "learning_rate": 0.0001,
+      "noise_mse": 0.1533387005329132,
+      "gradient_l2": 0.07545485347509384
+    },
+    {
+      "step": 197,
+      "pair": "train/room1/001636-001696",
+      "learning_rate": 0.0001,
+      "noise_mse": 0.007420762907713652,
+      "gradient_l2": 0.005012492649257183
+    },
+    {
+      "step": 198,
+      "pair": "train/office2/001037-001068",
+      "learning_rate": 0.0001,
+      "noise_mse": 0.4243333339691162,
+      "gradient_l2": 0.21156072616577148
+    },
+    {
+      "step": 199,
+      "pair": "train/room1/000738-000754",
+      "learning_rate": 0.0001,
+      "noise_mse": 0.10477878898382187,
+      "gradient_l2": 0.04327648505568504
+    },
+    {
+      "step": 200,
+      "pair": "train/room0/001337-001362",
+      "learning_rate": 0.0001,
+      "noise_mse": 0.1377381682395935,
+      "gradient_l2": 0.06561608612537384
+    },
+    {
+      "step": 201,
+      "pair": "train/office2/000439-000477",
+      "learning_rate": 0.0001,
+      "noise_mse": 0.3427064120769501,
+      "gradient_l2": 0.12678703665733337
+    },
+    {
+      "step": 202,
+      "pair": "train/office0/000339-000399",
+      "learning_rate": 0.0001,
+      "noise_mse": 0.062196627259254456,
+      "gradient_l2": 0.02883908525109291
+    },
+    {
+      "step": 203,
+      "pair": "train/office2/000738-000770",
+      "learning_rate": 0.0001,
+      "noise_mse": 0.018863145262002945,
+      "gradient_l2": 0.01371852122247219
+    },
+    {
+      "step": 204,
+      "pair": "train/office2/001636-001645",
+      "learning_rate": 0.0001,
+      "noise_mse": 0.28910982608795166,
+      "gradient_l2": 0.11114519834518433
+    },
+    {
+      "step": 205,
+      "pair": "train/office2/001337-001377",
+      "learning_rate": 0.0001,
+      "noise_mse": 0.047633204609155655,
+      "gradient_l2": 0.0183426346629858
+    },
+    {
+      "step": 206,
+      "pair": "train/office0/001337-001397",
+      "learning_rate": 0.0001,
+      "noise_mse": 0.36525076627731323,
+      "gradient_l2": 0.28158101439476013
+    },
+    {
+      "step": 207,
+      "pair": "train/room0/001636-001647",
+      "learning_rate": 0.0001,
+      "noise_mse": 0.013241647742688656,
+      "gradient_l2": 0.005164291709661484
+    },
+    {
+      "step": 208,
+      "pair": "train/room1/001337-001375",
+      "learning_rate": 0.0001,
+      "noise_mse": 0.007549911737442017,
+      "gradient_l2": 0.005339283030480146
+    },
+    {
+      "step": 209,
+      "pair": "train/room0/000239-000278",
+      "learning_rate": 0.0001,
+      "noise_mse": 0.3719119429588318,
+      "gradient_l2": 0.1634834110736847
+    },
+    {
+      "step": 210,
+      "pair": "train/room1/000040-000100",
+      "learning_rate": 0.0001,
+      "noise_mse": 0.01701267994940281,
+      "gradient_l2": 0.011241317726671696
+    },
+    {
+      "step": 211,
+      "pair": "train/room0/001936-001945",
+      "learning_rate": 0.0001,
+      "noise_mse": 0.10598478466272354,
+      "gradient_l2": 0.050806935876607895
+    },
+    {
+      "step": 212,
+      "pair": "train/room0/000239-000253",
+      "learning_rate": 0.0001,
+      "noise_mse": 0.04790734872221947,
+      "gradient_l2": 0.018151966854929924
+    },
+    {
+      "step": 213,
+      "pair": "train/room0/001037-001045",
+      "learning_rate": 0.0001,
+      "noise_mse": 0.19094614684581757,
+      "gradient_l2": 0.12605516612529755
+    },
+    {
+      "step": 214,
+      "pair": "train/room0/000139-000188",
+      "learning_rate": 0.0001,
+      "noise_mse": 0.21140612661838531,
+      "gradient_l2": 0.10143430531024933
+    },
+    {
+      "step": 215,
+      "pair": "train/office2/000239-000267",
+      "learning_rate": 0.0001,
+      "noise_mse": 0.1480475515127182,
+      "gradient_l2": 0.05612240359187126
+    },
+    {
+      "step": 216,
+      "pair": "train/room1/000239-000252",
+      "learning_rate": 0.0001,
+      "noise_mse": 0.3755549192428589,
+      "gradient_l2": 0.11951720714569092
+    },
+    {
+      "step": 217,
+      "pair": "train/office2/000738-000751",
+      "learning_rate": 0.0001,
+      "noise_mse": 0.059212978929281235,
+      "gradient_l2": 0.032253749668598175
+    },
+    {
+      "step": 218,
+      "pair": "train/office0/001636-001696",
+      "learning_rate": 0.0001,
+      "noise_mse": 0.07532945275306702,
+      "gradient_l2": 0.02317686192691326
+    },
+    {
+      "step": 219,
+      "pair": "train/office2/000239-000250",
+      "learning_rate": 0.0001,
+      "noise_mse": 0.45029690861701965,
+      "gradient_l2": 0.20542308688163757
+    },
+    {
+      "step": 220,
+      "pair": "train/office2/000339-000379",
+      "learning_rate": 0.0001,
+      "noise_mse": 0.17286616563796997,
+      "gradient_l2": 0.04683968424797058
+    },
+    {
+      "step": 221,
+      "pair": "train/office0/001037-001052",
+      "learning_rate": 0.0001,
+      "noise_mse": 0.08877833932638168,
+      "gradient_l2": 0.028417859226465225
+    },
+    {
+      "step": 222,
+      "pair": "train/room1/000439-000478",
+      "learning_rate": 0.0001,
+      "noise_mse": 0.0029599652625620365,
+      "gradient_l2": 0.0022567950654774904
+    },
+    {
+      "step": 223,
+      "pair": "train/room1/000339-000353",
+      "learning_rate": 0.0001,
+      "noise_mse": 0.03220883756875992,
+      "gradient_l2": 0.018549920991063118
+    },
+    {
+      "step": 224,
+      "pair": "train/room0/000339-000349",
+      "learning_rate": 0.0001,
+      "noise_mse": 0.13492067158222198,
+      "gradient_l2": 0.0490720197558403
+    },
+    {
+      "step": 225,
+      "pair": "train/office2/000139-000189",
+      "learning_rate": 0.0001,
+      "noise_mse": 0.39750850200653076,
+      "gradient_l2": 0.16888798773288727
+    },
+    {
+      "step": 226,
+      "pair": "train/office2/000040-000051",
+      "learning_rate": 0.0001,
+      "noise_mse": 0.3607756495475769,
+      "gradient_l2": 0.1399153470993042
+    },
+    {
+      "step": 227,
+      "pair": "train/office2/001037-001068",
+      "learning_rate": 0.0001,
+      "noise_mse": 0.12704168260097504,
+      "gradient_l2": 0.06333886086940765
+    },
+    {
+      "step": 228,
+      "pair": "train/room1/001636-001696",
+      "learning_rate": 0.0001,
+      "noise_mse": 0.010079088620841503,
+      "gradient_l2": 0.007320398464798927
+    },
+    {
+      "step": 229,
+      "pair": "train/office2/000139-000166",
+      "learning_rate": 0.0001,
+      "noise_mse": 0.11389479786157608,
+      "gradient_l2": 0.037888944149017334
+    },
+    {
+      "step": 230,
+      "pair": "train/room0/000239-000253",
+      "learning_rate": 0.0001,
+      "noise_mse": 0.10791756957769394,
+      "gradient_l2": 0.04560134559869766
+    },
+    {
+      "step": 231,
+      "pair": "train/office0/000339-000399",
+      "learning_rate": 0.0001,
+      "noise_mse": 0.02463720180094242,
+      "gradient_l2": 0.010145244188606739
+    },
+    {
+      "step": 232,
+      "pair": "train/room0/000040-000087",
+      "learning_rate": 0.0001,
+      "noise_mse": 0.02816316857933998,
+      "gradient_l2": 0.018023686483502388
+    },
+    {
+      "step": 233,
+      "pair": "train/room1/000040-000082",
+      "learning_rate": 0.0001,
+      "noise_mse": 0.04551885277032852,
+      "gradient_l2": 0.012820919044315815
+    },
+    {
+      "step": 234,
+      "pair": "train/office2/001037-001079",
+      "learning_rate": 0.0001,
+      "noise_mse": 0.03391141816973686,
+      "gradient_l2": 0.02244044840335846
+    },
+    {
+      "step": 235,
+      "pair": "train/room1/000439-000477",
+      "learning_rate": 0.0001,
+      "noise_mse": 0.016157304868102074,
+      "gradient_l2": 0.017742935568094254
+    },
+    {
+      "step": 236,
+      "pair": "train/office0/000139-000174",
+      "learning_rate": 0.0001,
+      "noise_mse": 0.33401820063591003,
+      "gradient_l2": 0.32260245084762573
+    },
+    {
+      "step": 237,
+      "pair": "train/room0/000139-000152",
+      "learning_rate": 0.0001,
+      "noise_mse": 0.3078998625278473,
+      "gradient_l2": 0.13645027577877045
+    },
+    {
+      "step": 238,
+      "pair": "train/office2/001337-001389",
+      "learning_rate": 0.0001,
+      "noise_mse": 0.02556329220533371,
+      "gradient_l2": 0.01388007216155529
+    },
+    {
+      "step": 239,
+      "pair": "train/office0/001936-001996",
+      "learning_rate": 0.0001,
+      "noise_mse": 0.008053609170019627,
+      "gradient_l2": 0.005475688725709915
+    },
+    {
+      "step": 240,
+      "pair": "train/office0/001636-001651",
+      "learning_rate": 0.0001,
+      "noise_mse": 0.41913968324661255,
+      "gradient_l2": 0.14867518842220306
+    },
+    {
+      "step": 241,
+      "pair": "train/room0/001936-001945",
+      "learning_rate": 0.0001,
+      "noise_mse": 0.17423512041568756,
+      "gradient_l2": 0.06639035046100616
+    },
+    {
+      "step": 242,
+      "pair": "train/room0/001037-001045",
+      "learning_rate": 0.0001,
+      "noise_mse": 0.1319962739944458,
+      "gradient_l2": 0.04641744866967201
+    },
+    {
+      "step": 243,
+      "pair": "train/room1/000040-000100",
+      "learning_rate": 0.0001,
+      "noise_mse": 0.013554076664149761,
+      "gradient_l2": 0.00639917328953743
+    },
+    {
+      "step": 244,
+      "pair": "train/office2/001636-001645",
+      "learning_rate": 0.0001,
+      "noise_mse": 0.44900041818618774,
+      "gradient_l2": 0.3682038486003876
+    },
+    {
+      "step": 245,
+      "pair": "train/room1/000738-000798",
+      "learning_rate": 0.0001,
+      "noise_mse": 0.21967348456382751,
+      "gradient_l2": 0.0636703222990036
+    },
+    {
+      "step": 246,
+      "pair": "train/office2/000339-000379",
+      "learning_rate": 0.0001,
+      "noise_mse": 0.004553464241325855,
+      "gradient_l2": 0.0057200598530471325
+    },
+    {
+      "step": 247,
+      "pair": "train/office0/000738-000749",
+      "learning_rate": 0.0001,
+      "noise_mse": 0.00722768809646368,
+      "gradient_l2": 0.005292413756251335
+    },
+    {
+      "step": 248,
+      "pair": "train/room0/001337-001375",
+      "learning_rate": 0.0001,
+      "noise_mse": 0.0036236345767974854,
+      "gradient_l2": 0.003932487219572067
+    },
+    {
+      "step": 249,
+      "pair": "train/office2/000738-000770",
+      "learning_rate": 0.0001,
+      "noise_mse": 0.03515135496854782,
+      "gradient_l2": 0.014770052395761013
+    },
+    {
+      "step": 250,
+      "pair": "train/room1/000439-000452",
+      "learning_rate": 0.0001,
+      "noise_mse": 0.012398168444633484,
+      "gradient_l2": 0.004697618540376425
+    },
+    {
+      "step": 251,
+      "pair": "train/office2/000040-000086",
+      "learning_rate": 0.0001,
+      "noise_mse": 0.01854131557047367,
+      "gradient_l2": 0.011814736761152744
+    },
+    {
+      "step": 252,
+      "pair": "train/room0/000339-000382",
+      "learning_rate": 0.0001,
+      "noise_mse": 0.3368609547615051,
+      "gradient_l2": 0.12001293897628784
+    },
+    {
+      "step": 253,
+      "pair": "train/office2/000139-000149",
+      "learning_rate": 0.0001,
+      "noise_mse": 0.07324741780757904,
+      "gradient_l2": 0.028297556564211845
+    },
+    {
+      "step": 254,
+      "pair": "train/office2/000439-000468",
+      "learning_rate": 0.0001,
+      "noise_mse": 0.004908578470349312,
+      "gradient_l2": 0.004115888383239508
+    },
+    {
+      "step": 255,
+      "pair": "train/office2/000439-000477",
+      "learning_rate": 0.0001,
+      "noise_mse": 0.003216418670490384,
+      "gradient_l2": 0.005737870465964079
+    },
+    {
+      "step": 256,
+      "pair": "train/office0/000339-000374",
+      "learning_rate": 0.0001,
+      "noise_mse": 0.08405234664678574,
+      "gradient_l2": 0.042609602212905884
+    },
+    {
+      "step": 257,
+      "pair": "train/room0/000738-000750",
+      "learning_rate": 0.0001,
+      "noise_mse": 0.5301935076713562,
+      "gradient_l2": 0.4590885639190674
+    },
+    {
+      "step": 258,
+      "pair": "train/office2/001337-001377",
+      "learning_rate": 0.0001,
+      "noise_mse": 0.08817167580127716,
+      "gradient_l2": 0.030313841998577118
+    },
+    {
+      "step": 259,
+      "pair": "train/room1/001037-001051",
+      "learning_rate": 0.0001,
+      "noise_mse": 0.0033848469611257315,
+      "gradient_l2": 0.00442577013745904
+    },
+    {
+      "step": 260,
+      "pair": "train/room1/000139-000151",
+      "learning_rate": 0.0001,
+      "noise_mse": 0.17749620974063873,
+      "gradient_l2": 0.05892122536897659
+    },
+    {
+      "step": 261,
+      "pair": "train/room0/001636-001682",
+      "learning_rate": 0.0001,
+      "noise_mse": 0.006664486136287451,
+      "gradient_l2": 0.003085019998252392
+    },
+    {
+      "step": 262,
+      "pair": "train/room0/001037-001079",
+      "learning_rate": 0.0001,
+      "noise_mse": 0.20798934996128082,
+      "gradient_l2": 0.08531372994184494
+    },
+    {
+      "step": 263,
+      "pair": "train/room0/000139-000173",
+      "learning_rate": 0.0001,
+      "noise_mse": 0.09663921594619751,
+      "gradient_l2": 0.03198476508259773
+    },
+    {
+      "step": 264,
+      "pair": "train/room1/001337-001375",
+      "learning_rate": 0.0001,
+      "noise_mse": 0.053456321358680725,
+      "gradient_l2": 0.038023173809051514
+    },
+    {
+      "step": 265,
+      "pair": "train/office0/001037-001052",
+      "learning_rate": 0.0001,
+      "noise_mse": 0.5374540090560913,
+      "gradient_l2": 0.9852681756019592
+    },
+    {
+      "step": 266,
+      "pair": "train/office2/000239-000250",
+      "learning_rate": 0.0001,
+      "noise_mse": 0.0037669381126761436,
+      "gradient_l2": 0.0027163636405020952
+    },
+    {
+      "step": 267,
+      "pair": "train/room1/000239-000252",
+      "learning_rate": 0.0001,
+      "noise_mse": 0.0020273474510759115,
+      "gradient_l2": 0.0014418550999835134
+    },
+    {
+      "step": 268,
+      "pair": "train/office0/000040-000055",
+      "learning_rate": 0.0001,
+      "noise_mse": 0.04413576424121857,
+      "gradient_l2": 0.009598796255886555
+    },
+    {
+      "step": 269,
+      "pair": "train/office2/001636-001661",
+      "learning_rate": 0.0001,
+      "noise_mse": 0.46202147006988525,
+      "gradient_l2": 0.331259548664093
+    },
+    {
+      "step": 270,
+      "pair": "train/office0/000339-000351",
+      "learning_rate": 0.0001,
+      "noise_mse": 0.054481565952301025,
+      "gradient_l2": 0.027114739641547203
+    },
+    {
+      "step": 271,
+      "pair": "train/room0/000040-000050",
+      "learning_rate": 0.0001,
+      "noise_mse": 0.003496459685266018,
+      "gradient_l2": 0.0025581778027117252
+    },
+    {
+      "step": 272,
+      "pair": "train/room0/000239-000267",
+      "learning_rate": 0.0001,
+      "noise_mse": 0.06255996227264404,
+      "gradient_l2": 0.03887658566236496
+    },
+    {
+      "step": 273,
+      "pair": "train/room0/001337-001347",
+      "learning_rate": 0.0001,
+      "noise_mse": 0.42210572957992554,
+      "gradient_l2": 0.2599513530731201
+    },
+    {
+      "step": 274,
+      "pair": "train/office0/001636-001675",
+      "learning_rate": 0.0001,
+      "noise_mse": 0.006789385341107845,
+      "gradient_l2": 0.004982116632163525
+    },
+    {
+      "step": 275,
+      "pair": "train/room0/000439-000458",
+      "learning_rate": 0.0001,
+      "noise_mse": 0.005707157775759697,
+      "gradient_l2": 0.0044256350956857204
+    },
+    {
+      "step": 276,
+      "pair": "train/office2/001936-001958",
+      "learning_rate": 0.0001,
+      "noise_mse": 0.041193947196006775,
+      "gradient_l2": 0.02994830347597599
+    },
+    {
+      "step": 277,
+      "pair": "train/office0/001337-001372",
+      "learning_rate": 0.0001,
+      "noise_mse": 0.0034927166998386383,
+      "gradient_l2": 0.002775181783363223
+    },
+    {
+      "step": 278,
+      "pair": "train/room1/000239-000253",
+      "learning_rate": 0.0001,
+      "noise_mse": 0.006757386960089207,
+      "gradient_l2": 0.0034722283016890287
+    },
+    {
+      "step": 279,
+      "pair": "train/office2/000040-000069",
+      "learning_rate": 0.0001,
+      "noise_mse": 0.24540339410305023,
+      "gradient_l2": 0.08191893249750137
+    },
+    {
+      "step": 280,
+      "pair": "train/office0/000738-000780",
+      "learning_rate": 0.0001,
+      "noise_mse": 0.003287924686446786,
+      "gradient_l2": 0.004147805739194155
+    },
+    {
+      "step": 281,
+      "pair": "train/office2/000339-000349",
+      "learning_rate": 0.0001,
+      "noise_mse": 0.4490417540073395,
+      "gradient_l2": 0.20919759571552277
+    },
+    {
+      "step": 282,
+      "pair": "train/room0/001936-001960",
+      "learning_rate": 0.0001,
+      "noise_mse": 0.29244759678840637,
+      "gradient_l2": 0.1468576341867447
+    },
+    {
+      "step": 283,
+      "pair": "train/room1/001636-001694",
+      "learning_rate": 0.0001,
+      "noise_mse": 0.08249436318874359,
+      "gradient_l2": 0.02834749035537243
+    },
+    {
+      "step": 284,
+      "pair": "train/room1/001337-001397",
+      "learning_rate": 0.0001,
+      "noise_mse": 0.002157564042136073,
+      "gradient_l2": 0.002017704537138343
+    },
+    {
+      "step": 285,
+      "pair": "train/room1/001037-001091",
+      "learning_rate": 0.0001,
+      "noise_mse": 0.012911996804177761,
+      "gradient_l2": 0.005721406079828739
+    },
+    {
+      "step": 286,
+      "pair": "train/room1/000339-000388",
+      "learning_rate": 0.0001,
+      "noise_mse": 0.11277927458286285,
+      "gradient_l2": 0.04184221476316452
+    },
+    {
+      "step": 287,
+      "pair": "train/office2/000239-000281",
+      "learning_rate": 0.0001,
+      "noise_mse": 0.34759941697120667,
+      "gradient_l2": 0.1038627177476883
+    },
+    {
+      "step": 288,
+      "pair": "train/office0/000738-000768",
+      "learning_rate": 0.0001,
+      "noise_mse": 0.29809480905532837,
+      "gradient_l2": 0.053147487342357635
+    },
+    {
+      "step": 289,
+      "pair": "train/room0/001636-001647",
+      "learning_rate": 0.0001,
+      "noise_mse": 0.1462421715259552,
+      "gradient_l2": 0.041003964841365814
+    },
+    {
+      "step": 290,
+      "pair": "train/room1/001936-001954",
+      "learning_rate": 0.0001,
+      "noise_mse": 0.26514577865600586,
+      "gradient_l2": 0.15124709904193878
+    },
+    {
+      "step": 291,
+      "pair": "train/office2/001936-001947",
+      "learning_rate": 0.0001,
+      "noise_mse": 0.07754765450954437,
+      "gradient_l2": 0.05227239429950714
+    },
+    {
+      "step": 292,
+      "pair": "train/room0/000738-000766",
+      "learning_rate": 0.0001,
+      "noise_mse": 0.2541297376155853,
+      "gradient_l2": 0.12104920297861099
+    },
+    {
+      "step": 293,
+      "pair": "train/room1/000439-000478",
+      "learning_rate": 0.0001,
+      "noise_mse": 0.023415349423885345,
+      "gradient_l2": 0.010883759707212448
+    },
+    {
+      "step": 294,
+      "pair": "train/office2/000239-000267",
+      "learning_rate": 0.0001,
+      "noise_mse": 0.2037300169467926,
+      "gradient_l2": 0.05805181339383125
+    },
+    {
+      "step": 295,
+      "pair": "train/room0/000040-000068",
+      "learning_rate": 0.0001,
+      "noise_mse": 0.09863827377557755,
+      "gradient_l2": 0.08178620040416718
+    },
+    {
+      "step": 296,
+      "pair": "train/office0/000239-000253",
+      "learning_rate": 0.0001,
+      "noise_mse": 0.008893822319805622,
+      "gradient_l2": 0.005359554197639227
+    },
+    {
+      "step": 297,
+      "pair": "train/office0/001337-001397",
+      "learning_rate": 0.0001,
+      "noise_mse": 0.061128731817007065,
+      "gradient_l2": 0.01096420455724001
+    },
+    {
+      "step": 298,
+      "pair": "train/office2/000738-000751",
+      "learning_rate": 0.0001,
+      "noise_mse": 0.38438600301742554,
+      "gradient_l2": 0.11792238056659698
+    },
+    {
+      "step": 299,
+      "pair": "train/office2/001636-001678",
+      "learning_rate": 0.0001,
+      "noise_mse": 0.11651522666215897,
+      "gradient_l2": 0.07142703235149384
+    },
+    {
+      "step": 300,
+      "pair": "train/room0/001337-001362",
+      "learning_rate": 0.0001,
+      "noise_mse": 0.005832645110785961,
+      "gradient_l2": 0.0057058511301875114
+    }
+  ],
+  "trainable_parameters": 11612160,
+  "total_unet_parameters": 2579075844,
+  "first_gradient_l2": 0.28373098373413086,
+  "selected_step": 300,
+  "vram": {
+    "gpu": "GRID A100D-20C",
+    "visible_devices": 1,
+    "nvidia_smi_start": "GRID A100D-20C, 20480, 1479, 550.90.07",
+    "device_total_bytes": 21470511104,
+    "budget_bytes": 20000000000,
+    "allocator_limit_bytes": 16285091840,
+    "device_used_at_start_bytes": 3178037248,
+    "device_used_peak_bytes": 19434635264,
+    "sample_count": 5238,
+    "sample_interval_s": 0.075,
+    "torch_version": "2.6.0+cu124",
+    "cuda_version": "12.4",
+    "stages": {
+      "encode_prompts": {
+        "sampled_device_peak_bytes": 4820303872,
+        "allocated_peak_bytes": 1413294592,
+        "reserved_peak_bytes": 1545601024,
+        "seconds": 1.6783471070230007
+      },
+      "encode_pixels": {
+        "sampled_device_peak_bytes": 4889509888,
+        "allocated_peak_bytes": 1355735040,
+        "reserved_peak_bytes": 1610612736,
+        "seconds": 7.846242893487215
+      },
+      "load_unet_lora": {
+        "sampled_device_peak_bytes": 8731492352,
+        "allocated_peak_bytes": 5296204800,
+        "reserved_peak_bytes": 5452595200,
+        "seconds": 8.91930290684104
+      },
+      "initial_development": {
+        "sampled_device_peak_bytes": 8874098688,
+        "allocated_peak_bytes": 5370782720,
+        "reserved_peak_bytes": 5586812928,
+        "seconds": 5.6175440372899175
+      },
+      "steps_1_10": {
+        "sampled_device_peak_bytes": 9134145536,
+        "allocated_peak_bytes": 5524548096,
+        "reserved_peak_bytes": 5836374016,
+        "seconds": 11.61762813758105
+      },
+      "development_10": {
+        "sampled_device_peak_bytes": 9134145536,
+        "allocated_peak_bytes": 5472773632,
+        "reserved_peak_bytes": 5836374016,
+        "seconds": 5.76746170502156
+      },
+      "steps_11_30": {
+        "sampled_device_peak_bytes": 9134145536,
+        "allocated_peak_bytes": 5524548096,
+        "reserved_peak_bytes": 5836374016,
+        "seconds": 23.5753683289513
+      },
+      "development_30": {
+        "sampled_device_peak_bytes": 9134145536,
+        "allocated_peak_bytes": 5472773632,
+        "reserved_peak_bytes": 5836374016,
+        "seconds": 6.28647037409246
+      },
+      "steps_31_100": {
+        "sampled_device_peak_bytes": 18795921408,
+        "allocated_peak_bytes": 5524548096,
+        "reserved_peak_bytes": 5836374016,
+        "seconds": 82.16325592715293
+      },
+      "development_100": {
+        "sampled_device_peak_bytes": 18780258304,
+        "allocated_peak_bytes": 5472773632,
+        "reserved_peak_bytes": 5836374016,
+        "seconds": 5.774955756962299
+      },
+      "steps_101_200": {
+        "sampled_device_peak_bytes": 19403177984,
+        "allocated_peak_bytes": 5524548096,
+        "reserved_peak_bytes": 5836374016,
+        "seconds": 115.34967121481895
+      },
+      "development_200": {
+        "sampled_device_peak_bytes": 19403177984,
+        "allocated_peak_bytes": 5472773632,
+        "reserved_peak_bytes": 5836374016,
+        "seconds": 6.025745330378413
+      },
+      "steps_201_300": {
+        "sampled_device_peak_bytes": 19434635264,
+        "allocated_peak_bytes": 5524548096,
+        "reserved_peak_bytes": 5836374016,
+        "seconds": 119.05440622195601
+      },
+      "development_300": {
+        "sampled_device_peak_bytes": 9133293568,
+        "allocated_peak_bytes": 5472773632,
+        "reserved_peak_bytes": 5836374016,
+        "seconds": 6.08274110686034
+      }
+    },
+    "measurement_error": null
+  },
+  "final_adapter_sha256": "88697b94fbe2317625faa9edf3c0acd20ecb37a5088cae07fd6636cbda4e2874",
+  "seconds": 406.4831847809255,
+  "adapter_sha256": "88697b94fbe2317625faa9edf3c0acd20ecb37a5088cae07fd6636cbda4e2874"
+}

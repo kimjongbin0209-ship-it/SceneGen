@@ -1,0 +1,132 @@
+{
+  "status": "completed",
+  "model": "sdxl-base-1.0",
+  "settings": {
+    "seed": 378040,
+    "rank": 8,
+    "learning_rate": 0.0001,
+    "size_px": [
+      512,
+      384
+    ],
+    "steps": 300,
+    "development_interval": 100,
+    "effective_batch_size": 1,
+    "target_modules": [
+      "to_q",
+      "to_k",
+      "to_v",
+      "to_out.0"
+    ],
+    "training_unet_dtype": "bfloat16",
+    "latent_posterior": "mode",
+    "seam_weight": 1.5,
+    "manifest_sha256": "96d599a2d0f77c685422fa90273333f95ad19fbedde12a0da70e4f69ac6113e0",
+    "train_pairs": 111,
+    "development_pairs": 24
+  },
+  "development": [
+    {
+      "step": 0,
+      "development_noise_mse": 0.19239181373268366
+    },
+    {
+      "step": 100,
+      "development_noise_mse": 0.17153368253881732,
+      "training_noise_mse": 0.18397384476382286
+    },
+    {
+      "step": 200,
+      "development_noise_mse": 0.170038914696003,
+      "training_noise_mse": 0.1363951530191116
+    },
+    {
+      "step": 300,
+      "development_noise_mse": 0.16930540193182728,
+      "training_noise_mse": 0.13877917448058724
+    }
+  ],
+  "trainable_parameters": 11612160,
+  "total_unet_parameters": 2579075844,
+  "first_gradient_l2": 0.2839774787425995,
+  "selected_step": 300,
+  "vram": {
+    "gpu": "GRID A100D-20C",
+    "visible_devices": 1,
+    "nvidia_smi_start": "GRID A100D-20C, 20480, 1479, 550.90.07",
+    "device_total_bytes": 21470511104,
+    "budget_bytes": 20000000000,
+    "allocator_limit_bytes": 16285091840,
+    "device_used_at_start_bytes": 3178037248,
+    "device_used_peak_bytes": 9134145536,
+    "sample_count": 5064,
+    "sample_interval_s": 0.075,
+    "torch_version": "2.6.0+cu124",
+    "cuda_version": "12.4",
+    "stages": {
+      "encode_prompts": {
+        "sampled_device_peak_bytes": 4820303872,
+        "allocated_peak_bytes": 1413294592,
+        "reserved_peak_bytes": 1545601024,
+        "seconds": 1.85952974203974
+      },
+      "encode_pixels": {
+        "sampled_device_peak_bytes": 4889509888,
+        "allocated_peak_bytes": 1355735040,
+        "reserved_peak_bytes": 1610612736,
+        "seconds": 7.9900004686787724
+      },
+      "load_unet_lora": {
+        "sampled_device_peak_bytes": 8731492352,
+        "allocated_peak_bytes": 5296204800,
+        "reserved_peak_bytes": 5452595200,
+        "seconds": 8.834372203797102
+      },
+      "initial_development": {
+        "sampled_device_peak_bytes": 8874098688,
+        "allocated_peak_bytes": 5370782720,
+        "reserved_peak_bytes": 5586812928,
+        "seconds": 5.580491068772972
+      },
+      "steps_1_100": {
+        "sampled_device_peak_bytes": 9134145536,
+        "allocated_peak_bytes": 5524548096,
+        "reserved_peak_bytes": 5836374016,
+        "seconds": 115.0670238500461
+      },
+      "development_100": {
+        "sampled_device_peak_bytes": 9134145536,
+        "allocated_peak_bytes": 5472773632,
+        "reserved_peak_bytes": 5836374016,
+        "seconds": 7.026524439454079
+      },
+      "steps_101_200": {
+        "sampled_device_peak_bytes": 9134145536,
+        "allocated_peak_bytes": 5524548096,
+        "reserved_peak_bytes": 5836374016,
+        "seconds": 118.05488470569253
+      },
+      "development_200": {
+        "sampled_device_peak_bytes": 9134145536,
+        "allocated_peak_bytes": 5472773632,
+        "reserved_peak_bytes": 5836374016,
+        "seconds": 5.6592756705358624
+      },
+      "steps_201_300": {
+        "sampled_device_peak_bytes": 9134145536,
+        "allocated_peak_bytes": 5524548096,
+        "reserved_peak_bytes": 5836374016,
+        "seconds": 115.16783002857119
+      },
+      "development_300": {
+        "sampled_device_peak_bytes": 9134145536,
+        "allocated_peak_bytes": 5472773632,
+        "reserved_peak_bytes": 5836374016,
+        "seconds": 6.467359039001167
+      }
+    },
+    "measurement_error": null
+  },
+  "seconds": 392.3053994849324,
+  "adapter_sha256": "121c29f75913300e797559357f170b3cd6a0ee3d061ce5a451ef2cddbe223666"
+}

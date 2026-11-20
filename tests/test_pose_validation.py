@@ -1,5 +1,6 @@
 from pathlib import Path
 from tempfile import TemporaryDirectory
+import json
 import unittest
 
 import cv2
@@ -80,6 +81,27 @@ class PoseValidationTests(unittest.TestCase):
             self.assertIsNone(mask)
             np.testing.assert_allclose(scene.frames[0].center, [0.5, 0, 0])
             np.testing.assert_allclose(intrinsic, [[300, 0, 319.5], [0, 310, 179.5], [0, 0, 1]])
+
+    def test_dl3dv_480p_transforms_keep_intrinsics_and_flip_opengl_camera_axes(self):
+        with TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            photos = root / "images_8"
+            photos.mkdir()
+            cv2.imwrite(str(photos / "frame_00001.png"), np.zeros((270, 480), dtype=np.uint8))
+            c2w = np.eye(4)
+            c2w[:3, 3] = [2, 3, 4]
+            (root / "transforms.json").write_text(json.dumps({
+                "w": 3840, "h": 2160, "fl_x": 1920, "fl_y": 1880,
+                "cx": 1920, "cy": 1080, "camera_model": "OPENCV",
+                "frames": [{"file_path": "images/frame_00001.png", "transform_matrix": c2w.tolist()}],
+            }))
+            scene = open_dl3dv(root)
+            gray, intrinsic, mask = scene.load_frame(0, 480)
+            self.assertEqual(gray.shape, (270, 480))
+            self.assertIsNone(mask)
+            np.testing.assert_allclose(scene.frames[0].center, [2, 3, 4])
+            np.testing.assert_allclose(scene.frames[0].world_to_camera @ [2, 3, 3, 1], [0, 0, 1])
+            np.testing.assert_allclose(intrinsic, [[240, 0, 239.5], [0, 235, 134.5], [0, 0, 1]])
 
     def test_route_adds_bridge_only_when_it_resolves_the_gap(self):
         def verify(first, last):

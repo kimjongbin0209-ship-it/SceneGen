@@ -25,6 +25,8 @@ class View:
     size: tuple[int, int]
     pixels: np.ndarray
     descriptors: np.ndarray | None
+    scales: np.ndarray | None = None
+    orientations: np.ndarray | None = None
 
     @property
     def extrinsic(self):
@@ -154,8 +156,10 @@ class LinkVerifier:
             retained.sort()
             if descriptors is not None:
                 descriptors = descriptors[retained]
+            scales = np.asarray([keypoint.size for keypoint in keypoints], dtype=np.float32)
+            orientations = np.deg2rad(np.asarray([keypoint.angle for keypoint in keypoints], dtype=np.float32))
             self.views[index] = View(self.scene.frames[index], intrinsic, gray.shape[::-1],
-                                     pixels[retained], descriptors)
+                                     pixels[retained], descriptors, scales[retained], orientations[retained])
         return self.views[index]
 
     def directional_match(self, first, second):

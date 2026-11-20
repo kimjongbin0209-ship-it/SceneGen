@@ -34,13 +34,14 @@ class Scene:
     frames: list[Frame]
     read_image: Callable[[str], bytes]
 
-    def load_frame(self, index, long_edge):
+    def load_frame(self, index, long_edge, *, color=False):
         frame = self.frames[index]
         encoded = np.frombuffer(self.read_image(frame.image_path), dtype=np.uint8)
-        gray = cv2.imdecode(encoded, cv2.IMREAD_GRAYSCALE | cv2.IMREAD_IGNORE_ORIENTATION)
-        if gray is None:
+        flags = cv2.IMREAD_COLOR if color else cv2.IMREAD_GRAYSCALE
+        image = cv2.imdecode(encoded, flags | cv2.IMREAD_IGNORE_ORIENTATION)
+        if image is None:
             raise ValueError(f"Could not decode {frame.image_path}")
-        height, width = gray.shape
+        height, width = image.shape[:2]
         calibrated_width, calibrated_height = frame.image_size
         expected_height = width * calibrated_height / calibrated_width
         if abs(height - expected_height) > 2:
@@ -50,7 +51,7 @@ class Scene:
         size = (max(1, round(width * scale)), max(1, round(height * scale)))
         if size != (width, height):
             interpolation = cv2.INTER_AREA if scale < 1 else cv2.INTER_LINEAR
-            gray = cv2.resize(gray, size, interpolation=interpolation)
+            image = cv2.resize(image, size, interpolation=interpolation)
         intrinsic = resize_intrinsic(frame.intrinsic, frame.image_size, size)
 
         mask = None
@@ -63,10 +64,10 @@ class Scene:
             map_x, map_y = rectification(
                 intrinsic, distortion, np.eye(3), intrinsic, size, cv2.CV_32FC1
             )
-            gray = cv2.remap(gray, map_x, map_y, cv2.INTER_LINEAR)
+            image = cv2.remap(image, map_x, map_y, cv2.INTER_LINEAR)
             interior = (map_x >= 2) & (map_y >= 2) & (map_x < size[0] - 2) & (map_y < size[1] - 2)
             mask = interior.astype(np.uint8) * 255
-        return gray, intrinsic, mask
+        return image, intrinsic, mask
 
 
 def resize_intrinsic(intrinsic, source_size, target_size):
@@ -219,8 +220,48 @@ def find_colmap_scene(path):
     raise ValueError(f"Expected a DL3DV image directory and a COLMAP sparse model in {path}")
 
 
+def read_dl3dv_transforms(path):
+    """Read the official 480P archive after extracting its images_8 directory."""
+    images = (path / "images_8").resolve()
+    metadata = json.loads((path / "transforms.json").read_text())
+    frames = []
+    for record in metadata["frames"]:
+        name = PurePosixPath(relative_name(record["file_path"])).name
+        if not (images / name).is_file():
+            raise ValueError(f"Missing DL3DV image for {name}")
+        camera = metadata | record
+        model = camera["camera_model"]
+        size = int(camera["w"]), int(camera["h"])
+        params = [camera[key] for key in ("fl_x", "fl_y", "cx", "cy")]
+        if model == "OPENCV":
+            params += [float(camera.get(key, 0)) for key in ("k1", "k2", "p1", "p2")]
+        elif model == "OPENCV_FISHEYE":
+            params += [float(camera.get(key, 0)) for key in ("k1", "k2", "k3", "k4")]
+        elif model != "PINHOLE":
+            raise ValueError(f"Unsupported camera model in DL3DV transforms: {model}")
+        intrinsic, distortion, fisheye = colmap_intrinsic(model, params)
+
+        c2w = np.asarray(record["transform_matrix"], dtype=float)
+        if c2w.shape != (4, 4) or not np.allclose(c2w[3], [0, 0, 0, 1], atol=1e-6):
+            raise ValueError(f"Invalid camera-to-world matrix in frame {name}")
+        # The stored matrix already includes the world transform. Switch camera axes to OpenCV.
+        c2w[:3, 1:3] *= -1
+        rotation = c2w[:3, :3].T
+        extrinsic = np.column_stack((rotation, -rotation @ c2w[:3, 3]))
+        frames.append(checked_frame(name, name, intrinsic, extrinsic, size, distortion, fisheye))
+    if not frames or len({frame.name for frame in frames}) != len(frames):
+        raise ValueError(f"Expected distinct DL3DV image and pose pairs in {path}")
+    frames.sort(key=lambda frame: frame.name)
+    return Scene(frames, lambda name: read_scene_file(images, name))
+
+
 def open_dl3dv(path):
-    model, images = find_colmap_scene(path)
+    try:
+        model, images = find_colmap_scene(path)
+    except ValueError:
+        if (path / "images_8").is_dir() and (path / "transforms.json").is_file():
+            return read_dl3dv_transforms(path)
+        raise
     if (model / "cameras.txt").is_file() and (model / "images.txt").is_file():
         frames = read_colmap_frames(model, images)
     else:

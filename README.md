@@ -4,7 +4,7 @@ Generate a single-floor world that stays spatially and visually coherent as the 
 
 [한국어](README.ko.md) · [Design and implementation PDF](docs/worldgen-design.pdf) · [Experiments 1–3 PDF](docs/worldgen-experiments.pdf) · [Design LaTeX](docs/worldgen-design.tex) · [Experiments LaTeX](docs/worldgen-experiments.tex)
 
-Experiments 1–3 cover fixed-budget pose diagnostics, fixed-camera reconstruction, and SDXL completion, including replication on Replica RGB-D. Experiment 4 will evaluate a full world initialized with SDXL Base references and an out-and-back route. That world is the baseline for the standard LoRA and pose-budget comparisons.
+Experiments 1–3 cover fixed-budget pose diagnostics, fixed-camera reconstruction, and SDXL completion, including replication on Replica RGB-D. Experiment 4 validates standard LoRA on Replica pairs and compares matching on outdoor DL3DV pairs. For the authored small town, we compared four prompts and generated two worlds, each from 16 SDXL Base references fused one at a time with DA3. We rendered the same 19.7-second out-and-back route and compared nearby facade depths. [Experiment 4 and the small-town world](docs/experiment-04/README.md#자작-소도시-월드)
 
 ## Inputs and output
 
@@ -26,16 +26,16 @@ Run stages 4 and 5 together for each reference and reuse the registered surfaces
 ## Experiment data
 
 - **RE10K.** Held-out videos supplied an internal check of camera poses and sparse-view reconstruction. [RealEstate10K](https://google.github.io/realestate10k/download.html)
-- **DL3DV-10K.** Use eligible indoor RGB and COLMAP pose pairs outside DL3DV-140 for the planned standard LoRA. Use scene-level training and evaluation splits. [DL3DV-140](https://huggingface.co/datasets/DL3DV/DL3DV-Benchmark) · [Terms of use](https://github.com/DL3DV-10K/Dataset/blob/main/License.md)
+- **DL3DV-10K.** Prioritize outdoor streets and building exteriors for the small-town world. Select training and development scenes outside DL3DV-140 and held-out scenes within it. [Seven-scene outdoor split and preflight](docs/experiment-04/README.md#dl3dv-실외-데이터-준비) · [DL3DV-140](https://huggingface.co/datasets/DL3DV/DL3DV-Benchmark) · [Terms of use](https://github.com/DL3DV-10K/Dataset/blob/main/License.md)
 - **Replica RGB-D.** Ground-truth depth and camera trajectories in Apartment-0 and Hotel-0 supported internal reconstruction, doorway completion, and occlusion checks. [Replica RGB-D results](docs/experiment-03/replica/README.md)
 
 Experiments that take public RGB or RGB-D as input are independent research benchmarks. Split data by source video or scene ID. Fine-tune on captured frames whose terms permit training, and use held-out frames only to compute metrics. Reproduce CreativeGen submission worlds from team-authored prompts, seeds, and rough maps and the pipeline's own observations. [CreativeGen rules](https://generative-models.kaist.ac.kr/creativegen/#4-data-and-inputs)
 
 ## SDXL LoRA training
 
-Use eligible indoor DL3DV training pairs. Calibrate DA3 depth with map anchors or by triangulating between the reference and a separate input frame. Use the target frame as supervision and retain pairs with reliable depth support. Reproject source RGB and calibrated depth into the target camera to build the preservation mask.
+Use eligible DL3DV training pairs. Calibrate DA3 depth with map anchors or by triangulating between the reference and a separate input frame. Use the target frame as supervision and retain pairs with reliable depth support. Reproject source RGB and calibrated depth into the target camera to build the preservation mask.
 
-At a sampled noise level, use the captured target latent in the editable region and the reprojected latent in the preserved region. Train a standard U-Net attention LoRA with SDXL's noise-prediction loss on the editable region, including the seam. Freeze the base weights, VAE, and both text encoders. Once the reference world works, test the adapter on reference and completion shots that use earlier views, with the same map initialization, mask, scheduler, steps, strength, and seed as the base. Keep automatic map generation and the first reference on SDXL Base. [Diffusers SDXL LoRA example](https://github.com/huggingface/diffusers/blob/v0.35.2/examples/text_to_image/train_text_to_image_lora_sdxl.py) · [CreativeGen rules](https://generative-models.kaist.ac.kr/creativegen/#faq)
+At a sampled noise level, use the captured target latent in the editable region and the reprojected latent in the preserved region. Train a standard U-Net attention LoRA with SDXL's noise-prediction loss on the editable region, including the seam. Freeze the base weights, VAE, and both text encoders. Test the adapter on held-out view pairs and on world-generation shots conditioned on earlier views. For each comparison, fix the map initialization, mask, scheduler, steps, strength, and seed. Use SDXL Base for automatic map generation and the first reference. [Diffusers SDXL LoRA example](https://github.com/huggingface/diffusers/blob/v0.35.2/examples/text_to_image/train_text_to_image_lora_sdxl.py) · [CreativeGen rules](https://generative-models.kaist.ac.kr/creativegen/#faq)
 
 ## Experiment sequence
 

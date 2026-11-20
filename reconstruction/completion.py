@@ -47,7 +47,8 @@ def save_rgb(path, rgb):
         raise OSError(path)
 
 
-def generate(sdxl, guide, edit, seed, memory, label, *, prompt=PROMPT, negative=NEGATIVE, size=GENERATION_SIZE):
+def generate(sdxl, guide, edit, seed, memory, label, *, prompt=PROMPT, negative=NEGATIVE,
+             size=GENERATION_SIZE, strength=STRENGTH):
     from diffusers import StableDiffusionXLInpaintPipeline
     from PIL import Image
     import torch
@@ -72,7 +73,7 @@ def generate(sdxl, guide, edit, seed, memory, label, *, prompt=PROMPT, negative=
             image = Image.fromarray(guide).resize(size, Image.Resampling.LANCZOS)
             mask = Image.fromarray(edit.astype(np.uint8) * 255).resize(size, Image.Resampling.NEAREST)
             result = pipe(prompt=prompt, negative_prompt=negative, image=image, mask_image=mask,
-                          width=size[0], height=size[1], strength=STRENGTH,
+                          width=size[0], height=size[1], strength=strength,
                           guidance_scale=CFG, num_inference_steps=STEPS,
                           generator=torch.Generator(device="cpu").manual_seed(seed), callback_on_step_end=count_step)
             rgb = np.asarray(result.images[0]).copy()

@@ -1,0 +1,730 @@
+{
+  "accepted_pairs": {
+    "room0": 30,
+    "room1": 30,
+    "office0": 22,
+    "office2": 29,
+    "office3": 12,
+    "office4": 12,
+    "Apartment-0": 4,
+    "Hotel-0": 4
+  },
+  "development": [
+    {
+      "step": 0,
+      "development_noise_mse": 0.19239181373268366
+    },
+    {
+      "step": 100,
+      "development_noise_mse": 0.17153368253881732,
+      "training_noise_mse": 0.18397384476382286
+    },
+    {
+      "step": 200,
+      "development_noise_mse": 0.170038914696003,
+      "training_noise_mse": 0.1363951530191116
+    },
+    {
+      "step": 300,
+      "development_noise_mse": 0.16930540193182728,
+      "training_noise_mse": 0.13877917448058724
+    }
+  ],
+  "selected_step": 300,
+  "trainable_parameters": 11612160,
+  "total_unet_parameters": 2579075844,
+  "first_gradient_l2": 0.2839774787425995,
+  "train_seconds": 392.3053994849324,
+  "training_device_peak_bytes": 9134145536,
+  "preparation_device_peak_bytes": 5812256768,
+  "evaluation_device_peak_bytes": 9098493952,
+  "eval_unet_calls": 22,
+  "first_timestep": 652.0,
+  "scheduler": "EulerDiscreteScheduler",
+  "pooled": {
+    "edited_rgb_mae": {
+      "base": 0.20250767283141613,
+      "lora": 0.19081759080290794,
+      "pairs": 16,
+      "lora_better": 15
+    },
+    "edited_psnr_db": {
+      "base": 12.075769007205963,
+      "lora": 12.554183423519135,
+      "pairs": 16,
+      "lora_better": 14
+    },
+    "seam_rgb_mae": {
+      "base": 0.17961631156504154,
+      "lora": 0.16197669738903642,
+      "pairs": 16,
+      "lora_better": 14
+    },
+    "preserved_rgb_mae": {
+      "base": 0.01738979303627275,
+      "lora": 0.016436062811408192,
+      "pairs": 16,
+      "lora_better": 14
+    },
+    "preserved_guide_rgb_mae": {
+      "base": 0.015546475624432787,
+      "lora": 0.01460713570122607,
+      "pairs": 16,
+      "lora_better": 14
+    },
+    "edited_depth_mae_m": {
+      "base": 1.0454597361385822,
+      "lora": 0.995623279362917,
+      "pairs": 16,
+      "lora_better": 7
+    },
+    "seam_depth_mae_m": {
+      "base": 0.720893532037735,
+      "lora": 0.6498805750161409,
+      "pairs": 16,
+      "lora_better": 9
+    },
+    "preserved_depth_mae_m": {
+      "base": 0.3103819810785353,
+      "lora": 0.28765726182609797,
+      "pairs": 16,
+      "lora_better": 8
+    },
+    "edited_depth_within_tolerance": {
+      "base": 0.12410058195474925,
+      "lora": 0.10065756151110981,
+      "pairs": 16,
+      "lora_better": 6
+    },
+    "seconds": {
+      "base": 5.620430347160436,
+      "lora": 7.361788738227915,
+      "pairs": 16,
+      "lora_better": 1
+    }
+  },
+  "by_scene": {
+    "Apartment-0": {
+      "edited_rgb_mae": {
+        "base": 0.22650027461349964,
+        "lora": 0.21463592164218426,
+        "pairs": 8,
+        "lora_better": 8
+      },
+      "edited_psnr_db": {
+        "base": 11.19763731956482,
+        "lora": 11.52145767211914,
+        "pairs": 8,
+        "lora_better": 7
+      },
+      "seam_rgb_mae": {
+        "base": 0.18895488791167736,
+        "lora": 0.171332192607224,
+        "pairs": 8,
+        "lora_better": 7
+      },
+      "preserved_rgb_mae": {
+        "base": 0.013416591158602387,
+        "lora": 0.012543215998448431,
+        "pairs": 8,
+        "lora_better": 7
+      },
+      "preserved_guide_rgb_mae": {
+        "base": 0.011556625424418598,
+        "lora": 0.010682372900191694,
+        "pairs": 8,
+        "lora_better": 7
+      },
+      "edited_depth_mae_m": {
+        "base": 1.2924214825034142,
+        "lora": 1.357758417725563,
+        "pairs": 8,
+        "lora_better": 1
+      },
+      "seam_depth_mae_m": {
+        "base": 0.6800313517451286,
+        "lora": 0.6869579553604126,
+        "pairs": 8,
+        "lora_better": 3
+      },
+      "preserved_depth_mae_m": {
+        "base": 0.1685492666438222,
+        "lora": 0.14507214911282063,
+        "pairs": 8,
+        "lora_better": 5
+      },
+      "edited_depth_within_tolerance": {
+        "base": 0.09156036400069043,
+        "lora": 0.08803667536350987,
+        "pairs": 8,
+        "lora_better": 4
+      },
+      "seconds": {
+        "base": 5.913028394454159,
+        "lora": 7.547768118325621,
+        "pairs": 8,
+        "lora_better": 1
+      }
+    },
+    "Hotel-0": {
+      "edited_rgb_mae": {
+        "base": 0.17851507104933262,
+        "lora": 0.16699925996363163,
+        "pairs": 8,
+        "lora_better": 7
+      },
+      "edited_psnr_db": {
+        "base": 12.953900694847107,
+        "lora": 13.586909174919128,
+        "pairs": 8,
+        "lora_better": 7
+      },
+      "seam_rgb_mae": {
+        "base": 0.17027773521840572,
+        "lora": 0.15262120217084885,
+        "pairs": 8,
+        "lora_better": 7
+      },
+      "preserved_rgb_mae": {
+        "base": 0.021362994913943112,
+        "lora": 0.020328909624367952,
+        "pairs": 8,
+        "lora_better": 7
+      },
+      "preserved_guide_rgb_mae": {
+        "base": 0.019536325824446976,
+        "lora": 0.018531898502260447,
+        "pairs": 8,
+        "lora_better": 7
+      },
+      "edited_depth_mae_m": {
+        "base": 0.7984979897737503,
+        "lora": 0.6334881410002708,
+        "pairs": 8,
+        "lora_better": 6
+      },
+      "seam_depth_mae_m": {
+        "base": 0.7617557123303413,
+        "lora": 0.6128031946718693,
+        "pairs": 8,
+        "lora_better": 6
+      },
+      "preserved_depth_mae_m": {
+        "base": 0.45221469551324844,
+        "lora": 0.4302423745393753,
+        "pairs": 8,
+        "lora_better": 3
+      },
+      "edited_depth_within_tolerance": {
+        "base": 0.15664079990880808,
+        "lora": 0.11327844765870976,
+        "pairs": 8,
+        "lora_better": 2
+      },
+      "seconds": {
+        "base": 5.327832299866714,
+        "lora": 7.175809358130209,
+        "pairs": 8,
+        "lora_better": 0
+      }
+    }
+  },
+  "by_view": {
+    "test/Apartment-0/001290-001302": {
+      "edited_rgb_mae": {
+        "base": 0.16339612007141113,
+        "lora": 0.14509406685829163,
+        "pairs": 2,
+        "lora_better": 2
+      },
+      "edited_psnr_db": {
+        "base": 13.433940887451172,
+        "lora": 14.066627502441406,
+        "pairs": 2,
+        "lora_better": 2
+      },
+      "seam_rgb_mae": {
+        "base": 0.12719308584928513,
+        "lora": 0.10099653899669647,
+        "pairs": 2,
+        "lora_better": 2
+      },
+      "preserved_rgb_mae": {
+        "base": 0.012874836567789316,
+        "lora": 0.011393187567591667,
+        "pairs": 2,
+        "lora_better": 2
+      },
+      "preserved_guide_rgb_mae": {
+        "base": 0.0126311294734478,
+        "lora": 0.011125172022730112,
+        "pairs": 2,
+        "lora_better": 2
+      },
+      "edited_depth_mae_m": {
+        "base": 1.1283392906188965,
+        "lora": 1.1897804141044617,
+        "pairs": 2,
+        "lora_better": 0
+      },
+      "seam_depth_mae_m": {
+        "base": 0.7293752729892731,
+        "lora": 0.7128239870071411,
+        "pairs": 2,
+        "lora_better": 1
+      },
+      "preserved_depth_mae_m": {
+        "base": 0.3124484568834305,
+        "lora": 0.2431824877858162,
+        "pairs": 2,
+        "lora_better": 1
+      },
+      "edited_depth_within_tolerance": {
+        "base": 0.07060765565141558,
+        "lora": 0.1207291244899866,
+        "pairs": 2,
+        "lora_better": 1
+      },
+      "seconds": {
+        "base": 9.077973980922252,
+        "lora": 7.730639485176653,
+        "pairs": 2,
+        "lora_better": 1
+      }
+    },
+    "test/Apartment-0/001330-001342": {
+      "edited_rgb_mae": {
+        "base": 0.16816049069166183,
+        "lora": 0.15532583743333817,
+        "pairs": 2,
+        "lora_better": 2
+      },
+      "edited_psnr_db": {
+        "base": 12.892762184143066,
+        "lora": 13.34337043762207,
+        "pairs": 2,
+        "lora_better": 2
+      },
+      "seam_rgb_mae": {
+        "base": 0.11373768746852875,
+        "lora": 0.10899623855948448,
+        "pairs": 2,
+        "lora_better": 1
+      },
+      "preserved_rgb_mae": {
+        "base": 0.007242877734825015,
+        "lora": 0.0070990086533129215,
+        "pairs": 2,
+        "lora_better": 1
+      },
+      "preserved_guide_rgb_mae": {
+        "base": 0.006933480268344283,
+        "lora": 0.006774817360565066,
+        "pairs": 2,
+        "lora_better": 1
+      },
+      "edited_depth_mae_m": {
+        "base": 1.0097258985042572,
+        "lora": 1.0227259993553162,
+        "pairs": 2,
+        "lora_better": 1
+      },
+      "seam_depth_mae_m": {
+        "base": 0.6097208261489868,
+        "lora": 0.6479381918907166,
+        "pairs": 2,
+        "lora_better": 0
+      },
+      "preserved_depth_mae_m": {
+        "base": 0.14087147265672684,
+        "lora": 0.14846744388341904,
+        "pairs": 2,
+        "lora_better": 1
+      },
+      "edited_depth_within_tolerance": {
+        "base": 0.23028752096143096,
+        "lora": 0.1279520681945221,
+        "pairs": 2,
+        "lora_better": 0
+      },
+      "seconds": {
+        "base": 5.118529096245766,
+        "lora": 7.805909499526024,
+        "pairs": 2,
+        "lora_better": 0
+      }
+    },
+    "test/Apartment-0/001370-001382": {
+      "edited_rgb_mae": {
+        "base": 0.2706601768732071,
+        "lora": 0.25586551427841187,
+        "pairs": 2,
+        "lora_better": 2
+      },
+      "edited_psnr_db": {
+        "base": 9.147425651550293,
+        "lora": 9.35706377029419,
+        "pairs": 2,
+        "lora_better": 2
+      },
+      "seam_rgb_mae": {
+        "base": 0.21459504961967468,
+        "lora": 0.19220133870840073,
+        "pairs": 2,
+        "lora_better": 2
+      },
+      "preserved_rgb_mae": {
+        "base": 0.01664215885102749,
+        "lora": 0.015461241826415062,
+        "pairs": 2,
+        "lora_better": 2
+      },
+      "preserved_guide_rgb_mae": {
+        "base": 0.009987289551645517,
+        "lora": 0.008838753215968609,
+        "pairs": 2,
+        "lora_better": 2
+      },
+      "edited_depth_mae_m": {
+        "base": 1.3898247480392456,
+        "lora": 1.4096696376800537,
+        "pairs": 2,
+        "lora_better": 0
+      },
+      "seam_depth_mae_m": {
+        "base": 0.7526957094669342,
+        "lora": 0.7469591200351715,
+        "pairs": 2,
+        "lora_better": 1
+      },
+      "preserved_depth_mae_m": {
+        "base": 0.11947686970233917,
+        "lora": 0.08972904086112976,
+        "pairs": 2,
+        "lora_better": 2
+      },
+      "edited_depth_within_tolerance": {
+        "base": 0.04011083011008629,
+        "lora": 0.08158844094019638,
+        "pairs": 2,
+        "lora_better": 2
+      },
+      "seconds": {
+        "base": 4.686804790049791,
+        "lora": 7.751132742501795,
+        "pairs": 2,
+        "lora_better": 0
+      }
+    },
+    "test/Apartment-0/001370-001418": {
+      "edited_rgb_mae": {
+        "base": 0.3037843108177185,
+        "lora": 0.3022582679986954,
+        "pairs": 2,
+        "lora_better": 2
+      },
+      "edited_psnr_db": {
+        "base": 9.316420555114746,
+        "lora": 9.318768978118896,
+        "pairs": 2,
+        "lora_better": 1
+      },
+      "seam_rgb_mae": {
+        "base": 0.3002937287092209,
+        "lora": 0.28313465416431427,
+        "pairs": 2,
+        "lora_better": 2
+      },
+      "preserved_rgb_mae": {
+        "base": 0.016906491480767727,
+        "lora": 0.016219425946474075,
+        "pairs": 2,
+        "lora_better": 2
+      },
+      "preserved_guide_rgb_mae": {
+        "base": 0.016674602404236794,
+        "lora": 0.01599074900150299,
+        "pairs": 2,
+        "lora_better": 2
+      },
+      "edited_depth_mae_m": {
+        "base": 1.6417959928512573,
+        "lora": 1.8088576197624207,
+        "pairs": 2,
+        "lora_better": 0
+      },
+      "seam_depth_mae_m": {
+        "base": 0.6283335983753204,
+        "lora": 0.6401105225086212,
+        "pairs": 2,
+        "lora_better": 1
+      },
+      "preserved_depth_mae_m": {
+        "base": 0.10140026733279228,
+        "lora": 0.09890962392091751,
+        "pairs": 2,
+        "lora_better": 1
+      },
+      "edited_depth_within_tolerance": {
+        "base": 0.02523544927982886,
+        "lora": 0.021877067829334396,
+        "pairs": 2,
+        "lora_better": 1
+      },
+      "seconds": {
+        "base": 4.768805710598826,
+        "lora": 6.903390746098012,
+        "pairs": 2,
+        "lora_better": 0
+      }
+    },
+    "test/Hotel-0/000690-000705": {
+      "edited_rgb_mae": {
+        "base": 0.1851034313440323,
+        "lora": 0.16967007517814636,
+        "pairs": 2,
+        "lora_better": 2
+      },
+      "edited_psnr_db": {
+        "base": 12.433921337127686,
+        "lora": 13.386662483215332,
+        "pairs": 2,
+        "lora_better": 2
+      },
+      "seam_rgb_mae": {
+        "base": 0.21004468947649002,
+        "lora": 0.18391510844230652,
+        "pairs": 2,
+        "lora_better": 2
+      },
+      "preserved_rgb_mae": {
+        "base": 0.02828412503004074,
+        "lora": 0.026417854242026806,
+        "pairs": 2,
+        "lora_better": 2
+      },
+      "preserved_guide_rgb_mae": {
+        "base": 0.0271200118586421,
+        "lora": 0.025248206220567226,
+        "pairs": 2,
+        "lora_better": 2
+      },
+      "edited_depth_mae_m": {
+        "base": 0.5155009031295776,
+        "lora": 0.6619457602500916,
+        "pairs": 2,
+        "lora_better": 0
+      },
+      "seam_depth_mae_m": {
+        "base": 0.3790249675512314,
+        "lora": 0.46301792562007904,
+        "pairs": 2,
+        "lora_better": 0
+      },
+      "preserved_depth_mae_m": {
+        "base": 0.2587573975324631,
+        "lora": 0.33814637362957,
+        "pairs": 2,
+        "lora_better": 0
+      },
+      "edited_depth_within_tolerance": {
+        "base": 0.1885851475964424,
+        "lora": 0.16295629399247014,
+        "pairs": 2,
+        "lora_better": 0
+      },
+      "seconds": {
+        "base": 5.161661589518189,
+        "lora": 7.0831766771152616,
+        "pairs": 2,
+        "lora_better": 0
+      }
+    },
+    "test/Hotel-0/000730-000742": {
+      "edited_rgb_mae": {
+        "base": 0.1499992161989212,
+        "lora": 0.1461183950304985,
+        "pairs": 2,
+        "lora_better": 1
+      },
+      "edited_psnr_db": {
+        "base": 14.330323219299316,
+        "lora": 14.792682647705078,
+        "pairs": 2,
+        "lora_better": 1
+      },
+      "seam_rgb_mae": {
+        "base": 0.14279602468013763,
+        "lora": 0.13411106169223785,
+        "pairs": 2,
+        "lora_better": 1
+      },
+      "preserved_rgb_mae": {
+        "base": 0.019936053082346916,
+        "lora": 0.019863811321556568,
+        "pairs": 2,
+        "lora_better": 1
+      },
+      "preserved_guide_rgb_mae": {
+        "base": 0.0186435142531991,
+        "lora": 0.01851127576082945,
+        "pairs": 2,
+        "lora_better": 1
+      },
+      "edited_depth_mae_m": {
+        "base": 0.38922548294067383,
+        "lora": 0.3714962899684906,
+        "pairs": 2,
+        "lora_better": 2
+      },
+      "seam_depth_mae_m": {
+        "base": 0.4933791905641556,
+        "lora": 0.4496886432170868,
+        "pairs": 2,
+        "lora_better": 2
+      },
+      "preserved_depth_mae_m": {
+        "base": 0.2975519150495529,
+        "lora": 0.3426002264022827,
+        "pairs": 2,
+        "lora_better": 0
+      },
+      "edited_depth_within_tolerance": {
+        "base": 0.23253865282733266,
+        "lora": 0.13333333333333333,
+        "pairs": 2,
+        "lora_better": 0
+      },
+      "seconds": {
+        "base": 5.616499049123377,
+        "lora": 7.522435849998146,
+        "pairs": 2,
+        "lora_better": 0
+      }
+    },
+    "test/Hotel-0/000750-000766": {
+      "edited_rgb_mae": {
+        "base": 0.15383761376142502,
+        "lora": 0.1464337483048439,
+        "pairs": 2,
+        "lora_better": 2
+      },
+      "edited_psnr_db": {
+        "base": 13.626005172729492,
+        "lora": 14.154428482055664,
+        "pairs": 2,
+        "lora_better": 2
+      },
+      "seam_rgb_mae": {
+        "base": 0.1462049037218094,
+        "lora": 0.13425951451063156,
+        "pairs": 2,
+        "lora_better": 2
+      },
+      "preserved_rgb_mae": {
+        "base": 0.014899416361004114,
+        "lora": 0.014559033326804638,
+        "pairs": 2,
+        "lora_better": 2
+      },
+      "preserved_guide_rgb_mae": {
+        "base": 0.01420066924765706,
+        "lora": 0.013901152648031712,
+        "pairs": 2,
+        "lora_better": 2
+      },
+      "edited_depth_mae_m": {
+        "base": 0.8869750499725342,
+        "lora": 0.5191243290901184,
+        "pairs": 2,
+        "lora_better": 2
+      },
+      "seam_depth_mae_m": {
+        "base": 0.8003993332386017,
+        "lora": 0.6367342174053192,
+        "pairs": 2,
+        "lora_better": 2
+      },
+      "preserved_depth_mae_m": {
+        "base": 0.4783821702003479,
+        "lora": 0.4448811560869217,
+        "pairs": 2,
+        "lora_better": 1
+      },
+      "edited_depth_within_tolerance": {
+        "base": 0.051467231822627975,
+        "lora": 0.10563525703727855,
+        "pairs": 2,
+        "lora_better": 2
+      },
+      "seconds": {
+        "base": 5.144828340038657,
+        "lora": 7.06668970733881,
+        "pairs": 2,
+        "lora_better": 0
+      }
+    },
+    "test/Hotel-0/000870-000916": {
+      "edited_rgb_mae": {
+        "base": 0.22512002289295197,
+        "lora": 0.20577482134103775,
+        "pairs": 2,
+        "lora_better": 2
+      },
+      "edited_psnr_db": {
+        "base": 11.425353050231934,
+        "lora": 12.01386308670044,
+        "pairs": 2,
+        "lora_better": 2
+      },
+      "seam_rgb_mae": {
+        "base": 0.18206532299518585,
+        "lora": 0.15819912403821945,
+        "pairs": 2,
+        "lora_better": 2
+      },
+      "preserved_rgb_mae": {
+        "base": 0.022332385182380676,
+        "lora": 0.020474939607083797,
+        "pairs": 2,
+        "lora_better": 2
+      },
+      "preserved_guide_rgb_mae": {
+        "base": 0.018181107938289642,
+        "lora": 0.0164669593796134,
+        "pairs": 2,
+        "lora_better": 2
+      },
+      "edited_depth_mae_m": {
+        "base": 1.4022905230522156,
+        "lora": 0.9813861846923828,
+        "pairs": 2,
+        "lora_better": 2
+      },
+      "seam_depth_mae_m": {
+        "base": 1.3742193579673767,
+        "lora": 0.9017719924449921,
+        "pairs": 2,
+        "lora_better": 2
+      },
+      "preserved_depth_mae_m": {
+        "base": 0.7741672992706299,
+        "lora": 0.5953417420387268,
+        "pairs": 2,
+        "lora_better": 2
+      },
+      "edited_depth_within_tolerance": {
+        "base": 0.1539721673888293,
+        "lora": 0.051188906271757026,
+        "pairs": 2,
+        "lora_better": 0
+      },
+      "seconds": {
+        "base": 5.388340220786631,
+        "lora": 7.030935198068619,
+        "pairs": 2,
+        "lora_better": 0
+      }
+    }
+  }
+}

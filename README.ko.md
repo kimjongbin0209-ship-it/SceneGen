@@ -4,7 +4,7 @@
 
 [English](README.md) · [설계 및 구현 PDF](docs/worldgen-design.pdf) · [실험 1–3 보고서 PDF](docs/worldgen-experiments.pdf) · [설계 LaTeX](docs/worldgen-design.tex) · [실험 LaTeX](docs/worldgen-experiments.tex)
 
-실험 1의 포즈 진단, 실험 2의 고정 카메라 재구성, 실험 3의 SDXL 이동 보완과 Replica 재검증을 마쳤다. 실험 4는 기본 SDXL로 초기 기준샷부터 만드는 전체 월드와 왕복 경로를 평가한다. 그 월드를 일반 LoRA와 포즈 축소의 비교 기준으로 사용한다.
+실험 1의 포즈 진단, 실험 2의 고정 카메라 재구성, 실험 3의 SDXL 이동 보완과 Replica 재검증을 마쳤다. 실험 4에서는 Replica RGB-D로 일반 LoRA를 점검하고 DL3DV 실외 시점 쌍에서 매칭을 비교했다. 자작 소도시에서는 프롬프트 네 개를 비교하고 두 조건에서 SDXL Base와 DA3로 레퍼런스 16장을 한 장씩 합쳤다. 저장한 3DGS로 19.7초의 같은 왕복 경로를 렌더하고 근접 벽 깊이를 비교했다. [실험 4와 소도시 월드](docs/experiment-04/README.md#자작-소도시-월드)
 
 ## 입력과 결과
 
@@ -26,16 +26,16 @@
 ## 실험 데이터
 
 - **RE10K.** 보류한 영상으로 카메라 포즈와 소수 뷰 재구성을 내부에서 진단했다. [RealEstate10K](https://google.github.io/realestate10k/download.html)
-- **DL3DV-10K.** 이용 조건을 확인한 DL3DV-140 밖의 실내 장면에서 RGB와 COLMAP 포즈로 일반 LoRA 학습 쌍을 만든다. 장면 단위로 학습과 평가를 구분한다. [DL3DV-140](https://huggingface.co/datasets/DL3DV/DL3DV-Benchmark) · [이용 조건](https://github.com/DL3DV-10K/Dataset/blob/main/License.md)
+- **DL3DV-10K.** 소도시 월드를 위해 도로변과 건물 외부 장면을 우선한다. DL3DV-140 밖에서 학습·개발 장면을 고르고, DL3DV-140에서 보류 장면을 고른다. [실외 7장면의 분할과 검증](docs/experiment-04/README.md#dl3dv-실외-데이터-준비) · [DL3DV-140](https://huggingface.co/datasets/DL3DV/DL3DV-Benchmark) · [이용 조건](https://github.com/DL3DV-10K/Dataset/blob/main/License.md)
 - **Replica RGB-D.** Apartment-0과 Hotel-0의 정답 깊이와 카메라 궤적으로 재구성, 문턱 너머 보완과 가림을 내부 검증했다. [Replica RGB-D 재검증](docs/experiment-03/replica/README.md)
 
 공개 RGB·RGB-D를 입력으로 하는 실험은 독립 연구 벤치마크다. 원본 영상과 장면 ID로 학습과 평가를 구분한다. 파인튜닝에는 이용 조건이 확인된 촬영 프레임을 사용하고, 검사 프레임은 평가값 계산에만 쓴다. CreativeGen 제출 월드는 팀이 만든 프롬프트, 시드, 러프 맵과 파이프라인이 생성한 관측으로 재현한다. [CreativeGen 과제 규칙](https://generative-models.kaist.ac.kr/creativegen/#4-data-and-inputs)
 
 ## SDXL LoRA 학습
 
-이용 조건을 확인한 DL3DV 실내 시점 쌍을 학습에 사용한다. 맵 기준이나 기준 뷰와 별도 입력 프레임 사이의 삼각측량으로 DA3 깊이 단위를 맞춘다. 목표 프레임은 학습 타깃으로 쓰고, 신뢰할 깊이 기준을 확보한 쌍을 사용한다. 기준 RGB와 보정 깊이를 목표 카메라에 재투영해 보존 마스크를 만든다.
+이용 조건을 확인한 DL3DV 시점 쌍을 학습에 사용한다. 맵 기준이나 기준 뷰와 별도 입력 프레임 사이의 삼각측량으로 DA3 깊이 단위를 맞춘다. 목표 프레임은 학습 타깃으로 쓰고, 신뢰할 깊이 기준을 확보한 쌍을 사용한다. 기준 RGB와 보정 깊이를 목표 카메라에 재투영해 보존 마스크를 만든다.
 
-노이즈 시점 하나에서 편집 영역에는 촬영한 목표 RGB의 latent를, 보존 영역에는 재투영 latent를 사용한다. 기본 가중치, VAE와 두 텍스트 인코더는 고정하고, 편집 영역과 접합부의 노이즈 예측 손실로 U-Net 어텐션의 일반 LoRA를 학습한다. 기준 월드가 확보되면 이전 뷰를 참조하는 기준샷과 보완샷에서 맵 초기화, 마스크, 스케줄러, 스텝, 강도, 시드를 고정해 비교한다. 자동 맵과 첫 기준샷은 SDXL Base로 생성한다. [Diffusers SDXL LoRA 예제](https://github.com/huggingface/diffusers/blob/v0.35.2/examples/text_to_image/train_text_to_image_lora_sdxl.py) · [CreativeGen 과제 규칙](https://generative-models.kaist.ac.kr/creativegen/#faq)
+노이즈 시점 하나에서 편집 영역에는 촬영한 목표 RGB의 latent를, 보존 영역에는 재투영 latent를 사용한다. 기본 가중치, VAE와 두 텍스트 인코더는 고정하고, 편집 영역과 접합부의 노이즈 예측 손실로 U-Net 어텐션의 일반 LoRA를 학습한다. 시점 쌍의 보류 장면과 전체 월드의 이전 뷰를 참조하는 샷에서 맵 초기화, 마스크, 스케줄러, 스텝, 강도, 시드를 고정해 비교한다. 자동 맵과 첫 기준샷은 SDXL Base로 생성한다. [Diffusers SDXL LoRA 예제](https://github.com/huggingface/diffusers/blob/v0.35.2/examples/text_to_image/train_text_to_image_lora_sdxl.py) · [CreativeGen 과제 규칙](https://generative-models.kaist.ac.kr/creativegen/#faq)
 
 ## 실험 순서
 

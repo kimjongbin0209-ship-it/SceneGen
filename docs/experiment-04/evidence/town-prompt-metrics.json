@@ -1,0 +1,760 @@
+{
+  "views": [
+    "M1",
+    "C3"
+  ],
+  "styles": [
+    {
+      "id": "A",
+      "name": "Warm architectural photograph",
+      "prompt": "Architectural street photograph, eye level, quiet small town. Warm red brick corner cafe, cream and sage shopfronts, detailed glazing and doors, stone paving, afternoon sunlight. Follow the supplied perspective, rooflines, facade openings, and street edges. Keep the walkway clear. Real materials, fine detail.",
+      "shots": [
+        {
+          "id": "M1",
+          "seed": 378101,
+          "x_cells": 1.6,
+          "z_cells": -0.48,
+          "yaw_deg": 3,
+          "world_to_camera_m": [
+            [
+              -0.052335956242943835,
+              0.0,
+              0.9986295347545738,
+              0.2815398533354528
+            ],
+            [
+              0.0,
+              -1.0,
+              0.0,
+              1.5
+            ],
+            [
+              0.9986295347545738,
+              0.0,
+              0.052335956242943835,
+              -0.7863429983053526
+            ]
+          ],
+          "intrinsic": [
+            [
+              381.3611496301472,
+              0.0,
+              319.5
+            ],
+            [
+              0.0,
+              381.3611496301472,
+              179.5
+            ],
+            [
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "masked_fraction": 1.0,
+          "candidate_points": 60736,
+          "added": 60736,
+          "refined": 12258,
+          "depth_fit": {
+            "scale": 0.9308361958564226,
+            "shift_m": 0.27424588812368905,
+            "map_fit_samples": 4204,
+            "shared_fit_samples": 0,
+            "map_validation_samples": 1051,
+            "map_validation_median_abs_m": 0.11014556884765625
+          },
+          "generated_rgb_weight_mean": 0.6695502400398254,
+          "guide_only_points": 17826,
+          "accepted": true,
+          "sdxl": {
+            "unet_calls": 26,
+            "scheduler": "EulerDiscreteScheduler",
+            "diffusers": "0.35.2",
+            "unet_input_channels": 4,
+            "strength": 0.84
+          },
+          "rgb_sha256": "be58d052c8f838688f7552a0873b8d2b6aa237fe34c6de16cad2d73422549ac5",
+          "own_pose_render": {
+            "target_pixels": 196629,
+            "render_pixels": 196628,
+            "coverage": 0.9880180441338765,
+            "front_fraction": 0.01191075578882057,
+            "depth": {
+              "rays": 196628,
+              "mae_m": 0.06389504775617427,
+              "rmse_m": 0.16241262264093206,
+              "p90_m": 0.09274830818176279
+            },
+            "uploaded_gaussians": 60736,
+            "visible_gaussians": 60736,
+            "tile_intersections": 160161
+          }
+        },
+        {
+          "id": "C3",
+          "seed": 378105,
+          "x_cells": 17.66,
+          "z_cells": 0.74,
+          "yaw_deg": 43,
+          "world_to_camera_m": [
+            [
+              -0.6819983600624985,
+              0.0,
+              0.7313537016191705,
+              5.751444649752768
+            ],
+            [
+              0.0,
+              -1.0,
+              0.0,
+              1.5
+            ],
+            [
+              0.7313537016191705,
+              0.0,
+              0.6819983600624985,
+              -6.7101925785204
+            ]
+          ],
+          "intrinsic": [
+            [
+              381.3611496301472,
+              0.0,
+              319.5
+            ],
+            [
+              0.0,
+              381.3611496301472,
+              179.5
+            ],
+            [
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "masked_fraction": 0.41358940972222225,
+          "candidate_points": 22622,
+          "added": 22622,
+          "refined": 10376,
+          "depth_fit": {
+            "scale": 0.7331117541828551,
+            "shift_m": 0.7515355877025613,
+            "map_fit_samples": 4406,
+            "shared_fit_samples": 0,
+            "map_validation_samples": 1103,
+            "map_validation_median_abs_m": 0.06434917449951172
+          },
+          "generated_rgb_weight_mean": 0.7896000146865845,
+          "guide_only_points": 4560,
+          "accepted": true,
+          "sdxl": {
+            "unet_calls": 25,
+            "scheduler": "EulerDiscreteScheduler",
+            "diffusers": "0.35.2",
+            "unet_input_channels": 4,
+            "strength": 0.8
+          },
+          "rgb_sha256": "b2eef131b1c2dd4168529a1e3a355bd56ed1cd1cfa9f9eb54aced718abaac9d7",
+          "own_pose_render": {
+            "target_pixels": 201214,
+            "render_pixels": 201214,
+            "coverage": 0.9978281829296172,
+            "front_fraction": 0.0021718170703827764,
+            "depth": {
+              "rays": 201214,
+              "mae_m": 0.050694206585954665,
+              "rmse_m": 0.12138999727392724,
+              "p90_m": 0.08790426254272471
+            },
+            "uploaded_gaussians": 43165,
+            "visible_gaussians": 40192,
+            "tile_intersections": 125160
+          }
+        }
+      ]
+    },
+    {
+      "id": "B",
+      "name": "Overcast documentary photograph",
+      "prompt": "Ground-level documentary photograph of a quiet single-story market-town street under soft overcast skies. Red-brick cafe, cream stucco, muted sage storefronts, dark window glass, gray stone pavers. Retain the straight curbs, low rooflines, and openings. Empty unobstructed pedestrian street.",
+      "shots": [
+        {
+          "id": "M1",
+          "seed": 378101,
+          "x_cells": 1.6,
+          "z_cells": -0.48,
+          "yaw_deg": 3,
+          "world_to_camera_m": [
+            [
+              -0.052335956242943835,
+              0.0,
+              0.9986295347545738,
+              0.2815398533354528
+            ],
+            [
+              0.0,
+              -1.0,
+              0.0,
+              1.5
+            ],
+            [
+              0.9986295347545738,
+              0.0,
+              0.052335956242943835,
+              -0.7863429983053526
+            ]
+          ],
+          "intrinsic": [
+            [
+              381.3611496301472,
+              0.0,
+              319.5
+            ],
+            [
+              0.0,
+              381.3611496301472,
+              179.5
+            ],
+            [
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "masked_fraction": 1.0,
+          "candidate_points": 60736,
+          "added": 60736,
+          "refined": 13737,
+          "depth_fit": {
+            "scale": 0.9372661432509302,
+            "shift_m": 0.22279877816982332,
+            "map_fit_samples": 4257,
+            "shared_fit_samples": 0,
+            "map_validation_samples": 1065,
+            "map_validation_median_abs_m": 0.08162498474121094
+          },
+          "generated_rgb_weight_mean": 0.7405996918678284,
+          "guide_only_points": 14680,
+          "accepted": true,
+          "sdxl": {
+            "unet_calls": 26,
+            "scheduler": "EulerDiscreteScheduler",
+            "diffusers": "0.35.2",
+            "unet_input_channels": 4,
+            "strength": 0.84
+          },
+          "rgb_sha256": "f647ebc97524d177eacd1ae19e14e5e7b7e943009d4d42f911c2db0567b05adb",
+          "own_pose_render": {
+            "target_pixels": 196629,
+            "render_pixels": 196628,
+            "coverage": 0.987738329544472,
+            "front_fraction": 0.012165041779188217,
+            "depth": {
+              "rays": 196628,
+              "mae_m": 0.06643460119779672,
+              "rmse_m": 0.1693957421492192,
+              "p90_m": 0.09500927925109866
+            },
+            "uploaded_gaussians": 60736,
+            "visible_gaussians": 60736,
+            "tile_intersections": 160160
+          }
+        },
+        {
+          "id": "C3",
+          "seed": 378105,
+          "x_cells": 17.66,
+          "z_cells": 0.74,
+          "yaw_deg": 43,
+          "world_to_camera_m": [
+            [
+              -0.6819983600624985,
+              0.0,
+              0.7313537016191705,
+              5.751444649752768
+            ],
+            [
+              0.0,
+              -1.0,
+              0.0,
+              1.5
+            ],
+            [
+              0.7313537016191705,
+              0.0,
+              0.6819983600624985,
+              -6.7101925785204
+            ]
+          ],
+          "intrinsic": [
+            [
+              381.3611496301472,
+              0.0,
+              319.5
+            ],
+            [
+              0.0,
+              381.3611496301472,
+              179.5
+            ],
+            [
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "masked_fraction": 0.4136154513888889,
+          "candidate_points": 22622,
+          "added": 22622,
+          "refined": 10460,
+          "depth_fit": {
+            "scale": 0.8496808155240169,
+            "shift_m": 0.4261124539367978,
+            "map_fit_samples": 4406,
+            "shared_fit_samples": 0,
+            "map_validation_samples": 1099,
+            "map_validation_median_abs_m": 0.07318115234375
+          },
+          "generated_rgb_weight_mean": 0.8000179529190063,
+          "guide_only_points": 4227,
+          "accepted": true,
+          "sdxl": {
+            "unet_calls": 25,
+            "scheduler": "EulerDiscreteScheduler",
+            "diffusers": "0.35.2",
+            "unet_input_channels": 4,
+            "strength": 0.8
+          },
+          "rgb_sha256": "5cd2a6ebf84666e8728d6aa1d57879431e71ecd27fa8a0137a1771fb8340e982",
+          "own_pose_render": {
+            "target_pixels": 201214,
+            "render_pixels": 201214,
+            "coverage": 0.9977635750991481,
+            "front_fraction": 0.002236424900851829,
+            "depth": {
+              "rays": 201214,
+              "mae_m": 0.049342519895219976,
+              "rmse_m": 0.11526474997712398,
+              "p90_m": 0.08660221099853516
+            },
+            "uploaded_gaussians": 43162,
+            "visible_gaussians": 40192,
+            "tile_intersections": 125426
+          }
+        }
+      ]
+    },
+    {
+      "id": "C",
+      "name": "Painterly game environment",
+      "prompt": "Stylized 3D game environment at eye level, a small walkable market town. Painterly brick, warm cream plaster, sage-green shopfronts, dark glazing, textured gray pavers, soft sun. Simple low rooflines, match the guide's openings and street edges. Calm empty street, cohesive colors.",
+      "shots": [
+        {
+          "id": "M1",
+          "seed": 378101,
+          "x_cells": 1.6,
+          "z_cells": -0.48,
+          "yaw_deg": 3,
+          "world_to_camera_m": [
+            [
+              -0.052335956242943835,
+              0.0,
+              0.9986295347545738,
+              0.2815398533354528
+            ],
+            [
+              0.0,
+              -1.0,
+              0.0,
+              1.5
+            ],
+            [
+              0.9986295347545738,
+              0.0,
+              0.052335956242943835,
+              -0.7863429983053526
+            ]
+          ],
+          "intrinsic": [
+            [
+              381.3611496301472,
+              0.0,
+              319.5
+            ],
+            [
+              0.0,
+              381.3611496301472,
+              179.5
+            ],
+            [
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "masked_fraction": 1.0,
+          "candidate_points": 60736,
+          "added": 60736,
+          "refined": 24393,
+          "depth_fit": {
+            "scale": 1.0109577581811022,
+            "shift_m": 0.27117893487418704,
+            "map_fit_samples": 4230,
+            "shared_fit_samples": 0,
+            "map_validation_samples": 1064,
+            "map_validation_median_abs_m": 0.11081457138061523
+          },
+          "generated_rgb_weight_mean": 0.8116422891616821,
+          "guide_only_points": 11437,
+          "accepted": true,
+          "sdxl": {
+            "unet_calls": 26,
+            "scheduler": "EulerDiscreteScheduler",
+            "diffusers": "0.35.2",
+            "unet_input_channels": 4,
+            "strength": 0.84
+          },
+          "rgb_sha256": "98157b5990be6160eadc51c00d07dcef2b62a2b11d26fa82720cb9178ef6d94a",
+          "own_pose_render": {
+            "target_pixels": 196629,
+            "render_pixels": 196433,
+            "coverage": 0.9866296426264691,
+            "front_fraction": 0.012373556291289688,
+            "depth": {
+              "rays": 196433,
+              "mae_m": 0.0678692298653947,
+              "rmse_m": 0.18400782146790134,
+              "p90_m": 0.10056381225585952
+            },
+            "uploaded_gaussians": 60736,
+            "visible_gaussians": 60736,
+            "tile_intersections": 160618
+          }
+        },
+        {
+          "id": "C3",
+          "seed": 378105,
+          "x_cells": 17.66,
+          "z_cells": 0.74,
+          "yaw_deg": 43,
+          "world_to_camera_m": [
+            [
+              -0.6819983600624985,
+              0.0,
+              0.7313537016191705,
+              5.751444649752768
+            ],
+            [
+              0.0,
+              -1.0,
+              0.0,
+              1.5
+            ],
+            [
+              0.7313537016191705,
+              0.0,
+              0.6819983600624985,
+              -6.7101925785204
+            ]
+          ],
+          "intrinsic": [
+            [
+              381.3611496301472,
+              0.0,
+              319.5
+            ],
+            [
+              0.0,
+              381.3611496301472,
+              179.5
+            ],
+            [
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "masked_fraction": 0.41358940972222225,
+          "candidate_points": 22622,
+          "added": 22622,
+          "refined": 5641,
+          "depth_fit": {
+            "scale": 0.6643374278544214,
+            "shift_m": 0.9542267529588737,
+            "map_fit_samples": 4372,
+            "shared_fit_samples": 0,
+            "map_validation_samples": 1091,
+            "map_validation_median_abs_m": 0.1398296356201172
+          },
+          "generated_rgb_weight_mean": 0.7256411910057068,
+          "guide_only_points": 4962,
+          "accepted": true,
+          "sdxl": {
+            "unet_calls": 25,
+            "scheduler": "EulerDiscreteScheduler",
+            "diffusers": "0.35.2",
+            "unet_input_channels": 4,
+            "strength": 0.8
+          },
+          "rgb_sha256": "5c60e7c524fbb50a45017dbdac99990e6079a02b23718672764196f6d5723f63",
+          "own_pose_render": {
+            "target_pixels": 201214,
+            "render_pixels": 201214,
+            "coverage": 0.9978828510938603,
+            "front_fraction": 0.002117148906139732,
+            "depth": {
+              "rays": 201214,
+              "mae_m": 0.05413030175260205,
+              "rmse_m": 0.12292272822446698,
+              "p90_m": 0.09941105842590334
+            },
+            "uploaded_gaussians": 43161,
+            "visible_gaussians": 40184,
+            "tile_intersections": 125323
+          }
+        }
+      ]
+    }
+  ],
+  "vram": {
+    "gpu": "GRID A100D-20C",
+    "visible_devices": 1,
+    "nvidia_smi_start": "GRID A100D-20C, 20480, 1479, 550.90.07",
+    "device_total_bytes": 21470511104,
+    "budget_bytes": 20000000000,
+    "allocator_limit_bytes": 16285091840,
+    "device_used_at_start_bytes": 3178037248,
+    "device_used_peak_bytes": 9241427968,
+    "sample_count": 1138,
+    "sample_interval_s": 0.075,
+    "torch_version": "2.6.0+cu124",
+    "cuda_version": "12.4",
+    "stages": {
+      "load_da3": {
+        "sampled_device_peak_bytes": 3178037248,
+        "allocated_peak_bytes": 0,
+        "reserved_peak_bytes": 0,
+        "seconds": 3.775513941422105
+      },
+      "A_M1_condition": {
+        "sampled_device_peak_bytes": 3178037248,
+        "allocated_peak_bytes": 0,
+        "reserved_peak_bytes": 0,
+        "seconds": 0.37645802460610867
+      },
+      "A_M1_sdxl_load": {
+        "sampled_device_peak_bytes": 3178037248,
+        "allocated_peak_bytes": 0,
+        "reserved_peak_bytes": 0,
+        "seconds": 1.0609883815050125
+      },
+      "A_M1_sdxl_inpaint": {
+        "sampled_device_peak_bytes": 9232711680,
+        "allocated_peak_bytes": 5616849920,
+        "reserved_peak_bytes": 5953814528,
+        "seconds": 12.249113636091352
+      },
+      "A_M1_da3": {
+        "sampled_device_peak_bytes": 5644812288,
+        "allocated_peak_bytes": 2127265280,
+        "reserved_peak_bytes": 2357198848,
+        "seconds": 1.1961396280676126
+      },
+      "A_M1_fusion": {
+        "sampled_device_peak_bytes": 3308584960,
+        "allocated_peak_bytes": 8519680,
+        "reserved_peak_bytes": 20971520,
+        "seconds": 0.056137483566999435
+      },
+      "A_M1_render": {
+        "sampled_device_peak_bytes": 3342139392,
+        "allocated_peak_bytes": 31182848,
+        "reserved_peak_bytes": 54525952,
+        "seconds": 0.9200207199901342
+      },
+      "A_C3_condition": {
+        "sampled_device_peak_bytes": 3342139392,
+        "allocated_peak_bytes": 21800960,
+        "reserved_peak_bytes": 54525952,
+        "seconds": 0.43469035252928734
+      },
+      "A_C3_sdxl_load": {
+        "sampled_device_peak_bytes": 3342139392,
+        "allocated_peak_bytes": 8519680,
+        "reserved_peak_bytes": 54525952,
+        "seconds": 1.017946345731616
+      },
+      "A_C3_sdxl_inpaint": {
+        "sampled_device_peak_bytes": 9241427968,
+        "allocated_peak_bytes": 5616849920,
+        "reserved_peak_bytes": 5953814528,
+        "seconds": 8.112026760354638
+      },
+      "A_C3_da3": {
+        "sampled_device_peak_bytes": 5644812288,
+        "allocated_peak_bytes": 2127265280,
+        "reserved_peak_bytes": 2357198848,
+        "seconds": 0.8564608059823513
+      },
+      "A_C3_fusion": {
+        "sampled_device_peak_bytes": 3308584960,
+        "allocated_peak_bytes": 8519680,
+        "reserved_peak_bytes": 20971520,
+        "seconds": 0.034403132274746895
+      },
+      "A_C3_render": {
+        "sampled_device_peak_bytes": 3321167872,
+        "allocated_peak_bytes": 26579968,
+        "reserved_peak_bytes": 33554432,
+        "seconds": 0.18286760989576578
+      },
+      "B_M1_condition": {
+        "sampled_device_peak_bytes": 3321167872,
+        "allocated_peak_bytes": 8519680,
+        "reserved_peak_bytes": 33554432,
+        "seconds": 0.2833573743700981
+      },
+      "B_M1_sdxl_load": {
+        "sampled_device_peak_bytes": 3321167872,
+        "allocated_peak_bytes": 8519680,
+        "reserved_peak_bytes": 33554432,
+        "seconds": 1.1487408177927136
+      },
+      "B_M1_sdxl_inpaint": {
+        "sampled_device_peak_bytes": 9241427968,
+        "allocated_peak_bytes": 5616849920,
+        "reserved_peak_bytes": 5953814528,
+        "seconds": 10.709746222011745
+      },
+      "B_M1_da3": {
+        "sampled_device_peak_bytes": 5644812288,
+        "allocated_peak_bytes": 2127265280,
+        "reserved_peak_bytes": 2357198848,
+        "seconds": 0.9161847252398729
+      },
+      "B_M1_fusion": {
+        "sampled_device_peak_bytes": 3308584960,
+        "allocated_peak_bytes": 8519680,
+        "reserved_peak_bytes": 20971520,
+        "seconds": 0.04848116356879473
+      },
+      "B_M1_render": {
+        "sampled_device_peak_bytes": 3342139392,
+        "allocated_peak_bytes": 31182848,
+        "reserved_peak_bytes": 54525952,
+        "seconds": 0.19377802778035402
+      },
+      "B_C3_condition": {
+        "sampled_device_peak_bytes": 3342139392,
+        "allocated_peak_bytes": 21801984,
+        "reserved_peak_bytes": 54525952,
+        "seconds": 0.3542473614215851
+      },
+      "B_C3_sdxl_load": {
+        "sampled_device_peak_bytes": 3342139392,
+        "allocated_peak_bytes": 8519680,
+        "reserved_peak_bytes": 54525952,
+        "seconds": 0.9216103106737137
+      },
+      "B_C3_sdxl_inpaint": {
+        "sampled_device_peak_bytes": 9241427968,
+        "allocated_peak_bytes": 5616849920,
+        "reserved_peak_bytes": 5953814528,
+        "seconds": 10.380747373215854
+      },
+      "B_C3_da3": {
+        "sampled_device_peak_bytes": 5644812288,
+        "allocated_peak_bytes": 2127265280,
+        "reserved_peak_bytes": 2357198848,
+        "seconds": 0.8374132718890905
+      },
+      "B_C3_fusion": {
+        "sampled_device_peak_bytes": 3308584960,
+        "allocated_peak_bytes": 8519680,
+        "reserved_peak_bytes": 20971520,
+        "seconds": 0.03629614599049091
+      },
+      "B_C3_render": {
+        "sampled_device_peak_bytes": 3321167872,
+        "allocated_peak_bytes": 26582528,
+        "reserved_peak_bytes": 33554432,
+        "seconds": 0.1993639674037695
+      },
+      "C_M1_condition": {
+        "sampled_device_peak_bytes": 3321167872,
+        "allocated_peak_bytes": 8519680,
+        "reserved_peak_bytes": 33554432,
+        "seconds": 0.29611863289028406
+      },
+      "C_M1_sdxl_load": {
+        "sampled_device_peak_bytes": 3321167872,
+        "allocated_peak_bytes": 8519680,
+        "reserved_peak_bytes": 33554432,
+        "seconds": 0.999724019318819
+      },
+      "C_M1_sdxl_inpaint": {
+        "sampled_device_peak_bytes": 9241427968,
+        "allocated_peak_bytes": 5616849920,
+        "reserved_peak_bytes": 5953814528,
+        "seconds": 9.469476989470422
+      },
+      "C_M1_da3": {
+        "sampled_device_peak_bytes": 5644812288,
+        "allocated_peak_bytes": 2127265280,
+        "reserved_peak_bytes": 2357198848,
+        "seconds": 0.9247931409627199
+      },
+      "C_M1_fusion": {
+        "sampled_device_peak_bytes": 3308584960,
+        "allocated_peak_bytes": 8519680,
+        "reserved_peak_bytes": 20971520,
+        "seconds": 0.04517270065844059
+      },
+      "C_M1_render": {
+        "sampled_device_peak_bytes": 3342139392,
+        "allocated_peak_bytes": 31187968,
+        "reserved_peak_bytes": 54525952,
+        "seconds": 0.17553018778562546
+      },
+      "C_C3_condition": {
+        "sampled_device_peak_bytes": 3342139392,
+        "allocated_peak_bytes": 21803520,
+        "reserved_peak_bytes": 54525952,
+        "seconds": 0.32441155798733234
+      },
+      "C_C3_sdxl_load": {
+        "sampled_device_peak_bytes": 3342139392,
+        "allocated_peak_bytes": 8519680,
+        "reserved_peak_bytes": 54525952,
+        "seconds": 0.8007397698238492
+      },
+      "C_C3_sdxl_inpaint": {
+        "sampled_device_peak_bytes": 9241427968,
+        "allocated_peak_bytes": 5616849920,
+        "reserved_peak_bytes": 5953814528,
+        "seconds": 9.36684340890497
+      },
+      "C_C3_da3": {
+        "sampled_device_peak_bytes": 5644812288,
+        "allocated_peak_bytes": 2127265280,
+        "reserved_peak_bytes": 2357198848,
+        "seconds": 0.9016833854839206
+      },
+      "C_C3_fusion": {
+        "sampled_device_peak_bytes": 3308584960,
+        "allocated_peak_bytes": 8519680,
+        "reserved_peak_bytes": 20971520,
+        "seconds": 0.038828530348837376
+      },
+      "C_C3_render": {
+        "sampled_device_peak_bytes": 3321167872,
+        "allocated_peak_bytes": 26582016,
+        "reserved_peak_bytes": 33554432,
+        "seconds": 0.20511802565306425
+      }
+    },
+    "measurement_error": null
+  }
+}

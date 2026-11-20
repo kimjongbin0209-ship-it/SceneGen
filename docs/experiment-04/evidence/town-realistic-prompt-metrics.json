@@ -1,0 +1,274 @@
+{
+  "views": [
+    "M1",
+    "C3"
+  ],
+  "styles": [
+    {
+      "id": "D",
+      "name": "Photorealistic street photograph with depth cues",
+      "prompt": "Photorealistic 35mm street photograph, soft overcast daylight. Authentic red brick and cream stucco, deep window reveals with recessed glass, inset doors, projecting stone sills, subtle real contact shadows. Keep the supplied straight curbs, flat low rooflines, and openings. Empty pedestrian street, crisp natural materials.",
+      "shots": [
+        {
+          "id": "M1",
+          "seed": 378101,
+          "x_cells": 1.6,
+          "z_cells": -0.48,
+          "yaw_deg": 3,
+          "world_to_camera_m": [
+            [
+              -0.052335956242943835,
+              0.0,
+              0.9986295347545738,
+              0.2815398533354528
+            ],
+            [
+              0.0,
+              -1.0,
+              0.0,
+              1.5
+            ],
+            [
+              0.9986295347545738,
+              0.0,
+              0.052335956242943835,
+              -0.7863429983053526
+            ]
+          ],
+          "intrinsic": [
+            [
+              381.3611496301472,
+              0.0,
+              319.5
+            ],
+            [
+              0.0,
+              381.3611496301472,
+              179.5
+            ],
+            [
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "masked_fraction": 1.0,
+          "candidate_points": 60736,
+          "added": 60736,
+          "refined": 23936,
+          "depth_fit": {
+            "scale": 0.9069924652187578,
+            "shift_m": 0.06773844491562245,
+            "map_fit_samples": 4234,
+            "shared_fit_samples": 0,
+            "map_validation_samples": 1064,
+            "map_validation_median_abs_m": 0.06216275691986084
+          },
+          "generated_rgb_weight_mean": 0.8078330755233765,
+          "guide_only_points": 11619,
+          "accepted": true,
+          "sdxl": {
+            "unet_calls": 26,
+            "scheduler": "EulerDiscreteScheduler",
+            "diffusers": "0.35.2",
+            "unet_input_channels": 4,
+            "strength": 0.84
+          },
+          "rgb_sha256": "76ace0be2aa7a76360fec8621b4639ff2fb7c2b8765b204b533ae1fb49daebe7",
+          "own_pose_render": {
+            "target_pixels": 196629,
+            "render_pixels": 196504,
+            "coverage": 0.9874993007135265,
+            "front_fraction": 0.011864984310554395,
+            "depth": {
+              "rays": 196504,
+              "mae_m": 0.06673162276526545,
+              "rmse_m": 0.1776669994300673,
+              "p90_m": 0.09759621620178247
+            },
+            "uploaded_gaussians": 60736,
+            "visible_gaussians": 60736,
+            "tile_intersections": 160596
+          }
+        },
+        {
+          "id": "C3",
+          "seed": 378105,
+          "x_cells": 17.66,
+          "z_cells": 0.74,
+          "yaw_deg": 43,
+          "world_to_camera_m": [
+            [
+              -0.6819983600624985,
+              0.0,
+              0.7313537016191705,
+              5.751444649752768
+            ],
+            [
+              0.0,
+              -1.0,
+              0.0,
+              1.5
+            ],
+            [
+              0.7313537016191705,
+              0.0,
+              0.6819983600624985,
+              -6.7101925785204
+            ]
+          ],
+          "intrinsic": [
+            [
+              381.3611496301472,
+              0.0,
+              319.5
+            ],
+            [
+              0.0,
+              381.3611496301472,
+              179.5
+            ],
+            [
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "masked_fraction": 0.4135286458333333,
+          "candidate_points": 22622,
+          "added": 22622,
+          "refined": 10160,
+          "depth_fit": {
+            "scale": 0.7691270174937711,
+            "shift_m": 0.8162841949867707,
+            "map_fit_samples": 4393,
+            "shared_fit_samples": 0,
+            "map_validation_samples": 1100,
+            "map_validation_median_abs_m": 0.1204683780670166
+          },
+          "generated_rgb_weight_mean": 0.7933318614959717,
+          "guide_only_points": 4438,
+          "accepted": true,
+          "sdxl": {
+            "unet_calls": 25,
+            "scheduler": "EulerDiscreteScheduler",
+            "diffusers": "0.35.2",
+            "unet_input_channels": 4,
+            "strength": 0.8
+          },
+          "rgb_sha256": "a523c2023737162c89bda467a513ff5192bf903cd306dd4573c1d1df0bb0c949",
+          "own_pose_render": {
+            "target_pixels": 201214,
+            "render_pixels": 201214,
+            "coverage": 0.9981661315813015,
+            "front_fraction": 0.0018338684186985001,
+            "depth": {
+              "rays": 201214,
+              "mae_m": 0.04858902031252974,
+              "rmse_m": 0.10920671312320626,
+              "p90_m": 0.0879435539245606
+            },
+            "uploaded_gaussians": 43162,
+            "visible_gaussians": 40192,
+            "tile_intersections": 125329
+          }
+        }
+      ]
+    }
+  ],
+  "vram": {
+    "gpu": "GRID A100D-20C",
+    "visible_devices": 1,
+    "nvidia_smi_start": "GRID A100D-20C, 20480, 1479, 550.90.07",
+    "device_total_bytes": 21470511104,
+    "budget_bytes": 20000000000,
+    "allocator_limit_bytes": 16285091840,
+    "device_used_at_start_bytes": 3178037248,
+    "device_used_peak_bytes": 9241427968,
+    "sample_count": 408,
+    "sample_interval_s": 0.075,
+    "torch_version": "2.6.0+cu124",
+    "cuda_version": "12.4",
+    "stages": {
+      "load_da3": {
+        "sampled_device_peak_bytes": 3178037248,
+        "allocated_peak_bytes": 0,
+        "reserved_peak_bytes": 0,
+        "seconds": 3.1595253134146333
+      },
+      "D_M1_condition": {
+        "sampled_device_peak_bytes": 3178037248,
+        "allocated_peak_bytes": 0,
+        "reserved_peak_bytes": 0,
+        "seconds": 0.337528177537024
+      },
+      "D_M1_sdxl_load": {
+        "sampled_device_peak_bytes": 3178037248,
+        "allocated_peak_bytes": 0,
+        "reserved_peak_bytes": 0,
+        "seconds": 0.9789857631549239
+      },
+      "D_M1_sdxl_inpaint": {
+        "sampled_device_peak_bytes": 9232711680,
+        "allocated_peak_bytes": 5616849920,
+        "reserved_peak_bytes": 5953814528,
+        "seconds": 11.511146636679769
+      },
+      "D_M1_da3": {
+        "sampled_device_peak_bytes": 5644812288,
+        "allocated_peak_bytes": 2127265280,
+        "reserved_peak_bytes": 2357198848,
+        "seconds": 1.0772289633750916
+      },
+      "D_M1_fusion": {
+        "sampled_device_peak_bytes": 3308584960,
+        "allocated_peak_bytes": 8519680,
+        "reserved_peak_bytes": 20971520,
+        "seconds": 0.05366833880543709
+      },
+      "D_M1_render": {
+        "sampled_device_peak_bytes": 3342139392,
+        "allocated_peak_bytes": 31187968,
+        "reserved_peak_bytes": 54525952,
+        "seconds": 0.8396496046334505
+      },
+      "D_C3_condition": {
+        "sampled_device_peak_bytes": 3342139392,
+        "allocated_peak_bytes": 21802496,
+        "reserved_peak_bytes": 54525952,
+        "seconds": 0.41378114465624094
+      },
+      "D_C3_sdxl_load": {
+        "sampled_device_peak_bytes": 3342139392,
+        "allocated_peak_bytes": 8519680,
+        "reserved_peak_bytes": 54525952,
+        "seconds": 1.0665819281712174
+      },
+      "D_C3_sdxl_inpaint": {
+        "sampled_device_peak_bytes": 9241427968,
+        "allocated_peak_bytes": 5616849920,
+        "reserved_peak_bytes": 5953814528,
+        "seconds": 7.697748654522002
+      },
+      "D_C3_da3": {
+        "sampled_device_peak_bytes": 5644812288,
+        "allocated_peak_bytes": 2127265280,
+        "reserved_peak_bytes": 2357198848,
+        "seconds": 0.8336112257093191
+      },
+      "D_C3_fusion": {
+        "sampled_device_peak_bytes": 3308584960,
+        "allocated_peak_bytes": 8519680,
+        "reserved_peak_bytes": 20971520,
+        "seconds": 0.04003515001386404
+      },
+      "D_C3_render": {
+        "sampled_device_peak_bytes": 3321167872,
+        "allocated_peak_bytes": 26582016,
+        "reserved_peak_bytes": 33554432,
+        "seconds": 0.2199008595198393
+      }
+    },
+    "measurement_error": null
+  }
+}
