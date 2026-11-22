@@ -1,0 +1,1028 @@
+{
+  "range_m": 12.0,
+  "cell_m": 0.5,
+  "target": 0.9,
+  "budget": 16,
+  "cells": 4879,
+  "island_cells": 431,
+  "scores": {
+    "8.0": {
+      "original": {
+        "all": {
+          "1": 1105,
+          "2": 562
+        },
+        "mainland": {
+          "1": 930,
+          "2": 459
+        },
+        "island": {
+          "1": 175,
+          "2": 103
+        }
+      },
+      "with_pair": {
+        "all": {
+          "1": 1105,
+          "2": 563
+        },
+        "mainland": {
+          "1": 930,
+          "2": 460
+        },
+        "island": {
+          "1": 175,
+          "2": 103
+        }
+      },
+      "expanded": {
+        "all": {
+          "1": 2700,
+          "2": 912
+        },
+        "mainland": {
+          "1": 2391,
+          "2": 778
+        },
+        "island": {
+          "1": 309,
+          "2": 134
+        }
+      }
+    },
+    "12.0": {
+      "original": {
+        "all": {
+          "1": 1803,
+          "2": 1078
+        },
+        "mainland": {
+          "1": 1462,
+          "2": 845
+        },
+        "island": {
+          "1": 341,
+          "2": 233
+        }
+      },
+      "with_pair": {
+        "all": {
+          "1": 1803,
+          "2": 1080
+        },
+        "mainland": {
+          "1": 1462,
+          "2": 847
+        },
+        "island": {
+          "1": 341,
+          "2": 233
+        }
+      },
+      "expanded": {
+        "all": {
+          "1": 4586,
+          "2": 2548
+        },
+        "mainland": {
+          "1": 4164,
+          "2": 2241
+        },
+        "island": {
+          "1": 422,
+          "2": 307
+        }
+      }
+    },
+    "16.0": {
+      "original": {
+        "all": {
+          "1": 2302,
+          "2": 1657
+        },
+        "mainland": {
+          "1": 1931,
+          "2": 1358
+        },
+        "island": {
+          "1": 371,
+          "2": 299
+        }
+      },
+      "with_pair": {
+        "all": {
+          "1": 2302,
+          "2": 1657
+        },
+        "mainland": {
+          "1": 1931,
+          "2": 1358
+        },
+        "island": {
+          "1": 371,
+          "2": 299
+        }
+      },
+      "expanded": {
+        "all": {
+          "1": 4826,
+          "2": 3922
+        },
+        "mainland": {
+          "1": 4401,
+          "2": 3550
+        },
+        "island": {
+          "1": 425,
+          "2": 372
+        }
+      }
+    }
+  },
+  "original": [
+    {
+      "pose": [
+        2.6,
+        0.52,
+        75.0
+      ],
+      "target": null,
+      "view": "A",
+      "camera": "C01",
+      "id": "C01-01"
+    },
+    {
+      "pose": [
+        4.0,
+        0.72,
+        76.0
+      ],
+      "target": null,
+      "view": "B1",
+      "camera": "C02",
+      "id": "C02-01"
+    },
+    {
+      "pose": [
+        4.0,
+        0.72,
+        104.0
+      ],
+      "target": null,
+      "view": "B1-pan",
+      "camera": "C02",
+      "id": "C02-02"
+    },
+    {
+      "pose": [
+        2.6,
+        0.52,
+        103.0
+      ],
+      "target": null,
+      "view": "A-pan",
+      "camera": "C01",
+      "id": "C01-02"
+    },
+    {
+      "pose": [
+        5.45,
+        1.18,
+        113.0
+      ],
+      "target": null,
+      "view": "B2-pan",
+      "camera": "C03",
+      "id": "C03-02"
+    },
+    {
+      "pose": [
+        5.45,
+        1.18,
+        85.0
+      ],
+      "target": null,
+      "view": "B2",
+      "camera": "C03",
+      "id": "C03-01"
+    },
+    {
+      "pose": [
+        6.75,
+        1.96,
+        100.0
+      ],
+      "target": null,
+      "view": "B3",
+      "camera": "C04",
+      "id": "C04-01"
+    },
+    {
+      "pose": [
+        6.75,
+        1.96,
+        128.0
+      ],
+      "target": null,
+      "view": "B3-pan",
+      "camera": "C04",
+      "id": "C04-02"
+    },
+    {
+      "pose": [
+        8.2,
+        3.12,
+        138.0
+      ],
+      "target": null,
+      "view": "B4-pan",
+      "camera": "C05",
+      "id": "C05-02"
+    },
+    {
+      "pose": [
+        8.2,
+        3.12,
+        110.0
+      ],
+      "target": null,
+      "view": "B4",
+      "camera": "C05",
+      "id": "C05-01"
+    },
+    {
+      "pose": [
+        8.85,
+        4.68,
+        112.0
+      ],
+      "target": null,
+      "view": "B5",
+      "camera": "C06",
+      "id": "C06-01"
+    },
+    {
+      "pose": [
+        8.85,
+        4.68,
+        140.0
+      ],
+      "target": null,
+      "view": "B5-pan",
+      "camera": "C06",
+      "id": "C06-02"
+    },
+    {
+      "pose": [
+        9.18,
+        6.14,
+        148.0
+      ],
+      "target": null,
+      "view": "B6-pan",
+      "camera": "C07",
+      "id": "C07-02"
+    },
+    {
+      "pose": [
+        9.18,
+        6.14,
+        120.0
+      ],
+      "target": null,
+      "view": "B6",
+      "camera": "C07",
+      "id": "C07-01"
+    },
+    {
+      "pose": [
+        7.5,
+        13.5,
+        130.19546760005287
+      ],
+      "target": "library",
+      "view": "far-side-pan",
+      "camera": "C12",
+      "id": "C12-02"
+    },
+    {
+      "pose": [
+        7.5,
+        13.5,
+        154.19546760005287
+      ],
+      "target": "library",
+      "view": "far-side",
+      "camera": "C12",
+      "id": "C12-01"
+    },
+    {
+      "pose": [
+        6.5,
+        14.5,
+        161.32329826780992
+      ],
+      "target": "library",
+      "view": "rear-oblique",
+      "camera": "C13",
+      "id": "C13-01"
+    },
+    {
+      "pose": [
+        6.5,
+        14.5,
+        137.32329826780992
+      ],
+      "target": "library",
+      "view": "rear-oblique-pan",
+      "camera": "C13",
+      "id": "C13-02"
+    },
+    {
+      "pose": [
+        7.5,
+        15.5,
+        254.04906170167447
+      ],
+      "target": "sailmaking-shed",
+      "view": "left-pan",
+      "camera": "C20",
+      "id": "C20-02"
+    },
+    {
+      "pose": [
+        7.5,
+        15.5,
+        278.0490617016745
+      ],
+      "target": "sailmaking-shed",
+      "view": "left",
+      "camera": "C20",
+      "id": "C20-01"
+    },
+    {
+      "pose": [
+        8.5,
+        15.5,
+        278.96940390346214
+      ],
+      "target": "rope-store",
+      "view": "right-pan",
+      "camera": "C23",
+      "id": "C23-02"
+    },
+    {
+      "pose": [
+        8.5,
+        15.5,
+        302.96940390346214
+      ],
+      "target": "rope-store",
+      "view": "right",
+      "camera": "C23",
+      "id": "C23-01"
+    },
+    {
+      "pose": [
+        7.5,
+        13.5,
+        302.72511201516505
+      ],
+      "target": "rope-store",
+      "view": "left-pan",
+      "camera": "C12",
+      "id": "C12-04"
+    },
+    {
+      "pose": [
+        7.5,
+        13.5,
+        326.72511201516505
+      ],
+      "target": "rope-store",
+      "view": "left",
+      "camera": "C12",
+      "id": "C12-03"
+    },
+    {
+      "pose": [
+        6.5,
+        13.5,
+        332.300527191945
+      ],
+      "target": "rope-store",
+      "view": "front",
+      "camera": "C22",
+      "id": "C22-01"
+    },
+    {
+      "pose": [
+        6.5,
+        13.5,
+        356.300527191945
+      ],
+      "target": "rope-store",
+      "view": "pan",
+      "camera": "C22",
+      "id": "C22-02"
+    },
+    {
+      "pose": [
+        2.5,
+        10.5,
+        328.6983918616162
+      ],
+      "target": "quay-warehouse",
+      "view": "pan",
+      "camera": "C14",
+      "id": "C14-02"
+    },
+    {
+      "pose": [
+        2.5,
+        10.5,
+        304.6983918616162
+      ],
+      "target": "quay-warehouse",
+      "view": "front",
+      "camera": "C14",
+      "id": "C14-01"
+    },
+    {
+      "pose": [
+        0.5,
+        10.5,
+        294.42137782580187
+      ],
+      "target": "quay-warehouse",
+      "view": "left-pan",
+      "camera": "C10",
+      "id": "C10-04"
+    },
+    {
+      "pose": [
+        0.5,
+        10.5,
+        318.42137782580187
+      ],
+      "target": "quay-warehouse",
+      "view": "left",
+      "camera": "C10",
+      "id": "C10-03"
+    },
+    {
+      "pose": [
+        0.5,
+        10.5,
+        40.77235053257141
+      ],
+      "target": "library",
+      "view": "corner-pan",
+      "camera": "C10",
+      "id": "C10-02"
+    },
+    {
+      "pose": [
+        0.5,
+        10.5,
+        64.77235053257141
+      ],
+      "target": "library",
+      "view": "corner",
+      "camera": "C10",
+      "id": "C10-01"
+    },
+    {
+      "pose": [
+        -1.5,
+        13.5,
+        26.306963825741796
+      ],
+      "target": "library",
+      "view": "left",
+      "camera": "C09",
+      "id": "C09-01"
+    },
+    {
+      "pose": [
+        -1.5,
+        13.5,
+        2.3069638257417964
+      ],
+      "target": "library",
+      "view": "left-pan",
+      "camera": "C09",
+      "id": "C09-02"
+    },
+    {
+      "pose": [
+        -2.5,
+        16.5,
+        351.6492474676686
+      ],
+      "target": "library",
+      "view": "front",
+      "camera": "C08",
+      "id": "C08-01"
+    },
+    {
+      "pose": [
+        -2.5,
+        16.5,
+        15.649247467668602
+      ],
+      "target": "library",
+      "view": "pan",
+      "camera": "C08",
+      "id": "C08-02"
+    },
+    {
+      "pose": [
+        -1.5,
+        19.5,
+        319.504906863607
+      ],
+      "target": "library",
+      "view": "right",
+      "camera": "C11",
+      "id": "C11-01"
+    },
+    {
+      "pose": [
+        -1.5,
+        19.5,
+        295.504906863607
+      ],
+      "target": "library",
+      "view": "right-pan",
+      "camera": "C11",
+      "id": "C11-02"
+    },
+    {
+      "pose": [
+        -9.5,
+        14.5,
+        316.8518625420604
+      ],
+      "target": "harbor-house",
+      "view": "right-pan",
+      "camera": "C26",
+      "id": "C26-02"
+    },
+    {
+      "pose": [
+        -9.5,
+        14.5,
+        340.8518625420604
+      ],
+      "target": "harbor-house",
+      "view": "right",
+      "camera": "C26",
+      "id": "C26-01"
+    },
+    {
+      "pose": [
+        -9.5,
+        11.5,
+        11.768288932020644
+      ],
+      "target": "harbor-house",
+      "view": "front",
+      "camera": "C24",
+      "id": "C24-01"
+    },
+    {
+      "pose": [
+        -9.5,
+        11.5,
+        35.768288932020646
+      ],
+      "target": "harbor-house",
+      "view": "pan",
+      "camera": "C24",
+      "id": "C24-02"
+    },
+    {
+      "pose": [
+        -8.5,
+        8.5,
+        43.1523897340054
+      ],
+      "target": "harbor-house",
+      "view": "left",
+      "camera": "C25",
+      "id": "C25-01"
+    },
+    {
+      "pose": [
+        -8.5,
+        8.5,
+        19.152389734005403
+      ],
+      "target": "harbor-house",
+      "view": "left-pan",
+      "camera": "C25",
+      "id": "C25-02"
+    },
+    {
+      "pose": [
+        -4.5,
+        8.5,
+        357.54666842053047
+      ],
+      "target": "customs-hall",
+      "view": "right",
+      "camera": "C18",
+      "id": "C18-01"
+    },
+    {
+      "pose": [
+        -4.5,
+        8.5,
+        333.54666842053047
+      ],
+      "target": "customs-hall",
+      "view": "right-pan",
+      "camera": "C18",
+      "id": "C18-02"
+    },
+    {
+      "pose": [
+        -3.5,
+        5.5,
+        29.629893823799392
+      ],
+      "target": "customs-hall",
+      "view": "front",
+      "camera": "C16",
+      "id": "C16-01"
+    },
+    {
+      "pose": [
+        -3.5,
+        5.5,
+        53.62989382379939
+      ],
+      "target": "customs-hall",
+      "view": "pan",
+      "camera": "C16",
+      "id": "C16-02"
+    },
+    {
+      "pose": [
+        -1.5,
+        3.5,
+        59.1694685716018
+      ],
+      "target": "customs-hall",
+      "view": "left",
+      "camera": "C17",
+      "id": "C17-01"
+    },
+    {
+      "pose": [
+        -1.5,
+        3.5,
+        35.1694685716018
+      ],
+      "target": "customs-hall",
+      "view": "left-pan",
+      "camera": "C17",
+      "id": "C17-02"
+    },
+    {
+      "pose": [
+        5.5,
+        11.5,
+        271.89211887535896
+      ],
+      "target": "quay-warehouse",
+      "view": "right",
+      "camera": "C15",
+      "id": "C15-01"
+    },
+    {
+      "pose": [
+        5.5,
+        11.5,
+        247.89211887535896
+      ],
+      "target": "quay-warehouse",
+      "view": "right-pan",
+      "camera": "C15",
+      "id": "C15-02"
+    },
+    {
+      "pose": [
+        10.5,
+        15.5,
+        245.07822947741477
+      ],
+      "target": "sailmaking-shed",
+      "view": "front",
+      "camera": "C19",
+      "id": "C19-01"
+    },
+    {
+      "pose": [
+        10.5,
+        15.5,
+        269.07822947741477
+      ],
+      "target": "sailmaking-shed",
+      "view": "pan",
+      "camera": "C19",
+      "id": "C19-02"
+    },
+    {
+      "pose": [
+        12.5,
+        13.5,
+        214.45193458185787
+      ],
+      "target": "sailmaking-shed",
+      "view": "right",
+      "camera": "C21",
+      "id": "C21-01"
+    },
+    {
+      "pose": [
+        12.5,
+        13.5,
+        190.45193458185787
+      ],
+      "target": "sailmaking-shed",
+      "view": "right-pan",
+      "camera": "C21",
+      "id": "C21-02"
+    },
+    {
+      "pose": [
+        12.5,
+        24.5,
+        344.9581323628623
+      ],
+      "target": "lighthouse",
+      "view": "left-pan",
+      "camera": "C28",
+      "id": "C28-02"
+    },
+    {
+      "pose": [
+        12.5,
+        24.5,
+        8.958132362862285
+      ],
+      "target": "lighthouse",
+      "view": "left",
+      "camera": "C28",
+      "id": "C28-01"
+    },
+    {
+      "pose": [
+        12.5,
+        27.5,
+        0.5633868457820768
+      ],
+      "target": "lighthouse",
+      "view": "pan",
+      "camera": "C27",
+      "id": "C27-02"
+    },
+    {
+      "pose": [
+        12.5,
+        27.5,
+        336.5633868457821
+      ],
+      "target": "lighthouse",
+      "view": "front",
+      "camera": "C27",
+      "id": "C27-01"
+    },
+    {
+      "pose": [
+        12.5,
+        29.5,
+        320.3893117599734
+      ],
+      "target": "lighthouse",
+      "view": "right",
+      "camera": "C29",
+      "id": "C29-01"
+    },
+    {
+      "pose": [
+        12.5,
+        29.5,
+        296.3893117599734
+      ],
+      "target": "lighthouse",
+      "view": "right-pan",
+      "camera": "C29",
+      "id": "C29-02"
+    }
+  ],
+  "pair": [
+    {
+      "id": "C30-01",
+      "camera": "C30",
+      "pose": [
+        2.2074217514766983,
+        10.307911560756413,
+        303.28637949399143
+      ],
+      "view": "warehouse-stereo",
+      "target": "quay-warehouse"
+    },
+    {
+      "id": "C31-01",
+      "camera": "C31",
+      "pose": [
+        2.7925782485233017,
+        10.692088439243587,
+        303.28637949399143
+      ],
+      "view": "warehouse-stereo",
+      "target": "quay-warehouse"
+    }
+  ],
+  "added": [
+    {
+      "id": "C32-01",
+      "camera": "C32",
+      "pose": [
+        -10.75,
+        21.25,
+        90.0
+      ],
+      "view": "coverage",
+      "target": null
+    },
+    {
+      "id": "C32-02",
+      "camera": "C32",
+      "pose": [
+        -10.75,
+        21.25,
+        180.0
+      ],
+      "view": "coverage",
+      "target": null
+    },
+    {
+      "id": "C33-01",
+      "camera": "C33",
+      "pose": [
+        4.25,
+        33.25,
+        330.0
+      ],
+      "view": "coverage",
+      "target": null
+    },
+    {
+      "id": "C33-02",
+      "camera": "C33",
+      "pose": [
+        4.25,
+        33.25,
+        210.0
+      ],
+      "view": "coverage",
+      "target": null
+    },
+    {
+      "id": "C34-01",
+      "camera": "C34",
+      "pose": [
+        -16.75,
+        18.25,
+        300.0
+      ],
+      "view": "coverage",
+      "target": null
+    },
+    {
+      "id": "C34-02",
+      "camera": "C34",
+      "pose": [
+        -16.75,
+        18.25,
+        30.0
+      ],
+      "view": "coverage",
+      "target": null
+    },
+    {
+      "id": "C35-01",
+      "camera": "C35",
+      "pose": [
+        -16.75,
+        24.25,
+        90.0
+      ],
+      "view": "coverage",
+      "target": null
+    },
+    {
+      "id": "C35-02",
+      "camera": "C35",
+      "pose": [
+        -16.75,
+        24.25,
+        270.0
+      ],
+      "view": "coverage",
+      "target": null
+    },
+    {
+      "id": "C36-01",
+      "camera": "C36",
+      "pose": [
+        -4.75,
+        33.25,
+        0.0
+      ],
+      "view": "coverage",
+      "target": null
+    },
+    {
+      "id": "C36-02",
+      "camera": "C36",
+      "pose": [
+        -4.75,
+        33.25,
+        300.0
+      ],
+      "view": "coverage",
+      "target": null
+    },
+    {
+      "id": "C37-01",
+      "camera": "C37",
+      "pose": [
+        1.25,
+        3.25,
+        180.0
+      ],
+      "view": "coverage",
+      "target": null
+    },
+    {
+      "id": "C37-02",
+      "camera": "C37",
+      "pose": [
+        1.25,
+        3.25,
+        330.0
+      ],
+      "view": "coverage",
+      "target": null
+    },
+    {
+      "id": "C38-01",
+      "camera": "C38",
+      "pose": [
+        16.25,
+        27.25,
+        150.0
+      ],
+      "view": "coverage",
+      "target": null
+    },
+    {
+      "id": "C38-02",
+      "camera": "C38",
+      "pose": [
+        16.25,
+        27.25,
+        210.0
+      ],
+      "view": "coverage",
+      "target": null
+    },
+    {
+      "id": "C39-01",
+      "camera": "C39",
+      "pose": [
+        19.25,
+        24.25,
+        30.0
+      ],
+      "view": "coverage",
+      "target": null
+    },
+    {
+      "id": "C39-02",
+      "camera": "C39",
+      "pose": [
+        19.25,
+        24.25,
+        90.0
+      ],
+      "view": "coverage",
+      "target": null
+    }
+  ]
+}

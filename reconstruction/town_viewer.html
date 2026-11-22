@@ -1,0 +1,700 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>소도시 월드 뷰어</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      font: 15px/1.5 -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+      color: #eef1f0;
+      background: #131717;
+      --border: #3a4440;
+      --subtle: #b9c4c0;
+      --panel: #1d2422;
+      --active: #c2edda;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; }
+    main { width: min(100% - 48px, 1280px); margin: auto; padding: 34px 0; }
+    header, .controls, .shots, .variants {
+      display: flex; align-items: center; flex-wrap: wrap; gap: 10px;
+    }
+    header { justify-content: space-between; margin-bottom: 18px; }
+    h1 { font-size: clamp(1.5rem, 4vw, 2rem); letter-spacing: -.045em; line-height: 1.2; margin: 0; }
+    h2 { font-size: 1rem; margin: 0; }
+    p { margin: 0; }
+    button, input { font: inherit; }
+    button {
+      cursor: pointer; color: inherit; background: var(--panel); border: 1px solid var(--border);
+      border-radius: 7px; padding: 6px 12px; white-space: nowrap;
+    }
+    button:hover { background: #2b3632; }
+    button[aria-pressed="true"], .play { background: var(--active); color: #142c24; border-color: transparent; }
+    .play:hover { background: #defff0; }
+    :focus-visible { outline: 2px solid var(--active); outline-offset: 2px; }
+    .layout { display: grid; grid-template-columns: minmax(0, 1fr) 220px; gap: 18px; }
+    .stage { position: relative; overflow: hidden; border: 1px solid var(--border); border-radius: 10px; }
+    #world { display: block; width: 100%; aspect-ratio: 16/9; background: #272c2e; cursor: grab; touch-action: none; }
+    #world:active { cursor: grabbing; }
+    #world:focus-visible { outline-offset: -3px; }
+    #status {
+      position: absolute; inset: 0; display: grid; place-items: center; text-align: center;
+      padding: 20px; background: #202726e6;
+    }
+    #status[hidden] { display: none; }
+    .controls { margin: 12px 0 10px; flex-wrap: nowrap; }
+    #timeline { flex: 1; min-width: 40px; accent-color: var(--active); }
+    #time { width: 6ch; text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+    .shots { gap: 6px; }
+    .shots span { color: var(--subtle); font-size: .88rem; margin-right: 4px; }
+    .shots button { font-size: .87rem; padding: 4px 9px; }
+    aside { align-self: start; border: 1px solid var(--border); border-radius: 10px; padding: 12px; background: var(--panel); }
+    #map { display: block; width: 100%; margin: 8px 0; background: #151c1a; border-radius: 6px; }
+    .pose, .help { color: var(--subtle); font-size: .86rem; }
+    .pose { font-variant-numeric: tabular-nums; }
+    .help { margin-top: 10px; }
+    .walk { display: grid; grid-template-columns: repeat(3, 38px); gap: 4px; margin: 11px 0 8px; }
+    .walk button { touch-action: none; padding: 4px; }
+    .walk button:first-child { grid-column: 2; }
+    .walk button:nth-child(2) { grid-column: 1; }
+    .walk button:active { background: #36574a; }
+    @media (max-width: 760px) {
+      main { width: min(100% - 24px, 1280px); padding-top: 18px; }
+      .layout { grid-template-columns: 1fr; }
+      #map { max-width: 280px; }
+    }
+    @media (max-width: 420px) {
+      .controls { gap: 5px; }
+      .controls button { padding-inline: 7px; font-size: .85rem; }
+    }
+  </style>
+</head>
+<body>
+<main>
+  <header>
+    <h1 id="heading">소도시 월드</h1>
+    <div class="variants" id="variants" role="group" aria-label="월드 선택"></div>
+  </header>
+  <div class="layout">
+    <section aria-label="3D 월드">
+      <div class="stage">
+        <canvas id="world" width="640" height="360" tabindex="0" aria-label="3D 월드. 드래그하여 시선을 바꿉니다."></canvas>
+        <p id="status" role="status">월드를 여는 중…</p>
+      </div>
+      <div class="controls">
+        <button type="button" class="play" id="play">경로 재생</button>
+        <input id="timeline" aria-label="왕복 경로 시간" type="range" min="0" max="19.6" step="0.01" value="0">
+        <span id="time">0.00 s</span>
+        <button type="button" id="reset">처음으로</button>
+      </div>
+      <div class="shots" id="shots" role="group" aria-label="고정 검사 시점"><span>검사 시점</span></div>
+    </section>
+    <aside aria-label="이동 경로 및 조작">
+      <h2 id="mode">왕복 경로</h2>
+      <canvas id="map" width="396" height="320" aria-label="건물, 왕복 경로, 현재 카메라 방향을 표시한 지도"></canvas>
+      <p class="pose" id="pose"></p>
+      <div class="walk" role="group" aria-label="카메라 이동">
+        <button type="button" data-key="KeyW" aria-label="앞으로 이동">↑</button>
+        <button type="button" data-key="KeyA" aria-label="왼쪽으로 이동">←</button>
+        <button type="button" data-key="KeyS" aria-label="뒤로 이동">↓</button>
+        <button type="button" data-key="KeyD" aria-label="오른쪽으로 이동">→</button>
+      </div>
+      <p class="help">WASD 또는 위 버튼으로 이동하고 화면을 드래그해 시선을 돌립니다.</p>
+    </aside>
+  </div>
+</main>
+<script type="application/json" id="town-data">@@TOWN_DATA@@</script>
+<script>
+"use strict";
+const town = JSON.parse(document.getElementById("town-data").textContent);
+const byId = (id) => document.getElementById(id);
+if (town.title) {
+  document.title = town.title;
+  byId("heading").textContent = town.title;
+}
+const canvas = byId("world");
+const status = byId("status");
+const [width, height] = town.size;
+canvas.width = width;
+canvas.height = height;
+const [cx, cy] = town.center;
+const focal = town.focal;
+const radians = Math.PI / 180;
+const start = town.path[0];
+let end = town.path.at(-1)[0];
+const near = 0.03;
+const far = town.farPlane ?? 30;
+const clamp = (n, low, high) => Math.min(high, Math.max(low, n));
+const camera = {x: start[1], z: start[2], yaw: start[3], pitch: 0};
+
+const vertexCamera = `
+  uniform mat3 uAxes;
+  uniform vec3 uOrigin;
+  uniform vec2 uSize, uCenter;
+  uniform float uFocal;
+  vec3 toCamera(vec3 world) {
+    return transpose(uAxes) * (world - uOrigin);
+  }
+  vec2 toClip(vec2 pixel) {
+    return pixel / uSize * vec2(2., -2.) + vec2(-1., 1.);
+  }
+`;
+const skyVertex = `#version 300 es
+  void main() {
+    vec2 p = vec2(float((gl_VertexID << 1) & 2), float(gl_VertexID & 2));
+    gl_Position = vec4(p * 2. - 1., 0., 1.);
+  }
+`;
+const skyFragment = `#version 300 es
+  precision highp float;
+  uniform vec3 uSky;
+  uniform float uHeight, uFocal;
+  uniform vec2 uCenter;
+  uniform mat3 uAxes, uSkyProjection;
+  uniform bool uHasLayer, uPanorama;
+  uniform sampler2D uLayer;
+  out vec4 color;
+  void main() {
+    float row = uHeight - gl_FragCoord.y - .5;
+    vec3 rgb = floor(clamp(uSky + (-12. + 28. * row / (uHeight - 1.)), 0., 255.));
+    vec3 background = rgb / 255.;
+    if (uHasLayer) {
+      vec2 p = vec2(gl_FragCoord.x - .5, row);
+      vec3 ray = normalize(uAxes * vec3((p - uCenter) / uFocal, 1.));
+      if (uPanorama) {
+        vec2 uv = vec2(.5 + atan(ray.z, ray.x) / 6.2831853, .5 - asin(clamp(ray.y, -1., 1.)) / 3.14159265);
+        vec4 sampleColor = texture(uLayer, uv);
+        color = vec4(mix(background, sampleColor.rgb, sampleColor.a), 1.);
+        return;
+      }
+      vec3 projected = uSkyProjection * ray;
+      if (projected.z > 0.) {
+        vec2 uv = (projected.xy / projected.z + .5) / vec2(textureSize(uLayer, 0));
+        if (all(greaterThanEqual(uv, vec2(0.))) && all(lessThan(uv, vec2(1.)))) {
+          vec4 skyColor = texture(uLayer, uv);
+          background = mix(background, skyColor.rgb, skyColor.a);
+        }
+      }
+    }
+    color = vec4(background, 1.);
+  }
+`;
+const mapVertex = "#version 300 es\n" + vertexCamera + `
+  layout(location = 0) in vec3 aPoint;
+  uniform float uNear, uFar;
+  void main() {
+    vec3 p = toCamera(aPoint);
+    // The analytic map uses integer pixel locations for its reference rays.
+    vec2 xy = toClip(uCenter + .5) * p.z + uFocal * p.xy * vec2(2., -2.) / uSize;
+    float z = ((uFar + uNear) * p.z - 2. * uFar * uNear) / (uFar - uNear);
+    gl_Position = vec4(xy, z, p.z);
+  }
+`;
+const mapFragment = `#version 300 es
+  precision highp float;
+  uniform vec3 uMissing;
+  out vec4 color;
+  void main() { color = vec4(uMissing, 1.); }
+`;
+const splatVertex = "#version 300 es\n" + vertexCamera + `
+  layout(location = 0) in uint aIndex;
+  uniform highp sampler2D uData;
+  uniform int uTextureWidth;
+  out vec2 vOffset;
+  flat out vec3 vConic;
+  flat out vec4 vPaint;
+
+  vec4 readTexel(int index) {
+    return texelFetch(uData, ivec2(index % uTextureWidth, index / uTextureWidth), 0);
+  }
+  void main() {
+    int first = 4 * int(aIndex);
+    vec4 mean = readTexel(first);
+    vec4 a = readTexel(first + 1);
+    vec4 b = readTexel(first + 2);
+    vec3 p = toCamera(mean.xyz);
+    mat3 cov = mat3(a.x, a.y, a.z, a.y, a.w, b.x, a.z, b.x, b.y);
+    vec2 slope = clamp(p.xy / p.z, -.65 * uSize / uFocal, .65 * uSize / uFocal);
+    vec3 jx = (uAxes[0] - slope.x * uAxes[2]) * (uFocal / p.z);
+    vec3 jy = (uAxes[1] - slope.y * uAxes[2]) * (uFocal / p.z);
+    float xx = dot(jx, cov * jx) + .3;
+    float xy = dot(jx, cov * jy);
+    float yy = dot(jy, cov * jy) + .3;
+    vConic = vec3(yy, -xy, xx) / (xx * yy - xy * xy);
+    vPaint = vec4(b.zw, readTexel(first + 3).x, mean.w);
+    vec2 corner = vec2(float(gl_VertexID & 1), float(gl_VertexID >> 1)) * 2. - 1.;
+    vOffset = corner * ceil(3.34 * sqrt(vec2(xx, yy)));
+    gl_Position = vec4(toClip(uFocal * p.xy / p.z + uCenter + vOffset), 0., 1.);
+  }
+`;
+const splatFragment = `#version 300 es
+  precision highp float;
+  in vec2 vOffset;
+  flat in vec3 vConic;
+  flat in vec4 vPaint;
+  out vec4 color;
+  void main() {
+    vec2 t = vOffset;
+    float exponent = .5 * (vConic.x * t.x * t.x + vConic.z * t.y * t.y) + vConic.y * t.x * t.y;
+    float a = min(.999, vPaint.a * exp(-exponent));
+    if (a < 1. / 255.) discard;
+    color = vec4(a * vPaint.rgb, a);
+  }
+`;
+
+function bindProgram(gl, vertex, fragment, names) {
+  const program = gl.createProgram();
+  for (const [type, source] of [[gl.VERTEX_SHADER, vertex], [gl.FRAGMENT_SHADER, fragment]]) {
+    const shader = gl.createShader(type);
+    gl.shaderSource(shader, source);
+    gl.compileShader(shader);
+    if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(shader));
+    gl.attachShader(program, shader);
+    gl.deleteShader(shader);
+  }
+  gl.linkProgram(program);
+  if (!gl.getProgramParameter(program, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(program));
+  const uniform = Object.fromEntries(names.map((name) => [name, gl.getUniformLocation(program, "u" + name)]));
+  return {program, uniform};
+}
+
+function cameraAxes() {
+  const yaw = camera.yaw * radians;
+  const pitch = camera.pitch * radians;
+  const c = Math.cos(yaw), s = Math.sin(yaw);
+  const p = Math.cos(pitch), q = Math.sin(pitch);
+  return new Float32Array([-s, 0, c, c * q, -p, s * q, c * p, q, s * p]);
+}
+
+function createRenderer(gl) {
+  const shared = ["Axes", "Origin", "Size", "Center", "Focal"];
+  const sky = bindProgram(gl, skyVertex, skyFragment, ["Sky", "Height", "Focal", "Center", "Axes", "SkyProjection", "HasLayer", "Panorama", "Layer"]);
+  const map = bindProgram(gl, mapVertex, mapFragment, [...shared, "Near", "Far", "Missing"]);
+  const splat = bindProgram(gl, splatVertex, splatFragment, [...shared, "Data", "TextureWidth"]);
+  const geometry = gl.createVertexArray();
+  const vertices = new Float32Array(town.mapTriangles);
+  gl.bindVertexArray(geometry);
+  gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+  gl.bufferData(gl.ARRAY_BUFFER, vertices, gl.STATIC_DRAW);
+  gl.enableVertexAttribArray(0);
+  gl.vertexAttribPointer(0, 3, gl.FLOAT, false, 0, 0);
+
+  const capacity = Math.max(...Object.values(town.scenes).map((item) => item.count));
+  const depths = new Float32Array(capacity);
+  const indices = new Uint32Array(capacity);
+  const order = gl.createBuffer();
+  const instances = gl.createVertexArray();
+  gl.bindVertexArray(instances);
+  gl.bindBuffer(gl.ARRAY_BUFFER, order);
+  gl.bufferData(gl.ARRAY_BUFFER, indices.byteLength, gl.DYNAMIC_DRAW);
+  gl.enableVertexAttribArray(0);
+  gl.vertexAttribIPointer(0, 1, gl.UNSIGNED_INT, 0, 0);
+  gl.vertexAttribDivisor(0, 1);
+  const textureWidth = 1024;
+  const cache = new Map();
+
+  async function loadScene(name) {
+    const item = town.scenes[name];
+    const compressed = Uint8Array.from(atob(item.data), (c) => c.charCodeAt(0));
+    const stream = new Blob([compressed]).stream().pipeThrough(new DecompressionStream("gzip"));
+    const points = new Float32Array(await new Response(stream).arrayBuffer());
+    if (points.length !== item.count * 16) throw new Error("Incomplete Gaussian data.");
+    const textureHeight = Math.ceil(item.count * 4 / textureWidth);
+    const texels = new Float32Array(textureWidth * textureHeight * 4);
+    texels.set(points);
+    const texture = gl.createTexture();
+    gl.bindTexture(gl.TEXTURE_2D, texture);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.NEAREST);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.NEAREST);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA32F, textureWidth, textureHeight, 0, gl.RGBA, gl.FLOAT, texels);
+    if (gl.getError() !== gl.NO_ERROR) throw new Error("Could not load the Gaussian texture.");
+    const skyTexture = gl.createTexture();
+    gl.bindTexture(gl.TEXTURE_2D, skyTexture);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+    if (item.skyLayer) {
+      const image = new Image();
+      image.src = item.skyLayer.png;
+      await image.decode();
+      gl.bindTexture(gl.TEXTURE_2D, skyTexture);
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, image);
+    } else {
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, 1, 1, 0, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array(4));
+    }
+    return {points, texture, count: item.count, sky: item.sky, radius: item.cullRadius,
+            skyTexture, panorama: item.skyLayer?.equirectangular, skyProjection: item.skyLayer?.projection};
+  }
+
+  function scene(name) {
+    if (!cache.has(name)) cache.set(name, loadScene(name));
+    return cache.get(name);
+  }
+
+  function drawOrder(world, axes) {
+    const slopeX = (width / 2 + 3) / focal;
+    const slopeY = (height / 2 + 3) / focal;
+    const marginX = world.radius * Math.hypot(1, slopeX);
+    const marginY = world.radius * Math.hypot(1, slopeY);
+    const points = world.points;
+    let visible = 0;
+    for (let i = 0; i < world.count; i++) {
+      const base = i * 16;
+      const x = points[base] - camera.x;
+      const y = points[base + 1] - town.eyeY;
+      const z = points[base + 2] - camera.z;
+      const depth = x * axes[6] + y * axes[7] + z * axes[8];
+      if (depth <= near || depth >= far) continue;
+      const horizontal = x * axes[0] + z * axes[2];
+      const vertical = x * axes[3] + y * axes[4] + z * axes[5];
+      if (Math.abs(horizontal) > slopeX * depth + marginX || Math.abs(vertical) > slopeY * depth + marginY) {
+        continue;
+      }
+      depths[i] = depth;
+      indices[visible++] = i;
+    }
+    // WebGL composites back to front. Reverse the source index on depth ties.
+    return indices.subarray(0, visible).sort((a, b) => depths[b] - depths[a] || b - a);
+  }
+
+  function setCamera(uniform, axes) {
+    gl.uniformMatrix3fv(uniform.Axes, false, axes);
+    gl.uniform3f(uniform.Origin, camera.x, town.eyeY, camera.z);
+    gl.uniform2f(uniform.Size, width, height);
+    gl.uniform2f(uniform.Center, cx, cy);
+    gl.uniform1f(uniform.Focal, focal);
+  }
+
+  function draw(world) {
+    const axes = cameraAxes();
+    gl.viewport(0, 0, width, height);
+    gl.bindVertexArray(null);
+    gl.useProgram(sky.program);
+    gl.uniform3fv(sky.uniform.Sky, world.sky);
+    gl.uniform1f(sky.uniform.Height, height);
+    gl.uniform1i(sky.uniform.Layer, 0);
+    gl.bindTexture(gl.TEXTURE_2D, world.skyTexture);
+    gl.uniform1i(sky.uniform.HasLayer, Boolean(world.skyProjection || world.panorama));
+    gl.uniform1i(sky.uniform.Panorama, Boolean(world.panorama));
+    if (world.skyProjection || world.panorama) {
+      gl.uniform1f(sky.uniform.Focal, focal);
+      gl.uniform2f(sky.uniform.Center, cx, cy);
+      gl.uniformMatrix3fv(sky.uniform.Axes, false, axes);
+      if (world.skyProjection) gl.uniformMatrix3fv(sky.uniform.SkyProjection, false, world.skyProjection);
+    }
+    gl.drawArrays(gl.TRIANGLES, 0, 3);
+
+    gl.useProgram(map.program);
+    setCamera(map.uniform, axes);
+    gl.uniform1f(map.uniform.Near, near);
+    gl.uniform1f(map.uniform.Far, town.mapFar);
+    gl.uniform3fv(map.uniform.Missing, town.background.map((value) => value / 255));
+    gl.bindVertexArray(geometry);
+    gl.enable(gl.CULL_FACE);
+    gl.drawArrays(gl.TRIANGLES, 0, vertices.length / 3);
+    gl.disable(gl.CULL_FACE);
+
+    const sorted = drawOrder(world, axes);
+    gl.useProgram(splat.program);
+    setCamera(splat.uniform, axes);
+    gl.uniform1i(splat.uniform.Data, 0);
+    gl.uniform1i(splat.uniform.TextureWidth, textureWidth);
+    gl.bindTexture(gl.TEXTURE_2D, world.texture);
+    gl.bindVertexArray(instances);
+    gl.bindBuffer(gl.ARRAY_BUFFER, order);
+    gl.bufferSubData(gl.ARRAY_BUFFER, 0, sorted);
+    gl.enable(gl.BLEND);
+    gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
+    gl.drawArraysInstanced(gl.TRIANGLE_STRIP, 0, 4, sorted.length);
+    gl.disable(gl.BLEND);
+  }
+  return {scene, draw};
+}
+
+const mapCanvas = byId("map");
+const ctx = mapCanvas.getContext("2d");
+const [xmin, zmin, xmax, zmax] = town.ground_bounds_m;
+const scale = Math.min((mapCanvas.width - 26) / (xmax - xmin), (mapCanvas.height - 26) / (zmax - zmin));
+const mapX = (x) => mapCanvas.width / 2 + (x - (xmin + xmax) / 2) * scale;
+const mapY = (z) => mapCanvas.height / 2 - (z - (zmin + zmax) / 2) * scale;
+
+function drawMap() {
+  ctx.clearRect(0, 0, mapCanvas.width, mapCanvas.height);
+  function rectangle([a, b, c, d], color) {
+    ctx.fillStyle = color;
+    ctx.fillRect(mapX(a), mapY(d), (c - a) * scale, (d - b) * scale);
+  }
+  for (const strip of town.sidewalks_m) rectangle(strip, "#283630");
+  for (const building of town.buildings) rectangle(building.footprint_m, "#45524d");
+  ctx.lineWidth = 3;
+  ctx.strokeStyle = "#9dc9b4";
+  ctx.beginPath();
+  for (const [, x, z] of town.path) ctx.lineTo(mapX(x), mapY(z));
+  ctx.stroke();
+  const yaw = camera.yaw * radians;
+  const x = mapX(camera.x), y = mapY(camera.z);
+  ctx.fillStyle = "#fcdec4";
+  ctx.beginPath();
+  ctx.moveTo(x, y);
+  ctx.arc(x, y, 22, -yaw - .52, -yaw + .52);
+  ctx.closePath();
+  ctx.fill();
+  ctx.beginPath();
+  ctx.arc(x, y, 6, 0, 2 * Math.PI);
+  ctx.fill();
+}
+
+const timeline = byId("timeline");
+timeline.max = end;
+const play = byId("play");
+const initialScene = town.initialScene ?? "D";
+const variants = Object.entries(town.sceneLabels ?? {B: "B · 흐린 날 사진풍", D: "D · 실사"}).map(([key, label]) => {
+  const button = document.createElement("button");
+  button.type = "button";
+  button.textContent = label;
+  button.dataset.world = key;
+  button.setAttribute("aria-pressed", String(key === initialScene));
+  byId("variants").append(button);
+  return button;
+});
+let mode = "path", seconds = 0, playing = false;
+let playStart = 0, playTime = 0, activeShot = -1;
+let renderer, world, dirty = true, request = 0;
+
+function setTourTime(time) {
+  const i = town.path.findIndex((point) => point[0] > time);
+  const j = i < 0 ? town.path.length - 1 : i;
+  const [t0, x, z, yaw] = town.path[j - 1];
+  const [t1, nextX, nextZ, nextYaw] = town.path[j];
+  const t = (time - t0) / (t1 - t0);
+  const turn = t * t * (3 - 2 * t);
+  const yawDelta = (nextYaw - yaw + 540) % 360 - 180;
+  Object.assign(camera, {x: x + t * (nextX - x), z: z + t * (nextZ - z),
+    yaw: yaw + turn * yawDelta, pitch: 0});
+  seconds = time;
+  mode = "path";
+  activeShot = town.inspection_seconds.indexOf(time);
+  dirty = true;
+}
+
+function togglePlay(value) {
+  playing = value;
+  play.textContent = value ? "일시정지" : "경로 재생";
+  if (value) {
+    if (seconds >= end) setTourTime(0);
+    playStart = performance.now();
+    playTime = seconds;
+    setTourTime(seconds);
+  }
+}
+
+function manualMode() {
+  if (playing) togglePlay(false);
+  mode = "free";
+  activeShot = -1;
+  dirty = true;
+}
+
+function jump(time) {
+  togglePlay(false);
+  setTourTime(time);
+}
+
+function inside(x, z, [a, b, c, d], margin = 0) {
+  return x >= a - margin && x <= c + margin && z >= b - margin && z <= d + margin;
+}
+
+function walkable(x, z) {
+  return town.sidewalks_m.some((strip) => inside(x, z, strip)) &&
+    !town.buildings.some((building) => inside(x, z, building.footprint_m, .22));
+}
+
+function createShotButtons() {
+  return town.inspection_seconds.map((time, i) => {
+  const button = document.createElement("button");
+  button.type = "button";
+  button.textContent = town.inspectionLabels?.[i] ?? "E" + (i + 1);
+  button.title = time.toFixed(2) + "초";
+  button.setAttribute("aria-pressed", "false");
+  button.addEventListener("click", () => jump(time));
+  byId("shots").append(button);
+  return button;
+  });
+}
+let shotButtons = createShotButtons();
+
+if (town.referenceGallery) {
+  const reference = document.createElement("a");
+  reference.textContent = "위치·방향별 RGB와 깊이";
+  reference.href = town.referenceGallery;
+  reference.style.color = "#b4dece";
+  byId("map").after(reference);
+}
+if (town.stations?.length) {
+  const select = document.createElement("select");
+  select.setAttribute("aria-label", "지도 지점 이동");
+  select.append(new Option("지도 지점 이동", ""));
+  town.stations.forEach(([name], i) => select.append(new Option(name, String(i))));
+  select.addEventListener("change", () => {
+    if (select.value === "") return;
+    const [x, z, yaw] = town.stations[Number(select.value)][1];
+    manualMode();
+    Object.assign(camera, {x, z, yaw, pitch: 0});
+    select.value = "";
+  });
+  byId("map").after(select);
+}
+
+if (town.tours?.length) {
+  const select = document.createElement("select");
+  select.setAttribute("aria-label", "탐방 경로");
+  town.tours.forEach((tour, i) => select.append(new Option(tour.name, String(i))));
+  select.addEventListener("change", () => {
+    const tour = town.tours[Number(select.value)];
+    town.path = tour.path;
+    town.inspection_seconds = tour.inspection_seconds;
+    town.inspectionLabels = tour.inspectionLabels;
+    end = town.path.at(-1)[0];
+    timeline.max = end;
+    shotButtons.forEach(button => button.remove());
+    shotButtons = createShotButtons();
+    jump(0);
+  });
+  byId("map").before(select);
+}
+
+async function chooseScene(name) {
+  if (!renderer) return;
+  const token = ++request;
+  status.hidden = false;
+  status.textContent = "월드를 여는 중…";
+  try {
+    const selected = await renderer.scene(name);
+    if (token !== request) return;
+    world = selected;
+    variants.forEach((button) => button.setAttribute("aria-pressed", String(button.dataset.world === name)));
+    status.hidden = true;
+    dirty = true;
+  } catch (error) {
+    if (token !== request) return;
+    console.error(error);
+    status.textContent = "월드를 열지 못했습니다. 최신 Chrome 또는 Safari에서 다시 열어 주세요.";
+  }
+}
+
+play.addEventListener("click", () => togglePlay(!playing));
+byId("reset").addEventListener("click", () => jump(0));
+timeline.addEventListener("input", () => jump(Number(timeline.value)));
+variants.forEach((button) => button.addEventListener("click", () => chooseScene(button.dataset.world)));
+
+const keys = new Set();
+const motionKeys = new Set(["KeyW", "KeyA", "KeyS", "KeyD", "ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight"]);
+window.addEventListener("keydown", (event) => {
+  if (event.altKey || event.metaKey || event.ctrlKey) return;
+  if (event.code === "KeyR") jump(0);
+  if (!motionKeys.has(event.code) || (event.target === timeline && event.code.startsWith("Arrow"))) return;
+  event.preventDefault();
+  keys.add(event.code);
+}, {passive: false});
+window.addEventListener("keyup", (event) => keys.delete(event.code));
+window.addEventListener("blur", () => keys.clear());
+for (const button of document.querySelectorAll("[data-key]")) {
+  const key = button.dataset.key;
+  button.addEventListener("pointerdown", (event) => {
+    button.setPointerCapture(event.pointerId);
+    keys.add(key);
+    step(.06);
+  });
+  for (const type of ["pointerup", "pointercancel", "lostpointercapture"]) {
+    button.addEventListener(type, () => keys.delete(key));
+  }
+  button.addEventListener("click", (event) => {
+    if (event.detail !== 0) return;
+    keys.add(key);
+    step(.06);
+    keys.delete(key);
+  });
+}
+
+let drag = null;
+canvas.addEventListener("pointerdown", (event) => {
+  if (event.button !== 0) return;
+  canvas.focus({preventScroll: true});
+  canvas.setPointerCapture(event.pointerId);
+  drag = event;
+});
+canvas.addEventListener("pointermove", (event) => {
+  if (drag?.pointerId !== event.pointerId) return;
+  camera.yaw += (event.clientX - drag.clientX) * .22;
+  camera.pitch = clamp(camera.pitch - (event.clientY - drag.clientY) * .22, -75, 75);
+  drag = event;
+  manualMode();
+});
+canvas.addEventListener("lostpointercapture", () => { drag = null; });
+
+function step(dt) {
+  if (!keys.size) return;
+  const turn = Number(keys.has("ArrowRight")) - Number(keys.has("ArrowLeft"));
+  const forward = Number(keys.has("KeyW") || keys.has("ArrowUp")) - Number(keys.has("KeyS") || keys.has("ArrowDown"));
+  const lateral = Number(keys.has("KeyD")) - Number(keys.has("KeyA"));
+  if (!turn && !forward && !lateral) return;
+  manualMode();
+  camera.yaw += turn * 78 * dt;
+  const speed = 1.8 * dt / Math.max(1, Math.hypot(forward, lateral));
+  const c = Math.cos(camera.yaw * radians), s = Math.sin(camera.yaw * radians);
+  const x = camera.x + speed * (c * forward - s * lateral);
+  const z = camera.z + speed * (s * forward + c * lateral);
+  if (walkable(x, camera.z)) camera.x = x;
+  if (walkable(camera.x, z)) camera.z = z;
+}
+
+let last = performance.now();
+function frame(now) {
+  if (playing) {
+    const time = Math.min(end, playTime + (now - playStart) / 1000);
+    setTourTime(time);
+    if (time >= end) togglePlay(false);
+  }
+  step(clamp((now - last) / 1000, 0, .06));
+  last = now;
+  if (dirty && world) {
+    renderer.draw(world);
+    drawMap();
+    timeline.value = seconds;
+    byId("time").textContent = seconds.toFixed(2) + " s";
+    byId("mode").textContent = mode === "path" ? (town.tours ? "지도 탐방" : "왕복 경로") : "자유 이동";
+    byId("pose").textContent = "X " + camera.x.toFixed(2) + " m · Z " + camera.z.toFixed(2) + " m";
+    shotButtons.forEach((button, i) => button.setAttribute("aria-pressed", String(i === activeShot)));
+    dirty = false;
+  }
+  requestAnimationFrame(frame);
+}
+
+try {
+  const gl = canvas.getContext("webgl2", {alpha: false, antialias: false, depth: false, preserveDrawingBuffer: true});
+  if (!gl || typeof DecompressionStream !== "function") {
+    throw new Error("This browser requires WebGL 2 and gzip decompression.");
+  }
+  renderer = createRenderer(gl);
+  setTourTime(town.initialTime ?? 0);
+  if (town.stationLinks) {
+    const stationID = location.hash.slice(1) || town.initialStation;
+    const station = town.stations.find(([id]) => id === stationID);
+    if (station) {
+      const [x, z, yaw] = station[1];
+      manualMode();
+      Object.assign(camera, {x, z, yaw, pitch: 0});
+    }
+  }
+  chooseScene(initialScene);
+  requestAnimationFrame(frame);
+} catch (error) {
+  console.error(error);
+  status.textContent = "WebGL 2를 사용할 수 없습니다. 최신 Chrome 또는 Safari에서 하드웨어 가속을 켜고 다시 열어 주세요.";
+}
+</script>
+</body>
+</html>

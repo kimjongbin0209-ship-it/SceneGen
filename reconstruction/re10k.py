@@ -111,7 +111,7 @@ def reconstruction_camera(frame, origin, scale):
     return Camera(pose, frame.intrinsic, *frame.image_size, w2c)
 
 
-def estimate_one(model, rgb, camera):
+def estimate_one(model, rgb, camera, *, with_aux=False):
     import torch
 
     with torch.inference_mode():
@@ -127,6 +127,16 @@ def estimate_one(model, rgb, camera):
     resized = cv2.resize(np.where(valid, metric, 0), size, interpolation=cv2.INTER_LINEAR)
     weights = cv2.resize(valid.astype(np.float32), size, interpolation=cv2.INTER_LINEAR)
     resized[weights < 0.999] = np.nan
+    if with_aux:
+        aux = {}
+        for name in ("conf", "sky"):
+            value = getattr(prediction, name, None)
+            if value is not None:
+                sample = np.asarray(value[0], dtype=np.float32)
+                if sample.shape != canonical.shape:
+                    raise ValueError(f"Unexpected DA3 {name} dimensions {sample.shape}.")
+                aux[name] = cv2.resize(sample, size, interpolation=cv2.INTER_NEAREST)
+        return resized, aux
     return resized
 
 

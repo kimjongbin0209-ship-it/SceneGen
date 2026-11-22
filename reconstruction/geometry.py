@@ -117,13 +117,31 @@ def nearest_observations(cloud, camera, radius_px):
     return nearest, np.where(nearest >= 0, depth[np.maximum(nearest, 0)], 0).astype(np.float32)
 
 
-def fit_depth(canonical, map_depth, map_mask, old_depth=None):
-    """Fit one robust scale/shift for both arms, using only input and rough-map rays."""
-    mask = map_mask & interior(map_depth) & interior(canonical)
+def depth_fit_masks(canonical, reference, eligible):
+    mask = eligible & interior(reference) & interior(canonical)
     y, x = np.indices(mask.shape)
     sampled = ((x % 6) == 2) & ((y % 6) == 2)
     validation = ((x // 12 + 2 * (y // 12)) % 5) == 0
-    fit = mask & sampled & ~validation
+    return mask & sampled & ~validation, mask & sampled & validation
+
+
+def solve_depth_fit(in_depth, target, weights, scale, *, scale_only):
+    design = in_depth[:, None] if scale_only else np.column_stack((in_depth, np.ones_like(in_depth)))
+    coef = np.array([scale] if scale_only else [scale, 0.0])
+    for _ in range(9):
+        residual = design @ coef - target
+        huber = np.minimum(1, 0.12 / np.maximum(np.abs(residual), 1e-8))
+        w = np.sqrt(weights * huber)
+        updated = np.linalg.lstsq(design * w[:, None], target * w, rcond=None)[0]
+        if not np.isfinite(updated).all() or updated[0] <= 0:
+            break
+        coef = updated
+    return float(coef[0]), float(coef[1]) if len(coef) > 1 else 0.0
+
+
+def fit_depth(canonical, map_depth, map_mask, old_depth=None, *, scale_only=False):
+    """Fit robust depth calibration using only input observations."""
+    fit, validation = depth_fit_masks(canonical, map_depth, map_mask)
     if fit.sum() < 40:
         raise ValueError("Too few stable rough-map rays to calibrate this depth.")
 
@@ -141,21 +159,11 @@ def fit_depth(canonical, map_depth, map_mask, old_depth=None):
         target = np.concatenate((target, old_depth[shared]))
         weight = np.concatenate((weight, np.full(prior_count, 0.5)))
     narrow = float(np.ptp(np.percentile(target, [10, 90]))) < max(0.15, float(np.median(target)) * 0.12)
-    design = in_depth[:, None] if narrow else np.column_stack((in_depth, np.ones_like(in_depth)))
-    coef = np.array([s] if narrow else [s, 0.0])
-    for _ in range(9):
-        residual = design @ coef - target
-        huber = np.minimum(1, 0.12 / np.maximum(np.abs(residual), 1e-8))
-        w = np.sqrt(weight * huber)
-        updated = np.linalg.lstsq(design * w[:, None], target * w, rcond=None)[0]
-        if not np.isfinite(updated).all() or updated[0] <= 0:
-            break
-        coef = updated
-    scale, shift = float(coef[0]), float(coef[1]) if len(coef) > 1 else 0.0
+    scale, shift = solve_depth_fit(in_depth, target, weight, s, scale_only=scale_only or narrow)
     calibrated = (canonical * scale + shift).astype(np.float32)
     valid = np.isfinite(calibrated) & (calibrated > 0.03)
     calibrated[~valid] = np.nan
-    check = mask & sampled & validation & valid
+    check = validation & valid
     return calibrated, {
         "scale": scale, "shift_m": shift, "map_fit_samples": int(fit.sum()), "shared_fit_samples": prior_count,
         "map_validation_samples": int(check.sum()),
@@ -163,8 +171,8 @@ def fit_depth(canonical, map_depth, map_mask, old_depth=None):
     }
 
 
-def initialize(camera, rgb, depth, stride, source_bit):
-    valid = np.isfinite(depth) & (depth > 0.03) & (depth < 20.0)
+def initialize(camera, rgb, depth, stride, source_bit, *, max_depth_m=20.0):
+    valid = np.isfinite(depth) & (depth > 0.03) & (depth < max_depth_m)
     world = camera.pose.center * CELL_METERS + camera.rays() * np.where(valid, depth, 0)[:, :, None]
     normal = np.cross(np.roll(world, -1, axis=1) - np.roll(world, 1, axis=1),
                       np.roll(world, -1, axis=0) - np.roll(world, 1, axis=0))

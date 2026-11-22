@@ -138,7 +138,7 @@ def rgb_depth(scene, view, index, model):
     return rgb, camera, np.where(valid_input, raw, np.nan)
 
 
-def rasterize(source_camera, rgb, depth, target_view):
+def rasterize(source_camera, rgb, depth, target_view, *, return_depth=False):
     """Project source pixels with a z buffer and remove unstable support boundaries."""
     valid = np.isfinite(depth) & (depth > 0)
     safe = np.where(valid, depth, 0)
@@ -160,7 +160,7 @@ def rasterize(source_camera, rgb, depth, target_view):
     canvas = np.zeros((height, width, 3), np.uint8)
     canvas.reshape(-1, 3)[cells] = colors
     if not len(cells):
-        return canvas, visible
+        return (canvas, visible, np.zeros(visible.shape, np.float32)) if return_depth else (canvas, visible)
     distance, labels = cv2.distanceTransformWithLabels(
         (~visible).astype(np.uint8), cv2.DIST_L2, 5, labelType=cv2.DIST_LABEL_PIXEL,
     )
@@ -170,6 +170,12 @@ def rasterize(source_camera, rgb, depth, target_view):
                      cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (13, 13))) > 0
     canvas[keep] = palette[labels[keep]]
     canvas[~keep] = 0
+    if return_depth:
+        z_buffer = np.zeros(visible.shape, np.float32)
+        z_buffer.flat[cells] = z[inside][order[first]]
+        values = np.zeros(int(labels.max()) + 1, np.float32)
+        values[labels[visible]] = z_buffer[visible]
+        return canvas, keep, np.where(keep, values[labels], 0)
     return canvas, keep
 
 

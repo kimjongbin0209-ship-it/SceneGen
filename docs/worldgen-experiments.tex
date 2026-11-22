@@ -4,6 +4,10 @@
 \usepackage{amsmath,booktabs,graphicx,tabularx}
 \usepackage{xurl}
 \usepackage[unicode,hidelinks]{hyperref}
+\hypersetup{
+  pdftitle={텍스트 기반 정적 3D 월드 생성 실험 보고서},
+  pdfsubject={CreativeGen 월드 생성 파일럿과 공개 벤치 검증 계획}
+}
 
 \setmainhangulfont{UnDotum.ttf}[
   BoldFont=UnDotumBold.ttf,
@@ -16,36 +20,80 @@
 \IfFileExists{docs/experiment-01/results.tex}{\def\docsroot{docs/}}{\def\docsroot{}}
 \graphicspath{{docs/}{./}}
 
-\title{러프 맵 기반 3D 월드 생성 실험 보고서}
+\title{텍스트 기반 정적 3D 월드 생성 실험 보고서}
 \author{}
-\date{2026년 11월 21일}
+\date{2026년 11월 22일}
 
 \begin{document}
 \maketitle
 
 \begin{abstract}
-자작 실내 맵의 카메라 포즈 선택, 고정 카메라에서 DA3와 gsplat을 이용한 재구성,
-SDXL을 이용한 이동 중 미관측 표면 보완을 순서대로 평가했다. 학습 포즈 선택은
-동일 뷰 예산에서 연결 통과율을 높였다. 뷰별 affine 정합은 자작 침실의 초기
-재구성에서 검사 깊이 오차를 높였고, 보완에서는 새 층과 기존 월드가 만나는
-공유 면의 깊이 오차를 줄였다. 자작 침실과 Replica 두 장면에서 새 표면의
-커버리지가 늘어난 검사 뷰를 확인했다. 전체 검사 커버리지와 정답 깊이
-경계 오차를 함께 보고한다. 실험 4의 내부 점검에서는 일반 LoRA의 학습과
-재로딩을 검증했고, 보류 시점에서 RGB 개선과 깊이 지표의 혼재를 확인했다.
-30스텝 학습률 warmup은 초기 개발 손실이 더 천천히 감소했고, 보류
-편집 RGB 및 깊이의 평균 절대 오차는 무적용이 낮았다.
-DL3DV 실외 표본에서는 가까운 기준 뷰와 LightGlue가 대응점 통과 수를 높였다.
-자작 소도시에서는 프롬프트 네 가지를 비교하고 두 조건의 SDXL Base
-월드를 생성했다. 저장한 가우시안에서 각각 19.7초의 경로를
-렌더하고, 회차의 깊이 합성과 근접 벽면의 실사 프롬프트 효과를 진단했다.
+텍스트 기반 정적 3D 월드를 자작 맵, Replica, RE10K, DL3DV와 Hypersim에서
+점검했다. 가이드 기반 항구는 S01 부두를 추가한 뒤 복귀 시 아치를 보존했지만
+보류 좌우 대응은 0개였고, 보행 경로는 44점 중 4점에서 지지됐다. S00 텍스트와
+시드에서 새로 만든 항구에서는 가우시안 49,990개의 외관을 학습했고 첫 이동의
+화면 지지는 $74.74\%\to82.34\%$였다. Hypersim에서 학습한 가시성 CNN은
+평행이동에서 가려졌던 표면을 더 찾았고 오편집도 늘었다. 구조 제어 분기의
+효과는 경로별로 달랐다. 새 키프레임 마스크는 검증 평행이동 16쌍에서 오편집을
+2,300픽셀, 누락을 1,136픽셀 줄였지만 가림 해제 재현율은 하락했다.
+이후 과거 뷰 사이의 깊이를 보정해 두 검증 장면에서 기존 기하보다
+오편집을 줄이고 가림 해제 재현율을 높였다. 항구 경로 1.19초에서 실제로
+보이는 빈 곳을 SDXL로 보완해 46,653픽셀 중 27,126픽셀에 3D 표면을 추가했다.
+1.19초 왼쪽 모서리는 세 번째 카메라를 더해 288픽셀을 추가로 채웠다.
+Hypersim에서 학습한 깊이 선택기는 두 시험 장면의 재현율을 높였으나 기존
+전경 앞 오배치가 증가했다. 배경면 후보를 추가한 재학습 모델은 두 검증 장면의
+기준을 통과했다. 채택 판단과 깊이 순위를 다시 학습하자 시험 둘째 장면의
+정답 1위가 115개에서 145개로 늘었다. 두 시험 장면의 전경 오배치가
+두 시점보다 각각 460개, 103개 많아 새 프롬프트 월드 생성은 보류했다.
+보조 카메라 깊이가 어긋난 169개 중 70개는 같은 표면이 보였고 96개는
+가려졌다. 벽 보호를 학습해 첫째 장면의 전경 오배치를 102개에서 0개로
+줄였다. 후속 재학습은 제외된 정답 80개 중 54개를 복구했지만 전경
+오배치 96개도 다시 채택했다. 둘째 장면은 가려진 표면의 외관과 추정
+깊이 때문에 공유 점수가 높았고, 재학습 후에도 정답 채택은 0개였다.
+창고에서 같은 SDXL 입력과 가우시안 수로 단안 깊이, 다중 시점 깊이,
+모서리 밀도를 대조했다. 밀도 조절은 정면 보존율을 46.75\%에서
+51.00\%로 높였으나 별도 옆 시점에서 외벽 경계는 57픽셀 중 24픽셀만
+이어졌다. 카메라 확장 후 지도에서 볼 수 있는 보행 면적은
+37.0\%에서 94.0\%로 늘었다.
 \end{abstract}
 
-\paragraph{보고 범위.}
-실험 1--3, 실험 4의 시점 쌍 검증과 전체 월드 기준선을 정리했다. 자작 침실 실험 2와 3의 최초 RGB는 같은
-절차 렌더 9장이다. 실험 3의 SDXL은 이 초기 월드가 관측하지 못한 영역을
-보완했다. Replica 재검증은 공개 배포의 RGB-D를 사용한 내부 실험이다.
-상세 구현과 전체 월드 및 포즈 축소의 설계는 \nolinkurl{docs/worldgen-design.tex}에 수록했다.
+\section*{기존 실험과 후속 벤치의 연결}
 
+\begin{center}
+\small
+\setlength{\tabcolsep}{5pt}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{.20\linewidth}YY@{}}
+\toprule
+\textbf{기존 실험} & \textbf{확인한 결과} & \textbf{후속 비교에 쓰는 근거}\\
+\midrule
+1. 포즈 선택 &
+자작 격자에서 통과 연결은 $8/60\to38/60$, 전체 경로는 두 방식 모두 $0/12$였다. &
+카메라 예산을 맞추고 평행이동이 포함된 경로 전체를 검사한다.\\
+\addlinespace
+2--3. 복원과 보완 &
+침실의 affine 적용 뒤 검사 깊이 MAE는 $7.70\to8.80$\,cm였다.
+Replica에서 접합 깊이 오차가 줄고 전체 커버리지는 하락했다. &
+Hypersim에서 예측 깊이와 oracle-depth를 비교하고 보류 광선 전체의 지지를 잰다.\\
+\addlinespace
+4. 시점 쌍 LoRA &
+DL3DV 편집 RGB MAE는 $0.2536\to0.2029$, 희소 깊이 상대 MAE는
+$25.03\%\to29.99\%$였다. &
+동결한 Base에서 먼저 전체 월드의 기하를 확인한다. 어댑터의 효과는 생성기만
+교체한 대조에서 잰다.\\
+\addlinespace
+4. 자작 월드 &
+소도시의 프롬프트 비교는 경로의 외관을 점검했다. 카페·항구에서 새 표면의
+지지 증가와 복귀 시 구조 보존을 관측했다. &
+WorldScore의 고정 장면·카메라로 확장을 평가하고 별도 왕복에서
+최종 월드의 시차·가림·보행 조건을 검사한다.\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+모델 출처·사용 기능, 벤치 분할과 B0/B1/B2/Full의 비교 설정은
+설계 보고서(\nolinkurl{worldgen-design.pdf})에 수록했다.
+
+\clearpage
 \input{\docsroot experiment-01/results.tex}
 \clearpage
 \input{\docsroot experiment-02/results.tex}
@@ -55,26 +103,25 @@ DL3DV 실외 표본에서는 가까운 기준 뷰와 LightGlue가 대응점 통�
 \input{\docsroot experiment-04/results.tex}
 
 \clearpage
-\section{실험 결과의 연결}
-깊이를 보정한 침실 9뷰 월드를 이동 보완의 출발점으로 썼다.
-Replica에서 접합 깊이 개선과 전체 커버리지 하락이 함께 나타났다.
-소도시의 회차에서는 앞뒤 가우시안이 섞인 깊이가 주요 실패 원인이었다.
-보완의 효과를 판단하려면 새 표면의 생성, 기존 면의 지지와 가림 깊이를
-같은 검사 카메라에서 확인해야 한다.
+\section{공개 벤치의 후속 실행}
 
-\begin{figure}[htbp]
-\centering
-\includegraphics[width=.95\linewidth]{experiment-04/evidence/town-realism-world.jpg}
-\caption{두 월드의 고정 검사 카메라 E3과 E5. 왼쪽은 흐린 날 사진풍 B,
-오른쪽은 실사 D다.}
-\end{figure}
+\begin{enumerate}
+  \item Hypersim에서 검증한 카메라와 깊이 단위 변환을 사용해, 추가로 고정한
+    보류 카메라의 누적 월드를 평가한다. 예측 깊이, oracle-depth,
+    실제 목표 RGB를 추가한 진단 조건을 비교한다.
+    \href{https://github.com/apple-aiml-research/ml-hypersim}{Hypersim 공식 배포}.
+  \item 항구 S00--S01을 짧은 왕복의 회귀 사례로 두고, WorldScore의 정적 사진풍
+    사례에서 동결한 SDXL Base 및 DA3로 확장 유무, 겹침 정렬, 가시성 기반
+    융합을 비교한다. 카메라·프롬프트·시드와 호출 상한을 사전에 고정한다.
+    별도 왕복에서 동일 출발 포즈의 확장 전후 렌더를 비교하고 보류된 새
+    표면의 지지와 시차를 함께 기록한다.
+    \href{https://haoyi-duan.github.io/WorldScore/}{WorldScore 공식 벤치}.
+  \item 이번에 학습한 제어 분기의 효과를 더 많은 가림 경로와 장면에서 확인한다.
+    창작 월드의 보행성은 깊이·광선 지지와 별도로 검증한다.
+    \href{https://generative-models.kaist.ac.kr/creativegen/}{CreativeGen 과제 규정}.
+\end{enumerate}
 
-\paragraph{다음 비교에서 확인할 부분.}
-현재의 맵은 표면 위치를 줘 보행 경로를 제어할 수 있다. 창 유리나
-출입구처럼 벽 안으로 들어간 면에는 서로 다른 카메라에서 일치하는
-국소 깊이 대응이 필요하다. 생성한 새 배경은 기존 앞면과 깊이 순서를
-검사한 뒤 융합한다. 지지만 부족한 기존 면은 앞면을 선택하는 렌더
-조건부터 비교한다. 카메라, 프롬프트, 생성 호출 수와 보류 경로를
-고정해 가림 해제, 표면 일관성과 계산 비용을 함께 잰다.
+Hypersim 수치는 공식 분할 일부를 사용한 내부 파일럿이다. WorldScore-Static의
+공식 점수는 아직 산출하지 않았다.
 
 \end{document}

@@ -23,6 +23,10 @@ RANK = 8
 LR = 1e-4
 NEGATIVE = "people, text, watermark, warped perspective, distorted walls, fisheye"
 ATTENTION = ("to_q", "to_k", "to_v", "to_out.0")
+TARGET_PROFILES = {
+    "attention": ATTENTION,
+    "qkv-ffn": ("to_q", "to_k", "to_v", "ff.net.0.proj", "ff.net.2"),
+}
 ADAPTER_FILE = "pytorch_lora_weights.safetensors"
 
 
@@ -169,7 +173,8 @@ def learning_rate_at(step, warmup_steps):
     return LR * min(1.0, step / warmup_steps) if warmup_steps else LR
 
 
-def train(root, model, output, steps, interval, *, warmup_steps=0, probe_steps=(), save_final=False):
+def train(root, model, output, steps, interval, *, warmup_steps=0, probe_steps=(), save_final=False,
+          target_profile="attention", frozen_offload_mib=0):
     import torch
     from diffusers import DDPMScheduler, UNet2DConditionModel
     from peft import LoraConfig
@@ -181,6 +186,7 @@ def train(root, model, output, steps, interval, *, warmup_steps=0, probe_steps=(
         raise ValueError("Warmup must be nonnegative and shorter than training.")
     if any(not 0 < step <= steps for step in probe_steps):
         raise ValueError("Development probe steps must be inside the training run.")
+    target_modules = TARGET_PROFILES[target_profile]
     checkpoints = sorted({*range(interval, steps, interval), *probe_steps, steps})
     cv2.setNumThreads(1)
     torch.manual_seed(SEED)
@@ -193,7 +199,8 @@ def train(root, model, output, steps, interval, *, warmup_steps=0, probe_steps=(
                 "size_px": [width, height],
                 "steps": steps, "development_interval": interval, "effective_batch_size": 1,
                 "development_checkpoints": checkpoints,
-                "target_modules": ATTENTION, "training_unet_dtype": "bfloat16",
+                "target_profile": target_profile, "target_modules": target_modules, "training_unet_dtype": "bfloat16",
+                "frozen_offload_mib": frozen_offload_mib,
                 "latent_posterior": "mode", "seam_weight": 1.5, "manifest_sha256": digest(root / "pairs.json"),
                 "train_pairs": sum(row["split"] == "train" for row in train_rows),
                 "development_pairs": sum(row["split"] == "dev" for row in train_rows)}
@@ -212,9 +219,24 @@ def train(root, model, output, steps, interval, *, warmup_steps=0, probe_steps=(
                 model, subfolder="unet", variant="fp16", torch_dtype=torch.bfloat16, local_files_only=True)
             if unet.config.in_channels != 4:
                 raise ValueError("Expected the four-channel SDXL Base U-Net.")
+            expected = {
+                name for name, layer in unet.named_modules()
+                if isinstance(layer, torch.nn.Linear) and any(name.endswith("." + suffix) for suffix in target_modules)
+            }
             unet.requires_grad_(False)
-            unet.add_adapter(LoraConfig(r=RANK, lora_alpha=RANK, target_modules=list(ATTENTION),
+            unet.add_adapter(LoraConfig(r=RANK, lora_alpha=RANK, target_modules=list(target_modules),
                                        init_lora_weights="gaussian"))
+            adapted = {name: layer for name, layer in unet.named_modules() if hasattr(layer, "lora_A")}
+            counts = {suffix: sum(name.endswith("." + suffix) for name in adapted) for suffix in target_modules}
+            if (set(adapted) != expected or not all(counts.values())
+                    or any(layer.lora_A["default"].out_features != RANK
+                           or layer.lora_B["default"].in_features != RANK for layer in adapted.values())):
+                raise ValueError("LoRA injection did not cover the requested linear layers at the fixed rank.")
+            report["adapted_layers"] = counts
+            if frozen_offload_mib:
+                from .frozen_linear import offload_frozen_linears
+
+                report["frozen_offload"] = offload_frozen_linears(unet, frozen_offload_mib)
             unet.enable_gradient_checkpointing()
             unet.to("cuda")
             trainable = {name: weight for name, weight in unet.named_parameters() if weight.requires_grad}
@@ -285,7 +307,14 @@ def train(root, model, output, steps, interval, *, warmup_steps=0, probe_steps=(
     write_report(output / "training.json", report)
 
 
-def run_inpaint(root, rows, output, model, adapter, arm, seeds, size, memory):
+def activate_adapter(pipe, adapter):
+    pipe.load_lora_weights(str(adapter), weight_name=ADAPTER_FILE, local_files_only=True, adapter_name="worldgen")
+    pipe.set_adapters("worldgen", adapter_weights=1.0)
+    if pipe.get_active_adapters() != ["worldgen"]:
+        raise RuntimeError("The saved LoRA is not active.")
+
+
+def run_inpaint(root, rows, output, model, adapter, arm, seeds, size, memory, *, frozen_offload_mib=0):
     import torch
     from diffusers import StableDiffusionXLInpaintPipeline
     from PIL import Image
@@ -296,10 +325,11 @@ def run_inpaint(root, rows, output, model, adapter, arm, seeds, size, memory):
         if pipe.unet.config.in_channels != 4:
             raise ValueError("Expected four-channel SDXL Base inference.")
         if adapter:
-            pipe.load_lora_weights(str(adapter), weight_name=ADAPTER_FILE, local_files_only=True, adapter_name="worldgen")
-            pipe.set_adapters("worldgen", adapter_weights=1.0)
-            if pipe.get_active_adapters() != ["worldgen"]:
-                raise RuntimeError("The saved LoRA is not active.")
+            activate_adapter(pipe, adapter)
+        if frozen_offload_mib:
+            from .frozen_linear import offload_frozen_linears
+
+            offload_frozen_linears(pipe.unet.requires_grad_(False), frozen_offload_mib)
         pipe.enable_model_cpu_offload()
         pipe.set_progress_bar_config(disable=True)
     scores = []
@@ -347,10 +377,16 @@ def masked_rgb(image, target, mask):
             "psnr_db": float(-10 * np.log10(max(1e-12, np.square(residual).mean())))}
 
 
-def masked_depth(estimate, target, mask):
+def masked_depth(estimate, target, mask, *, relative=False):
     valid_target = mask & (target > .03) & np.isfinite(target)
     valid = valid_target & (estimate > .03) & np.isfinite(estimate)
     error = np.abs(estimate[valid] - target[valid])
+    if relative:
+        ratio = error / target[valid]
+        return {"target_rays": int(valid_target.sum()), "valid_rays": int(valid.sum()),
+                "relative_mae": float(ratio.mean()) if valid.any() else None,
+                "relative_median": float(np.median(ratio)) if valid.any() else None,
+                "within_10_percent": float((ratio <= .10).sum() / valid_target.sum()) if valid_target.any() else None}
     return {"target_rays": int(valid_target.sum()), "valid_rays": int(valid.sum()),
             "mae_m": float(error.mean()) if valid.any() else None,
             "depth_within_tolerance": float((error <= depth_tolerance(target[valid])).sum() / valid_target.sum())
@@ -380,6 +416,8 @@ def assess(root, output, rows, scores, da3, memory):
                         candidate.shape[1], candidate.shape[0], np.array(record["world_to_camera_m"]))
         with memory.measure(f"da3/{score['arm']}/{row['scene']}/{row['target']}/{score['seed']}"):
             raw = estimate_one(model, candidate, camera)
+        if "geometry.npz" in row["hashes"]:
+            verify_pair(folder, row, ("geometry.npz",))
         with np.load(folder / "geometry.npz", allow_pickle=False) as arrays:
             reference, truth = arrays["reference_depth"], arrays["target_depth"]
         try:
@@ -388,13 +426,15 @@ def assess(root, output, rows, scores, da3, memory):
             score["depth_calibration_error"] = str(error)
             continue
         score["depth_calibration"] = calibration
-        score["depth"] = {name: masked_depth(depth, truth, mask) for name, mask in
-                          (("edited", edit), ("seam", band & interior(truth)), ("preserved", ~edit))}
+        sparse = row.get("target_depth_kind") == "triangulated_sparse"
+        seam = band if sparse else band & interior(truth)
+        score["depth"] = {name: masked_depth(depth, truth, mask, relative=sparse) for name, mask in
+                          (("edited", edit), ("seam", seam), ("preserved", ~edit))}
     del model
     release_cuda()
 
 
-def evaluate(root, model, da3, adapter, output, seeds, *, baseline_adapter=None):
+def evaluate(root, model, da3, adapter, output, seeds, *, baseline_adapter=None, frozen_offload_mib=0):
     from .cuda import MemoryBudget
 
     if not seeds or len(set(seeds)) != len(seeds):
@@ -406,9 +446,11 @@ def evaluate(root, model, da3, adapter, output, seeds, *, baseline_adapter=None)
     rows = [row for row in rows if row["split"] == "test"]
     output.mkdir(parents=True, exist_ok=False)
     with MemoryBudget(BUDGET) as memory:
-        reference_scores = run_inpaint(root, rows, output, model, baseline_adapter, control, seeds, size, memory)
+        reference_scores = run_inpaint(root, rows, output, model, baseline_adapter, control, seeds, size, memory,
+                                      frozen_offload_mib=frozen_offload_mib)
         write_report(output / f"{control}-inference.json", reference_scores)
-        treatment_scores = run_inpaint(root, rows, output, model, adapter, treatment, seeds, size, memory)
+        treatment_scores = run_inpaint(root, rows, output, model, adapter, treatment, seeds, size, memory,
+                                      frozen_offload_mib=frozen_offload_mib)
         write_report(output / f"{treatment}-inference.json", treatment_scores)
         scores = reference_scores + treatment_scores
         base = {(row["id"], row["seed"]): row for row in reference_scores}
@@ -420,7 +462,8 @@ def evaluate(root, model, da3, adapter, output, seeds, *, baseline_adapter=None)
             raise RuntimeError("Evaluation arms used different denoising budgets.")
         assess(root, output, rows, scores, da3, memory)
     report = {"status": "completed", "size_px": size, "seeds": seeds, "strength": STRENGTH, "steps": STEPS,
-              "cfg": CFG, "negative_prompt": NEGATIVE, "manifest_sha256": digest(root / "pairs.json"),
+              "cfg": CFG, "negative_prompt": NEGATIVE, "frozen_offload_mib": frozen_offload_mib,
+              "manifest_sha256": digest(root / "pairs.json"),
               "adapter_sha256": adapter_digest,
               "pairs": rows, "evaluations": scores, "vram": memory.report()}
     if baseline_adapter:
@@ -436,12 +479,14 @@ def main():
         command.add_argument("pairs", type=Path)
         command.add_argument("--sdxl", type=Path, required=True)
         command.add_argument("--output", type=Path, required=True)
+        command.add_argument("--frozen-offload-mib", type=int, default=0)
         if name == "train":
             command.add_argument("--steps", type=int, default=300)
             command.add_argument("--development-interval", type=int, default=100)
             command.add_argument("--warmup-steps", type=int, default=0)
             command.add_argument("--development-probes", nargs="*", type=int, default=())
             command.add_argument("--save-final", action="store_true")
+            command.add_argument("--target-profile", choices=TARGET_PROFILES, default="attention")
         else:
             command.add_argument("--da3", type=Path, required=True)
             command.add_argument("--adapter", type=Path, required=True)
@@ -450,10 +495,11 @@ def main():
     args = parser.parse_args()
     if args.command == "train":
         train(args.pairs, args.sdxl, args.output, args.steps, args.development_interval,
-              warmup_steps=args.warmup_steps, probe_steps=args.development_probes, save_final=args.save_final)
+              warmup_steps=args.warmup_steps, probe_steps=args.development_probes, save_final=args.save_final,
+              target_profile=args.target_profile, frozen_offload_mib=args.frozen_offload_mib)
     else:
         evaluate(args.pairs, args.sdxl, args.da3, args.adapter, args.output, args.seeds,
-                 baseline_adapter=args.baseline_adapter)
+                 baseline_adapter=args.baseline_adapter, frozen_offload_mib=args.frozen_offload_mib)
 
 
 if __name__ == "__main__":

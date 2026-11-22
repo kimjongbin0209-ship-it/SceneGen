@@ -48,18 +48,38 @@ def save_rgb(path, rgb):
 
 
 def generate(sdxl, guide, edit, seed, memory, label, *, prompt=PROMPT, negative=NEGATIVE,
-             size=GENERATION_SIZE, strength=STRENGTH):
-    from diffusers import StableDiffusionXLInpaintPipeline
+             size=GENERATION_SIZE, strength=STRENGTH, frozen_offload_mib=0, adapter=None,
+             control_checkpoint=None, control_image=None):
+    from diffusers import StableDiffusionXLInpaintPipeline, StableDiffusionXLPipeline
     from PIL import Image
     import torch
 
+    if (guide is None) != (edit is None) or (guide is None and adapter is not None):
+        raise ValueError("Masked completion requires a guide and a mask; the anchor uses frozen SDXL.")
+    if (control_checkpoint is None)!=(control_image is None) or (guide is None and control_image is not None):
+        raise ValueError("Structural control requires a masked view and its render condition.")
+    pipeline = StableDiffusionXLPipeline if guide is None else StableDiffusionXLInpaintPipeline
     with memory.measure(f"{label}_sdxl_load"):
-        pipe = StableDiffusionXLInpaintPipeline.from_pretrained(
+        pipe = pipeline.from_pretrained(
             sdxl, variant="fp16", torch_dtype=torch.float16, local_files_only=True, add_watermarker=False,
         )
         if pipe.unet.config.in_channels != 4:
             raise ValueError("Experiment 3 requires the four-channel SDXL Base U-Net.")
+        adapter_hash = None
+        if adapter is not None:
+            from .lora import ADAPTER_FILE, activate_adapter
+
+            activate_adapter(pipe, adapter)
+            adapter_hash = digest(Path(adapter) / ADAPTER_FILE)
+        if frozen_offload_mib:
+            from .frozen_linear import offload_frozen_linears
+
+            offload_frozen_linears(pipe.unet.requires_grad_(False), frozen_offload_mib)
         pipe.enable_model_cpu_offload()
+        hook = None
+        if control_checkpoint is not None:
+            from .structural_control import attach
+            hook = attach(pipe, control_checkpoint, control_image, size)
         pipe.set_progress_bar_config(disable=True)
     calls = 0
 
@@ -69,18 +89,27 @@ def generate(sdxl, guide, edit, seed, memory, label, *, prompt=PROMPT, negative=
         return values
 
     try:
-        with memory.measure(f"{label}_sdxl_inpaint"):
-            image = Image.fromarray(guide).resize(size, Image.Resampling.LANCZOS)
-            mask = Image.fromarray(edit.astype(np.uint8) * 255).resize(size, Image.Resampling.NEAREST)
-            result = pipe(prompt=prompt, negative_prompt=negative, image=image, mask_image=mask,
-                          width=size[0], height=size[1], strength=strength,
+        mode = "text2img" if guide is None else "inpaint"
+        with memory.measure(f"{label}_sdxl_{mode}"):
+            conditioning = {}
+            if guide is not None:
+                conditioning = dict(image=Image.fromarray(guide).resize(size, Image.Resampling.LANCZOS),
+                                    mask_image=Image.fromarray(edit.astype(np.uint8)*255).resize(size, Image.Resampling.NEAREST),
+                                    strength=strength)
+            result = pipe(prompt=prompt, negative_prompt=negative, **conditioning,
+                          width=size[0], height=size[1],
                           guidance_scale=CFG, num_inference_steps=STEPS,
                           generator=torch.Generator(device="cpu").manual_seed(seed), callback_on_step_end=count_step)
             rgb = np.asarray(result.images[0]).copy()
-            info = {"unet_calls": calls, "scheduler": type(pipe.scheduler).__name__,
+            info = {"pipeline": pipeline.__name__, "unet_calls": calls, "scheduler": type(pipe.scheduler).__name__,
+                    "steps": STEPS, "cfg": CFG, "adapter_sha256": adapter_hash,
                     "diffusers": version("diffusers"), "unet_input_channels": pipe.unet.config.in_channels}
+            if control_checkpoint is not None:
+                info["control_sha256"] = digest(control_checkpoint)
             return rgb, info
     finally:
+        if hook is not None:
+            hook.remove()
         del pipe
         gc.collect()
         torch.cuda.empty_cache()
