@@ -30,7 +30,7 @@ from pose_validation.__main__ import write_report
 from .completion_geometry import depth_tolerance
 from .inpaint_bench import bands, edge_error
 from .lora import load_inputs, masked_depth, masked_rgb, pair_directory, pairs_from, release_cuda
-from .lora_pairs import nice_frames, position
+from .lora_pairs import Frame, nice_frames, position
 from .replica_source import read_photo
 
 
@@ -90,12 +90,29 @@ def fetch_target_depth(data, rows):
     print(len(missing), "target depth frames fetched", flush=True)
 
 
-def label_pairs(pairs, data, rows, output):
+class Frames:
+    """Reference and target frames of a pair: NICE-SLAM Replica (train/dev) or the test plans."""
+
+    def __init__(self, data, test_data=None, test_plans=()):
+        from .replica_completion import load_split
+
+        self.data, self.test = data, {}
+        for path in test_plans:
+            plan, references, inspection, _, _ = load_split(test_data, path)
+            self.test[plan["scene"]] = {view.index: Frame(view) for view in (*references, *inspection)}
+
+    def __call__(self, row, *indices):
+        if row["split"] == "test":
+            return {index: self.test[row["scene"]][index] for index in indices}
+        return nice_frames(self.data, row["scene"], set(indices))
+
+
+def label_pairs(pairs, frames_for, rows, output):
     records = {}
     for row in rows:
         folder = pair_directory(pairs, row)
         _, edit = load_inputs(folder)
-        frames = nice_frames(data, row["scene"], {row["reference"], row["target"]})
+        frames = frames_for(row, row["reference"], row["target"])
         labels = visibility(frames[row["reference"]], frames[row["target"]], edit)
         path = output / "labels" / f"{row['id'].replace('/', '__')}.png"
         path.parent.mkdir(parents=True, exist_ok=True)
@@ -108,7 +125,7 @@ def label_pairs(pairs, data, rows, output):
     return records
 
 
-def depth_scorer(data, da3):
+def depth_scorer(frames_for, da3):
     """DA3 on a result, scale/offset fitted to ground truth on preserved pixels (evaluation only).
 
     Errors inside the edit regions then measure whether the inpainted pixels imply the right
@@ -122,7 +139,7 @@ def depth_scorer(data, da3):
     model = DepthAnything3.from_pretrained(str(da3)).eval().to("cuda")
 
     def score(row, candidate, labels):
-        frames = nice_frames(data, row["scene"], {row["target"]})
+        frames = frames_for(row, row["target"])
         target = frames[row["target"]]
         truth = target.read_depth()
         raw = estimate_one(model, candidate, target.camera)
@@ -266,6 +283,9 @@ def run(args):
     rows, _ = pairs_from(args.pairs, required=(args.split,))
     rows = [row for row in rows if row["split"] == args.split]
     args.output.mkdir(parents=True, exist_ok=False)
+    if args.split == "test" and not args.test_plans:
+        raise ValueError("--split test needs --test-data and --test-plans.")
+    frames_for = Frames(args.data, args.test_data, args.test_plans)
     if args.labels_from:
         # Score this pair set on another set's regions (e.g. a smaller-erosion guide judged on
         # the original edit mask).  Only pair IDs present in both are compared.
@@ -281,8 +301,9 @@ def run(args):
                 name: float((~edit & (labels == code)).sum() / max(1, (labels == code).sum()))
                 for name, code in LABELS.items() if name != "preserved"}
     else:
-        fetch_target_depth(args.data, rows)
-        records = label_pairs(args.pairs, args.data, rows, args.output)
+        if args.split != "test":
+            fetch_target_depth(args.data, rows)
+        records = label_pairs(args.pairs, frames_for, rows, args.output)
     fractions = {name: float(np.mean([r["edit_fraction"][name] for r in records.values()]))
                  for name in LABELS if name != "preserved"}
     if args.labels_from:
@@ -292,7 +313,7 @@ def run(args):
     report = {"split": args.split, "pairs": len(rows), "mean_edit_fraction": fractions, "per_pair": records}
     lines = ["Mean share of edit pixels: " + ", ".join(f"{k} {v:.3f}" for k, v in fractions.items())]
     if args.sweep:
-        depth, close = depth_scorer(args.data, args.da3) if args.da3 else (None, None)
+        depth, close = depth_scorer(frames_for, args.da3) if args.da3 else (None, None)
         arms, scores = rescore(args.pairs, args.sweep, rows, records, args.output, depth)
         if close:
             close()
@@ -309,7 +330,9 @@ def main():
     parser = ArgumentParser(description=__doc__.split("\n\n")[0])
     parser.add_argument("pairs", type=Path)
     parser.add_argument("data", type=Path, help="Replica scene folders with traj.txt and results/ (train/dev).")
-    parser.add_argument("--split", choices=("train", "dev"), default="dev")
+    parser.add_argument("--split", choices=("train", "dev", "test"), default="dev")
+    parser.add_argument("--test-data", type=Path, help="ReplicaMultiAgent root for --split test.")
+    parser.add_argument("--test-plans", type=Path, nargs="*", default=())
     parser.add_argument("--sweep", type=Path, nargs="+", help="inpaint_bench output folders to rescore by region.")
     parser.add_argument("--da3", type=Path, help="Also score DA3 depth of results in each region.")
     parser.add_argument("--labels-from", type=Path, help="Reuse region labels from another visibility run.")
