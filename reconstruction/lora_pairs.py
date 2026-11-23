@@ -101,13 +101,20 @@ def fit_planes(points, colors, margin=PLANE_MARGIN_M):
     return planes
 
 
-def reference_geometry(frame, model, plane_margin=PLANE_MARGIN_M):
+def reference_geometry(frame, model, plane_margin=PLANE_MARGIN_M, sensor=True):
+    """Reference points for the guide.  ``sensor=False`` uses DA3's metric depth as is, with no
+    sensor-depth calibration or filtering, as a generated world (which has no depth sensor) would."""
     camera = frame.camera
     rgb, observed = frame.read_rgb(), frame.read_depth()
     raw = estimate_one(model, rgb, camera)
-    calibrated, trace = fit_depth(raw, observed, observed > 0)
-    valid = interior(observed) & interior(calibrated)
-    valid &= abs(calibrated - observed) <= depth_tolerance(observed)
+    if sensor:
+        calibrated, trace = fit_depth(raw, observed, observed > 0)
+        valid = interior(observed) & interior(calibrated)
+        valid &= abs(calibrated - observed) <= depth_tolerance(observed)
+    else:
+        calibrated, trace = np.where(np.isfinite(raw), raw, 0).astype(np.float32), {"sensor_depth": False}
+        valid = interior(calibrated)
+        observed = calibrated
     rays, origin = camera.rays(), position(camera)
     points = origin + rays[valid] * calibrated[valid, None]
     sample = interior(observed)[3::8, 3::8]
@@ -181,7 +188,7 @@ def save_pair(output, row, source, ref, target, projection):
 
 
 def prepare(data, scene_plan, test_data, test_plans, da3, output, *, splits=("train", "dev"),
-            radius_px=RADIUS_PX, erode_px=ERODE_PX, open_px=0, plane_margin=PLANE_MARGIN_M):
+            radius_px=RADIUS_PX, erode_px=ERODE_PX, open_px=0, plane_margin=PLANE_MARGIN_M, sensor=True):
     import torch
     from depth_anything_3.api import DepthAnything3
     from .cuda import MemoryBudget
@@ -206,7 +213,7 @@ def prepare(data, scene_plan, test_data, test_plans, da3, output, *, splits=("tr
             with memory.measure(scene["scene"]):
                 for a, b in pairs:
                     if a not in sources:
-                        sources[a] = reference_geometry(frames[a], model, plane_margin)
+                        sources[a] = reference_geometry(frames[a], model, plane_margin, sensor)
                     projection = reproject(sources[a], frames[b].camera, radius_px, erode_px, open_px)
                     rows.append(save_pair(output, context, sources[a], frames[a], frames[b], projection))
             count = sum(row["scene"] == scene["scene"] and "id" in row for row in rows)
@@ -217,7 +224,7 @@ def prepare(data, scene_plan, test_data, test_plans, da3, output, *, splits=("tr
             context = {"scene": plan["scene"], "split": "test", "release": plan["release"],
                        "prompt": plan["prompt"], "trajectory_sha256": trajectory}
             with memory.measure(plan["scene"]):
-                sources = [reference_geometry(frame, model, plane_margin) for frame in refs]
+                sources = [reference_geometry(frame, model, plane_margin, sensor) for frame in refs]
                 for view in inspection:
                     target = Frame(view)
                     ranked = []
@@ -237,7 +244,8 @@ def prepare(data, scene_plan, test_data, test_plans, da3, output, *, splits=("tr
     write_report(output / "pairs.json", {"size_px": SIZE, "da3": da3.name, "scenes": identities,
                                          "preservation_fraction_range": [MIN_KEEP, 1 - MIN_EDIT],
                                          "reprojection": {"radius_px": radius_px, "erode_px": erode_px,
-                                                          "open_px": open_px, "plane_margin_m": plane_margin},
+                                                          "open_px": open_px, "plane_margin_m": plane_margin,
+                                                          "sensor_calibrated_reference": sensor},
                                          "pairs": rows, "vram": memory.report()})
 
 
@@ -256,12 +264,14 @@ def main():
     parser.add_argument("--erode-px", type=int, default=ERODE_PX)
     parser.add_argument("--open-px", type=int, default=0)
     parser.add_argument("--plane-margin", type=float, default=PLANE_MARGIN_M)
+    parser.add_argument("--no-sensor-depth", action="store_true",
+                        help="Reproject raw DA3 metric depth (no sensor calibration), as in a generated world.")
     args = parser.parse_args()
     if args.test_plans and args.test_data is None:
         parser.error("--test-plans needs --test-data")
     prepare(args.data, args.scene_plan, args.test_data, args.test_plans, args.da3, args.output,
             splits=args.splits, radius_px=args.radius_px, erode_px=args.erode_px, open_px=args.open_px,
-            plane_margin=args.plane_margin)
+            plane_margin=args.plane_margin, sensor=not args.no_sensor_depth)
 
 
 if __name__ == "__main__":
