@@ -2675,3 +2675,86 @@ $384\times216$, 수평 거리 12\,m 이내에서 셀 중심이 이미지에 들�
 34.5\%에는 서로 다른 의미가 있다. 이 검사는 옥상·벽의 면적,
 장면의 실측 정답 또는 지도 전체의 3D 완성도를 측정하지 않는다.
 \endgroup
+
+\clearpage
+\subsection{소 두 마리와 오두막을 담은 목초지의 이동 범위 확장}
+\label{sec:meadow-expansion}
+\begingroup
+\small
+\IfFileExists{runs/experiment-04/meadow-two-cows/README.md}
+  {\def\meadowdir{runs/experiment-04/meadow-two-cows/expanded/explore/}}
+  {\def\meadowdir{../runs/experiment-04/meadow-two-cows/expanded/explore/}}
+
+작은 목초지를 넓은 경로에서 탐험할 때, 기존에 보이던 소 두 마리와 오두막을
+보존하면서 새로 드러나는 풀밭을 얼마나 채울 수 있는지 측정했다.
+초기 월드는 시드 241113의 SDXL 이미지에서 출발해 네 포즈의 RGB와 깊이를
+융합한 가우시안 202,703개였다. 같은 월드를 고정한 뒤 카메라의 좌우 이동 폭을
+1.2\,m에서 7.2\,m로 넓혔다. 처음 위치에서 뒤로 3.2\,m까지 이동할 수 있으며,
+기존 앞쪽 위치를 포함한 앞뒤 범위는 3.58\,m다.
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=.49\linewidth]{\meadowdir back-before.png}\hfill
+\includegraphics[width=.49\linewidth]{\meadowdir back-after.png}
+\caption{같은 후방 중앙 포즈에서 렌더한 작은 월드(왼쪽)와 최종 확장 월드(오른쪽).
+카메라를 3.2\,m 뒤로 옮기면 원래 시야의 바깥쪽과 가까운 풀밭이 드러난다.
+이 프레임에서 지지된 픽셀은 518,400개 중 378,443개에서 518,400개로 늘었다.}
+\label{fig:meadow-back}
+\end{figure}
+
+\paragraph{카메라와 생성.}
+정면 위치에서 좌우 $20^\circ$, $40^\circ$를 본 네 포즈와 후방 두 위치,
+좌우 양측 열두 위치를 추가했다. 최종 22개 참조 포즈의 광학 중심은 18곳이다.
+KCLOUD 단일 20\,GB vGPU에서 각 추가 포즈의 $1536\times864$ 이미지를 생성했다.
+누적 월드를 렌더하고 가까운 키프레임 최대 여섯 장을 재투영해 관측된 색을
+고정했다. 빈 부분에는 좌·우·후방용 SDXL 목초지 이미지로 배경 질감을 주고
+경계에는 이미 관측한 잔디와 능선을 짧게 반사한 뒤 SDXL로 인페인팅했다.
+
+\paragraph{깊이와 가림 해제.}
+완성된 RGB마다 Depth Anything V2 Metric Outdoor Large로 깊이를 다시 추정했다.
+겹치는 영역에서 척도만 맞추거나 척도와 오프셋을 함께 맞췄다. 각각 2개와
+16개 포즈에서 선택됐다. 정렬한 깊이를 역투영해 새 가우시안의 중심을 정하고
+XYZ를 고정했다. 남은 틈에서 주변 관측 깊이 범위 안에 있으면서 기존 표면
+뒤에 놓일 수 있는 후보를 검사해 13,579개를 추가했다. 이렇게 얻은 주 표면은
+455,790개다. 그래도 비는 광선에는 포즈별 RGB-D에서 배경 가우시안 43,515개를
+만들었다. 모든 시점에서 배경층을 먼저 그리고 주 표면을 그 위에 합성한다.
+
+\paragraph{기존 경로 보호.}
+기존 73프레임은 보호 검사에 사용했다. 이전에 지지되던 픽셀의 소실은 0개였다.
+깊이가 $\max(0.05\,\mathrm{m},\,0.025z)$보다 앞으로 이동한 픽셀도 0개였고,
+기존 $\alpha>0.97$인 픽셀에서 8비트 RGB 채널 평균 절대차가 8을 넘은 경우도
+0개였다. 여기서 $z$는 기존 월드의 카메라 깊이다.
+
+\clearpage
+\subsubsection*{넓어진 경로에서의 화면 지지와 원래 시점 보존}
+뒤쪽 중앙에서 출발해 왼쪽과 오른쪽을 돌아오는 12초 경로를
+$960\times540$ 해상도로 145프레임 렌더했다. 표~\ref{tab:meadow-coverage}는
+참조 포즈와 일치하는 프레임을 제외한 138개 보간 포즈에서, 누적 불투명도
+$\alpha\geq0.8$인 픽셀이 차지한 비율을 비교한 결과다.
+
+\begin{table}[htbp]\centering
+\caption{동일한 138개 보간 포즈에서 측정한 화면 지지율(\%). 최저값은
+해당 단계에서 지지율이 가장 낮았던 한 프레임의 값이다.}
+\label{tab:meadow-coverage}
+\begin{tabularx}{\linewidth}{@{}Yrr@{}}
+\toprule
+월드와 렌더 단계 & 평균 & 최저 \\
+\midrule
+작은 목초지를 확장 경로에서 렌더 & 76.49 & 62.27 \\
+추가 18개 포즈의 깊이 융합 & 92.20 & 88.08 \\
+가림 해제 보정 후 주 표면 & 94.84 & 92.11 \\
+주 표면과 RGB-D 배경층 합성 & 99.99 & 99.92 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=.76\linewidth,height=.39\textheight,keepaspectratio]{\meadowdir tour.jpg}
+\caption{최종 월드를 같은 경로의 여섯 위치에서 렌더한 모습.
+좌우 끝에서는 두 소의 몸통 가장자리와 뒷다리가 잔디에 섞이고 일부 풀밭에 이음선이 보인다.}
+\label{fig:meadow-route}
+\end{figure}
+
+배경층은 외곽에서 밝게 비던 영역을 줄였다. 99.99\%는 두 층이 함께 채운
+화면의 비율이며, 가려져 있던 동물 옆면의 실제 형상에는 정답 측정값이 없다.
+\href{https://github.com/kimjongbin0209-ship-it/worldgen-cs378-creativegen/tree/c77d0ff1d41df3eefc297c7be3333bbbb52d12cd/runs/experiment-04/meadow-two-cows}{실행 기록, 뷰어 및 프레임별 결과}.
+\endgroup
