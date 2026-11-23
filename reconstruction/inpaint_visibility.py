@@ -35,6 +35,7 @@ from .replica_source import read_photo
 
 LABELS = {"preserved": 0, "seen": 1, "occluded": 2, "outside": 3, "nodepth": 4}
 GENERATED = ("occluded", "outside")
+SEAM_PX = 8
 
 
 def visibility(reference, target, edit):
@@ -129,10 +130,13 @@ def depth_scorer(data, da3):
         except ValueError:
             return None
         generated = np.isin(labels, [LABELS[name] for name in GENERATED])
+        inner = cv2.distanceTransform((labels != LABELS["preserved"]).astype(np.uint8), cv2.DIST_L2, 5)
+        seam = (inner > 0) & (inner <= SEAM_PX) & interior(truth)
         preserved = (labels == LABELS["preserved"]) & interior(truth)
         # Inference-time proxy: how well the result's depth agrees with the locked geometry.
         # In the world pipeline the rendered 3DGS depth plays the role of ``truth`` here.
         return {"preserved": masked_depth(depth, truth, preserved, relative=True),
+                "seam": masked_depth(depth, truth, seam, relative=True),
                 "seen": masked_depth(depth, truth, labels == LABELS["seen"], relative=True),
                 "generated": masked_depth(depth, truth, generated, relative=True)}
 
@@ -144,13 +148,20 @@ def depth_scorer(data, da3):
     return score, close
 
 
-def rescore(pairs, sweep, rows, records, output, depth=None):
-    evaluation = json.loads((sweep / "evaluation.json").read_text())
+def rescore(pairs, sweeps, rows, records, output, depth=None):
+    """Score every result of one or more bench folders; a repeated (pair, arm, seed) keeps the first."""
     lookup = {row["id"]: row for row in rows}
+    arms, results, done = [], [], set()
+    for sweep in sweeps:
+        evaluation = json.loads((sweep / "evaluation.json").read_text())
+        arms += [arm for arm in evaluation["arms"] if arm not in arms]
+        for score in evaluation["evaluations"]:
+            key = (score["id"], score["arm"], score["seed"])
+            if score["id"] in records and key not in done:
+                done.add(key)
+                results.append((sweep, score))
     scores = []
-    for score in evaluation["evaluations"]:
-        if score["id"] not in records:
-            continue
+    for sweep, score in results:
         folder = pair_directory(pairs, lookup[score["id"]])
         labels = cv2.imread(str(output / records[score["id"]]["labels"]), cv2.IMREAD_GRAYSCALE)
         target = cv2.cvtColor(read_photo(folder / "target.png"), cv2.COLOR_BGR2RGB)
@@ -169,7 +180,6 @@ def rescore(pairs, sweep, rows, records, output, depth=None):
         if depth:
             entry["depth"] = depth(lookup[score["id"]], candidate, labels)
         scores.append(entry)
-    arms = list(evaluation["arms"])
     if depth:
         # DA3 on the real target frame: the floor any inpainting can reach under this metric.
         arms.append("target")
@@ -188,6 +198,7 @@ METRICS = {
     "generated_sharpness_ratio": lambda s: s["generated_sharpness_ratio"],
     "edge_gradient_error": lambda s: s["edge_gradient_error"],
     "preserved_depth_rel": lambda s: s["depth"]["preserved"]["relative_mae"],
+    "seam_depth_rel": lambda s: s["depth"]["seam"]["relative_mae"],
     "seen_depth_rel": lambda s: s["depth"]["seen"]["relative_mae"],
     "generated_depth_rel": lambda s: s["depth"]["generated"]["relative_mae"],
     "generated_depth_within10": lambda s: s["depth"]["generated"]["within_10_percent"],
@@ -256,11 +267,22 @@ def run(args):
         records = {key: value | {"labels": str((args.labels_from / value["labels"]).resolve())}
                    for key, value in previous.items() if key in {row["id"] for row in rows}}
         rows = [row for row in rows if row["id"] in records]
+        for row in rows:
+            # Share of each original region that this pair set now locks from the reprojection.
+            _, edit = load_inputs(pair_directory(args.pairs, row))
+            labels = cv2.imread(records[row["id"]]["labels"], cv2.IMREAD_GRAYSCALE)
+            records[row["id"]]["now_locked"] = {
+                name: float((~edit & (labels == code)).sum() / max(1, (labels == code).sum()))
+                for name, code in LABELS.items() if name != "preserved"}
     else:
         fetch_target_depth(args.data, rows)
         records = label_pairs(args.pairs, args.data, rows, args.output)
     fractions = {name: float(np.mean([r["edit_fraction"][name] for r in records.values()]))
                  for name in LABELS if name != "preserved"}
+    if args.labels_from:
+        locked = {name: float(np.mean([r["now_locked"][name] for r in records.values()]))
+                  for name in LABELS if name != "preserved"}
+        fractions |= {f"{name}_now_locked": value for name, value in locked.items()}
     report = {"split": args.split, "pairs": len(rows), "mean_edit_fraction": fractions, "per_pair": records}
     lines = ["Mean share of edit pixels: " + ", ".join(f"{k} {v:.3f}" for k, v in fractions.items())]
     if args.sweep:
@@ -270,7 +292,7 @@ def run(args):
             close()
             extra_arms, extra = select_seeds(arms, scores)
             arms, scores = arms + extra_arms, scores + extra
-        report |= {"sweep": str(args.sweep), "summary": summarize(arms, scores), "evaluations": scores}
+        report |= {"sweeps": [str(path) for path in args.sweep], "summary": summarize(arms, scores), "evaluations": scores}
         lines.append(table(report["summary"]))
     write_report(args.output / "visibility.json", report)
     (args.output / "summary.md").write_text("\n\n".join(lines) + "\n")
@@ -282,7 +304,7 @@ def main():
     parser.add_argument("pairs", type=Path)
     parser.add_argument("data", type=Path, help="Replica scene folders with traj.txt and results/ (train/dev).")
     parser.add_argument("--split", choices=("train", "dev"), default="dev")
-    parser.add_argument("--sweep", type=Path, help="An inpaint_bench output folder to rescore by region.")
+    parser.add_argument("--sweep", type=Path, nargs="+", help="inpaint_bench output folders to rescore by region.")
     parser.add_argument("--da3", type=Path, help="Also score DA3 depth of results in each region.")
     parser.add_argument("--labels-from", type=Path, help="Reuse region labels from another visibility run.")
     parser.add_argument("--output", type=Path, required=True)

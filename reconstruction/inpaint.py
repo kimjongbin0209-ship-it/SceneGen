@@ -8,7 +8,8 @@ compare one change at a time:
 * ``dilate_px``  grows the region SDXL may repaint, giving the sampler context across the seam.
   The original edit mask is still the only region whose pixels can change in the result.
 * ``fill``       replaces the guide under the repaint region before encoding (classical
-  ``cv2.inpaint``; no learned model), so ``strength < 1`` does not inherit flat map colours.
+  ``cv2.inpaint`` Telea/NS, or a push-pull ``pyramid`` that extrapolates smooth colour without
+  Telea's radial streaks; no learned model), so ``strength < 1`` does not inherit flat map colours.
 * ``blend``      composites the result back onto the locked pixels: ``hard`` paste, or
   ``poisson`` gradient-domain blending (Perez et al. 2003) that keeps SDXL's texture inside
   the edit while matching the locked colours on its boundary.
@@ -24,7 +25,7 @@ import cv2
 import numpy as np
 
 
-FILLS = ("guide", "telea", "ns")
+FILLS = ("guide", "telea", "ns", "pyramid")
 BLENDS = ("none", "hard", "poisson")
 
 
@@ -60,6 +61,8 @@ ARMS = {
     "s085-poisson": InpaintConfig(strength=0.85, blend="poisson"),
     "s100-poisson": InpaintConfig(strength=1.0, blend="poisson"),
     "telea-s085-poisson": InpaintConfig(fill="telea", strength=0.85, blend="poisson"),
+    "pyramid-poisson": InpaintConfig(fill="pyramid", blend="poisson"),
+    "pyramid-s085-poisson": InpaintConfig(fill="pyramid", strength=0.85, blend="poisson"),
 }
 
 
@@ -76,12 +79,37 @@ def grow(edit, pixels):
     return cv2.dilate(edit.astype(np.uint8), disc) > 0
 
 
+def push_pull(image, known):
+    """Fill unknown pixels from a weighted image pyramid (Gortler et al. 1996 push-pull).
+
+    Each coarser level averages known pixels only; holes are then filled coarse-to-fine, so
+    large regions get a smooth extrapolation of the surrounding colour.
+    """
+    value = image.astype(np.float32) * known[..., None]
+    weight = known.astype(np.float32)
+    levels = [(value, weight)]
+    while min(weight.shape) > 2:
+        size = (max(1, weight.shape[1] // 2), max(1, weight.shape[0] // 2))
+        value = cv2.resize(value, size, interpolation=cv2.INTER_AREA)
+        weight = cv2.resize(weight, size, interpolation=cv2.INTER_AREA)
+        levels.append((value, weight))
+    value, weight = levels[-1]
+    filled = value / np.maximum(weight, 1e-6)[..., None]
+    for value, weight in reversed(levels[:-1]):
+        coarse = cv2.resize(filled, weight.shape[::-1], interpolation=cv2.INTER_LINEAR)
+        alpha = np.clip(weight, 0, 1)[..., None]
+        filled = alpha * (value / np.maximum(weight, 1e-6)[..., None]) + (1 - alpha) * coarse
+    return np.clip(np.rint(filled), 0, 255).astype(image.dtype)
+
+
 def fill(guide, region, mode):
     """Initial RGB under ``region``; pixels outside it are returned unchanged."""
     if mode == "guide" or not region.any():
         return guide.copy()
     if region.all():
         raise ValueError("Classical fill needs at least one known pixel.")
+    if mode == "pyramid":
+        return np.where(region[..., None], push_pull(guide, ~region), guide)
     flag = cv2.INPAINT_TELEA if mode == "telea" else cv2.INPAINT_NS
     filled = cv2.inpaint(np.ascontiguousarray(guide), region.astype(np.uint8), 5, flag)
     return np.where(region[..., None], filled, guide)

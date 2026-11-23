@@ -41,6 +41,18 @@ class MaskOpsTest(unittest.TestCase):
         filled = fill(guide, edit, "telea")
         np.testing.assert_array_equal(filled[~edit], guide[~edit])
         np.testing.assert_array_equal(fill(guide, edit, "guide"), guide)
+        np.testing.assert_array_equal(fill(guide, edit, "pyramid")[~edit], guide[~edit])
+
+    def test_pyramid_fill_extrapolates_smoothly(self):
+        guide, edit = textured(), box()
+        flat = np.full_like(guide, 90)
+        flat[edit] = 255
+        filled = fill(flat, edit, "pyramid")
+        self.assertTrue((np.abs(filled[edit].astype(int) - 90) <= 1).all())
+        ramp = fill(guide, edit, "pyramid").astype(int)
+        # Inside a horizontal colour ramp the fill stays between the left and right borders.
+        row = ramp[22, 16:36, 0]
+        self.assertTrue(guide[22, 15, 0] - 8 <= row.min() and row.max() <= guide[22, 36, 0] + 8)
 
 
 class BlendTest(unittest.TestCase):
