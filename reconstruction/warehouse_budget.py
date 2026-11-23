@@ -166,8 +166,8 @@ def seam_samples(vertices):
     )
 
 
-def continuity(obs, rgb, depth, line):
-    # Ordered depth-supported edge recall and the longest unbroken run at ±2 px.
+def seam_evidence(obs, rgb, depth, line):
+    """Per-pixel depth and directional edge tests in each ordered 5×5 neighborhood."""
     pts, ids = seam_samples(line)
     pts = pts[np.argsort(ids)]
     orientation = np.degrees(np.arctan2(*(pts[-1] - pts[0])[::-1]))
@@ -182,26 +182,29 @@ def continuity(obs, rgb, depth, line):
 
     old_grad = directional(rgb)
     measured = directional(obs.rgb)
-    hit = []
-    supported = []
-    edge_hits = []
+    depths, edges = [], []
     for x, y in pts:
         tile = np.s_[y - 2 : y + 3, x - 2 : x + 3]
         ok = obs.supported[tile] & (
             abs(obs.depth[tile] - depth[tile]) <= np.maximum(0.12, 0.10 * depth[tile])
         )
         edge = measured[tile] >= max(20.0, 0.40 * old_grad[tile].max())
-        supported.append(ok.any())
-        edge_hits.append(edge.any())
-        hit.append((ok & edge).any())
+        depths.append(ok)
+        edges.append(edge)
+    return pts, np.stack(depths), np.stack(edges)
+
+
+def continuity(obs, rgb, depth, line):
+    _, depths, edges = seam_evidence(obs, rgb, depth, line)
+    hit = (depths & edges).any(axis=(1, 2))
     streak = longest = 0
     for good in hit:
         streak = streak + 1 if good else 0
         longest = max(longest, streak)
     return {
-        "samples": len(pts),
-        "depth_support": int(sum(supported)),
-        "appearance_edge": int(sum(edge_hits)),
+        "samples": len(hit),
+        "depth_support": int(depths.any(axis=(1, 2)).sum()),
+        "appearance_edge": int(edges.any(axis=(1, 2)).sum()),
         "both": int(sum(hit)),
         "longest": int(longest),
     }

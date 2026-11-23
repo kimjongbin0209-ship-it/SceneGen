@@ -1,7 +1,6 @@
 """Shared point memory for numbered, map-conditioned cameras; reconstruct after the keyframes are fixed."""
 
 from dataclasses import replace
-from hashlib import file_digest
 
 import cv2
 import numpy as np
@@ -194,8 +193,7 @@ def record_checkpoints(root=None, *, include_control=True):
         files["team_structural_control"] = patrol.bench.CONTROL
     weights = {}
     for name, path in files.items():
-        with path.open("rb") as reader:
-            weights[name] = file_digest(reader, "sha256").hexdigest()
+        weights[name] = digest(path)
     manifest = (root or OUT) / "checkpoints.json"
     if manifest.exists() and patrol.read(manifest) != weights:
         raise ValueError("Cached keyframes belong to different model weights")

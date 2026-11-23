@@ -20,7 +20,11 @@ ORDER = ("M1", "C1", "M2", "C2", "M3", "C3", "M4", "C4", "M5")
 
 
 def digest(path):
-    return sha256(path.read_bytes()).hexdigest()
+    hasher = sha256()
+    with path.open("rb") as stream:
+        for block in iter(lambda: stream.read(2**20), b""):
+            hasher.update(block)
+    return hasher.hexdigest()
 
 
 @dataclass(frozen=True)
