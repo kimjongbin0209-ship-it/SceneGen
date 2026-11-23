@@ -41,7 +41,8 @@ class MaskOpsTest(unittest.TestCase):
         filled = fill(guide, edit, "telea")
         np.testing.assert_array_equal(filled[~edit], guide[~edit])
         np.testing.assert_array_equal(fill(guide, edit, "guide"), guide)
-        np.testing.assert_array_equal(fill(guide, edit, "pyramid")[~edit], guide[~edit])
+        for mode in ("pyramid", "nearest"):
+            np.testing.assert_array_equal(fill(guide, edit, mode)[~edit], guide[~edit])
 
     def test_pyramid_fill_extrapolates_smoothly(self):
         guide, edit = textured(), box()
@@ -53,6 +54,17 @@ class MaskOpsTest(unittest.TestCase):
         # Inside a horizontal colour ramp the fill stays between the left and right borders.
         row = ramp[22, 16:36, 0]
         self.assertTrue(guide[22, 15, 0] - 8 <= row.min() and row.max() <= guide[22, 36, 0] + 8)
+
+
+class TownGuideTest(unittest.TestCase):
+    def test_nearest_fill_matches_the_world_guide(self):
+        from types import SimpleNamespace
+
+        from reconstruction.town_memory import guide_image
+
+        guide, edit = textured(), box()
+        projection = SimpleNamespace(supported=np.ones(edit.shape, bool), rgb=guide)
+        np.testing.assert_array_equal(fill(guide, edit, "nearest"), guide_image(projection, edit))
 
 
 class BlendTest(unittest.TestCase):

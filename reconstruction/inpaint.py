@@ -9,7 +9,8 @@ compare one change at a time:
   The original edit mask is still the only region whose pixels can change in the result.
 * ``fill``       replaces the guide under the repaint region before encoding (classical
   ``cv2.inpaint`` Telea/NS, or a push-pull ``pyramid`` that extrapolates smooth colour without
-  Telea's radial streaks; no learned model), so ``strength < 1`` does not inherit flat map colours.
+  Telea's radial streaks, or ``nearest`` colour blurred by a 19 px Gaussian as in
+  ``town_memory.guide_image``; no learned model), so ``strength < 1`` does not inherit flat map colours.
 * ``blend``      composites the result back onto the locked pixels: ``hard`` paste, or
   ``poisson`` gradient-domain blending (Perez et al. 2003) that keeps SDXL's texture inside
   the edit while matching the locked colours on its boundary.
@@ -25,7 +26,7 @@ import cv2
 import numpy as np
 
 
-FILLS = ("guide", "telea", "ns", "pyramid")
+FILLS = ("guide", "telea", "ns", "pyramid", "nearest")
 BLENDS = ("none", "hard", "poisson")
 
 
@@ -62,6 +63,8 @@ ARMS = {
     "s100-poisson": InpaintConfig(strength=1.0, blend="poisson"),
     "telea-s085-poisson": InpaintConfig(fill="telea", strength=0.85, blend="poisson"),
     "pyramid-poisson": InpaintConfig(fill="pyramid", blend="poisson"),
+    "nearest-hard": InpaintConfig(fill="nearest", blend="hard"),  # the town/harbor world recipe
+    "nearest-poisson": InpaintConfig(fill="nearest", blend="poisson"),
     "pyramid-s085-poisson": InpaintConfig(fill="pyramid", strength=0.85, blend="poisson"),
 }
 
@@ -110,6 +113,13 @@ def fill(guide, region, mode):
         raise ValueError("Classical fill needs at least one known pixel.")
     if mode == "pyramid":
         return np.where(region[..., None], push_pull(guide, ~region), guide)
+    if mode == "nearest":
+        # Same as town_memory.guide_image: nearest known colour, then a 19 px Gaussian.
+        _, labels = cv2.distanceTransformWithLabels(region.astype(np.uint8), cv2.DIST_L2, 5,
+                                                    labelType=cv2.DIST_LABEL_PIXEL)
+        palette = np.zeros((int(labels.max()) + 1, 3), np.uint8)
+        palette[labels[~region]] = guide[~region]
+        return np.where(region[..., None], cv2.GaussianBlur(palette[labels], (19, 19), 0), guide)
     flag = cv2.INPAINT_TELEA if mode == "telea" else cv2.INPAINT_NS
     filled = cv2.inpaint(np.ascontiguousarray(guide), region.astype(np.uint8), 5, flag)
     return np.where(region[..., None], filled, guide)
