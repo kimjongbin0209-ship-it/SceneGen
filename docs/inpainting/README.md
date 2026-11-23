@@ -215,7 +215,7 @@ dev의 결론이 test에서도 같은 방향으로, 더 크게 나왔다. 2행�
 ## 3차: dev 추가 실험 (test 이후, test는 다시 보지 않음)
 
 - **하이브리드 초기화**(경계 16 px 안은 Telea, 그 너머는 push-pull): Telea의 긴 줄무늬는 시각적으로 사라졌다. 하지만 지표는 나아지지 않았다. 기존 가이드에서 생성 RGB +0.011(9/24쌍만 개선), 회복 가이드에서 생성 깊이 +1.0pp(7/24)로 오히려 나빴다. Telea를 유지한다. [표](evidence/dev-hybrid-regions.md)
-- **시드 수에 따른 선택 효과**(회복 가이드 + telea-poisson, 시드 4개, 정답 깊이 기준 선택). 비용은 N배다. [표](evidence/dev-e0o3-hybrid-regions.md) 같은 4개 시드를 재투영 깊이로 고르면 생성 깊이 18.8%, 접합 14.5%, seen 9.6%로 N=1과 같다. [표](evidence/dev-e0o3-select-reproj.md)
+- **시드 수에 따른 선택 효과**(회복 가이드 + telea-poisson, 시드 4개, 정답 깊이 기준 선택). 비용은 N배다. [표](evidence/dev-e0o3-hybrid-regions.md) 같은 4개 시드를 재투영 깊이로 고르면 생성 깊이 18.8%, 접합 14.5%, seen 9.6%다. N=1(17.9%, 14.6%, 9.6%)과 유의한 차이가 없다. [표](evidence/dev-e0o3-select-reproj.md)
 
 | 시드 수 N | 접합 깊이 오차 | seen 깊이 오차 | 생성 깊이 오차 | 생성 깊이 ±10% |
 |---:|---:|---:|---:|---:|
