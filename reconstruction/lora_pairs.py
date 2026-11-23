@@ -22,6 +22,9 @@ from .replica_completion import DEPTH_SCALE, NATIVE, NATIVE_K, ReplicaView, came
 SIZE = (512, 384)
 MIN_KEEP = 0.20
 MIN_EDIT = 0.08
+# Reprojection: nearest splat within RADIUS_PX, then erode the reliable mask by ERODE_PX.
+RADIUS_PX = 1.5
+ERODE_PX = 6
 
 
 @dataclass(frozen=True)
@@ -114,10 +117,11 @@ def reference_geometry(frame, model):
                            background=np.median(rgb.reshape(-1, 3), axis=0), calibration=trace)
 
 
-def reproject(source, target):
-    index, depth = nearest_observations(source, target, 1.5)
+def reproject(source, target, radius_px=RADIUS_PX, erode_px=ERODE_PX):
+    index, depth = nearest_observations(source, target, radius_px)
     reliable = interior(depth) & (index >= 0)
-    keep = cv2.erode(reliable.astype(np.uint8), cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (13, 13))) > 0
+    disc = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (2 * erode_px + 1, 2 * erode_px + 1))
+    keep = cv2.erode(reliable.astype(np.uint8), disc) > 0 if erode_px else reliable
     return index, np.where(keep, depth, 0), keep
 
 
@@ -167,7 +171,8 @@ def save_pair(output, row, source, ref, target, projection):
     return row | {"id": pair_id, "hashes": {name: digest(directory / name) for name in filenames}}
 
 
-def prepare(data, scene_plan, test_data, test_plans, da3, output):
+def prepare(data, scene_plan, test_data, test_plans, da3, output, *, splits=("train", "dev"),
+            radius_px=RADIUS_PX, erode_px=ERODE_PX):
     import torch
     from depth_anything_3.api import DepthAnything3
     from .cuda import MemoryBudget
@@ -178,6 +183,7 @@ def prepare(data, scene_plan, test_data, test_plans, da3, output):
     identities = [item["scene"] for item in scenes] + test_ids
     if len(identities) != len(set(identities)) or {item["split"] for item in scenes} != {"train", "dev"}:
         raise ValueError("Training, development and test must contain distinct scene identities.")
+    scenes = [item for item in scenes if item["split"] in splits]
     output.mkdir(parents=True, exist_ok=False)
     rows = []
     with MemoryBudget(BUDGET) as memory:
@@ -192,7 +198,7 @@ def prepare(data, scene_plan, test_data, test_plans, da3, output):
                 for a, b in pairs:
                     if a not in sources:
                         sources[a] = reference_geometry(frames[a], model)
-                    projection = reproject(sources[a], frames[b].camera)
+                    projection = reproject(sources[a], frames[b].camera, radius_px, erode_px)
                     rows.append(save_pair(output, context, sources[a], frames[a], frames[b], projection))
             count = sum(row["scene"] == scene["scene"] and "id" in row for row in rows)
             print(scene["scene"], scene["split"], count, "pairs accepted of", len(pairs), flush=True)
@@ -208,7 +214,7 @@ def prepare(data, scene_plan, test_data, test_plans, da3, output):
                     ranked = []
                     for source, ref in zip(sources, refs, strict=True):
                         if ref.native.index < view.index:
-                            projection = reproject(source, target.camera)
+                            projection = reproject(source, target.camera, radius_px, erode_px)
                             fraction = float(projection[-1].mean())
                             eligible = MIN_KEEP <= fraction <= 1 - MIN_EDIT
                             distance = np.linalg.norm(position(ref.camera) - position(target.camera))
@@ -221,6 +227,7 @@ def prepare(data, scene_plan, test_data, test_plans, da3, output):
         torch.cuda.empty_cache()
     write_report(output / "pairs.json", {"size_px": SIZE, "da3": da3.name, "scenes": identities,
                                          "preservation_fraction_range": [MIN_KEEP, 1 - MIN_EDIT],
+                                         "reprojection": {"radius_px": radius_px, "erode_px": erode_px},
                                          "pairs": rows, "vram": memory.report()})
 
 
@@ -233,10 +240,14 @@ def main():
                         help="Omit only to prepare train/dev pairs (e.g. inpainting dev sweeps).")
     parser.add_argument("--da3", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--splits", nargs="+", choices=("train", "dev"), default=["train", "dev"])
+    parser.add_argument("--radius-px", type=float, default=RADIUS_PX)
+    parser.add_argument("--erode-px", type=int, default=ERODE_PX)
     args = parser.parse_args()
     if args.test_plans and args.test_data is None:
         parser.error("--test-plans needs --test-data")
-    prepare(args.data, args.scene_plan, args.test_data, args.test_plans, args.da3, args.output)
+    prepare(args.data, args.scene_plan, args.test_data, args.test_plans, args.da3, args.output,
+            splits=args.splits, radius_px=args.radius_px, erode_px=args.erode_px)
 
 
 if __name__ == "__main__":
