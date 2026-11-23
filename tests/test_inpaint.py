@@ -41,7 +41,7 @@ class MaskOpsTest(unittest.TestCase):
         filled = fill(guide, edit, "telea")
         np.testing.assert_array_equal(filled[~edit], guide[~edit])
         np.testing.assert_array_equal(fill(guide, edit, "guide"), guide)
-        for mode in ("pyramid", "nearest"):
+        for mode in ("pyramid", "nearest", "hybrid"):
             np.testing.assert_array_equal(fill(guide, edit, mode)[~edit], guide[~edit])
 
     def test_pyramid_fill_extrapolates_smoothly(self):
