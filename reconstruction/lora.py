@@ -190,7 +190,7 @@ def train(root, model, output, steps, interval, *, warmup_steps=0, probe_steps=(
     checkpoints = sorted({*range(interval, steps, interval), *probe_steps, steps})
     cv2.setNumThreads(1)
     torch.manual_seed(SEED)
-    rows, (width, height) = pairs_from(root)
+    rows, (width, height) = pairs_from(root, required=("train", "dev"))  # test is never trained on
     train_rows = [row for row in rows if row["split"] != "test"]
     output.mkdir(parents=True, exist_ok=False)
     progress, updates = [], []
