@@ -125,7 +125,7 @@ def label_pairs(pairs, frames_for, rows, output):
     return records
 
 
-def depth_scorer(frames_for, da3):
+def depth_scorer(frames_for, da3, reprojection=None):
     """DA3 on a result, scale/offset fitted to ground truth on preserved pixels (evaluation only).
 
     Errors inside the edit regions then measure whether the inpainted pixels imply the right
@@ -136,7 +136,24 @@ def depth_scorer(frames_for, da3):
     from .geometry import fit_depth, interior
     from .re10k import estimate_one
 
+    from .inpaint_select import agreement
+    from .lora_pairs import reference_geometry, reproject
+
     model = DepthAnything3.from_pretrained(str(da3)).eval().to("cuda")
+    known = {}
+
+    def reprojected(row):
+        """The reference's DA3 depth reprojected into the target, as when the pair was built.
+
+        This is what an inference-time selector can see (in a world: the rendered 3DGS depth);
+        it never touches the target frame.
+        """
+        if row["id"] not in known:
+            frames = frames_for(row, row["reference"], row["target"])
+            source = reference_geometry(frames[row["reference"]], model)
+            _, depth, keep = reproject(source, frames[row["target"]].camera, **reprojection)
+            known[row["id"]] = depth, keep & (depth > .03)
+        return known[row["id"]]
 
     def score(row, candidate, labels):
         frames = frames_for(row, row["target"])
@@ -153,7 +170,15 @@ def depth_scorer(frames_for, da3):
         preserved = (labels == LABELS["preserved"]) & interior(truth)
         # Inference-time proxy: how well the result's depth agrees with the locked geometry.
         # In the world pipeline the rendered 3DGS depth plays the role of ``truth`` here.
-        return {"preserved": masked_depth(depth, truth, preserved, relative=True),
+        selection = None
+        if reprojection is not None:
+            reference_depth, keep = reprojected(row)
+            try:
+                selection = agreement(raw, reference_depth, keep)
+            except ValueError:
+                selection = float("inf")
+        return {"selection_reprojected": selection,
+                "preserved": masked_depth(depth, truth, preserved, relative=True),
                 "seam": masked_depth(depth, truth, seam, relative=True),
                 "seen": masked_depth(depth, truth, labels == LABELS["seen"], relative=True),
                 "generated": masked_depth(depth, truth, generated, relative=True)}
@@ -229,7 +254,7 @@ METRICS = {
 
 
 def select_seeds(arms, scores):
-    """Best-of-N per pair using only an inference-time signal: preserved-pixel depth agreement.
+    """Best-of-N per pair from preserved-pixel depth agreement (reprojected depth when scored).
 
     Adds ``<arm>+select`` (lowest preserved depth error among seeds) next to each arm that has
     more than one seed, so it can be compared with the single-seed mean.
@@ -244,7 +269,13 @@ def select_seeds(arms, scores):
             continue
         extra_arms.append(f"{arm}+select")
         for group in groups.values():
-            best = min(group, key=lambda s: s["depth"]["preserved"]["relative_mae"] or np.inf)
+            def signal(score):
+                depth = score["depth"]
+                value = depth.get("selection_reprojected")
+                value = depth["preserved"]["relative_mae"] if value is None else value
+                return np.inf if value is None else value
+
+            best = min(group, key=signal)
             extra.append(best | {"arm": f"{arm}+select"})
     return extra_arms, extra
 
@@ -313,7 +344,11 @@ def run(args):
     report = {"split": args.split, "pairs": len(rows), "mean_edit_fraction": fractions, "per_pair": records}
     lines = ["Mean share of edit pixels: " + ", ".join(f"{k} {v:.3f}" for k, v in fractions.items())]
     if args.sweep:
-        depth, close = depth_scorer(frames_for, args.da3) if args.da3 else (None, None)
+        reprojection = None
+        if args.select_on == "reprojected":
+            settings = json.loads((args.pairs / "pairs.json").read_text()).get("reprojection", {})
+            reprojection = {key: settings[key] for key in ("radius_px", "erode_px", "open_px") if key in settings}
+        depth, close = depth_scorer(frames_for, args.da3, reprojection) if args.da3 else (None, None)
         arms, scores = rescore(args.pairs, args.sweep, rows, records, args.output, depth)
         if close:
             close()
@@ -335,6 +370,9 @@ def main():
     parser.add_argument("--test-plans", type=Path, nargs="*", default=())
     parser.add_argument("--sweep", type=Path, nargs="+", help="inpaint_bench output folders to rescore by region.")
     parser.add_argument("--da3", type=Path, help="Also score DA3 depth of results in each region.")
+    parser.add_argument("--select-on", choices=("truth", "reprojected"), default="truth",
+                        help="Seed selection signal: target depth on preserved pixels, or the reference "
+                             "depth reprojected into the target (inference-time, like rendered 3DGS depth).")
     parser.add_argument("--labels-from", type=Path, help="Reuse region labels from another visibility run.")
     parser.add_argument("--output", type=Path, required=True)
     run(parser.parse_args())

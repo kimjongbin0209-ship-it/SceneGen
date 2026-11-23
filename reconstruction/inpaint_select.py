@@ -5,9 +5,11 @@ known depth on preserved pixels, exactly as the world pipeline does before lifti
 whose calibrated depth disagrees least with the known depth on those pixels is kept: content
 that implies a wrong surface distorts the whole depth map, which shows up on the locked part.
 
-Inference-time inputs only: in a world the known depth is the rendered 3DGS depth; on the Replica
-benchmark it is the target depth on preserved pixels.  Dev result: best of 2 seeds lowered
-seam/generated-region depth error by 0.5-0.7 pp (18/24 pairs) for telea-poisson.
+In a world the known depth would be the rendered 3DGS depth.  Dev result (docs/inpainting):
+selecting against the *ground-truth* target depth on preserved pixels lowered seam/generated
+depth error by 0.5-0.7 pp, but selecting against the inference-time analogue (the reference depth
+reprojected into the target) gave no gain over a single seed.  Not recommended until a better
+selection signal is found.
 """
 
 import numpy as np
