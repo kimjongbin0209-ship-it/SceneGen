@@ -5,7 +5,6 @@ from importlib.metadata import version
 from pathlib import Path
 from shutil import copyfile
 import gc
-import json
 
 import cv2
 import numpy as np
