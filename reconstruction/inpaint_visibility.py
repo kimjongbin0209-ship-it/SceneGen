@@ -125,7 +125,7 @@ def label_pairs(pairs, frames_for, rows, output):
     return records
 
 
-def depth_scorer(frames_for, da3, reprojection=None):
+def depth_scorer(frames_for, da3, reprojection=None, reprojection_band=None):
     """DA3 on a result, scale/offset fitted to ground truth on preserved pixels (evaluation only).
 
     Errors inside the edit regions then measure whether the inpainted pixels imply the right
@@ -174,7 +174,7 @@ def depth_scorer(frames_for, da3, reprojection=None):
         if reprojection is not None:
             reference_depth, keep = reprojected(row)
             try:
-                selection = agreement(raw, reference_depth, keep)
+                selection = agreement(raw, reference_depth, keep, band_px=reprojection_band)
             except ValueError:
                 selection = float("inf")
         return {"selection_reprojected": selection,
@@ -345,10 +345,11 @@ def run(args):
     lines = ["Mean share of edit pixels: " + ", ".join(f"{k} {v:.3f}" for k, v in fractions.items())]
     if args.sweep:
         reprojection = None
-        if args.select_on == "reprojected":
+        band = 24 if args.select_on == "reprojected-band" else None
+        if args.select_on.startswith("reprojected"):
             settings = json.loads((args.pairs / "pairs.json").read_text()).get("reprojection", {})
             reprojection = {key: settings[key] for key in ("radius_px", "erode_px", "open_px") if key in settings}
-        depth, close = depth_scorer(frames_for, args.da3, reprojection) if args.da3 else (None, None)
+        depth, close = depth_scorer(frames_for, args.da3, reprojection, band) if args.da3 else (None, None)
         arms, scores = rescore(args.pairs, args.sweep, rows, records, args.output, depth)
         if close:
             close()
@@ -370,7 +371,7 @@ def main():
     parser.add_argument("--test-plans", type=Path, nargs="*", default=())
     parser.add_argument("--sweep", type=Path, nargs="+", help="inpaint_bench output folders to rescore by region.")
     parser.add_argument("--da3", type=Path, help="Also score DA3 depth of results in each region.")
-    parser.add_argument("--select-on", choices=("truth", "reprojected"), default="truth",
+    parser.add_argument("--select-on", choices=("truth", "reprojected", "reprojected-band"), default="truth",
                         help="Seed selection signal: target depth on preserved pixels, or the reference "
                              "depth reprojected into the target (inference-time, like rendered 3DGS depth).")
     parser.add_argument("--labels-from", type=Path, help="Reuse region labels from another visibility run.")
