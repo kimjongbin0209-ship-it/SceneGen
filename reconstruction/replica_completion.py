@@ -243,7 +243,7 @@ def apply_completion(world, layer, from_hole, camera, prior, masks, history, sna
     return fused, prediction, status | {"accepted": True}
 
 
-def complete(world, history, refs, candidates, renderer, memory, sdxl, checkpoint, output, report):
+def complete(world, history, refs, candidates, renderer, memory, sdxl, checkpoint, output, report, inpaint=None):
     import torch
     from depth_anything_3.api import DepthAnything3
     from .cuda import fit_affine
@@ -278,7 +278,8 @@ def complete(world, history, refs, candidates, renderer, memory, sdxl, checkpoin
         cv2.imwrite(str(folder / "hole.png"), masks.hole.astype(np.uint8) * 255)
         cv2.imwrite(str(folder / "edit.png"), edit.astype(np.uint8) * 255)
         generated, generation = generate(sdxl, guide, edit, seed, memory, label,
-                                         prompt=report["prompt"], negative=NEGATIVE, size=report["sdxl_size_px"])
+                                         prompt=report["prompt"], negative=NEGATIVE, size=report["sdxl_size_px"],
+                                         inpaint=inpaint)
         save_rgb(folder / "sdxl.png", generated)
         rgb = cv2.resize(generated, (camera.width, camera.height), interpolation=cv2.INTER_AREA)
         save_rgb(folder / "rgb.png", rgb)
@@ -340,11 +341,16 @@ def complete(world, history, refs, candidates, renderer, memory, sdxl, checkpoin
     return worlds
 
 
-def run(root, plan_file, output, sdxl, checkpoint):
+def run(root, plan_file, output, sdxl, checkpoint, inpaint_arm=None):
     import torch
     from depth_anything_3.api import DepthAnything3
     from .cuda import MemoryBudget, Renderer
 
+    from dataclasses import asdict
+
+    from .inpaint import ARMS
+
+    inpaint = ARMS[inpaint_arm] if inpaint_arm else None
     plan, refs, tests, candidates, trajectory_hash = load_split(root, plan_file)
     cv2.setNumThreads(1)
     torch.manual_seed(SEED)
@@ -360,7 +366,8 @@ def run(root, plan_file, output, sdxl, checkpoint):
                            "max_shots": MAX_SHOTS, "max_accepted_primary": MAX_ACCEPTED,
                            "strength": STRENGTH, "steps": STEPS, "cfg": CFG, "protection_gate": GATE,
                            "fit_geometry": "input-only measured depth, held-out seam spatial blocks excluded",
-                           "guide_arm": "scale", "sdxl": str(sdxl), "da3": checkpoint},
+                           "guide_arm": "scale", "sdxl": str(sdxl), "da3": checkpoint,
+                           "inpaint_arm": inpaint_arm, "inpaint": asdict(inpaint) if inpaint else None},
               "inputs": [], "shots": [], "scout": [], "inspection": [],
               "candidates": {i: camera_record(camera) for i, camera in candidates.items()}}
     memory = None
@@ -374,7 +381,8 @@ def run(root, plan_file, output, sdxl, checkpoint):
             del model
             gc.collect()
             torch.cuda.empty_cache()
-            worlds = complete(initial, history, refs, candidates, renderer, memory, sdxl, checkpoint, output, report)
+            worlds = complete(initial, history, refs, candidates, renderer, memory, sdxl, checkpoint, output, report,
+                              inpaint)
             for name, world in worlds.items():
                 np.savez_compressed(output / f"world-{name}.npz", **vars(world))
             reference_truth = [(camera, depth) for camera, depth, _ in history]
@@ -406,8 +414,9 @@ def main():
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--sdxl", type=Path, required=True)
     parser.add_argument("--da3", required=True)
+    parser.add_argument("--inpaint", help="Named arm from reconstruction.inpaint.ARMS; omit for the experiment-3 call.")
     args = parser.parse_args()
-    run(args.data, args.plan, args.output, args.sdxl, args.da3)
+    run(args.data, args.plan, args.output, args.sdxl, args.da3, args.inpaint)
 
 
 if __name__ == "__main__":
