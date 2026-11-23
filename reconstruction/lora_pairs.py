@@ -228,11 +228,14 @@ def main():
     parser = ArgumentParser(description=__doc__)
     parser.add_argument("data", type=Path)
     parser.add_argument("scene_plan", type=Path)
-    parser.add_argument("--test-data", type=Path, required=True)
-    parser.add_argument("--test-plans", type=Path, nargs="+", required=True)
+    parser.add_argument("--test-data", type=Path)
+    parser.add_argument("--test-plans", type=Path, nargs="*", default=(),
+                        help="Omit only to prepare train/dev pairs (e.g. inpainting dev sweeps).")
     parser.add_argument("--da3", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
+    if args.test_plans and args.test_data is None:
+        parser.error("--test-plans needs --test-data")
     prepare(args.data, args.scene_plan, args.test_data, args.test_plans, args.da3, args.output)
 
 

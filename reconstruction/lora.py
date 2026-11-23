@@ -30,11 +30,11 @@ TARGET_PROFILES = {
 ADAPTER_FILE = "pytorch_lora_weights.safetensors"
 
 
-def pairs_from(root):
+def pairs_from(root, required=("train", "dev", "test")):
     manifest = json.loads((root / "pairs.json").read_text())
     rows = [row for row in manifest["pairs"] if "id" in row]
-    if {row["split"] for row in rows} != {"train", "dev", "test"}:
-        raise ValueError("Expected nonempty train, development and test pairs.")
+    if not set(required) <= {row["split"] for row in rows}:
+        raise ValueError(f"Expected nonempty {', '.join(required)} pairs.")
     if len(rows) != len({row["id"] for row in rows}):
         raise ValueError("Duplicate pair IDs.")
     scenes = {split: {row["scene"] for row in rows if row["split"] == split} for split in ("train", "dev", "test")}
@@ -314,12 +314,45 @@ def activate_adapter(pipe, adapter):
         raise RuntimeError("The saved LoRA is not active.")
 
 
-def run_inpaint(root, rows, output, model, adapter, arm, seeds, size, memory, *, frozen_offload_mib=0):
+def run_inpaint(root, rows, output, model, adapter, arm, seeds, size, memory, *, frozen_offload_mib=0,
+                config=None, pipe=None):
+    from .inpaint import InpaintConfig, sample
+
+    config = config or InpaintConfig(steps=STEPS, strength=STRENGTH, cfg=CFG)
+    owned = pipe is None
+    if owned:
+        pipe = load_inpaint_pipeline(model, adapter, memory, arm, frozen_offload_mib=frozen_offload_mib)
+
+    scores = []
+    for row in rows:
+        folder = pair_directory(root, row)
+        verify_pair(folder, row, ("guide.png", "edit.png"))
+        guide, edit = load_inputs(folder)
+        for seed in seeds:
+            key = f"{arm}/{row['scene']}/{row['target']}/{seed}"
+            with memory.measure(key):
+                rgb, info = sample(pipe, guide, edit, prompt=row["prompt"], negative=NEGATIVE, seed=seed,
+                                   config=config, size=size)
+            path = output / row["id"] / f"{arm}-{seed}.png"
+            path.parent.mkdir(parents=True, exist_ok=True)
+            save_rgb(path, rgb)
+            scores.append({"id": row["id"], "scene": row["scene"], "arm": arm, "seed": seed,
+                           "file": str(path.relative_to(output)), "unet_calls": info["unet_calls"],
+                           "first_timestep": info["first_timestep"], "scheduler": info["scheduler"],
+                           "inpaint": info["inpaint"],
+                           "seconds": memory.stages[key]["seconds"], "sha256": digest(path)})
+            print(f"{key} {info['unet_calls']} steps {scores[-1]['seconds']:.2f}s", flush=True)
+    if owned:
+        del pipe
+        release_cuda()
+    return scores
+
+
+def load_inpaint_pipeline(model, adapter, memory, label, *, frozen_offload_mib=0):
     import torch
     from diffusers import StableDiffusionXLInpaintPipeline
-    from PIL import Image
 
-    with memory.measure(f"{arm}_load"):
+    with memory.measure(f"{label}_load"):
         pipe = StableDiffusionXLInpaintPipeline.from_pretrained(
             model, variant="fp16", torch_dtype=torch.float16, local_files_only=True, add_watermarker=False)
         if pipe.unet.config.in_channels != 4:
@@ -332,41 +365,7 @@ def run_inpaint(root, rows, output, model, adapter, arm, seeds, size, memory, *,
             offload_frozen_linears(pipe.unet.requires_grad_(False), frozen_offload_mib)
         pipe.enable_model_cpu_offload()
         pipe.set_progress_bar_config(disable=True)
-    scores = []
-    for row in rows:
-        folder = pair_directory(root, row)
-        verify_pair(folder, row, ("guide.png", "edit.png"))
-        guide, edit = load_inputs(folder)
-        for seed in seeds:
-            calls = 0
-            first_timestep = None
-
-            def count_step(_pipe, _index, timestep, values):
-                nonlocal calls, first_timestep
-                if calls == 0:
-                    first_timestep = float(timestep)
-                calls += 1
-                return values
-
-            key = f"{arm}/{row['scene']}/{row['target']}/{seed}"
-            with memory.measure(key):
-                result = pipe(prompt=row["prompt"], negative_prompt=NEGATIVE, image=Image.fromarray(guide),
-                              mask_image=Image.fromarray(edit.astype(np.uint8)*255), width=size[0], height=size[1],
-                              strength=STRENGTH, guidance_scale=CFG, num_inference_steps=STEPS,
-                              generator=torch.Generator(device="cpu").manual_seed(seed),
-                              callback_on_step_end=count_step)
-                rgb = np.asarray(result.images[0]).copy()
-            path = output / row["id"] / f"{arm}-{seed}.png"
-            path.parent.mkdir(parents=True, exist_ok=True)
-            save_rgb(path, rgb)
-            scores.append({"id": row["id"], "scene": row["scene"], "arm": arm, "seed": seed,
-                           "file": str(path.relative_to(output)), "unet_calls": calls,
-                           "first_timestep": first_timestep, "scheduler": type(pipe.scheduler).__name__,
-                           "seconds": memory.stages[key]["seconds"], "sha256": digest(path)})
-            print(f"{key} {calls} steps {scores[-1]['seconds']:.2f}s", flush=True)
-    del pipe
-    release_cuda()
-    return scores
+    return pipe
 
 
 def masked_rgb(image, target, mask):

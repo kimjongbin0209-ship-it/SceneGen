@@ -49,10 +49,11 @@ def save_rgb(path, rgb):
 
 def generate(sdxl, guide, edit, seed, memory, label, *, prompt=PROMPT, negative=NEGATIVE,
              size=GENERATION_SIZE, strength=STRENGTH, frozen_offload_mib=0, adapter=None,
-             control_checkpoint=None, control_image=None):
+             control_checkpoint=None, control_image=None, inpaint=None):
     from diffusers import StableDiffusionXLInpaintPipeline, StableDiffusionXLPipeline
-    from PIL import Image
     import torch
+
+    from .inpaint import InpaintConfig, sample
 
     if (guide is None) != (edit is None) or (guide is None and adapter is not None):
         raise ValueError("Masked completion requires a guide and a mask; the anchor uses frozen SDXL.")
@@ -91,19 +92,23 @@ def generate(sdxl, guide, edit, seed, memory, label, *, prompt=PROMPT, negative=
     try:
         mode = "text2img" if guide is None else "inpaint"
         with memory.measure(f"{label}_sdxl_{mode}"):
-            conditioning = {}
-            if guide is not None:
-                conditioning = dict(image=Image.fromarray(guide).resize(size, Image.Resampling.LANCZOS),
-                                    mask_image=Image.fromarray(edit.astype(np.uint8)*255).resize(size, Image.Resampling.NEAREST),
-                                    strength=strength)
-            result = pipe(prompt=prompt, negative_prompt=negative, **conditioning,
-                          width=size[0], height=size[1],
-                          guidance_scale=CFG, num_inference_steps=STEPS,
-                          generator=torch.Generator(device="cpu").manual_seed(seed), callback_on_step_end=count_step)
-            rgb = np.asarray(result.images[0]).copy()
+            if guide is None:
+                result = pipe(prompt=prompt, negative_prompt=negative, width=size[0], height=size[1],
+                              guidance_scale=CFG, num_inference_steps=STEPS,
+                              generator=torch.Generator(device="cpu").manual_seed(seed),
+                              callback_on_step_end=count_step)
+                rgb = np.asarray(result.images[0]).copy()
+                sampled = {}
+            else:
+                config = inpaint if inpaint is not None else InpaintConfig(steps=STEPS, strength=strength, cfg=CFG)
+                rgb, sampled = sample(pipe, guide, edit, prompt=prompt, negative=negative, seed=seed,
+                                      config=config, size=size, callback=count_step)
             info = {"pipeline": pipeline.__name__, "unet_calls": calls, "scheduler": type(pipe.scheduler).__name__,
                     "steps": STEPS, "cfg": CFG, "adapter_sha256": adapter_hash,
                     "diffusers": version("diffusers"), "unet_input_channels": pipe.unet.config.in_channels}
+            if inpaint is not None:
+                info.update(steps=inpaint.steps, cfg=inpaint.cfg, inpaint=sampled["inpaint"],
+                            first_timestep=sampled["first_timestep"])
             if control_checkpoint is not None:
                 info["control_sha256"] = digest(control_checkpoint)
             return rgb, info
