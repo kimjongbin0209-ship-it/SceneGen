@@ -64,6 +64,8 @@ ARMS = {
     "s085-poisson": InpaintConfig(strength=0.85, blend="poisson"),
     "s100-poisson": InpaintConfig(strength=1.0, blend="poisson"),
     "telea-s085-poisson": InpaintConfig(fill="telea", strength=0.85, blend="poisson"),
+    "telea-s055-poisson": InpaintConfig(fill="telea", strength=0.55, blend="poisson"),
+    "telea-s040-poisson": InpaintConfig(fill="telea", strength=0.40, blend="poisson"),
     "pyramid-poisson": InpaintConfig(fill="pyramid", blend="poisson"),
     "hybrid-poisson": InpaintConfig(fill="hybrid", blend="poisson"),
     "nearest-hard": InpaintConfig(fill="nearest", blend="hard"),  # the town/harbor world recipe
