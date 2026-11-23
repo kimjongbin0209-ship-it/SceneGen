@@ -24,6 +24,7 @@ MIN_KEEP = 0.20
 MIN_EDIT = 0.08
 # Reprojection: nearest splat within RADIUS_PX, then erode the reliable mask by ERODE_PX.
 RADIUS_PX = 1.5
+PLANE_MARGIN_M = .45  # how far a fitted wall/floor plane extends beyond its observed patch
 ERODE_PX = 6
 
 
@@ -72,7 +73,7 @@ def position(camera):
     return -camera.world_to_camera[:, :3].T @ camera.world_to_camera[:, 3]
 
 
-def fit_planes(points, colors):
+def fit_planes(points, colors, margin=PLANE_MARGIN_M):
     """Find up to three finite, dominant planar patches in the input depth."""
     rng = np.random.default_rng(378040)
     planes = []
@@ -95,12 +96,12 @@ def fit_planes(points, colors):
         center = patch.mean(axis=0)
         _, _, basis = np.linalg.svd(patch - center, full_matrices=False)
         low, high = np.quantile((patch - center) @ basis[:2].T, (.02, .98), axis=0)
-        planes.append((center, basis, low - .45, high + .45, np.median(colors[inliers], axis=0)))
+        planes.append((center, basis, low - margin, high + margin, np.median(colors[inliers], axis=0)))
         points, colors = points[~inliers], colors[~inliers]
     return planes
 
 
-def reference_geometry(frame, model):
+def reference_geometry(frame, model, plane_margin=PLANE_MARGIN_M):
     camera = frame.camera
     rgb, observed = frame.read_rgb(), frame.read_depth()
     raw = estimate_one(model, rgb, camera)
@@ -113,7 +114,7 @@ def reference_geometry(frame, model):
     plane_points = origin + rays[3::8, 3::8][sample] * observed[3::8, 3::8][sample, None]
     plane_colors = rgb[3::8, 3::8][sample]
     return SimpleNamespace(means=points.astype(np.float32), colors=rgb[valid],
-                           planes=fit_planes(plane_points, plane_colors),
+                           planes=fit_planes(plane_points, plane_colors, plane_margin),
                            background=np.median(rgb.reshape(-1, 3), axis=0), calibration=trace)
 
 
@@ -180,7 +181,7 @@ def save_pair(output, row, source, ref, target, projection):
 
 
 def prepare(data, scene_plan, test_data, test_plans, da3, output, *, splits=("train", "dev"),
-            radius_px=RADIUS_PX, erode_px=ERODE_PX, open_px=0):
+            radius_px=RADIUS_PX, erode_px=ERODE_PX, open_px=0, plane_margin=PLANE_MARGIN_M):
     import torch
     from depth_anything_3.api import DepthAnything3
     from .cuda import MemoryBudget
@@ -205,7 +206,7 @@ def prepare(data, scene_plan, test_data, test_plans, da3, output, *, splits=("tr
             with memory.measure(scene["scene"]):
                 for a, b in pairs:
                     if a not in sources:
-                        sources[a] = reference_geometry(frames[a], model)
+                        sources[a] = reference_geometry(frames[a], model, plane_margin)
                     projection = reproject(sources[a], frames[b].camera, radius_px, erode_px, open_px)
                     rows.append(save_pair(output, context, sources[a], frames[a], frames[b], projection))
             count = sum(row["scene"] == scene["scene"] and "id" in row for row in rows)
@@ -216,7 +217,7 @@ def prepare(data, scene_plan, test_data, test_plans, da3, output, *, splits=("tr
             context = {"scene": plan["scene"], "split": "test", "release": plan["release"],
                        "prompt": plan["prompt"], "trajectory_sha256": trajectory}
             with memory.measure(plan["scene"]):
-                sources = [reference_geometry(frame, model) for frame in refs]
+                sources = [reference_geometry(frame, model, plane_margin) for frame in refs]
                 for view in inspection:
                     target = Frame(view)
                     ranked = []
@@ -236,7 +237,7 @@ def prepare(data, scene_plan, test_data, test_plans, da3, output, *, splits=("tr
     write_report(output / "pairs.json", {"size_px": SIZE, "da3": da3.name, "scenes": identities,
                                          "preservation_fraction_range": [MIN_KEEP, 1 - MIN_EDIT],
                                          "reprojection": {"radius_px": radius_px, "erode_px": erode_px,
-                                                          "open_px": open_px},
+                                                          "open_px": open_px, "plane_margin_m": plane_margin},
                                          "pairs": rows, "vram": memory.report()})
 
 
@@ -254,11 +255,13 @@ def main():
     parser.add_argument("--radius-px", type=float, default=RADIUS_PX)
     parser.add_argument("--erode-px", type=int, default=ERODE_PX)
     parser.add_argument("--open-px", type=int, default=0)
+    parser.add_argument("--plane-margin", type=float, default=PLANE_MARGIN_M)
     args = parser.parse_args()
     if args.test_plans and args.test_data is None:
         parser.error("--test-plans needs --test-data")
     prepare(args.data, args.scene_plan, args.test_data, args.test_plans, args.da3, args.output,
-            splits=args.splits, radius_px=args.radius_px, erode_px=args.erode_px, open_px=args.open_px)
+            splits=args.splits, radius_px=args.radius_px, erode_px=args.erode_px, open_px=args.open_px,
+            plane_margin=args.plane_margin)
 
 
 if __name__ == "__main__":
