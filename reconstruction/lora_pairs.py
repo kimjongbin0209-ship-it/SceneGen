@@ -24,8 +24,8 @@ MIN_KEEP = 0.20
 MIN_EDIT = 0.08
 # Reprojection: nearest splat within RADIUS_PX, then erode the reliable mask by ERODE_PX.
 RADIUS_PX = 1.5
-PLANE_MARGIN_M = .45  # how far a fitted wall/floor plane extends beyond its observed patch
 ERODE_PX = 6
+PLANE_MARGIN_M = .45  # how far a fitted wall/floor plane extends beyond its observed patch
 
 
 @dataclass(frozen=True)
