@@ -117,11 +117,19 @@ def reference_geometry(frame, model):
                            background=np.median(rgb.reshape(-1, 3), axis=0), calibration=trace)
 
 
-def reproject(source, target, radius_px=RADIUS_PX, erode_px=ERODE_PX):
+def disc(radius):
+    return cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (2 * radius + 1, 2 * radius + 1))
+
+
+def reproject(source, target, radius_px=RADIUS_PX, erode_px=ERODE_PX, open_px=0):
+    """Reliable reprojected pixels.  ``erode_px`` shrinks them uniformly (the original rule);
+    ``open_px`` instead removes only slivers and specks thinner than the disc, keeping large
+    reliable regions whole so the recovered pixels stay locked with a smoother boundary."""
     index, depth = nearest_observations(source, target, radius_px)
     reliable = interior(depth) & (index >= 0)
-    disc = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (2 * erode_px + 1, 2 * erode_px + 1))
-    keep = cv2.erode(reliable.astype(np.uint8), disc) > 0 if erode_px else reliable
+    keep = cv2.erode(reliable.astype(np.uint8), disc(erode_px)) > 0 if erode_px else reliable
+    if open_px:
+        keep = cv2.morphologyEx(keep.astype(np.uint8), cv2.MORPH_OPEN, disc(open_px)) > 0
     return index, np.where(keep, depth, 0), keep
 
 
@@ -172,7 +180,7 @@ def save_pair(output, row, source, ref, target, projection):
 
 
 def prepare(data, scene_plan, test_data, test_plans, da3, output, *, splits=("train", "dev"),
-            radius_px=RADIUS_PX, erode_px=ERODE_PX):
+            radius_px=RADIUS_PX, erode_px=ERODE_PX, open_px=0):
     import torch
     from depth_anything_3.api import DepthAnything3
     from .cuda import MemoryBudget
@@ -198,7 +206,7 @@ def prepare(data, scene_plan, test_data, test_plans, da3, output, *, splits=("tr
                 for a, b in pairs:
                     if a not in sources:
                         sources[a] = reference_geometry(frames[a], model)
-                    projection = reproject(sources[a], frames[b].camera, radius_px, erode_px)
+                    projection = reproject(sources[a], frames[b].camera, radius_px, erode_px, open_px)
                     rows.append(save_pair(output, context, sources[a], frames[a], frames[b], projection))
             count = sum(row["scene"] == scene["scene"] and "id" in row for row in rows)
             print(scene["scene"], scene["split"], count, "pairs accepted of", len(pairs), flush=True)
@@ -214,7 +222,7 @@ def prepare(data, scene_plan, test_data, test_plans, da3, output, *, splits=("tr
                     ranked = []
                     for source, ref in zip(sources, refs, strict=True):
                         if ref.native.index < view.index:
-                            projection = reproject(source, target.camera, radius_px, erode_px)
+                            projection = reproject(source, target.camera, radius_px, erode_px, open_px)
                             fraction = float(projection[-1].mean())
                             eligible = MIN_KEEP <= fraction <= 1 - MIN_EDIT
                             distance = np.linalg.norm(position(ref.camera) - position(target.camera))
@@ -227,7 +235,8 @@ def prepare(data, scene_plan, test_data, test_plans, da3, output, *, splits=("tr
         torch.cuda.empty_cache()
     write_report(output / "pairs.json", {"size_px": SIZE, "da3": da3.name, "scenes": identities,
                                          "preservation_fraction_range": [MIN_KEEP, 1 - MIN_EDIT],
-                                         "reprojection": {"radius_px": radius_px, "erode_px": erode_px},
+                                         "reprojection": {"radius_px": radius_px, "erode_px": erode_px,
+                                                          "open_px": open_px},
                                          "pairs": rows, "vram": memory.report()})
 
 
@@ -240,14 +249,16 @@ def main():
                         help="Omit only to prepare train/dev pairs (e.g. inpainting dev sweeps).")
     parser.add_argument("--da3", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
-    parser.add_argument("--splits", nargs="+", choices=("train", "dev"), default=["train", "dev"])
+    parser.add_argument("--splits", nargs="*", choices=("train", "dev"), default=["train", "dev"],
+                        help="Train/dev scenes to prepare; pass none to prepare only --test-plans.")
     parser.add_argument("--radius-px", type=float, default=RADIUS_PX)
     parser.add_argument("--erode-px", type=int, default=ERODE_PX)
+    parser.add_argument("--open-px", type=int, default=0)
     args = parser.parse_args()
     if args.test_plans and args.test_data is None:
         parser.error("--test-plans needs --test-data")
     prepare(args.data, args.scene_plan, args.test_data, args.test_plans, args.da3, args.output,
-            splits=args.splits, radius_px=args.radius_px, erode_px=args.erode_px)
+            splits=args.splits, radius_px=args.radius_px, erode_px=args.erode_px, open_px=args.open_px)
 
 
 if __name__ == "__main__":

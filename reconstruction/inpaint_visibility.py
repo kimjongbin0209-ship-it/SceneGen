@@ -28,6 +28,7 @@ import numpy as np
 
 from pose_validation.__main__ import write_report
 from .completion_geometry import depth_tolerance
+from .inpaint_bench import bands, edge_error
 from .lora import load_inputs, masked_depth, masked_rgb, pair_directory, pairs_from, release_cuda
 from .lora_pairs import nice_frames, position
 from .replica_source import read_photo
@@ -177,6 +178,10 @@ def rescore(pairs, sweeps, rows, records, output, depth=None):
         entry["generated_sharpness_ratio"] = (entry["generated_sharpness"] / target_sharp
                                               if target_sharp else None)
         entry["edge_gradient_error"] = score.get("edge_gradient_error")
+        # The same seam metric on the ring of the *labelled* (original) mask, so pair sets with
+        # different edit masks are compared on identical pixels.
+        _, ring = bands(labels != LABELS["preserved"])
+        entry["original_edge_error"] = edge_error(candidate, target, ring)
         if depth:
             entry["depth"] = depth(lookup[score["id"]], candidate, labels)
         scores.append(entry)
@@ -197,6 +202,7 @@ METRICS = {
     "generated_rgb_mae": lambda s: s["generated_rgb"]["mae"],
     "generated_sharpness_ratio": lambda s: s["generated_sharpness_ratio"],
     "edge_gradient_error": lambda s: s["edge_gradient_error"],
+    "original_edge_error": lambda s: s["original_edge_error"],
     "preserved_depth_rel": lambda s: s["depth"]["preserved"]["relative_mae"],
     "seam_depth_rel": lambda s: s["depth"]["seam"]["relative_mae"],
     "seen_depth_rel": lambda s: s["depth"]["seen"]["relative_mae"],
