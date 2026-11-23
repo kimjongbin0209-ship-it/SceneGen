@@ -116,8 +116,13 @@ def generate(args, records=None, *, view_count=3):
     from diffusers import StableDiffusionXLInpaintPipeline
     from PIL import Image
 
+    from .inpaint import blend
     from .lora import ADAPTER_FILE, activate_adapter
     from .structural_control import attach, condition
+
+    # "hard" is the original np.where paste (bit-identical); "poisson" is the inpainting study's
+    # recommended seam blend (docs/inpainting).  Locked pixels are unchanged in both modes.
+    mode = getattr(args, "blend", "hard")
 
     seed = json.loads(GATE.read_text())["seed"]
     pipe = StableDiffusionXLInpaintPipeline.from_pretrained(
@@ -158,10 +163,10 @@ def generate(args, records=None, *, view_count=3):
             rgb = np.asarray(im)
             if edit.any() and not rgb[edit].any():
                 raise ValueError("Blank generated edit")
-            save_rgb(folder / f"used-{i}.png", np.where(edit[..., None], rgb, obs.rgb))
+            save_rgb(folder / f"used-{i}.png", blend(rgb, obs.rgb, edit, mode))
         write_report(
             folder / "generation.json",
-            {
+            ({"blend": mode} if mode != "hard" else {}) | {
                 "seed": seed,
                 "prompt": PROMPT,
                 "adapter_sha256": digest(ADAPTER / ADAPTER_FILE),
@@ -561,6 +566,8 @@ if __name__ == "__main__":
     p.add_argument("stage", choices=["prepare", "generate", "estimate", "features", "train", "test"])
     p.add_argument("--model", type=Path)
     p.add_argument("--device", default="mps")
+    p.add_argument("--blend", choices=["hard", "poisson"], default="hard",
+                   help="How the generated edit is composited onto locked pixels (generate stage).")
     args = p.parse_args()
     if args.stage == "prepare":
         prep()

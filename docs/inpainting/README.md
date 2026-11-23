@@ -233,5 +233,5 @@ dev의 결론이 test에서도 같은 방향으로, 더 크게 나왔다. 2행�
 ### 남은 과제
 
 - **월드 수준 확인**: `replica_completion --inpaint telea-poisson`으로 실험 3의 방 월드(9개 입력, 보류 시점 4개)에서 커버리지·깊이 오차를 비교한다. gsplat이 설치된 환경이 필요하다.
-- **월드 스크립트 이전**: `hypersim_fusion`, `harbor_*`의 `np.where(edit, rgb, obs.rgb)` 하드 복사를 `inpaint.sample(..., config=InpaintConfig(steps=16, strength=0.72, blend="poisson"))`로 바꾼다. 먼저 `blend="hard"`로 기존 출력과 비트 단위로 같은지 확인한 뒤 바꾼다. 팀 LoRA·ControlNet 체크포인트가 필요하다.
+- **월드 스크립트 이전**: 실내 Hypersim 월드(`hypersim_fusion generate`)에 `--blend poisson`을 추가했다. 기본값 `hard`는 기존 `np.where` 복사와 같은 식이고 단위 테스트로 확인했다. 따라서 기본 출력은 바뀌지 않는다. `generate`가 이미 있는 폴더를 건너뛰므로, 포아송 비교는 `runs/experiment-04/hypersim-fusion` 복사본에서 돌린다. 팀 LoRA·ControlNet과 Hypersim 프레임이 필요하다. 항구·창고 스크립트는 실내 방향 전환으로 손대지 않았다.
 - **넓은 시야 밖 영역**: test 2행처럼 시야 밖이 넓으면 모든 조건이 잘못된 큰 평면을 만든다. 맵의 벽·바닥 깊이를 조건으로 주는 ControlNet(팀 `structural_control`)이나 카메라 경로 설계로 그런 시점을 줄이는 것이 다음 후보다.

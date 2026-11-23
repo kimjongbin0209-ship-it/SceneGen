@@ -75,6 +75,11 @@ class BlendTest(unittest.TestCase):
             out = blend(raw, keep, edit, mode)
             np.testing.assert_array_equal(out[~edit], keep[~edit])
 
+    def test_hard_mode_is_the_original_paste(self):
+        keep, edit = textured(), box()
+        raw = textured(seed=1)
+        np.testing.assert_array_equal(blend(raw, keep, edit, "hard"), np.where(edit[..., None], raw, keep))
+
     def test_poisson_removes_a_constant_colour_shift(self):
         keep, edit = textured(), box()
         raw = keep.astype(np.int16)
