@@ -51,6 +51,29 @@ $E -m reconstruction.inpaint_bench $R/pairs --split dev --sdxl "$SDXL_DIR" \
 
 `--test-plans`를 생략하면 train/dev 쌍만 만든다. test 쌍에는 실험 3의 ReplicaMultiAgent 자료(`--test-data`)가 필요하다.
 
+영역별 재채점, 회복 가이드, test 실행(2차 결과 재현):
+
+~~~sh
+I=runs/inpainting; T=docs/experiment-03/replica
+# 편집 픽셀을 seen/occluded/outside로 라벨링(목표 깊이 PNG를 자동으로 받는다)하고 스윕을 영역별로 다시 채점
+$E -m reconstruction.inpaint_visibility $R/pairs $R/data --split dev --output $I/dev-visibility
+$E -m reconstruction.inpaint_visibility $R/pairs $R/data --split dev --sweep $I/dev-sweep \
+  --labels-from $I/dev-visibility --da3 "$DA3_DIR" --output $I/dev-regions
+# 회복 가이드: 침식 없이 3 px opening
+$E -m reconstruction.lora_pairs $R/data $R/replica-scenes.json --da3 "$DA3_DIR" --splits dev \
+  --erode-px 0 --open-px 3 --output $I/pairs-e0o3
+# test: 프레임만 범위 읽기로 받고(약 40 MB), test 쌍만 만든다
+for s in apartment hotel; do $E -m reconstruction.replica_source fetch $T/$s-plan.json $I/replica-test; done
+$E -m reconstruction.lora_pairs $R/data $R/replica-scenes.json --da3 "$DA3_DIR" --splits \
+  --test-data $I/replica-test --test-plans $T/apartment-plan.json $T/hotel-plan.json --output $I/pairs-test-erode6
+$E -m reconstruction.inpaint_visibility $I/pairs-test-erode6 $R/data --split test --test-data $I/replica-test \
+  --test-plans $T/apartment-plan.json $T/hotel-plan.json --sweep $I/test-base --da3 "$DA3_DIR" --output $I/test-regions
+~~~
+
+DA3와 SDXL을 같은 vGPU에서 동시에 돌리면 `CUDA error: unspecified launch failure`가 났다. GPU 작업은 한 번에 하나씩 돌린다.
+
+월드 수준 비교는 `python -m reconstruction.replica_completion DATA PLAN --inpaint telea-poisson ...`로 할 수 있다. 플래그를 빼면 실험 3과 같은 호출이다. KCLOUD의 Python 3.12 + torch 2.6 환경에는 gsplat 1.5.3 사전 빌드 휠이 없고 nvcc도 없어서, 이번에는 돌리지 못했다.
+
 ## 1차 결과: dev 24쌍, 시드 378041 (2026-11-24)
 
 SDXL Base만 사용했다(LoRA 없음). 512×384에서 22회 U-Net 호출(시작 시점 652). 리팩터링한 기본 호출은 기존 호출과 3쌍에서 비트 단위로 같았다. 장치 피크는 7.97 GB였다. 괄호 안은 `base` 대비 개선된 쌍 수다. [요약](evidence/dev-sweep-summary.md)
