@@ -8,7 +8,6 @@ import cv2
 import numpy as np
 
 from pose_validation.__main__ import write_report
-from pose_selection.maps import CELL_METERS
 from .geometry import interior, pixels_at
 from .town import RELIEF_M, load_world
 from .town_geometry import Town, camera_at

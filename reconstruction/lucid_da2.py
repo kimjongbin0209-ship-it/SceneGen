@@ -2,7 +2,7 @@
 
 import argparse
 import shutil
-from hashlib import file_digest, sha256
+from hashlib import sha256
 
 import numpy as np
 
@@ -25,13 +25,13 @@ BENCH = ROOT / "hypersim"
 
 
 class MetricDepth:
-    def __init__(self, domain, device):
+    def __init__(self, domain, device, folder=None):
         import torch
         from transformers import AutoImageProcessor, AutoModelForDepthEstimation
 
         self.device = device
         self.name = "Depth-Anything-V2-Metric-" + domain + "-Large-hf"
-        folder = PUBLIC / ("DA2-Metric-" + domain + "-Large")
+        folder = folder or PUBLIC / ("DA2-Metric-" + domain + "-Large")
         self.processor = AutoImageProcessor.from_pretrained(
             folder, local_files_only=True, use_fast=False
         )
@@ -43,8 +43,7 @@ class MetricDepth:
         if self.model.config.depth_estimation_type != "metric":
             raise ValueError("Expected metric model")
         torch.set_num_threads(4)
-        with (folder / "model.safetensors").open("rb") as f:
-            self.hash = file_digest(f, "sha256").hexdigest()
+        self.hash = digest(folder / "model.safetensors")
         meta = folder / ".cache/huggingface/download/model.safetensors.metadata"
         self.info = {
             "model": "depth-anything/" + self.name,

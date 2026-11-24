@@ -153,10 +153,11 @@ def to_gpu(value):
 
 
 class Renderer:
-    def __init__(self):
+    def __init__(self, far_plane=30.0):
         from gsplat import rasterization
         self.rasterization = rasterization
         self.version = version("gsplat")
+        self.far_plane = far_plane
 
     def camera(self, camera):
         extrinsic = np.eye(4)
@@ -165,16 +166,19 @@ class Renderer:
 
     def raster(self, means, covars, opacity, rgb, view):
         return self.rasterization(means, None, None, opacity, rgb, *view, covars=covars,
-                                  packed=True, render_mode="RGB+ED", near_plane=0.03, far_plane=30.0)
+                                  packed=True, render_mode="RGB+ED", near_plane=0.03, far_plane=self.far_plane)
 
-    def rasterize(self, cloud, camera):
+    def active_cloud(self, cloud, camera):
         xy, z = camera.project(cloud.means)
         radius_m = 3 * np.sqrt(np.trace(cloud.covars, axis1=1, axis2=2))
         offset = np.abs(xy - camera.intrinsic[:2, 2]).max(axis=1)
         border = radius_m * (camera.focal + offset) / np.maximum(z - radius_m, 0.03) + 3
         mask = ((z > 0.03) & (xy[:, 0] >= -border) & (xy[:, 0] < camera.width + border)
                 & (xy[:, 1] >= -border) & (xy[:, 1] < camera.height + border))
-        active = cloud.take(mask)
+        return cloud.take(mask)
+
+    def rasterize(self, cloud, camera):
+        active = self.active_cloud(cloud, camera)
         if not len(active):
             image = np.zeros((camera.height, camera.width, 4), np.float32)
             return image, image[..., 3].copy(), {"uploaded_gaussians": 0, "visible_gaussians": 0, "tile_intersections": 0}

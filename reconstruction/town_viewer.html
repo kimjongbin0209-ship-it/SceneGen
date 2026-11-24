@@ -326,6 +326,7 @@ function createRenderer(gl) {
       gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, 1, 1, 0, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array(4));
     }
     return {points, texture, count: item.count, sky: item.sky, radius: item.cullRadius,
+            backgroundStart: item.backgroundStart ?? item.count,
             skyTexture, panorama: item.skyLayer?.equirectangular, skyProjection: item.skyLayer?.projection};
   }
 
@@ -353,7 +354,8 @@ function createRenderer(gl) {
       if (Math.abs(horizontal) > slopeX * depth + marginX || Math.abs(vertical) > slopeY * depth + marginY) {
         continue;
       }
-      depths[i] = depth;
+      // Lower-confidence RGB-D splats composite behind the primary geometry at every camera.
+      depths[i] = i >= world.backgroundStart ? far + depth : depth;
       indices[visible++] = i;
     }
     // WebGL composites back to front. Reverse the source index on depth ties.
@@ -643,7 +645,7 @@ function step(dt) {
   if (!turn && !forward && !lateral) return;
   manualMode();
   camera.yaw += turn * 78 * dt;
-  const speed = 1.8 * dt / Math.max(1, Math.hypot(forward, lateral));
+  const speed = (town.walkSpeed ?? 1.8) * dt / Math.max(1, Math.hypot(forward, lateral));
   const c = Math.cos(camera.yaw * radians), s = Math.sin(camera.yaw * radians);
   const x = camera.x + speed * (c * forward - s * lateral);
   const z = camera.z + speed * (s * forward + c * lateral);
