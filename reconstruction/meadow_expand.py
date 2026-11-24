@@ -32,6 +32,7 @@ LANDSCAPE = (
 NEGATIVE = "cattle, cow, animal, house, cabin, building, people, fence posts, collage, writing, painting"
 STRENGTH = 0.55
 SEED = 241113
+POISSON = False  # --poisson: Poisson-blend each station's SDXL fill onto its observed pixels
 PLATE_PROMPTS = {
     "Left": "Eye-level landscape photo, empty lush yellow-green grazing meadow on a slope, diagonal evening shadows. An ascending wooded hill fills the entire upper edge. Dense leafy trees, forest at the top, short sunlit pasture below. Golden hour sun outside the picture.",
     "Right": "Eye-level countryside photo, sunlit green grass pasture in front, wooded hills and scattered mature conifers and oaks behind it, pale cream sky at the upper edge, warm late afternoon side light from outside the picture.",
@@ -156,9 +157,15 @@ def fill(pipe, embeddings, guide, seed, plate, depth=None):
             guidance_scale=sdxl.CFG["guidance"],
             generator=torch.Generator(device="cpu").manual_seed(seed),
         ).images[0]
-    weight = np.minimum(distance / 30.0, 1.0)
-    weight = weight * weight * (3.0 - 2.0 * weight)
-    img = np.rint(weight * np.asarray(img) + (1 - weight) * reflected).astype("u1")
+    if POISSON:
+        # Match the hole's tone to every observed boundary pixel instead of a 30 px ramp.
+        from .inpaint import poisson
+
+        img = np.rint(poisson(np.asarray(img), guide.rgb, edit)).clip(0, 255).astype("u1")
+    else:
+        weight = np.minimum(distance / 30.0, 1.0)
+        weight = weight * weight * (3.0 - 2.0 * weight)
+        img = np.rint(weight * np.asarray(img) + (1 - weight) * reflected).astype("u1")
     img[~edit] = guide.rgb[~edit]
     if not np.array_equal(img[~edit], guide.rgb[~edit]):
         raise ValueError("Observed colors changed")
@@ -213,6 +220,7 @@ def build(args):
         "negative": NEGATIVE,
         "strength": STRENGTH,
         **({"edge_aware": True} if meadow_world.EDGE_AWARE else {}),
+        **({"blend": "poisson"} if POISSON else {}),
         "plate_prompts": PLATE_PROMPTS,
         "depth_sha256": old["depth_weights"],
         "original_sources": {
@@ -340,6 +348,8 @@ if __name__ == "__main__":
     for arg in ("root", "output", "model", "depth"):
         parser.add_argument("--" + arg, type=Path, required=True)
     parser.add_argument("--edge-aware", action="store_true", help="Snap silhouette depths, no foreground colour in fills")
+    parser.add_argument("--poisson", action="store_true", help="Poisson-blend station fills (default: 30 px ramp)")
     args = parser.parse_args()
     meadow_world.EDGE_AWARE = args.edge_aware
+    POISSON = args.poisson
     build(args)
