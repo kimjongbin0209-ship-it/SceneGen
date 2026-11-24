@@ -2,9 +2,10 @@
 # The meadow README pipeline end to end on KCLOUD.
 #   usage: [EA=--edge-aware] [BLEND=--poisson] [FROM=DIR] scripts/meadow_pipeline.sh OUT
 # FROM reuses anchors/world/completed of an earlier run with the same EA (only expansion reruns).
-set -euo pipefail
-source ~/worldgen/runs/gsplat_activate.sh
-source ~/models/paths.env            # SDXL_DIR, DA2_DIR (DA2 Metric Outdoor Large)
+set -eo pipefail
+source ~/worldgen/runs/gsplat_activate.sh   # conda activation is not nounset-safe
+source ~/models/paths.env                  # SDXL_DIR, DA2_DIR (DA2 Metric Outdoor Large)
+set -u
 cd "$(dirname "$0")/.." && export PYTHONPATH=$PWD
 O=$1; EA=${EA:-}; BLEND=${BLEND:-}; mkdir -p "$O"
 if [ -n "${FROM:-}" ]; then

@@ -33,6 +33,29 @@ NEGATIVE = "cattle, cow, animal, house, cabin, building, people, fence posts, co
 STRENGTH = 0.55
 SEED = 241113
 POISSON = False  # --poisson: Poisson-blend each station's SDXL fill onto its observed pixels
+DEPTH_POISSON = False  # --depth-poisson: integrate DA2 log-depth gradients from the background boundary
+
+
+def seat_depth(aligned, rendered, hole):
+    """Make the new depth continue the existing surface where the hole meets the background.
+
+    After the global scale/offset fit, a station's DA2 depth can still be off by a few percent
+    along the hole boundary, which shows as a step (a seam) from other viewpoints. Inside the hole
+    this keeps DA2's log-depth gradients but solves for values that meet the rendered depth on
+    the boundary. Foreground pixels next to the hole (the animals) are not used as boundary, so
+    the disoccluded ground is never pulled towards the animal.
+    """
+    from .inpaint import poisson
+
+    known = np.isfinite(rendered) & (rendered > 0.1) & ~hole
+    front = meadow_world.foreground(rendered, hole)
+    solve = (hole | front | ~known) & np.isfinite(aligned) & (aligned > 0.1)
+    if not (hole & solve).any() or not (known & ~front).any():
+        return aligned
+    keep = np.log(np.where(known, rendered, np.where(aligned > 0.1, aligned, 1.0)))[..., None]
+    raw = np.log(np.where(aligned > 0.1, aligned, 1.0))[..., None]
+    seated = np.exp(poisson(raw, keep, solve, quantize=False)[..., 0])
+    return np.where(hole & solve, seated, aligned).astype(aligned.dtype)
 PLATE_PROMPTS = {
     "Left": "Eye-level landscape photo, empty lush yellow-green grazing meadow on a slope, diagonal evening shadows. An ascending wooded hill fills the entire upper edge. Dense leafy trees, forest at the top, short sunlit pasture below. Golden hour sun outside the picture.",
     "Right": "Eye-level countryside photo, sunlit green grass pasture in front, wooded hills and scattered mature conifers and oaks behind it, pale cream sky at the upper edge, warm late afternoon side light from outside the picture.",
@@ -221,6 +244,7 @@ def build(args):
         "strength": STRENGTH,
         **({"edge_aware": True} if meadow_world.EDGE_AWARE else {}),
         **({"blend": "poisson"} if POISSON else {}),
+        **({"depth": "poisson-seated"} if DEPTH_POISSON else {}),
         "plate_prompts": PLATE_PROMPTS,
         "depth_sha256": old["depth_weights"],
         "original_sources": {
@@ -300,6 +324,8 @@ def build(args):
                         > 0.99
                     )
                     aligned, fit = fit_depth(raw, obs.depth, overlap)
+                    if DEPTH_POISSON:
+                        aligned = seat_depth(aligned, obs.depth, ~obs.supported)
                     small = cv2.resize(rgb, GRID, interpolation=cv2.INTER_AREA)
                     points = surface(cam, small, aligned, ~obs.supported, 20 + i)
                     layer = points.take(select_safe(points, guards))
@@ -349,7 +375,9 @@ if __name__ == "__main__":
         parser.add_argument("--" + arg, type=Path, required=True)
     parser.add_argument("--edge-aware", action="store_true", help="Snap silhouette depths, no foreground colour in fills")
     parser.add_argument("--poisson", action="store_true", help="Poisson-blend station fills (default: 30 px ramp)")
+    parser.add_argument("--depth-poisson", action="store_true", help="Seat new depth on the existing surface at the hole boundary")
     args = parser.parse_args()
     meadow_world.EDGE_AWARE = args.edge_aware
     POISSON = args.poisson
+    DEPTH_POISSON = args.depth_poisson
     build(args)

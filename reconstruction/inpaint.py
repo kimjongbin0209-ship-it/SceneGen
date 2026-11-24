@@ -139,14 +139,15 @@ def fill(guide, region, mode):
     return np.where(region[..., None], filled, guide)
 
 
-def poisson(raw, keep, edit):
+def poisson(raw, keep, edit, quantize=True):
     """Seamless clone of ``raw`` into ``keep`` over ``edit`` with Dirichlet boundary ``keep``.
 
     Solves the discrete Poisson equation with 4-neighbours; neighbours outside the image are
     dropped (Neumann).  Guidance comes from ``raw`` gradients between edit pixels only, so the
     result meets ``keep`` continuously at the boundary.  A genuine edge lying exactly on the
     boundary is softened over a few pixels; the benchmark measures this trade-off.
-    Pixels outside ``edit`` are copied from ``keep`` bit for bit.
+    Pixels outside ``edit`` are copied from ``keep`` bit for bit.  ``quantize=False`` returns
+    the float solution (for depth) instead of rounding to 8-bit colour.
     """
     from scipy.sparse import coo_matrix
     from scipy.sparse.linalg import splu
@@ -186,6 +187,10 @@ def poisson(raw, keep, edit):
         shape=(n, n),
     ).tocsc()
     solution = splu(matrix).solve(rhs)
+    if not quantize:
+        out = keep.astype(np.float64)
+        out[ys, xs] = solution
+        return out
     out = keep.copy()
     out[ys, xs] = np.clip(np.rint(solution), 0, 255).astype(keep.dtype)
     return out

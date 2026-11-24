@@ -49,5 +49,22 @@ class ForegroundTest(unittest.TestCase):
         np.testing.assert_array_equal(mask, fg)
 
 
+class SeatDepthTest(unittest.TestCase):
+    def test_new_depth_meets_ground_not_animal(self):
+        from reconstruction.meadow_expand import seat_depth
+
+        rendered = np.full((40, 60), 10.0, "f4")
+        rendered[10:30, 10:20] = 4.0  # animal
+        hole = np.zeros((40, 60), bool)
+        hole[10:30, 20:40] = True
+        rendered[hole] = np.nan
+        aligned = np.full((40, 60), 10.0, "f4") * 1.06  # globally fitted, 6% too far
+        seated = seat_depth(aligned, rendered, hole)
+        # The hole meets the ground on its far side and stays far from the animal's depth.
+        self.assertAlmostEqual(float(seated[20, 39]), 10.0, delta=0.15)
+        self.assertGreater(float(seated[20, 20]), 9.0)
+        np.testing.assert_array_equal(seated[~hole], aligned[~hole])
+
+
 if __name__ == "__main__":
     unittest.main()
