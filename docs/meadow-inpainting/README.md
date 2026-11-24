@@ -44,12 +44,31 @@ README의 명령을 KCLOUD에서 처음부터 다시 실행했다(`runs/meadow_p
 - 남은 것은 두 가지다. 소 뒤의 가림 해제 영역이 주변 잔디와 다른 색조의 패치로 경계가 보이는데, 이것은 문제 2와 같은 현상이다. 또 얼룩소 왼쪽의 작은 갈색 조각이 남는다. 소 B는 배경층 고립 가우시안이 오히려 늘어 합계가 거의 같다. 배경층의 깊이·색 출처는 아직 바꾸지 않았다.
 - 장면 하나, 시드 하나의 결과다. 지지율과 보호 검사는 나빠지지 않았다.
 
+## 문제 2: 시점별 이음선 (2026-11-24)
+
+**지표.** 가우시안마다 출처 캡처의 고유색을 칠해 렌더하고, 픽셀마다 어느 캡처에서 왔는지 라벨을 붙인다. 두 캡처의 경계 픽셀 중 깊이 경계(실제 물체 윤곽)가 아닌 곳에서 저역(σ=3) 색 그래디언트를 잰다. 같은 값을 ±12 px 떨어진 비경계 위치에서도 재서, 그보다 2배 넘게 큰 경계 픽셀을 "보이는 이음선"으로 센다. 145프레임 중 6프레임마다 하나씩, 25프레임의 평균이다. 아래 그림에서 파란색이 캡처 경계이고 빨간색이 보이는 이음선이다. 언덕의 세로 이음선과 잔디의 띠를 잡는다. [오버레이](evidence/seam-metric-overlay.jpg)
+
+| 조건 | 보이는 이음선 (픽셀/프레임) | 경계 그래디언트 비 | 18포즈 융합 직후 지지율 (평균/최저) | 소 주변 고립 가우시안 (A / B) |
+|---|---:|---:|---:|---:|
+| 기준선 | 2,995 | 0.902 | 92.20 / 88.08% | 3,787 / 3,107 |
+| `--edge-aware` | 2,810 | 0.898 | 92.07 / 87.92% | 2,617 / 3,064 |
+| `--edge-aware --poisson` (색 포아송) | 3,351 | 0.925 | 92.35 / 87.93% | 3,373 / 2,835 |
+| `--edge-aware --depth-poisson` (깊이 맞춤) | 2,967 | 0.891 | **94.24 / 90.04%** | 2,962 / 3,105 |
+
+네 조건 모두 최종 지지율은 99.99%이고, 기존 73프레임 보호 위반은 0이다.
+
+- **색 포아송은 나빠졌다.** 정거장 채움의 30 px 램프를 포아송 합성으로 바꾸면 이음선이 2,810에서 3,351로 늘었다. 포아송은 구멍 경계의 모든 관측 픽셀을 경계 조건으로 쓰기 때문에, 소 옆의 구멍에서는 소의 색조를 구멍 안으로 끌어들인다. Replica에서 얻은 결과가 여기로 옮겨지지 않았다. [비교](evidence/edge-vs-colour-poisson.jpg)
+- **깊이 맞춤은 기하를 맞추지만 이음선은 그대로다.** 전역 척도·오프셋 맞춤 뒤에, 구멍 안에서 DA2의 로그 깊이 그래디언트를 유지하면서 배경 쪽 경계에서 기존 렌더 깊이와 만나도록 풀었다. 소 쪽 경계는 제외했다. 새 표면이 보호 검사를 더 많이 통과해, 융합 직후 지지율이 2.2 pp(최저 프레임 2.1 pp) 올랐다. 보이는 이음선 수는 바뀌지 않았다.
+- **남은 이음선은 내용이 서로 다른 데서 온다.** 프레임 123 왼쪽 언덕의 세로 이음선은 세 조건 모두에 있다. 원래 화면 밖의 언덕을 채운 정거장이 앵커와 다른 모양의 언덕을 그렸기 때문이다. 색이나 깊이를 경계에서 맞춰도 두 언덕의 윤곽은 이어지지 않는다. 이것은 시점마다 따로 생성하는 구조의 한계이며, 필요한 시야를 한 번에 생성하는 방향(공유 파노라마)이 다음 단계다. [기준선·edge-aware·깊이 맞춤](evidence/base-edge-depthseat.jpg)
+- 이음선 지표는 장면 하나, 시드 하나, 25프레임에서 잰 것이다. 2,810과 2,995의 차이처럼 작은 차이는 잡음 범위일 수 있다.
+
 ## 재현
 
 ~~~sh
 bash scripts/setup_kcloud_gsplat_env.sh   # 최초 1회
 scripts/meadow_pipeline.sh runs/meadow-base                    # 기준선
 EA=--edge-aware scripts/meadow_pipeline.sh runs/meadow-edge   # 옵션
+EA=--edge-aware BLEND=--depth-poisson FROM=runs/meadow-edge scripts/meadow_pipeline.sh runs/meadow-edge-dpoisson
 python -m reconstruction.meadow_dust --world OUT/expanded/explore/world.npz --path OUT/expanded/explore/world.json \
-  --anchor-rgbd BASE/world/Front-rgbd.npz --boxes-from BASE/expanded/explore/world.npz --frames 41 102 123 --output DUST
+  --anchor-rgbd BASE/world/Front-rgbd.npz --boxes-from BASE/expanded/explore/world.npz --frames 41 102 123 --seam-every 6 --output DUST
 ~~~
