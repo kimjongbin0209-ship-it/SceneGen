@@ -1,0 +1,147 @@
+{
+  "status": "completed",
+  "name": "A",
+  "pose": [
+    5.45,
+    -1.55,
+    75
+  ],
+  "seed": 378201,
+  "strength": 0.87,
+  "map_sha256": "b1a9daa044541f2fb4a4329e2b551a2018c852167d0a35013a71ba9705516a96",
+  "plan_sha256": "51811392d11e83c57ca2bdf9040f73bfff4aa809f46918ac5d6ae61291bebcef",
+  "rgb_sha256": "94f438ba1dbfe8ff62fd4be675548a0d9b4656ff9b042cb6038cd88924292655",
+  "guide_sha256": "c986a7712b37e3640278dac1584cb3b9fe164b41d8868c003eeecec69d55f789",
+  "generation_size_px": [
+    1024,
+    576
+  ],
+  "prompt": "Photorealistic eye-level architectural photograph of a cozy single-story red brick cafe at a small-town street corner in overcast daylight. The cafe has one distinct sage-green glazed wooden entrance door with a cream stone frame, two shallow stone steps, and one clearly visible black wrought-iron handrail at the door steps. Show the full doorway and the thin dark handrail clearly, with its horizontal bar and separated vertical balusters in front of the building. Keep the glass windows, straight sidewalk, corner, camera perspective and open street from the general layout. Old brick, natural light, clean realistic photography.",
+  "negative_prompt": "people, vehicles, readable text, watermarks, duplicated door, disconnected railing, distorted perspective, blocked path, fisheye, low resolution, blurry",
+  "x_cells": 10.9,
+  "z_cells": -3.1,
+  "yaw_deg": 75,
+  "world_to_camera_m": [
+    [
+      -0.9659258262890683,
+      0.0,
+      0.25881904510252074,
+      5.66546527318433
+    ],
+    [
+      0.0,
+      -1.0,
+      0.0,
+      1.5
+    ],
+    [
+      0.25881904510252074,
+      0.0,
+      0.9659258262890683,
+      0.08662123493931789
+    ]
+  ],
+  "intrinsic": [
+    [
+      381.3611496301472,
+      0.0,
+      319.5
+    ],
+    [
+      0.0,
+      381.3611496301472,
+      179.5
+    ],
+    [
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "sdxl": {
+    "unet_calls": 27,
+    "scheduler": "EulerDiscreteScheduler",
+    "diffusers": "0.35.2",
+    "unet_input_channels": 4
+  },
+  "vram": {
+    "gpu": "GRID A100D-20C",
+    "visible_devices": 1,
+    "nvidia_smi_start": "GRID A100D-20C, 20480, 12217, 550.90.07",
+    "device_total_bytes": 21470511104,
+    "budget_bytes": 20000000000,
+    "allocator_limit_bytes": 5025417216,
+    "device_used_at_start_bytes": 14437711872,
+    "device_used_peak_bytes": 17847877632,
+    "sample_count": 279,
+    "sample_interval_s": 0.075,
+    "torch_version": "2.6.0+cu124",
+    "cuda_version": "12.4",
+    "stages": {
+      "anchor_rail_sdxl_load": {
+        "sampled_device_peak_bytes": 14437711872,
+        "allocated_peak_bytes": 0,
+        "reserved_peak_bytes": 0,
+        "seconds": 4.803194964304566
+      },
+      "anchor_rail_sdxl_inpaint": {
+        "sampled_device_peak_bytes": 17847877632,
+        "allocated_peak_bytes": 3108640768,
+        "reserved_peak_bytes": 3309305856,
+        "seconds": 13.351436380296946
+      }
+    },
+    "measurement_error": null
+  },
+  "first_sdxl_sha256": "e052b2005ccb9882ca331737843636cea79706ef518dcc5a68e98bffba30aba7",
+  "first_vram": {
+    "gpu": "GRID A100D-20C",
+    "visible_devices": 1,
+    "nvidia_smi_start": "GRID A100D-20C, 20480, 12217, 550.90.07",
+    "device_total_bytes": 21470511104,
+    "budget_bytes": 20000000000,
+    "allocator_limit_bytes": 5025417216,
+    "device_used_at_start_bytes": 14437711872,
+    "device_used_peak_bytes": 19339280384,
+    "sample_count": 321,
+    "sample_interval_s": 0.075,
+    "torch_version": "2.6.0+cu124",
+    "cuda_version": "12.4",
+    "stages": {
+      "A_sdxl_load": {
+        "sampled_device_peak_bytes": 14437711872,
+        "allocated_peak_bytes": 0,
+        "reserved_peak_bytes": 0,
+        "seconds": 5.28071400988847
+      },
+      "A_sdxl_inpaint": {
+        "sampled_device_peak_bytes": 19339280384,
+        "allocated_peak_bytes": 3256869376,
+        "reserved_peak_bytes": 4800380928,
+        "seconds": 15.957853190600872
+      }
+    },
+    "measurement_error": null
+  },
+  "rail_seed": 378202,
+  "rail_strength": 0.56,
+  "rail_prompt": "Architectural photograph of a black wrought-iron stair handrail beside a sage-green cafe door. One narrow sloped metal top rail, three straight vertical balusters, open space between them, low natural stone step, red brick, overcast daylight, realistic clean detail.",
+  "rail_crop": [
+    460,
+    295,
+    883,
+    576
+  ],
+  "rail_mask": [
+    550,
+    412,
+    708,
+    566
+  ],
+  "rail_sdxl": {
+    "unet_calls": 17,
+    "scheduler": "EulerDiscreteScheduler",
+    "diffusers": "0.35.2",
+    "unet_input_channels": 4
+  }
+}

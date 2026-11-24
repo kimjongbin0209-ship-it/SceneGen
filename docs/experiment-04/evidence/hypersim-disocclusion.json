@@ -1,0 +1,1114 @@
+{
+  "partition": "val",
+  "preparation": {
+    "da3": "4010e39f3634a45bc60553321fb49fb760bd594e",
+    "pairs_sha256": "ac0676851b2aa3b317dbbe8c3cd6b5d5efbef9bc844a6e0b87e38f78195f7cab",
+    "max_history": 3,
+    "rows": 48,
+    "vram": {
+      "gpu": "GRID A100D-20C",
+      "visible_devices": 1,
+      "nvidia_smi_start": "GRID A100D-20C, 20480, 1479, 550.90.07",
+      "device_total_bytes": 21470511104,
+      "budget_bytes": 20000000000,
+      "allocator_limit_bytes": 16285091840,
+      "device_used_at_start_bytes": 3178037248,
+      "device_used_peak_bytes": 5824839680,
+      "sample_count": 163,
+      "sample_interval_s": 0.075,
+      "torch_version": "2.6.0+cu124",
+      "cuda_version": "12.4",
+      "stages": {
+        "prepare": {
+          "sampled_device_peak_bytes": 5824839680,
+          "allocated_peak_bytes": 2265589760,
+          "reserved_peak_bytes": 2545942528,
+          "seconds": 12.512569232843816
+        }
+      },
+      "measurement_error": null
+    }
+  },
+  "groups": {
+    "ai_003_010": {
+      "pairs": 8,
+      "passing_pairs": 3,
+      "geometry": {
+        "fp": 30676,
+        "fn": 58075,
+        "tp": 183553,
+        "tn": 606052,
+        "hidden_tp": 37997,
+        "hidden": 81519,
+        "fpr": 0.048177557764068804,
+        "hidden_recall": 0.46611219470307536
+      },
+      "legacy": {
+        "fp": 26467,
+        "fn": 59656,
+        "tp": 181972,
+        "tn": 610261,
+        "hidden_tp": 36370,
+        "hidden": 81519,
+        "fpr": 0.04156719980902363,
+        "hidden_recall": 0.4461536574295563
+      },
+      "revised": {
+        "fp": 27728,
+        "fn": 60743,
+        "tp": 180885,
+        "tn": 609000,
+        "hidden_tp": 38555,
+        "hidden": 81519,
+        "fpr": 0.04354763729567413,
+        "hidden_recall": 0.47295722469608314
+      },
+      "diagnosis": {
+        "hidden_lost": 2175,
+        "hidden_gained": 548,
+        "lost_smooth_veto": 2175,
+        "lost_depth_in_front": 804,
+        "lost_depth_behind": 53,
+        "missed_hidden": 45149,
+        "missed_with_projected_hit": 36702,
+        "missed_no_hit": 8447
+      },
+      "meets_scene_gate": true
+    },
+    "ai_004_003": {
+      "pairs": 8,
+      "passing_pairs": 4,
+      "geometry": {
+        "fp": 5834,
+        "fn": 43945,
+        "tp": 311319,
+        "tn": 510652,
+        "hidden_tp": 33876,
+        "hidden": 69521,
+        "fpr": 0.011295562706443156,
+        "hidden_recall": 0.48727722558651343
+      },
+      "legacy": {
+        "fp": 7743,
+        "fn": 41228,
+        "tp": 314036,
+        "tn": 508743,
+        "hidden_tp": 34405,
+        "hidden": 69521,
+        "fpr": 0.01499169386972735,
+        "hidden_recall": 0.49488643719163994
+      },
+      "revised": {
+        "fp": 4469,
+        "fn": 44626,
+        "tp": 310638,
+        "tn": 512017,
+        "hidden_tp": 34443,
+        "hidden": 69521,
+        "fpr": 0.008652703074236281,
+        "hidden_recall": 0.495433034622632
+      },
+      "diagnosis": {
+        "hidden_lost": 199,
+        "hidden_gained": 728,
+        "lost_smooth_veto": 199,
+        "lost_depth_in_front": 189,
+        "lost_depth_behind": 0,
+        "missed_hidden": 35116,
+        "missed_with_projected_hit": 25702,
+        "missed_no_hit": 9414
+      },
+      "meets_scene_gate": true
+    }
+  },
+  "all": {
+    "pairs": 16,
+    "passing_pairs": 7,
+    "geometry": {
+      "fp": 36510,
+      "fn": 102020,
+      "tp": 494872,
+      "tn": 1116704,
+      "hidden_tp": 71873,
+      "hidden": 151040,
+      "fpr": 0.031659345099868716,
+      "hidden_recall": 0.4758540783898305
+    },
+    "legacy": {
+      "fp": 34210,
+      "fn": 100884,
+      "tp": 496008,
+      "tn": 1119004,
+      "hidden_tp": 70775,
+      "hidden": 151040,
+      "fpr": 0.0296649190870038,
+      "hidden_recall": 0.4685844809322034
+    },
+    "revised": {
+      "fp": 32197,
+      "fn": 105369,
+      "tp": 491523,
+      "tn": 1121017,
+      "hidden_tp": 72998,
+      "hidden": 151040,
+      "fpr": 0.027919362754874638,
+      "hidden_recall": 0.48330243644067794
+    },
+    "diagnosis": {
+      "hidden_lost": 2374,
+      "hidden_gained": 1276,
+      "lost_smooth_veto": 2374,
+      "lost_depth_in_front": 993,
+      "lost_depth_behind": 53,
+      "missed_hidden": 80265,
+      "missed_with_projected_hit": 62404,
+      "missed_no_hit": 17861
+    },
+    "meets_scene_gate": true
+  },
+  "rows": [
+    {
+      "id": "val/ai_003_010/0000-0006-+0",
+      "scene": "ai_003_010",
+      "history": [
+        "0000"
+      ],
+      "info": {
+        "mode": "translation",
+        "depth_policy": "calibrated_disocclusion",
+        "keyframes": [
+          "0000"
+        ],
+        "triangulated_tracks": [
+          0
+        ],
+        "added_edit_pixels": 276,
+        "removed_edit_pixels": 0,
+        "recovered_rgb_pixels": 46
+      },
+      "diagnosis": {
+        "hidden_lost": 46,
+        "hidden_gained": 209,
+        "lost_smooth_veto": 46,
+        "lost_depth_in_front": 2,
+        "lost_depth_behind": 0,
+        "missed_hidden": 4025,
+        "missed_with_projected_hit": 2226,
+        "missed_no_hit": 1799
+      },
+      "geometry": {
+        "fp": 3565,
+        "fn": 10930,
+        "tp": 34628,
+        "tn": 60411,
+        "hidden_tp": 16577,
+        "hidden": 20765
+      },
+      "legacy": {
+        "fp": 3691,
+        "fn": 11046,
+        "tp": 34512,
+        "tn": 60285,
+        "hidden_tp": 16740,
+        "hidden": 20765
+      },
+      "revised": {
+        "fp": 3673,
+        "fn": 10766,
+        "tp": 34792,
+        "tn": 60303,
+        "hidden_tp": 16716,
+        "hidden": 20765
+      }
+    },
+    {
+      "id": "val/ai_003_010/0000-0018-+0",
+      "scene": "ai_003_010",
+      "history": [
+        "0000"
+      ],
+      "info": {
+        "mode": "translation",
+        "depth_policy": "calibrated_disocclusion",
+        "keyframes": [
+          "0000"
+        ],
+        "triangulated_tracks": [
+          0
+        ],
+        "added_edit_pixels": 213,
+        "removed_edit_pixels": 0,
+        "recovered_rgb_pixels": 0
+      },
+      "diagnosis": {
+        "hidden_lost": 14,
+        "hidden_gained": 89,
+        "lost_smooth_veto": 14,
+        "lost_depth_in_front": 0,
+        "lost_depth_behind": 0,
+        "missed_hidden": 8046,
+        "missed_with_projected_hit": 6465,
+        "missed_no_hit": 1581
+      },
+      "geometry": {
+        "fp": 2304,
+        "fn": 9228,
+        "tp": 31720,
+        "tn": 65850,
+        "hidden_tp": 6021,
+        "hidden": 14142
+      },
+      "legacy": {
+        "fp": 2464,
+        "fn": 8850,
+        "tp": 32098,
+        "tn": 65690,
+        "hidden_tp": 6096,
+        "hidden": 14142
+      },
+      "revised": {
+        "fp": 2430,
+        "fn": 9142,
+        "tp": 31806,
+        "tn": 65724,
+        "hidden_tp": 6093,
+        "hidden": 14142
+      }
+    },
+    {
+      "id": "val/ai_003_010/0018-0024-+0",
+      "scene": "ai_003_010",
+      "history": [
+        "0000",
+        "0006",
+        "0018"
+      ],
+      "info": {
+        "mode": "translation",
+        "depth_policy": "calibrated_disocclusion",
+        "keyframes": [
+          "0000",
+          "0006",
+          "0018"
+        ],
+        "triangulated_tracks": [
+          32,
+          0,
+          25
+        ],
+        "added_edit_pixels": 269,
+        "removed_edit_pixels": 178,
+        "recovered_rgb_pixels": 990
+      },
+      "diagnosis": {
+        "hidden_lost": 1096,
+        "hidden_gained": 20,
+        "lost_smooth_veto": 1096,
+        "lost_depth_in_front": 150,
+        "lost_depth_behind": 0,
+        "missed_hidden": 8458,
+        "missed_with_projected_hit": 7229,
+        "missed_no_hit": 1229
+      },
+      "geometry": {
+        "fp": 848,
+        "fn": 7614,
+        "tp": 9741,
+        "tn": 91631,
+        "hidden_tp": 5210,
+        "hidden": 12592
+      },
+      "legacy": {
+        "fp": 708,
+        "fn": 8673,
+        "tp": 8682,
+        "tn": 91771,
+        "hidden_tp": 4134,
+        "hidden": 12592
+      },
+      "revised": {
+        "fp": 797,
+        "fn": 7469,
+        "tp": 9886,
+        "tn": 91682,
+        "hidden_tp": 5344,
+        "hidden": 12592
+      }
+    },
+    {
+      "id": "val/ai_003_010/0018-0030-+0",
+      "scene": "ai_003_010",
+      "history": [
+        "0000",
+        "0006",
+        "0018"
+      ],
+      "info": {
+        "mode": "translation",
+        "depth_policy": "calibrated_disocclusion",
+        "keyframes": [
+          "0000",
+          "0006",
+          "0018"
+        ],
+        "triangulated_tracks": [
+          32,
+          0,
+          25
+        ],
+        "added_edit_pixels": 242,
+        "removed_edit_pixels": 4749,
+        "recovered_rgb_pixels": 4755
+      },
+      "diagnosis": {
+        "hidden_lost": 36,
+        "hidden_gained": 66,
+        "lost_smooth_veto": 36,
+        "lost_depth_in_front": 30,
+        "lost_depth_behind": 0,
+        "missed_hidden": 4971,
+        "missed_with_projected_hit": 4143,
+        "missed_no_hit": 828
+      },
+      "geometry": {
+        "fp": 2080,
+        "fn": 8243,
+        "tp": 70311,
+        "tn": 29691,
+        "hidden_tp": 2837,
+        "hidden": 7838
+      },
+      "legacy": {
+        "fp": 2098,
+        "fn": 8270,
+        "tp": 70284,
+        "tn": 29673,
+        "hidden_tp": 2867,
+        "hidden": 7838
+      },
+      "revised": {
+        "fp": 720,
+        "fn": 11390,
+        "tp": 67164,
+        "tn": 31051,
+        "hidden_tp": 2993,
+        "hidden": 7838
+      }
+    },
+    {
+      "id": "val/ai_003_010/0066-0072-+0",
+      "scene": "ai_003_010",
+      "history": [
+        "0054",
+        "0060",
+        "0066"
+      ],
+      "info": {
+        "mode": "translation",
+        "depth_policy": "calibrated_disocclusion",
+        "keyframes": [
+          "0054",
+          "0060",
+          "0066"
+        ],
+        "triangulated_tracks": [
+          0,
+          0,
+          0
+        ],
+        "added_edit_pixels": 49,
+        "removed_edit_pixels": 0,
+        "recovered_rgb_pixels": 10
+      },
+      "diagnosis": {
+        "hidden_lost": 0,
+        "hidden_gained": 30,
+        "lost_smooth_veto": 0,
+        "lost_depth_in_front": 0,
+        "lost_depth_behind": 0,
+        "missed_hidden": 1833,
+        "missed_with_projected_hit": 1178,
+        "missed_no_hit": 655
+      },
+      "geometry": {
+        "fp": 1013,
+        "fn": 2324,
+        "tp": 28097,
+        "tn": 78040,
+        "hidden_tp": 178,
+        "hidden": 2041
+      },
+      "legacy": {
+        "fp": 1213,
+        "fn": 2178,
+        "tp": 28243,
+        "tn": 77840,
+        "hidden_tp": 208,
+        "hidden": 2041
+      },
+      "revised": {
+        "fp": 1035,
+        "fn": 2302,
+        "tp": 28119,
+        "tn": 78018,
+        "hidden_tp": 200,
+        "hidden": 2041
+      }
+    },
+    {
+      "id": "val/ai_003_010/0066-0078-+0",
+      "scene": "ai_003_010",
+      "history": [
+        "0054",
+        "0060",
+        "0066"
+      ],
+      "info": {
+        "mode": "translation",
+        "depth_policy": "calibrated_disocclusion",
+        "keyframes": [
+          "0054",
+          "0060",
+          "0066"
+        ],
+        "triangulated_tracks": [
+          0,
+          0,
+          0
+        ],
+        "added_edit_pixels": 126,
+        "removed_edit_pixels": 0,
+        "recovered_rgb_pixels": 0
+      },
+      "diagnosis": {
+        "hidden_lost": 875,
+        "hidden_gained": 73,
+        "lost_smooth_veto": 875,
+        "lost_depth_in_front": 567,
+        "lost_depth_behind": 0,
+        "missed_hidden": 12160,
+        "missed_with_projected_hit": 10530,
+        "missed_no_hit": 1630
+      },
+      "geometry": {
+        "fp": 9386,
+        "fn": 14127,
+        "tp": 6877,
+        "tn": 79632,
+        "hidden_tp": 4995,
+        "hidden": 16353
+      },
+      "legacy": {
+        "fp": 5855,
+        "fn": 14983,
+        "tp": 6021,
+        "tn": 83163,
+        "hidden_tp": 4193,
+        "hidden": 16353
+      },
+      "revised": {
+        "fp": 9420,
+        "fn": 14035,
+        "tp": 6969,
+        "tn": 79598,
+        "hidden_tp": 5060,
+        "hidden": 16353
+      }
+    },
+    {
+      "id": "val/ai_003_010/0078-0084-+0",
+      "scene": "ai_003_010",
+      "history": [
+        "0066",
+        "0072",
+        "0078"
+      ],
+      "info": {
+        "mode": "translation",
+        "depth_policy": "calibrated_disocclusion",
+        "keyframes": [
+          "0066",
+          "0072",
+          "0078"
+        ],
+        "triangulated_tracks": [
+          34,
+          31,
+          0
+        ],
+        "added_edit_pixels": 97,
+        "removed_edit_pixels": 612,
+        "recovered_rgb_pixels": 757
+      },
+      "diagnosis": {
+        "hidden_lost": 10,
+        "hidden_gained": 19,
+        "lost_smooth_veto": 10,
+        "lost_depth_in_front": 10,
+        "lost_depth_behind": 0,
+        "missed_hidden": 1359,
+        "missed_with_projected_hit": 1016,
+        "missed_no_hit": 343
+      },
+      "geometry": {
+        "fp": 2779,
+        "fn": 1368,
+        "tp": 519,
+        "tn": 105626,
+        "hidden_tp": 519,
+        "hidden": 1887
+      },
+      "legacy": {
+        "fp": 2749,
+        "fn": 1359,
+        "tp": 528,
+        "tn": 105656,
+        "hidden_tp": 528,
+        "hidden": 1887
+      },
+      "revised": {
+        "fp": 2249,
+        "fn": 1354,
+        "tp": 533,
+        "tn": 106156,
+        "hidden_tp": 533,
+        "hidden": 1887
+      }
+    },
+    {
+      "id": "val/ai_003_010/0078-0090-+0",
+      "scene": "ai_003_010",
+      "history": [
+        "0066",
+        "0072",
+        "0078"
+      ],
+      "info": {
+        "mode": "translation",
+        "depth_policy": "calibrated_disocclusion",
+        "keyframes": [
+          "0066",
+          "0072",
+          "0078"
+        ],
+        "triangulated_tracks": [
+          34,
+          31,
+          0
+        ],
+        "added_edit_pixels": 179,
+        "removed_edit_pixels": 1523,
+        "recovered_rgb_pixels": 3062
+      },
+      "diagnosis": {
+        "hidden_lost": 98,
+        "hidden_gained": 42,
+        "lost_smooth_veto": 98,
+        "lost_depth_in_front": 45,
+        "lost_depth_behind": 53,
+        "missed_hidden": 4297,
+        "missed_with_projected_hit": 3915,
+        "missed_no_hit": 382
+      },
+      "geometry": {
+        "fp": 8701,
+        "fn": 4241,
+        "tp": 1660,
+        "tn": 95171,
+        "hidden_tp": 1660,
+        "hidden": 5901
+      },
+      "legacy": {
+        "fp": 7689,
+        "fn": 4297,
+        "tp": 1604,
+        "tn": 96183,
+        "hidden_tp": 1604,
+        "hidden": 5901
+      },
+      "revised": {
+        "fp": 7404,
+        "fn": 4285,
+        "tp": 1616,
+        "tn": 96468,
+        "hidden_tp": 1616,
+        "hidden": 5901
+      }
+    },
+    {
+      "id": "val/ai_004_003/0000-0012-+0",
+      "scene": "ai_004_003",
+      "history": [
+        "0000"
+      ],
+      "info": {
+        "mode": "translation",
+        "depth_policy": "calibrated_disocclusion",
+        "keyframes": [
+          "0000"
+        ],
+        "triangulated_tracks": [
+          0
+        ],
+        "added_edit_pixels": 48,
+        "removed_edit_pixels": 0,
+        "recovered_rgb_pixels": 0
+      },
+      "diagnosis": {
+        "hidden_lost": 33,
+        "hidden_gained": 23,
+        "lost_smooth_veto": 33,
+        "lost_depth_in_front": 32,
+        "lost_depth_behind": 0,
+        "missed_hidden": 3402,
+        "missed_with_projected_hit": 2541,
+        "missed_no_hit": 861
+      },
+      "geometry": {
+        "fp": 239,
+        "fn": 4512,
+        "tp": 70577,
+        "tn": 34418,
+        "hidden_tp": 2612,
+        "hidden": 6004
+      },
+      "legacy": {
+        "fp": 346,
+        "fn": 4257,
+        "tp": 70832,
+        "tn": 34311,
+        "hidden_tp": 2602,
+        "hidden": 6004
+      },
+      "revised": {
+        "fp": 244,
+        "fn": 4469,
+        "tp": 70620,
+        "tn": 34413,
+        "hidden_tp": 2652,
+        "hidden": 6004
+      }
+    },
+    {
+      "id": "val/ai_004_003/0012-0024-+0",
+      "scene": "ai_004_003",
+      "history": [
+        "0000",
+        "0006",
+        "0012"
+      ],
+      "info": {
+        "mode": "translation",
+        "depth_policy": "calibrated_disocclusion",
+        "keyframes": [
+          "0000",
+          "0006",
+          "0012"
+        ],
+        "triangulated_tracks": [
+          0,
+          0,
+          0
+        ],
+        "added_edit_pixels": 239,
+        "removed_edit_pixels": 493,
+        "recovered_rgb_pixels": 1000
+      },
+      "diagnosis": {
+        "hidden_lost": 48,
+        "hidden_gained": 179,
+        "lost_smooth_veto": 48,
+        "lost_depth_in_front": 48,
+        "lost_depth_behind": 0,
+        "missed_hidden": 12911,
+        "missed_with_projected_hit": 8724,
+        "missed_no_hit": 4187
+      },
+      "geometry": {
+        "fp": 1075,
+        "fn": 13135,
+        "tp": 16991,
+        "tn": 76259,
+        "hidden_tp": 16991,
+        "hidden": 30033
+      },
+      "legacy": {
+        "fp": 657,
+        "fn": 13004,
+        "tp": 17122,
+        "tn": 76677,
+        "hidden_tp": 17122,
+        "hidden": 30033
+      },
+      "revised": {
+        "fp": 604,
+        "fn": 12902,
+        "tp": 17224,
+        "tn": 76730,
+        "hidden_tp": 17224,
+        "hidden": 30033
+      }
+    },
+    {
+      "id": "val/ai_004_003/0036-0042-+0",
+      "scene": "ai_004_003",
+      "history": [
+        "0024",
+        "0030",
+        "0036"
+      ],
+      "info": {
+        "mode": "translation",
+        "depth_policy": "calibrated_disocclusion",
+        "keyframes": [
+          "0024",
+          "0030",
+          "0036"
+        ],
+        "triangulated_tracks": [
+          0,
+          0,
+          0
+        ],
+        "added_edit_pixels": 13,
+        "removed_edit_pixels": 0,
+        "recovered_rgb_pixels": 0
+      },
+      "diagnosis": {
+        "hidden_lost": 0,
+        "hidden_gained": 100,
+        "lost_smooth_veto": 0,
+        "lost_depth_in_front": 0,
+        "lost_depth_behind": 0,
+        "missed_hidden": 3279,
+        "missed_with_projected_hit": 2927,
+        "missed_no_hit": 352
+      },
+      "geometry": {
+        "fp": 639,
+        "fn": 5793,
+        "tp": 10797,
+        "tn": 93002,
+        "hidden_tp": 550,
+        "hidden": 3929
+      },
+      "legacy": {
+        "fp": 759,
+        "fn": 5184,
+        "tp": 11406,
+        "tn": 92882,
+        "hidden_tp": 650,
+        "hidden": 3929
+      },
+      "revised": {
+        "fp": 641,
+        "fn": 5782,
+        "tp": 10808,
+        "tn": 93000,
+        "hidden_tp": 561,
+        "hidden": 3929
+      }
+    },
+    {
+      "id": "val/ai_004_003/0036-0048-+0",
+      "scene": "ai_004_003",
+      "history": [
+        "0024",
+        "0030",
+        "0036"
+      ],
+      "info": {
+        "mode": "translation",
+        "depth_policy": "calibrated_disocclusion",
+        "keyframes": [
+          "0024",
+          "0030",
+          "0036"
+        ],
+        "triangulated_tracks": [
+          0,
+          0,
+          0
+        ],
+        "added_edit_pixels": 9,
+        "removed_edit_pixels": 0,
+        "recovered_rgb_pixels": 0
+      },
+      "diagnosis": {
+        "hidden_lost": 0,
+        "hidden_gained": 126,
+        "lost_smooth_veto": 0,
+        "lost_depth_in_front": 0,
+        "lost_depth_behind": 0,
+        "missed_hidden": 3390,
+        "missed_with_projected_hit": 2909,
+        "missed_no_hit": 481
+      },
+      "geometry": {
+        "fp": 1268,
+        "fn": 6071,
+        "tp": 56030,
+        "tn": 46121,
+        "hidden_tp": 1490,
+        "hidden": 5006
+      },
+      "legacy": {
+        "fp": 1658,
+        "fn": 5634,
+        "tp": 56467,
+        "tn": 45731,
+        "hidden_tp": 1616,
+        "hidden": 5006
+      },
+      "revised": {
+        "fp": 1271,
+        "fn": 6065,
+        "tp": 56036,
+        "tn": 46118,
+        "hidden_tp": 1494,
+        "hidden": 5006
+      }
+    },
+    {
+      "id": "val/ai_004_003/0048-0054-+0",
+      "scene": "ai_004_003",
+      "history": [
+        "0036",
+        "0042",
+        "0048"
+      ],
+      "info": {
+        "mode": "translation",
+        "depth_policy": "calibrated_disocclusion",
+        "keyframes": [
+          "0036",
+          "0042",
+          "0048"
+        ],
+        "triangulated_tracks": [
+          0,
+          0,
+          0
+        ],
+        "added_edit_pixels": 60,
+        "removed_edit_pixels": 0,
+        "recovered_rgb_pixels": 0
+      },
+      "diagnosis": {
+        "hidden_lost": 0,
+        "hidden_gained": 29,
+        "lost_smooth_veto": 0,
+        "lost_depth_in_front": 0,
+        "lost_depth_behind": 0,
+        "missed_hidden": 1293,
+        "missed_with_projected_hit": 667,
+        "missed_no_hit": 626
+      },
+      "geometry": {
+        "fp": 4,
+        "fn": 2368,
+        "tp": 38949,
+        "tn": 68778,
+        "hidden_tp": 0,
+        "hidden": 1322
+      },
+      "legacy": {
+        "fp": 102,
+        "fn": 1869,
+        "tp": 39448,
+        "tn": 68680,
+        "hidden_tp": 29,
+        "hidden": 1322
+      },
+      "revised": {
+        "fp": 4,
+        "fn": 2308,
+        "tp": 39009,
+        "tn": 68778,
+        "hidden_tp": 46,
+        "hidden": 1322
+      }
+    },
+    {
+      "id": "val/ai_004_003/0048-0060-+0",
+      "scene": "ai_004_003",
+      "history": [
+        "0036",
+        "0042",
+        "0048"
+      ],
+      "info": {
+        "mode": "translation",
+        "depth_policy": "calibrated_disocclusion",
+        "keyframes": [
+          "0036",
+          "0042",
+          "0048"
+        ],
+        "triangulated_tracks": [
+          0,
+          0,
+          0
+        ],
+        "added_edit_pixels": 3,
+        "removed_edit_pixels": 0,
+        "recovered_rgb_pixels": 0
+      },
+      "diagnosis": {
+        "hidden_lost": 0,
+        "hidden_gained": 68,
+        "lost_smooth_veto": 0,
+        "lost_depth_in_front": 0,
+        "lost_depth_behind": 0,
+        "missed_hidden": 1608,
+        "missed_with_projected_hit": 1320,
+        "missed_no_hit": 288
+      },
+      "geometry": {
+        "fp": 1367,
+        "fn": 2512,
+        "tp": 46920,
+        "tn": 58931,
+        "hidden_tp": 141,
+        "hidden": 1817
+      },
+      "legacy": {
+        "fp": 1954,
+        "fn": 1848,
+        "tp": 47584,
+        "tn": 58344,
+        "hidden_tp": 209,
+        "hidden": 1817
+      },
+      "revised": {
+        "fp": 1367,
+        "fn": 2509,
+        "tp": 46923,
+        "tn": 58931,
+        "hidden_tp": 141,
+        "hidden": 1817
+      }
+    },
+    {
+      "id": "val/ai_004_003/0060-0066-+0",
+      "scene": "ai_004_003",
+      "history": [
+        "0048",
+        "0054",
+        "0060"
+      ],
+      "info": {
+        "mode": "translation",
+        "depth_policy": "calibrated_disocclusion",
+        "keyframes": [
+          "0048",
+          "0054",
+          "0060"
+        ],
+        "triangulated_tracks": [
+          28,
+          17,
+          26
+        ],
+        "added_edit_pixels": 211,
+        "removed_edit_pixels": 1305,
+        "recovered_rgb_pixels": 1305
+      },
+      "diagnosis": {
+        "hidden_lost": 0,
+        "hidden_gained": 185,
+        "lost_smooth_veto": 0,
+        "lost_depth_in_front": 0,
+        "lost_depth_behind": 0,
+        "missed_hidden": 5699,
+        "missed_with_projected_hit": 3852,
+        "missed_no_hit": 1847
+      },
+      "geometry": {
+        "fp": 770,
+        "fn": 5888,
+        "tp": 13468,
+        "tn": 89596,
+        "hidden_tp": 3126,
+        "hidden": 9010
+      },
+      "legacy": {
+        "fp": 1232,
+        "fn": 5699,
+        "tp": 13657,
+        "tn": 89134,
+        "hidden_tp": 3311,
+        "hidden": 9010
+      },
+      "revised": {
+        "fp": 226,
+        "fn": 6438,
+        "tp": 12918,
+        "tn": 90140,
+        "hidden_tp": 3334,
+        "hidden": 9010
+      }
+    },
+    {
+      "id": "val/ai_004_003/0060-0072-+0",
+      "scene": "ai_004_003",
+      "history": [
+        "0048",
+        "0054",
+        "0060"
+      ],
+      "info": {
+        "mode": "translation",
+        "depth_policy": "calibrated_disocclusion",
+        "keyframes": [
+          "0048",
+          "0054",
+          "0060"
+        ],
+        "triangulated_tracks": [
+          28,
+          17,
+          26
+        ],
+        "added_edit_pixels": 25,
+        "removed_edit_pixels": 872,
+        "recovered_rgb_pixels": 872
+      },
+      "diagnosis": {
+        "hidden_lost": 118,
+        "hidden_gained": 18,
+        "lost_smooth_veto": 118,
+        "lost_depth_in_front": 109,
+        "lost_depth_behind": 0,
+        "missed_hidden": 3534,
+        "missed_with_projected_hit": 2762,
+        "missed_no_hit": 772
+      },
+      "geometry": {
+        "fp": 472,
+        "fn": 3666,
+        "tp": 57587,
+        "tn": 43547,
+        "hidden_tp": 8966,
+        "hidden": 12400
+      },
+      "legacy": {
+        "fp": 1035,
+        "fn": 3733,
+        "tp": 57520,
+        "tn": 42984,
+        "hidden_tp": 8866,
+        "hidden": 12400
+      },
+      "revised": {
+        "fp": 112,
+        "fn": 4153,
+        "tp": 57100,
+        "tn": 43907,
+        "hidden_tp": 8991,
+        "hidden": 12400
+      }
+    }
+  ],
+  "split_sha256": "47b7cce12f4659ffa31cf05e8fbf2aee3d69e1929d07b5ea25506603b69d5ce6"
+}

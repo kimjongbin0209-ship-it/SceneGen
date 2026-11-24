@@ -1,0 +1,663 @@
+{
+  "view": {
+    "id": "E5",
+    "pose": [
+      10.455,
+      2.695,
+      140
+    ],
+    "camera": {
+      "x_cells": 20.91,
+      "z_cells": 5.39,
+      "yaw_deg": 140,
+      "world_to_camera_m": [
+        [
+          -0.6427876096865395,
+          0.0,
+          -0.7660444431189779,
+          8.784834233478415
+        ],
+        [
+          0.0,
+          -1.0,
+          0.0,
+          1.5
+        ],
+        [
+          -0.7660444431189779,
+          0.0,
+          0.6427876096865395,
+          6.276682044703691
+        ]
+      ],
+      "intrinsic": [
+        [
+          381.3611496301472,
+          0.0,
+          319.5
+        ],
+        [
+          0.0,
+          381.3611496301472,
+          179.5
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    "originally_unobserved": 221450,
+    "newly_supported": 79942,
+    "after_coverage": 0.38581597222222225,
+    "before_coverage": 0.03884548611111111,
+    "old_surface": {
+      "original_rays": 8950,
+      "supported_after": 8950,
+      "new_foreground_rays": 190,
+      "new_foreground_fraction": 0.021229050279329607,
+      "median_abs_depth_m": 0.0,
+      "p90_abs_depth_m": 0.0,
+      "rgb": {
+        "rays": 8950,
+        "mae": 0.005480264779180288,
+        "psnr_db": 33.87948226928711
+      }
+    }
+  },
+  "stage_support": {
+    "raw": 221381,
+    "calibrated": 79342,
+    "affine": 80339,
+    "in_edit": 79998,
+    "accepted": 79942
+  },
+  "stage_deltas": {
+    "calibrated": {
+      "gained": 38,
+      "lost": 142077
+    },
+    "affine": {
+      "gained": 2540,
+      "lost": 1543
+    },
+    "in_edit": {
+      "gained": 0,
+      "lost": 341
+    },
+    "accepted": {
+      "gained": 0,
+      "lost": 56
+    }
+  },
+  "missing_rays": 141508,
+  "range_control_before_affine": {
+    "initialization_far_m": 30.0,
+    "supported_rays": 220533,
+    "additional_vs_20m": 141208
+  },
+  "final_missing_alpha_zero": 136607,
+  "final_missing_alpha_nonzero": 4901,
+  "missing_by_last_supported_stage": {
+    "protect_prior_views": 56,
+    "left_source_edit": 341,
+    "affine_reprojection": 1543,
+    "depth_calibration_or_range": 139537,
+    "subthreshold_footprint": 31,
+    "no_projected_footprint": 0
+  },
+  "shots": [
+    {
+      "shot": "B1",
+      "seed": 378211,
+      "method": "surface_affine",
+      "depth": {
+        "edit_rays": 757,
+        "raw_in_range_rays": 757,
+        "calibrated_valid_rays": 757,
+        "at_or_below_near_rays": 0,
+        "at_or_beyond_far_rays": 0,
+        "between_init_and_render_far_rays": 0,
+        "nonfinite_rays": 0,
+        "edit_lattice_rays": 71,
+        "raw_quantiles_m": {
+          "p10": 2.1225985050201417,
+          "p50": 2.947350025177002,
+          "p90": 2.982889938354492
+        },
+        "calibrated_before_clip_quantiles_m": {
+          "p10": 2.4456674098968505,
+          "p50": 3.395949602127075,
+          "p90": 3.436898946762085
+        }
+      },
+      "scale_and_offset_fit": {
+        "count": 5057,
+        "raw_m": {
+          "p10": 2.8289037227630613,
+          "p50": 2.912794351577759,
+          "p90": 3.0058582305908206
+        },
+        "render_m": {
+          "p10": 3.2415669441223143,
+          "p50": 3.371340751647949,
+          "p90": 3.4588082790374757
+        }
+      },
+      "scale": 1.1522043912372186,
+      "offset_m": 0.0,
+      "centers": {
+        "raw": 71,
+        "calibrated": 71,
+        "affine": 71,
+        "in_edit": 58,
+        "accepted": 21
+      },
+      "source_mask_support": {
+        "raw": 657,
+        "calibrated": 657,
+        "affine": 655,
+        "in_edit": 614,
+        "accepted": 302
+      },
+      "view_rays_covered_after_append": 0,
+      "view_rays_gained_on_append": 0,
+      "view_rays_lost_on_append": 0,
+      "replay_max_abs_array_difference": {
+        "means": 0.0,
+        "normals": 0.0,
+        "covars": 0.0,
+        "rgb": 0.0,
+        "opacity": 0.0,
+        "sources": 0.0
+      }
+    },
+    {
+      "shot": "B2",
+      "seed": 378221,
+      "method": "surface_affine",
+      "depth": {
+        "edit_rays": 3162,
+        "raw_in_range_rays": 3162,
+        "calibrated_valid_rays": 3162,
+        "at_or_below_near_rays": 0,
+        "at_or_beyond_far_rays": 0,
+        "between_init_and_render_far_rays": 0,
+        "nonfinite_rays": 0,
+        "edit_lattice_rays": 348,
+        "raw_quantiles_m": {
+          "p10": 2.4451812982559202,
+          "p50": 2.4827951192855835,
+          "p90": 2.498327374458313
+        },
+        "calibrated_before_clip_quantiles_m": {
+          "p10": 3.0951866626739504,
+          "p50": 3.133382797241211,
+          "p90": 3.1491554975509644
+        }
+      },
+      "scale_and_offset_fit": {
+        "count": 5017,
+        "raw_m": {
+          "p10": 1.3230892658233642,
+          "p50": 1.8207104206085205,
+          "p90": 2.587834358215333
+        },
+        "render_m": {
+          "p10": 1.9538087129592896,
+          "p50": 2.4238996505737305,
+          "p90": 3.2508557796478272
+        }
+      },
+      "scale": 1.0154818528637986,
+      "offset_m": 0.6121494642786066,
+      "centers": {
+        "raw": 348,
+        "calibrated": 348,
+        "affine": 348,
+        "in_edit": 294,
+        "accepted": 14
+      },
+      "source_mask_support": {
+        "raw": 3162,
+        "calibrated": 3162,
+        "affine": 3162,
+        "in_edit": 3160,
+        "accepted": 223
+      },
+      "view_rays_covered_after_append": 0,
+      "view_rays_gained_on_append": 0,
+      "view_rays_lost_on_append": 0,
+      "replay_max_abs_array_difference": {
+        "means": 0.0,
+        "normals": 0.0,
+        "covars": 0.0,
+        "rgb": 0.0,
+        "opacity": 0.0,
+        "sources": 0.0
+      }
+    },
+    {
+      "shot": "B3",
+      "seed": 378231,
+      "method": "surface_affine",
+      "depth": {
+        "edit_rays": 46886,
+        "raw_in_range_rays": 46886,
+        "calibrated_valid_rays": 46886,
+        "at_or_below_near_rays": 0,
+        "at_or_beyond_far_rays": 0,
+        "between_init_and_render_far_rays": 0,
+        "nonfinite_rays": 0,
+        "edit_lattice_rays": 5187,
+        "raw_quantiles_m": {
+          "p10": 2.6624070405960083,
+          "p50": 4.644609212875366,
+          "p90": 5.065974473953247
+        },
+        "calibrated_before_clip_quantiles_m": {
+          "p10": 4.87926721572876,
+          "p50": 8.47304916381836,
+          "p90": 9.236994743347168
+        }
+      },
+      "scale_and_offset_fit": {
+        "count": 3902,
+        "raw_m": {
+          "p10": 0.41925528049468996,
+          "p50": 0.6541960835456848,
+          "p90": 1.614098751544953
+        },
+        "render_m": {
+          "p10": 0.7423707485198975,
+          "p50": 1.2754642963409424,
+          "p90": 3.0247953653335573
+        }
+      },
+      "scale": 1.813024994025085,
+      "offset_m": 0.05225663166456974,
+      "centers": {
+        "raw": 5187,
+        "calibrated": 5187,
+        "affine": 5187,
+        "in_edit": 5002,
+        "accepted": 4639
+      },
+      "source_mask_support": {
+        "raw": 46865,
+        "calibrated": 46866,
+        "affine": 44644,
+        "in_edit": 44506,
+        "accepted": 40734
+      },
+      "view_rays_covered_after_append": 9782,
+      "view_rays_gained_on_append": 9782,
+      "view_rays_lost_on_append": 0,
+      "replay_max_abs_array_difference": {
+        "means": 0.0,
+        "normals": 0.0,
+        "covars": 0.0,
+        "rgb": 0.0,
+        "opacity": 0.0,
+        "sources": 0.0
+      }
+    },
+    {
+      "shot": "B3a",
+      "seed": 378251,
+      "method": "surface_affine",
+      "depth": {
+        "edit_rays": 4169,
+        "raw_in_range_rays": 4169,
+        "calibrated_valid_rays": 4169,
+        "at_or_below_near_rays": 0,
+        "at_or_beyond_far_rays": 0,
+        "between_init_and_render_far_rays": 0,
+        "nonfinite_rays": 0,
+        "edit_lattice_rays": 456,
+        "raw_quantiles_m": {
+          "p10": 0.4696976900100708,
+          "p50": 1.1934336423873901,
+          "p90": 1.2964153289794922
+        },
+        "calibrated_before_clip_quantiles_m": {
+          "p10": 1.3354073762893677,
+          "p50": 5.201454162597656,
+          "p90": 5.751560974121094
+        }
+      },
+      "scale_and_offset_fit": {
+        "count": 4818,
+        "raw_m": {
+          "p10": 0.27467683255672454,
+          "p50": 0.3725678324699402,
+          "p90": 1.5419727444648743
+        },
+        "render_m": {
+          "p10": 0.27085447311401367,
+          "p50": 0.9159111976623535,
+          "p90": 8.095685386657715
+        }
+      },
+      "scale": 5.3417921856702035,
+      "offset_m": -1.1736200844996607,
+      "centers": {
+        "raw": 456,
+        "calibrated": 456,
+        "affine": 456,
+        "in_edit": 128,
+        "accepted": 111
+      },
+      "source_mask_support": {
+        "raw": 4080,
+        "calibrated": 4096,
+        "affine": 1555,
+        "in_edit": 1360,
+        "accepted": 1286
+      },
+      "view_rays_covered_after_append": 9782,
+      "view_rays_gained_on_append": 0,
+      "view_rays_lost_on_append": 0,
+      "replay_max_abs_array_difference": {
+        "means": 0.0,
+        "normals": 0.0,
+        "covars": 0.0,
+        "rgb": 0.0,
+        "opacity": 0.0,
+        "sources": 0.0
+      }
+    },
+    {
+      "shot": "D1",
+      "seed": 378292,
+      "method": "global_affine",
+      "depth": {
+        "edit_rays": 29129,
+        "raw_in_range_rays": 29129,
+        "calibrated_valid_rays": 29129,
+        "at_or_below_near_rays": 0,
+        "at_or_beyond_far_rays": 0,
+        "between_init_and_render_far_rays": 0,
+        "nonfinite_rays": 0,
+        "edit_lattice_rays": 3174,
+        "raw_quantiles_m": {
+          "p10": 1.3493961095809937,
+          "p50": 1.5387755632400513,
+          "p90": 1.587635374069214
+        },
+        "calibrated_before_clip_quantiles_m": {
+          "p10": 4.560864067077636,
+          "p50": 5.3666486740112305,
+          "p90": 5.574540996551514
+        }
+      },
+      "scale_and_offset_fit": {
+        "count": 4263,
+        "raw_m": {
+          "p10": 0.3326208770275116,
+          "p50": 0.558469831943512,
+          "p90": 1.529998230934143
+        },
+        "render_m": {
+          "p10": 0.47234010696411133,
+          "p50": 0.9963369369506836,
+          "p90": 9.697654533386233
+        }
+      },
+      "scale": 4.254868376292525,
+      "offset_m": -1.1806387776847034,
+      "centers": {
+        "raw": 3174,
+        "calibrated": 3174,
+        "affine": 3174,
+        "in_edit": 2424,
+        "accepted": 2327
+      },
+      "source_mask_support": {
+        "raw": 29100,
+        "calibrated": 29100,
+        "affine": 25091,
+        "in_edit": 24556,
+        "accepted": 23461
+      },
+      "view_rays_covered_after_append": 9795,
+      "view_rays_gained_on_append": 13,
+      "view_rays_lost_on_append": 0,
+      "replay_max_abs_array_difference": {
+        "means": 0.0,
+        "normals": 0.0,
+        "covars": 0.0,
+        "rgb": 0.0,
+        "opacity": 0.0,
+        "sources": 0.0
+      }
+    },
+    {
+      "shot": "D2",
+      "seed": 378301,
+      "method": "global_affine",
+      "depth": {
+        "edit_rays": 173728,
+        "raw_in_range_rays": 173728,
+        "calibrated_valid_rays": 50055,
+        "at_or_below_near_rays": 0,
+        "at_or_beyond_far_rays": 123673,
+        "between_init_and_render_far_rays": 123673,
+        "nonfinite_rays": 0,
+        "edit_lattice_rays": 19263,
+        "raw_quantiles_m": {
+          "p10": 1.416634976863861,
+          "p50": 2.370842695236206,
+          "p90": 2.4089909553527833
+        },
+        "calibrated_before_clip_quantiles_m": {
+          "p10": 11.883475875854492,
+          "p50": 22.6883602142334,
+          "p90": 23.120328521728517
+        }
+      },
+      "scale_and_offset_fit": {
+        "count": 1123,
+        "raw_m": {
+          "p10": 0.44239391684532164,
+          "p50": 0.4483695328235626,
+          "p90": 0.5265745282173157
+        },
+        "render_m": {
+          "p10": 0.6257133483886719,
+          "p50": 1.6654582023620605,
+          "p90": 6.163830280303955
+        }
+      },
+      "scale": 11.323409728971845,
+      "offset_m": -4.157663110671591,
+      "centers": {
+        "raw": 19263,
+        "calibrated": 5517,
+        "affine": 5517,
+        "in_edit": 5342,
+        "accepted": 4049
+      },
+      "source_mask_support": {
+        "raw": 173489,
+        "calibrated": 50302,
+        "affine": 46396,
+        "in_edit": 46377,
+        "accepted": 35213
+      },
+      "view_rays_covered_after_append": 51477,
+      "view_rays_gained_on_append": 41682,
+      "view_rays_lost_on_append": 0,
+      "replay_max_abs_array_difference": {
+        "means": 0.0,
+        "normals": 0.0,
+        "covars": 0.0,
+        "rgb": 0.0,
+        "opacity": 0.0,
+        "sources": 0.0
+      }
+    },
+    {
+      "shot": "D3",
+      "seed": 378311,
+      "method": "surface_affine",
+      "depth": {
+        "edit_rays": 154806,
+        "raw_in_range_rays": 154806,
+        "calibrated_valid_rays": 21639,
+        "at_or_below_near_rays": 0,
+        "at_or_beyond_far_rays": 133167,
+        "between_init_and_render_far_rays": 133167,
+        "nonfinite_rays": 0,
+        "edit_lattice_rays": 17191,
+        "raw_quantiles_m": {
+          "p10": 1.3404237031936646,
+          "p50": 1.6304917931556702,
+          "p90": 1.663197100162506
+        },
+        "calibrated_before_clip_quantiles_m": {
+          "p10": 17.625036239624023,
+          "p50": 25.721004486083984,
+          "p90": 26.63382911682129
+        }
+      },
+      "scale_and_offset_fit": {
+        "count": 1507,
+        "raw_m": {
+          "p10": 0.7499886989593506,
+          "p50": 1.1975038051605225,
+          "p90": 1.3034265041351318
+        },
+        "render_m": {
+          "p10": 1.6912298202514648,
+          "p50": 11.278173446655273,
+          "p90": 18.204096603393555
+        }
+      },
+      "scale": 27.910576171864637,
+      "offset_m": -19.786960858859107,
+      "centers": {
+        "raw": 17191,
+        "calibrated": 2400,
+        "affine": 2400,
+        "in_edit": 1988,
+        "accepted": 1988
+      },
+      "source_mask_support": {
+        "raw": 154644,
+        "calibrated": 22783,
+        "affine": 20595,
+        "in_edit": 20189,
+        "accepted": 20189
+      },
+      "view_rays_covered_after_append": 72109,
+      "view_rays_gained_on_append": 20632,
+      "view_rays_lost_on_append": 0,
+      "replay_max_abs_array_difference": {
+        "means": 0.0,
+        "normals": 0.0,
+        "covars": 0.0,
+        "rgb": 0.0,
+        "opacity": 0.0,
+        "sources": 0.0
+      }
+    },
+    {
+      "shot": "B4",
+      "seed": 378242,
+      "method": "surface_affine",
+      "depth": {
+        "edit_rays": 163548,
+        "raw_in_range_rays": 163548,
+        "calibrated_valid_rays": 9913,
+        "at_or_below_near_rays": 0,
+        "at_or_beyond_far_rays": 153635,
+        "between_init_and_render_far_rays": 153635,
+        "nonfinite_rays": 0,
+        "edit_lattice_rays": 18157,
+        "raw_quantiles_m": {
+          "p10": 1.0028759479522704,
+          "p50": 1.0783721804618835,
+          "p90": 1.1023404359817506
+        },
+        "calibrated_before_clip_quantiles_m": {
+          "p10": 20.832034301757812,
+          "p50": 24.363832473754883,
+          "p90": 25.485096740722657
+        }
+      },
+      "scale_and_offset_fit": {
+        "count": 1228,
+        "raw_m": {
+          "p10": 0.8391183614730835,
+          "p50": 0.8715240657329559,
+          "p90": 0.9078818202018738
+        },
+        "render_m": {
+          "p10": 12.855056190490723,
+          "p50": 14.606125354766846,
+          "p90": 17.34923858642578
+        }
+      },
+      "scale": 46.78115017155473,
+      "offset_m": -26.08365817106261,
+      "centers": {
+        "raw": 18157,
+        "calibrated": 1085,
+        "affine": 1085,
+        "in_edit": 999,
+        "accepted": 965
+      },
+      "source_mask_support": {
+        "raw": 163494,
+        "calibrated": 11143,
+        "affine": 10758,
+        "in_edit": 10693,
+        "accepted": 10614
+      },
+      "view_rays_covered_after_append": 79942,
+      "view_rays_gained_on_append": 7833,
+      "view_rays_lost_on_append": 0,
+      "replay_max_abs_array_difference": {
+        "means": 0.0,
+        "normals": 0.0,
+        "covars": 0.0,
+        "rgb": 0.0,
+        "opacity": 0.0,
+        "sources": 0.0
+      }
+    }
+  ],
+  "vram": {
+    "gpu": "GRID A100D-20C",
+    "visible_devices": 1,
+    "nvidia_smi_start": "GRID A100D-20C, 20480, 10669, 550.90.07",
+    "device_total_bytes": 21470511104,
+    "budget_bytes": 20000000000,
+    "allocator_limit_bytes": 6648612864,
+    "device_used_at_start_bytes": 12814516224,
+    "device_used_peak_bytes": 16564420608,
+    "sample_count": 151,
+    "sample_interval_s": 0.075,
+    "torch_version": "2.6.0+cu124",
+    "cuda_version": "12.4",
+    "stages": {
+      "da3_replay": {
+        "sampled_device_peak_bytes": 16564420608,
+        "allocated_peak_bytes": 2127592960,
+        "reserved_peak_bytes": 2348810240,
+        "seconds": 4.485838363878429
+      },
+      "gsplat_audit": {
+        "sampled_device_peak_bytes": 16564420608,
+        "allocated_peak_bytes": 646113792,
+        "reserved_peak_bytes": 1117782016,
+        "seconds": 6.7330089919269085
+      }
+    },
+    "measurement_error": null
+  },
+  "run_report_sha256": "87217db55b450082c8a761770d40a47a1fa23b2e5ec48699fbe36f481e1924fa",
+  "world_sha256": "d1f5c1fac0727663080116fc6347120184d83cfdb91fd89629fb9e36c0161d0e"
+}

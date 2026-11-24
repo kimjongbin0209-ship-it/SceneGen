@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>항구 촬영 지도</title>
+<style>
+  * {box-sizing:border-box}
+  [hidden] {display:none !important}
+  body {margin:0;background:#f3f1e9;color:#223a33;font:16px/1.55 system-ui,sans-serif}
+  main {max-width:1230px;margin:auto;padding:24px clamp(16px,4vw,52px)}
+  h1 {font-size:clamp(27px,4vw,42px);margin:0}
+  header {display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+  a {color:#165643}
+  section {display:grid;grid-template-columns:minmax(270px,1fr) minmax(330px,1.35fr);gap:26px;margin-top:18px}
+  figure {margin:0}
+  svg {background:#83b8b7;border-radius:7px;display:block;width:100%}
+  img {display:block;width:100%;aspect-ratio:16/9;object-fit:contain;background:#d8e0d8}
+  figcaption,p {margin:.45em 0 1em}
+  select,button {font:inherit;border:1px solid #86998d;border-radius:4px;background:white;color:#203a33;padding:.35em .55em}
+  button[aria-pressed=true] {background:#214f44;color:white}
+  .controls {display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:12px}
+  .pin {cursor:pointer;fill:#f6f5dd;stroke:#27483f;stroke-width:1}
+  .selected {fill:#ef9747;stroke-width:2}
+  .line {stroke:#923d0b;stroke-width:3;pointer-events:none}
+  #legend,#stats,table {font-variant-numeric:tabular-nums}
+  #legend {display:flex;align-items:center;gap:.6em;font-size:.86rem}
+  #legend span {height:8px;width:120px;background:linear-gradient(90deg,#fde725,#5ec962,#21918c,#3b528b,#440154)}
+  table {border-collapse:collapse;width:100%}
+  td,th {padding:.42em;text-align:right;border-bottom:1px solid #c4cec3}
+  td:first-child,th:first-child {text-align:left}
+  #results {overflow-x:auto}
+  @media(max-width:780px) {section {grid-template-columns:1fr}}
+</style>
+<main>
+  <header><h1>항구 촬영 지도</h1><a id="jump">이 포즈에서 3D 월드 열기</a></header>
+  <p id="status"></p>
+  <section>
+    <figure>
+      <svg id="map" viewBox="0 0 690 570" aria-label="항구 지도에서 카메라 위치 선택"></svg>
+      <figcaption>점을 선택하면 해당 위치에서 촬영한 방향을 볼 수 있습니다.</figcaption>
+    </figure>
+    <article>
+      <div class="controls"><label>위치 <select id="station"></select></label><label>방향 <select id="yaw"></select></label></div>
+      <div class="controls">
+        <button id="rgb">SDXL 경관</button><button id="depth">깊이</button>
+        <label id="model-label">깊이 모델
+          <select id="model">
+            <option value="depth">DA2 원본</option>
+            <option value="metric">미터 손실</option>
+            <option value="pearson">미터 + Pearson</option>
+            <option value="pearson_zoom">미터 + Pearson + 줌</option>
+          </select>
+        </label>
+      </div>
+      <img id="preview" alt="항구 카메라에서 본 경관">
+      <p id="legend">0 m <span></span> 50 m 이상 · 척도 정렬 전, 로그 색상표</p>
+      <p id="stats"></p>
+      <div class="controls"><a id="file">원본 RGB·미터 깊이·카메라 행렬</a><a id="learned">학습한 깊이·뷰별 정렬 배율</a></div>
+    </article>
+  </section>
+  <div id="results"></div>
+</main>
+<script>
+const data = @@DATA@@;
+const $ = id => document.getElementById(id);
+const groups = new Map();
+for (const row of data.rows) {
+  if (!groups.has(row.camera)) groups.set(row.camera, []);
+  groups.get(row.camera).push(row);
+}
+const [x0, z0, x1, z1] = data.map.ground_bounds_m;
+const px = x => 690 * (x - x0) / (x1 - x0);
+const py = z => 570 * (z1 - z) / (z1 - z0);
+function node(tag, attributes) {
+  const el = document.createElementNS("http://www.w3.org/2000/svg", tag);
+  for (const [key, value] of Object.entries(attributes)) el.setAttribute(key, value);
+  $("map").append(el);
+  return el;
+}
+function rectangle([a,b,c,d], fill) {
+  node("rect", {x:px(a), y:py(d), width:px(c)-px(a), height:py(b)-py(d), fill});
+}
+for (const region of data.map.land_m) rectangle(region, "#a5b38b");
+for (const region of data.map.sidewalks_m) rectangle(region, "#d0bd97");
+for (const building of data.map.buildings) rectangle(building.footprint_m, "#776d60");
+const pins = new Map();
+for (const [id, items] of groups) {
+  $("station").add(new Option(id,id));
+  const [x,z] = items[0].pose;
+  const pin = node("circle", {cx:px(x),cy:py(z),r:4.2,class:"pin",role:"button",tabindex:0,"aria-label":id});
+  pin.onclick = () => {$("station").value = id; angles()};
+  pin.onkeydown = event => {
+    if (event.key === "Enter" || event.key === " ") {event.preventDefault(); pin.onclick()}
+  };
+  pins.set(id, pin);
+}
+const line = node("line", {class:"line"});
+let depth = false;
+function show() {
+  const id = $("station").value, row = groups.get(id)[+$("yaw").value];
+  const [x,z,a] = row.pose, radians = a * Math.PI / 180;
+  for (const [key,pin] of pins) pin.classList.toggle("selected",key === id);
+  for (const [key,value] of Object.entries({x1:px(x),y1:py(z),x2:px(x+1.5*Math.cos(radians)),y2:py(z+1.5*Math.sin(radians))})) {
+    line.setAttribute(key, value);
+  }
+  for (const option of $("model").options) option.disabled = option.value !== "depth" && !row.corrected;
+  if ($("model").selectedOptions[0].disabled) $("model").value = "depth";
+  const kind = depth ? $("model").value : "rgb";
+  $("preview").src = "previews/" + row.id + "-" + kind + ".jpg";
+  $("preview").alt = row.id + (depth ? " 미터 깊이 · " + $("model").selectedOptions[0].text : " SDXL 경관");
+  $("file").href = "frames/" + row.id + ".npz";
+  $("learned").href = "metric-depth/harbor/" + row.id + ".npz";
+  $("learned").hidden = !row.corrected;
+  $("jump").href = "viewer.html#" + row.id;
+  $("jump").hidden = !data.viewer;
+  $("stats").textContent = row.id + " · x " + x.toFixed(2) + " m · z " + z.toFixed(2) + " m · " + a.toFixed(1) + "°";
+  $("rgb").setAttribute("aria-pressed", !depth);
+  $("depth").setAttribute("aria-pressed", depth);
+  $("model-label").hidden = $("legend").hidden = !depth;
+}
+function angles(index = 0) {
+  const rows = groups.get($("station").value);
+  $("yaw").replaceChildren();
+  rows.forEach((r,i) => $("yaw").add(new Option((i+1) + " · " + r.pose[2].toFixed(1) + "°", i)));
+  $("yaw").selectedIndex = index;
+  show();
+}
+$("rgb").onclick = () => {depth = false; show()};
+$("depth").onclick = () => {depth = true; show()};
+$("station").onchange = () => angles();
+$("yaw").onchange = $("model").onchange = show;
+$("status").textContent = groups.size + "개 위치 · 실제 생성 RGB-D " + data.rows.length.toLocaleString() + "장 / 1,024장";
+const selected = data.rows.find(r => r.id === location.hash.slice(1));
+if (selected) $("station").value = selected.camera;
+angles(selected ? groups.get(selected.camera).indexOf(selected) : 0);
+if (data.results.length) {
+  const table = document.createElement("table"), header = table.insertRow();
+  for (const title of ["월드","창고 보존","옆면 최장 / 57","벽 추가 가림","경로 지지 순증"]) {
+    const th = document.createElement("th"); th.textContent = title; header.append(th);
+  }
+  for (const record of data.results) {
+    const tr = table.insertRow();
+    for (const value of record) tr.insertCell().textContent = value;
+  }
+  $("results").append(table);
+}
+</script>
+</html>

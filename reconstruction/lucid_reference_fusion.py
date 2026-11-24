@@ -87,14 +87,14 @@ def pan_equation(a, b, raw_a, raw_b):
     return float(np.median(np.log(z[keep] / v[keep])))
 
 
-def gauges(rows, cams, images, raw, *, audit=None):
+def gauges(rows, cams, images, raw, *, audit=None, neighboring=None):
     from scipy.optimize import least_squares
 
     count = len(rows)
     sift = cv2.SIFT_create(nfeatures=1100)
     matcher = cv2.BFMatcher(cv2.NORM_L2)
     feats = []
-    eq = []
+    coefficients = []
     targets = []
     weights = []
     ground = []
@@ -108,9 +108,7 @@ def gauges(rows, cams, images, raw, *, audit=None):
     for i, (cam, image, z) in enumerate(zip(cams, images, raw, strict=True)):
         scale, meta = patrol.outline.ground_scale(cam, z)
         ground.append(float(scale))
-        e = np.zeros(count)
-        e[i] = 1
-        eq.append(e)
+        coefficients.append([(i, 1.0)])
         targets.append(np.log(scale))
         weights.append(1 if "samples" in meta else 0.22)
         k, d = sift.detectAndCompute(
@@ -118,7 +116,10 @@ def gauges(rows, cams, images, raw, *, audit=None):
         )
         feats.append((np.asarray([p.pt for p in k], dtype=float), d))
     for j, b in enumerate(cams):
-        for i in range(j):
+        previous = (
+            range(j) if neighboring is None else (i for i in neighboring[j] if i < j)
+        )
+        for i in previous:
             a = cams[i]
             baseline = np.linalg.norm(optical_center(a) - optical_center(b))
             if baseline < 1e-5:
@@ -126,10 +127,7 @@ def gauges(rows, cams, images, raw, *, audit=None):
                 if ratio is None:
                     continue
                 n_pan.append(len(mutual_matches(feats[i][1], feats[j][1], matcher)))
-                e = np.zeros(count)
-                e[i] = -1
-                e[j] = 1
-                eq.append(e)
+                coefficients.append([(i, -1.0), (j, 1.0)])
                 targets.append(ratio)
                 weights.append(2.0)
                 pairs.append(
@@ -164,9 +162,7 @@ def gauges(rows, cams, images, raw, *, audit=None):
                 continue
             audit["accepted"] += 1
             for idx, r in zip((i, j), ratios, strict=True):
-                e = np.zeros(count)
-                e[idx] = 1
-                eq.append(e)
+                coefficients.append([(idx, 1.0)])
                 targets.append(np.median(r))
                 weights.append(min(2.5, np.sqrt(good.sum() / 6)))
             pairs.append(
@@ -182,13 +178,22 @@ def gauges(rows, cams, images, raw, *, audit=None):
     }
     audit["same_center_mutual_median"] = float(np.median(n_pan)) if n_pan else None
     audit["same_center_six_mutual"] = sum(v >= 6 for v in n_pan)
-    A = np.asarray(eq)
-    y = np.asarray(targets)
-    w = np.asarray(weights)
+    from scipy.sparse import csr_matrix
+
+    entries = [
+        (r, c, value * weights[r])
+        for r, terms in enumerate(coefficients)
+        for c, value in terms
+    ]
+    ri, ci, values = zip(*entries, strict=True)
+    design = csr_matrix((values, (ri, ci)), shape=(len(coefficients), count))
+    if neighboring is None:
+        design = design.toarray()
+    y = np.asarray(weights) * targets
     result = least_squares(
-        lambda xx: w * (A @ xx - y),
+        lambda xx: design @ xx - y,
         np.log(ground),
-        jac=lambda xx: w[:, None] * A,
+        jac=lambda xx: design.copy(),
         loss="soft_l1",
         f_scale=0.22,
     )

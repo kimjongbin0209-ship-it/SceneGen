@@ -1,0 +1,137 @@
+{
+  "experiment": "Experiment 4 saved-world depth replay",
+  "status": "completed",
+  "device": "KCLOUD GRID A100D-20C",
+  "units": {
+    "GB": 1000000000,
+    "MiB": 1048576
+  },
+  "depth_methods": [
+    "expected",
+    "opacity50",
+    "plane50"
+  ],
+  "conditions": {
+    "shared": "Previous run with other GPU allocations present.",
+    "isolated_render": "Sequential renders with unchanged background NVML allocations and zero GPU utilization in each pre/post sample."
+  },
+  "measurement": {
+    "device": "torch.cuda.mem_get_info: total bytes minus free bytes",
+    "torch_allocator": "torch.cuda.max_memory_allocated and max_memory_reserved, maximized over stages",
+    "render_process": "Maximum nvidia-smi --query-compute-apps=pid,used_gpu_memory for the child PID"
+  },
+  "implementation_sha256": {
+    "reconstruction/cuda.py": "15f9cf441bc9631892b5adfbe3fa9bb77e612ef63037ca547f45609e8d2ea118",
+    "reconstruction/town_depth.py": "f02cdaeeb16a5abb22999f2a5fe35da711c0b8994c1f56397a2b194bcd0b7af6",
+    "reconstruction/town.py": "b0e9594727d83307b205ae1ea335e790475c82ca232b62a321667d1967164831",
+    "reconstruction/town_geometry.py": "7b7c3daa176ab20652c78eea1965959bb62ecce555ed68226e3c7ce1a0ebc02f"
+  },
+  "worlds": {
+    "B": {
+      "plan_sha256": "24f9d155a979548c8dfae6100d6f98c8cfa7a1a41147ea0bac8df3401ad08b6d",
+      "world_sha256": "49825e49e35ee752d60a0be264354fa4c1f166019b27cfdc5556470e61599419",
+      "gsplat": "1.5.3",
+      "torch_version": "2.6.0+cu124",
+      "cuda_version": "12.4",
+      "shared": {
+        "device_used_at_start_bytes": 12822904832,
+        "device_used_peak_bytes": 14349828096,
+        "torch_allocator": {
+          "allocated_peak_bytes": 457706496,
+          "reserved_peak_bytes": 1008730112
+        },
+        "device_sample_count": 819,
+        "device_sample_interval_s": 0.075,
+        "nvidia_smi_device_at_start_after_cuda_init": "GRID A100D-20C, 20480, 10677, 550.90.07",
+        "report": "docs/experiment-04/evidence/town-depth-B.json",
+        "report_sha256": "22fe06f26f9b7ab4a9bb665a5d9233f712ff0a565b13906b8b1969eb9be2f533"
+      },
+      "isolated_render": {
+        "device_used_at_start_bytes": 3178037248,
+        "device_used_peak_bytes": 4266655744,
+        "torch_allocator": {
+          "allocated_peak_bytes": 457706496,
+          "reserved_peak_bytes": 1008730112
+        },
+        "device_sample_count": 734,
+        "device_sample_interval_s": 0.075,
+        "nvidia_smi_device_at_start_after_cuda_init": "GRID A100D-20C, 20480, 1479, 550.90.07",
+        "report": "runs/experiment-04/town-depth-exclusive/B/depth-comparison.json",
+        "report_sha256": "47c020b32db77ca71d6101b65de27789f6e8cc28132271ca36a960e6667e9b4a",
+        "nvml_log": "runs/experiment-04/town-depth-exclusive/B-nvml.json",
+        "nvml_log_sha256": "31de91e38e7d726142091d109702b09eeecf848af4a1369526a40da8e0da7767",
+        "first_sample_utc": "2026-11-20T16:51:22.788000+00:00",
+        "last_sample_utc": "2026-11-20T16:52:19.194000+00:00",
+        "nvml_device_idle_before_mib": 1065,
+        "nvml_device_idle_after_mib": 1065,
+        "nvml_device_peak_mib": 2517,
+        "nvml_background_context_sizes_mib": [
+          532,
+          532
+        ],
+        "nvml_background_context_changes": 0,
+        "nvml_render_process_peak_mib": 1452,
+        "nvml_render_process_sample_count": 191,
+        "nvml_actual_sample_median_s": 0.283
+      },
+      "checks": {
+        "inspection_views": 7,
+        "route_frames": 236,
+        "all_non_timing_metrics_equal": true
+      }
+    },
+    "D": {
+      "plan_sha256": "4eb48f1992bf1681b71f3c03f3b8b1fb90d761dd3578d943521c7cbcc081f7e3",
+      "world_sha256": "d3aae71c6f764b9242c9f9a240c2576be8174f26ff27ddf09960951d96ca84a0",
+      "gsplat": "1.5.3",
+      "torch_version": "2.6.0+cu124",
+      "cuda_version": "12.4",
+      "shared": {
+        "device_used_at_start_bytes": 13261209600,
+        "device_used_peak_bytes": 14498725888,
+        "torch_allocator": {
+          "allocated_peak_bytes": 451870208,
+          "reserved_peak_bytes": 1008730112
+        },
+        "device_sample_count": 772,
+        "device_sample_interval_s": 0.075,
+        "nvidia_smi_device_at_start_after_cuda_init": "GRID A100D-20C, 20480, 11095, 550.90.07",
+        "report": "docs/experiment-04/evidence/town-depth-D.json",
+        "report_sha256": "bc09fe5fe310b7ce5fb21d543222fa48c2bff4827d3b5439092481873cd6c966"
+      },
+      "isolated_render": {
+        "device_used_at_start_bytes": 3178037248,
+        "device_used_peak_bytes": 4266655744,
+        "torch_allocator": {
+          "allocated_peak_bytes": 451870208,
+          "reserved_peak_bytes": 1008730112
+        },
+        "device_sample_count": 742,
+        "device_sample_interval_s": 0.075,
+        "nvidia_smi_device_at_start_after_cuda_init": "GRID A100D-20C, 20480, 1479, 550.90.07",
+        "report": "runs/experiment-04/town-depth-exclusive/D/depth-comparison.json",
+        "report_sha256": "64039a99af3e234948104ba38c7cba42178ec96bdc2f2f3248f82efaa1d2cd3a",
+        "nvml_log": "runs/experiment-04/town-depth-exclusive/D-nvml.json",
+        "nvml_log_sha256": "90b3cda8458e3742c30f30b609dfe059682286c09f607dc375c2b4cae498f146",
+        "first_sample_utc": "2026-11-20T16:52:28.026000+00:00",
+        "last_sample_utc": "2026-11-20T16:53:24.556000+00:00",
+        "nvml_device_idle_before_mib": 1065,
+        "nvml_device_idle_after_mib": 1065,
+        "nvml_device_peak_mib": 2517,
+        "nvml_background_context_sizes_mib": [
+          532,
+          532
+        ],
+        "nvml_background_context_changes": 0,
+        "nvml_render_process_peak_mib": 1452,
+        "nvml_render_process_sample_count": 193,
+        "nvml_actual_sample_median_s": 0.284
+      },
+      "checks": {
+        "inspection_views": 7,
+        "route_frames": 236,
+        "all_non_timing_metrics_equal": true
+      }
+    }
+  }
+}

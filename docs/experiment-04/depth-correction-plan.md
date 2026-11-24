@@ -18,16 +18,18 @@ E5에서는 깊이가 맵보다 멀었던 22,936개 광선 모두에 카페 벽 
 - 첫 검토 기준은 두 월드의 E5 커버리지 95% 이상, 다른 각 검사 뷰의 커버리지 감소 0.5%p 이내, 신규 앞쪽 가림 증가 0.5%p 이내다. RGB 및 알파도 함께 비교한다. 장치 피크와 뷰당 시간은 KCLOUD 단일 20GB에서 잰다.
 - 경사진 가까운 면에서 중심 깊이 편향이 남으면 두 번째 대조에서 같은 지지 가우시안의 법선 평면과 광선의 교차 깊이를 사용한다. 이때부터 기하 깊이 평가를 이어간다.
 
-## 2. 벽의 큰 위치와 창·문 주변 깊이
+1단계를 완료했다. 두 월드의 고정 검사와 왕복 경로에서 0.5 중심 깊이와 법선 평면 대조를 평가했다. [검사 결과와 왕복 마스크](README.md#저장-월드의-앞-표면-깊이-비교)
 
-같은 SDXL RGB와 DA3 배열을 사용한다. 맵의 평면 내부와 이전 관측의 신뢰도 높은 앞 표면으로 뷰별 양의 스케일과 오프셋을 맞춘다. 깊이 범위가 좁을 때는 스케일만 맞추는 현재 동작을 사용한다. 모서리에서 떨어진 두 참조의 대응은 가시성, 왕복 재투영 및 서로의 축 깊이로 확인한다. 앞면에 가린 픽셀, 깊이 경계를 가로지르는 대응, 화면 밖 표본을 적합 표본에서 제외한다. MVSNet의 양방향 검사를 참고하되 소도시의 생성 뷰에서 쓰는 초기 기준은 1.5 px와 `max(0.05 m, 0.02 × Z)`로 두고 자작 개발 장면에서 확정한다. [MVSNet §4.2](https://arxiv.org/pdf/1804.02505)
+## 2. 맵 배치와 창·문의 기하 분리
 
-창·문 패치에서는 서로 다른 두 카메라에서 지지하는 표본으로 법선 방향 잔차를 추정한다. 큰 벽과 바닥은 맵의 위치에 맞추고, 창이 들어가는 방향은 관측된 법선 잔차와 앞뒤 순서에 맞춘다. 국소 잔차를 강건하게 맞추고, 깊이 경계를 넘는 평활화는 피한다. 제안 비교는 기존 맵 보정, 신뢰 관측을 추가한 보정, 국소 잔차까지 반영한 보정 순이다. DNGaussian은 국소 깊이 변화에 손실을 집중했고, DN-Splatter는 깊이와 표면 법선에 경계 보존 제약을 뒀다. [DNGaussian §3.3](https://openaccess.thecvf.com/content/CVPR2024/papers/Li_DNGaussian_Optimizing_Sparse-View_3D_Gaussian_Radiance_Fields_with_Global-Local_Depth_CVPR_2024_paper.pdf) · [DN-Splatter §4](https://openaccess.thecvf.com/content/WACV2025/papers/Turkulainen_DN-Splatter_Depth_and_Normal_Priors_for_Gaussian_Splatting_and_Meshing_WACV_2025_paper.pdf)
+맵은 도로·건물 배치와 카메라 설정에 사용한다. SDXL 출력에서 얻은 DA3 깊이는 같은 카메라에서 직접 역투영해 가우시안을 만든다. 뷰별 양의 스케일과 오프셋은 입력 뷰 사이에서 삼각측량한 대응점 또는 이전 관측의 겹침으로 맞춘다. 깊이 범위가 좁을 때는 스케일만 맞춘다. 영상 간 지지는 시차·왕복 재투영과 서로의 축 깊이로 판정한다. 소도시 첫 비교의 재투영 기준은 1.5 px이며 겹친 표면의 깊이 기준은 `max(0.05 m, 0.02 × Z)`다. [MVSNet §4.2](https://arxiv.org/pdf/1804.02505)
 
-W1·W2의 공유 벽에서 뷰 간 법선 깊이 오차와 채택된 지지 면적을 잰다. 실제 요철은 창 패치의 깊이를 0·10·20 cm로 알고 있는 별도 자작 장면과 그 장면의 보류 시점에서 검증한다. 입력 러프 맵에는 벽 평면만 제공한다. 창 깊이 MAE, 움푹 들어가는 방향의 정확도, 기존 벽의 잘못된 변위와 경계 가림을 기록한다. Replica 보류 RGB-D는 기존 표면 유지와 문턱 뒤 새 면 커버리지에 대한 내부 대조로 쓴다. 검사 시점의 깊이·마스크는 적합이나 후보 선택에 사용하지 않는다.
+카페 코너는 D의 W1·W2 레퍼런스와 고정 포즈를 기존 표면 배치와 직접 복원에서 공유했다. 맵 평면과 무관하게 역투영하고 두 뷰의 충돌은 W1 표면을 지키는 쪽으로 처리했다. 창·문이 벽돌 면의 뒤에 있는지 같은 RGB·검사 카메라에서 비교했다. 국소 깊이 정규화를 추가하는 경우 서로 다른 뷰의 대응과 경계 보존을 사용한다. DNGaussian은 국소 깊이 변화에 손실을 집중했고, DN-Splatter는 깊이와 표면 법선에 경계 보존 제약을 뒀다. [카페 비교 결과](README.md#카페-코너의-da3-직접-복원) · [DNGaussian §3.3](https://openaccess.thecvf.com/content/CVPR2024/papers/Li_DNGaussian_Optimizing_Sparse-View_3D_Gaussian_Radiance_Fields_with_Global-Local_Depth_CVPR_2024_paper.pdf) · [DN-Splatter §4](https://openaccess.thecvf.com/content/WACV2025/papers/Turkulainen_DN-Splatter_Depth_and_Normal_Priors_for_Gaussian_Splatting_and_Meshing_WACV_2025_paper.pdf)
+
+자작 소도시의 요철과 가림은 추론 결과를 육안으로 점검한다. 깊이 정확도와 기존 표면 유지는 Replica의 보류 RGB-D로 평가하고, 실외 시점의 RGB와 삼각측량 희소 깊이는 DL3DV 보류 장면에서 평가한다. RE10K의 기존 기록은 포즈·정합 내부 진단에 사용한다. 검사 시점의 관측은 지도 가이드 작성, 적합 및 후보 선택에서 분리한다.
 
 ## 3. 가려졌다가 드러난 면을 생성
 
 기존 면의 깊이와 지지가 확인된 뒤 새로 드러난 배경 마스크에만 SDXL을 적용한다. 보정된 결과를 바로 기존 앞면에 덧붙이지 않고, 앞뒤 관계를 만족하는 새 표면으로 등록한다. 다른 가까운 관측에서 지지가 생길 때 표본을 확정한다. 같은 RGB로 전역 스케일·오프셋과 겹침 깊이 가이드의 효과를 먼저 비교한다. WonderWorld는 기존 렌더 깊이로 깊이 디퓨전을 조건화해 겹치는 부분의 SI-RMSE를 0.21에서 0.08로 낮췄다. 이 수치는 WonderWorld의 겹침 지표다. [WonderWorld 부록 C–D, 표 6](https://openaccess.thecvf.com/content/CVPR2025/supplemental/Yu_WonderWorld_Interactive_3D_CVPR_2025_supplemental.pdf)
 
-이번 승인 대상은 **1단계 깊이 읽기 비교**다. 2–3단계는 1단계 수치와 렌더를 검토한 후 각각 실행 범위를 확정한다.
+1단계 깊이 읽기와 2단계 카페 비교를 완료했다. 3단계는 새로 드러난 면을 평가하는 실험이다.

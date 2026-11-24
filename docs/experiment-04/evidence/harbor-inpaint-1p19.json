@@ -1,0 +1,207 @@
+{
+  "seconds": 1.19,
+  "pose": [
+    3.433,
+    0.639,
+    75.64078525
+  ],
+  "calibration": {
+    "scale": 22.499857188202384,
+    "shift_m": -20.244326058971488,
+    "map_fit_samples": 3749,
+    "shared_fit_samples": 0,
+    "map_validation_samples": 934,
+    "map_validation_median_abs_m": 0.9576272964477539
+  },
+  "input_sha256": "3ba987dce35c537ebd2d4ac1a7744249e135b73afbd81a53877fd55402d520b2",
+  "parent_sha256": "a94132b9665cee801ea182d77f83cc760d376d4c782fc193d54aa3e65a4c5e8c",
+  "locked_sha256": "4f3d2a696b580c02b74cf9627b44efd4edb870e689a89e75758bc6d35f404144",
+  "depth_sha256": "401f09e35ff18017d7a27c97ebf00ec7d0e377eebf3c708299579aafb2f890d3",
+  "world_sha256": "1ff3d8939e3b855b4615db2c8147b317879a5679d3a4046bfd372f1a74318d1d",
+  "sky_layer_sha256": "d7be1986c862e5aaeba32228fc512f211b11bb3ed782df8765de66d772eec8dd",
+  "edit_pixels": 46445,
+  "sky_in_edit": 7445,
+  "candidates": 38763,
+  "blocked_at_initial_depth": 9676,
+  "accepted_behind_occluder": {
+    "1.025": 373,
+    "1.05": 304,
+    "1.1": 278
+  },
+  "added": 22530,
+  "world_gaussians": 74445,
+  "checks": [
+    {
+      "seconds": 0.0,
+      "holes_before": 25737,
+      "holes_after": 11888,
+      "newly_supported": 13849,
+      "protection": {
+        "original_rays": 204663,
+        "supported_after": 204663,
+        "new_foreground_rays": 834,
+        "new_foreground_fraction": 0.0040749915715102385,
+        "median_abs_depth_m": 0.0,
+        "p90_abs_depth_m": 0.0,
+        "rgb": {
+          "rays": 204663,
+          "mae": 0.0005658401059918106,
+          "psnr_db": 44.8040771484375
+        }
+      }
+    },
+    {
+      "seconds": 0.595,
+      "holes_before": 42151,
+      "holes_after": 22011,
+      "newly_supported": 20140,
+      "protection": {
+        "original_rays": 188249,
+        "supported_after": 188249,
+        "new_foreground_rays": 1023,
+        "new_foreground_fraction": 0.005434291815627174,
+        "median_abs_depth_m": 0.0,
+        "p90_abs_depth_m": 0.0,
+        "rgb": {
+          "rays": 188249,
+          "mae": 0.001005808706395328,
+          "psnr_db": 38.21982955932617
+        }
+      }
+    },
+    {
+      "seconds": 1.19,
+      "holes_before": 46653,
+      "holes_after": 19527,
+      "newly_supported": 27126,
+      "protection": {
+        "original_rays": 183747,
+        "supported_after": 183747,
+        "new_foreground_rays": 2,
+        "new_foreground_fraction": 1.0884531448132486e-05,
+        "median_abs_depth_m": 0.0,
+        "p90_abs_depth_m": 0.0,
+        "rgb": {
+          "rays": 183747,
+          "mae": 0.00023252346727531403,
+          "psnr_db": 46.60281753540039
+        }
+      },
+      "support_difference_vs_preparation": 0,
+      "remaining_holes_with_sky_observation": 9865,
+      "remaining_holes_without_sky_observation": 9662,
+      "left": {
+        "before": 4876,
+        "after": 3601,
+        "after_without_sky": 3590
+      },
+      "lower_right": {
+        "before": 6207,
+        "after": 1341,
+        "after_without_sky": 1341
+      },
+      "upper_right": {
+        "before": 16458,
+        "after": 7046,
+        "after_without_sky": 2620
+      }
+    },
+    {
+      "seconds": 1.595,
+      "holes_before": 44866,
+      "holes_after": 22586,
+      "newly_supported": 22280,
+      "protection": {
+        "original_rays": 185534,
+        "supported_after": 185534,
+        "new_foreground_rays": 1094,
+        "new_foreground_fraction": 0.005896493365097503,
+        "median_abs_depth_m": 0.0,
+        "p90_abs_depth_m": 0.0,
+        "rgb": {
+          "rays": 185534,
+          "mae": 0.0006657977355644107,
+          "psnr_db": 40.03271484375
+        }
+      }
+    },
+    {
+      "seconds": 2.0,
+      "holes_before": 40387,
+      "holes_after": 20807,
+      "newly_supported": 19580,
+      "protection": {
+        "original_rays": 190013,
+        "supported_after": 190013,
+        "new_foreground_rays": 507,
+        "new_foreground_fraction": 0.0026682384889454933,
+        "median_abs_depth_m": 0.0,
+        "p90_abs_depth_m": 0.0,
+        "rgb": {
+          "rays": 190013,
+          "mae": 0.0002840535016730428,
+          "psnr_db": 46.35593795776367
+        }
+      }
+    }
+  ],
+  "generation": {
+    "pipeline": "StableDiffusionXLInpaintPipeline",
+    "device": "cpu",
+    "dtype": "bfloat16",
+    "resolution": [
+      640,
+      360
+    ],
+    "unet_calls": 11,
+    "steps": 16,
+    "cfg": 5.0,
+    "scheduler": "EulerDiscreteScheduler",
+    "adapter_sha256": "1740508aa4df489250419081a5ff90988063f2498b4ddb57e612b7374d7a9384",
+    "seed": 378421,
+    "strength": 0.72,
+    "sdxl_raw_sha256": "1395baedddd92ca21b8826ca11ed9454bacffdb3caabdd9624a713cd5d2cf372",
+    "plan_sha256": "38d0310577613a18aa6c21f54be93eceed65246224c70a41f23974173bc09b99"
+  },
+  "prior_s01_generated_patch_reprojection": {
+    "columns": [
+      "old_geometry_holes",
+      "previous_edit_triangles_hit"
+    ],
+    "regions": {
+      "all": [
+        46653,
+        6156
+      ],
+      "left": [
+        4876,
+        2452
+      ],
+      "lower_right": [
+        6207,
+        968
+      ],
+      "upper_right": [
+        16458,
+        66
+      ]
+    }
+  },
+  "fusion_comparison": {
+    "stride_two_strict": {
+      "added": 3095,
+      "newly_supported_at_1p19": 15763,
+      "max_foreground_fraction_five_views": 0.001956514708894327
+    },
+    "stride_one_strict": {
+      "added": 18165,
+      "newly_supported_at_1p19": 22224,
+      "max_foreground_fraction_five_views": 0.004214860888031304
+    },
+    "stride_one_occlusion_aware": {
+      "added": 22530,
+      "newly_supported_at_1p19": 27126,
+      "max_foreground_fraction_five_views": 0.005896493365097503
+    }
+  }
+}

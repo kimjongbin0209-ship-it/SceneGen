@@ -15,8 +15,10 @@ def segment(layout, a, b):
     return all(patrol.navigable(layout, *(start + t * delta)) for t in np.linspace(0, 1, n + 1))
 
 
-def routes(plan):
-    sites, points, _ = patrol.stations(plan)
+def routes(plan, sites=None):
+    authored, points, _ = patrol.stations(plan)
+    authored_order = sites is None
+    sites = authored if sites is None else sites
     layout = outline.outline(plan)
     grid = {tuple(p) for p in points}
     neighbors = {}
@@ -59,7 +61,10 @@ def routes(plan):
             accessible = [j for j in sorted(remaining) if nodes[j] in prev]
             if not accessible:
                 break
-            j = min(accessible, key=lambda k: (0 if k < 7 else 1, k if k < 7 else dist[nodes[k]], k))
+            if authored_order:
+                j = min(accessible, key=lambda k: (0 if k < 7 else 1, k if k < 7 else dist[nodes[k]], k))
+            else:
+                j = min(accessible, key=lambda k: (dist[nodes[k]], k))
             rev = []
             point = nodes[j]
             while point is not None:
