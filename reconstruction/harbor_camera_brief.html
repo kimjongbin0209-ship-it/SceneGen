@@ -1,0 +1,51 @@
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>항구 배치도와 카메라 시야</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f3ed;color:#242b29;font:16px system-ui,sans-serif}
+main{max-width:1450px;margin:auto;padding:20px}h1{font-size:clamp(24px,3vw,39px);margin:0 0 14px;letter-spacing:-.04em}
+h2{font-size:18px;margin:15px 0 8px}section{display:grid;grid-template-columns:minmax(0,2fr) minmax(280px,1fr);gap:20px}
+article,aside{min-width:0}canvas{display:block;width:100%;height:auto;border:1px solid #c2cdca;border-radius:6px;cursor:crosshair}
+form{display:flex;flex-wrap:wrap;align-items:center;gap:14px;margin:8px 0 14px}select{font:inherit;color:inherit;background:white;padding:5px;border:1px solid #9ba9a1;border-radius:4px}
+p{margin:6px 0 14px;line-height:1.5}output{color:#455e56}#screen{display:block;width:100%;image-rendering:pixelated;border:1px solid #bdc7bf}
+ul{padding:0;list-style:none;margin:8px 0 16px}li{display:flex;justify-content:space-between;gap:8px;padding:4px 0;border-bottom:1px solid #dcded6}i{display:inline-block;width:12px;height:12px;margin-right:8px}
+details{margin:15px 0}summary{cursor:pointer;font-weight:650}#prompt{font-size:15px}#note{font-size:14px;color:#4f5f58}
+@media(max-width:800px){section{grid-template-columns:1fr}main{padding:12px}}
+</style><main><h1>항구 배치도와 카메라 시야</h1>
+<form onsubmit="return false"><label>카메라 위치 <select id="camera"></select></label>
+<label>방향 <select id="heading"></select></label><output id="pose"></output><label><input type="checkbox" id="numbers"> 지도에 위치 번호 표시</label></form>
+<section><article><canvas id="map" width="1160" height="670" aria-label="건물 이름과 카메라 위치, 선택한 카메라의 시야"></canvas>
+<p id="note">점은 카메라 위치입니다. 지도의 점을 선택하면 해당 위치로 이동합니다. 화살표는 시선 방향, 부채꼴은 수평 화각입니다.</p>
+<details><summary>항공 배치도 생성 프롬프트</summary><p id="overview"></p></details></article>
+<aside><h2>지도에서 계산한 예상 배치</h2><img id="screen" alt="건물 배치와 높이로 계산한 화면 영역"><ul id="seen"></ul>
+<h2>SDXL에 전달되는 위치 조건</h2><p id="bands"></p><h2>거리 뷰 생성 프롬프트</h2><p id="prompt"></p></aside></section></main>
+<script type="application/json" id="model">@@DATA@@</script><script>
+const data=JSON.parse(document.getElementById('model').textContent), el=id=>document.getElementById(id);
+const c=el('camera'), h=el('heading'), map=el('map'), ctx=map.getContext('2d'), image=new Image();
+const building=Object.fromEntries(data.buildings.map(b=>[b.id,b])), sites=data.views.filter((r,i)=>i%8===0);
+const dirs=['북','북동','동','남동','남','남서','서','북서'];
+for(const [i,v] of sites.entries())c.add(new Option(v.station,i));
+function headings(){const idx=Number(h.value)||0; h.replaceChildren();
+  for(let i=0;i<8;i++){const r=data.views[Number(c.value)*8+i];h.add(new Option(r.id.slice(-2)+' · '+dirs[Math.round(r.bearing/45)%8],i));}h.value=idx;}
+function coords(r){const [k,x,y]=data.transform;return [x+k*r.pose[0],y-k*r.pose[1]];}
+function draw(){
+ const r=data.views[Number(c.value)*8+Number(h.value)], [x,y]=coords(r),a=-r.pose[2]*Math.PI/180,s=data.hfov*Math.PI/360,range=82;
+ if(image.complete&&image.naturalWidth){ctx.clearRect(0,0,map.width,map.height);ctx.drawImage(image,0,0);
+ if(el('numbers').checked){ctx.font='11px system-ui';ctx.strokeStyle='#f8f7ee';ctx.fillStyle='#334e53';ctx.lineWidth=3;for(const v of sites){const [px,py]=coords(v);const id=v.station.slice(1);ctx.strokeText(id,px+4,py-2);ctx.fillText(id,px+4,py-2);}}
+ ctx.fillStyle='rgba(19,91,102,.19)';ctx.strokeStyle='#0b5462';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(x,y);ctx.arc(x,y,range,a-s,a+s);ctx.closePath();ctx.fill();ctx.stroke();
+ ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x+range*Math.cos(a),y+range*Math.sin(a));ctx.stroke();
+ ctx.fillStyle='#133a40';ctx.beginPath();ctx.arc(x,y,5,0,Math.PI*2);ctx.fill();ctx.font='bold 17px system-ui';ctx.lineWidth=4;ctx.strokeStyle='#fff';ctx.strokeText(r.station,x+7,y-9);ctx.fillText(r.station,x+7,y-9);}
+ el('pose').textContent=r.id+' · x '+r.pose[0].toFixed(2)+' m, z '+r.pose[1].toFixed(2)+' m · 방위각 '+r.bearing.toFixed(1)+'° · 수평 화각 '+data.hfov.toFixed(0)+'°';
+ el('screen').src='data:image/png;base64,'+r.screen_png;
+ el('prompt').textContent=r.prompt;
+ const floorNames={water:'bay',quay:'promenade',land:'ground'};el('bands').textContent=['left','center','right'].map((side,i)=>{const names=Object.entries(r.sectors).filter(e=>e[1]===side).map(([id])=>building[id]?.label??floorNames[id]);return names.length?['왼쪽','중앙','오른쪽'][i]+' · '+names.join(', '):''}).filter(Boolean).join(' / ');
+ const list=el('seen');list.replaceChildren();
+ for(const v of r.visible){const b=building[v.id],li=document.createElement('li'),label=document.createElement('span'),sw=document.createElement('i'),detail=document.createElement('span');
+ sw.style.background=b.color;label.append(sw,document.createTextNode(b.code+' '+b.label));detail.textContent=({left:'왼쪽',center:'중앙',right:'오른쪽'}[v.side])+' · '+(v.fraction*100).toFixed(1)+'%';li.append(label,detail);list.append(li);}
+ if(!r.visible.length){const li=document.createElement('li');li.textContent='배치도에 등록된 건물이 보이지 않는 방향';list.append(li);}
+}
+map.onclick=e=>{const box=map.getBoundingClientRect(),x=(e.clientX-box.left)*map.width/box.width,y=(e.clientY-box.top)*map.height/box.height;
+ let best=-1,dist=18;sites.forEach((v,i)=>{const p=coords(v),d=Math.hypot(x-p[0],y-p[1]);if(d<dist){dist=d;best=i;}});
+ if(best>=0){c.value=best;headings();draw();}};
+el('overview').textContent=data.overview;c.onchange=()=>{headings();draw()};h.onchange=draw;el('numbers').onchange=draw;
+headings();image.onload=draw;image.src='data:image/png;base64,@@MAP@@';draw();
+</script></html>

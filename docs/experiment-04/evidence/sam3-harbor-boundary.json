@@ -1,0 +1,126 @@
+{
+  "size_px": [
+    384,
+    288
+  ],
+  "band_px": 4,
+  "scenes": {
+    "corner-B2-B4": {
+      "valid": 92040,
+      "valid_band": 3273,
+      "arms": {
+        "baseline": {
+          "fp": 864,
+          "fn": 302,
+          "tp": 49206,
+          "tn": 41668,
+          "fp_rate": 0.02031411642998213,
+          "fn_rate": 0.006100024238506908,
+          "iou": 0.9768522194870166,
+          "changed": 0,
+          "changed_valid": 0,
+          "changed_outside_band": 0
+        },
+        "reproject_only": {
+          "fp": 1817,
+          "fn": 1,
+          "tp": 49507,
+          "tn": 40715,
+          "fp_rate": 0.04272077494592307,
+          "fn_rate": 2.019875575664539e-05,
+          "iou": 0.9645786653677545,
+          "changed": 1254,
+          "changed_valid": 1254,
+          "changed_outside_band": 0
+        },
+        "sam3": {
+          "fp": 864,
+          "fn": 302,
+          "tp": 49206,
+          "tn": 41668,
+          "fp_rate": 0.02031411642998213,
+          "fn_rate": 0.006100024238506908,
+          "iou": 0.9768522194870166,
+          "changed": 0,
+          "changed_valid": 0,
+          "changed_outside_band": 0
+        }
+      },
+      "reference_sha256": "7aa3b2ffa1e16e26ef097b593509cba2d47af594fc21e79372ae3a445ae7875b"
+    },
+    "corner-B4-B6": {
+      "valid": 89147,
+      "valid_band": 32020,
+      "arms": {
+        "baseline": {
+          "fp": 18767,
+          "fn": 1284,
+          "tp": 23522,
+          "tn": 45574,
+          "fp_rate": 0.29168026608228037,
+          "fn_rate": 0.05176167056357333,
+          "iou": 0.5398297110596011,
+          "changed": 0,
+          "changed_valid": 0,
+          "changed_outside_band": 0
+        },
+        "reproject_only": {
+          "fp": 17977,
+          "fn": 146,
+          "tp": 24660,
+          "tn": 46364,
+          "fp_rate": 0.2794019365567834,
+          "fn_rate": 0.005885672821091671,
+          "iou": 0.5763971670990814,
+          "changed": 2913,
+          "changed_valid": 2254,
+          "changed_outside_band": 0
+        },
+        "sam3": {
+          "fp": 19082,
+          "fn": 347,
+          "tp": 24459,
+          "tn": 45259,
+          "fp_rate": 0.29657605570320633,
+          "fn_rate": 0.013988551156978151,
+          "iou": 0.5573049580751003,
+          "changed": 2586,
+          "changed_valid": 1976,
+          "changed_outside_band": 0
+        }
+      },
+      "reference_sha256": "4fe042396b1d719ec4b555f778e7332df61958b9cc0aab611ae5eced3f6d1c2d"
+    }
+  },
+  "pooled": {
+    "baseline": {
+      "fp": 19631,
+      "fn": 1586,
+      "tp": 72728,
+      "tn": 87242,
+      "fp_rate": 0.18368530873092362,
+      "fn_rate": 0.02134187367117905,
+      "iou": 0.7741550907445846
+    },
+    "reproject_only": {
+      "fp": 19794,
+      "fn": 147,
+      "tp": 74167,
+      "tn": 87079,
+      "fp_rate": 0.18521048347103572,
+      "fn_rate": 0.0019780929569125603,
+      "iou": 0.7881051557784673
+    },
+    "sam3": {
+      "fp": 19946,
+      "fn": 649,
+      "tp": 73665,
+      "tn": 86927,
+      "fp_rate": 0.18663273230844085,
+      "fn_rate": 0.008733213122695588,
+      "iou": 0.7815085932527053
+    }
+  },
+  "segmentation_sha256": "a00777e34a99507a532a0a970a485ffe3e2c12243be4d655210518122862f058",
+  "plan_sha256": "38d0310577613a18aa6c21f54be93eceed65246224c70a41f23974173bc09b99"
+}

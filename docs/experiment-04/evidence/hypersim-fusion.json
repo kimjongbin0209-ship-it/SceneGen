@@ -1,0 +1,921 @@
+{
+  "preregistered_gate": {
+    "split": {
+      "train": [
+        "ai_001_001",
+        "ai_001_002",
+        "ai_001_003",
+        "ai_001_004"
+      ],
+      "validation": [
+        "ai_003_010",
+        "ai_004_003"
+      ],
+      "test": [
+        "ai_001_010",
+        "ai_003_007"
+      ]
+    },
+    "old_frame_ids": [
+      0,
+      48
+    ],
+    "target": "next available captured frame after old; A is target, B and C share target orientation and are displaced -0.20m and +0.20m in target-camera x",
+    "seed": 378431,
+    "inputs": "original source RGB, cached DA3 depth, camera poses, masked SDXL images and depths predicted from them. No target truth as input.",
+    "depth_relative_tolerance": 0.1,
+    "baseline": "fixed two-view A,B; also compare fixed three-view A,B,C",
+    "per_scene": {
+      "min_hidden_recall_gain_pp_over_two": 5,
+      "min_hidden_precision": 0.8,
+      "max_extra_false_foreground_pixels_over_two": 0,
+      "min_hidden_recall_gain_pp_over_fixed_three": 0
+    },
+    "foreground": "accepted depth on previously visible target truth more than max(0.05m, 2.5 percent of truth depth) in front",
+    "recall_denominator": "all GT disoccluded pixels inside old frustum, including pixels outside the proposed edit",
+    "precision_denominator": "all accepted estimates on GT disoccluded pixels",
+    "decision": "All validation and both test scenes must pass. Select checkpoints and cutoffs on validation only. If the first model fails validation, train the second with hard foreground negatives, depth perturbations and depth ranking. Evaluate test once after selection. If deployment fails, withhold new prompt-only world.",
+    "scope": "Learning the depth-hypothesis selection and fusion decision in the masked SDXL pipeline; correctness on indoor Hypersim is a prerequisite for a new creative run."
+  },
+  "validation": {
+    "gate_sha256": "9d4cda83cc89ab9efd24d209afb90dbe6dcf951eb24fc01be2e7f35b326b8292",
+    "baselines": {
+      "fixed2": {
+        "ai_003_010": {
+          "hidden": 21614,
+          "seen": 71151,
+          "accepted_hidden": 8221,
+          "correct": 6247,
+          "foreground": 357,
+          "accepted": 80278,
+          "routes": 2,
+          "recall": 0.2890256315351161,
+          "precision": 0.7598832258849288
+        },
+        "ai_004_003": {
+          "hidden": 5946,
+          "seen": 126340,
+          "accepted_hidden": 54,
+          "correct": 47,
+          "foreground": 296,
+          "accepted": 47471,
+          "routes": 2,
+          "recall": 0.007904473595694584,
+          "precision": 0.8703703703703703
+        }
+      },
+      "fixed3": {
+        "ai_003_010": {
+          "hidden": 21614,
+          "seen": 71151,
+          "accepted_hidden": 12452,
+          "correct": 5768,
+          "foreground": 707,
+          "accepted": 121990,
+          "routes": 2,
+          "recall": 0.2668640695845286,
+          "precision": 0.463218760038548
+        },
+        "ai_004_003": {
+          "hidden": 5946,
+          "seen": 126340,
+          "accepted_hidden": 55,
+          "correct": 43,
+          "foreground": 333,
+          "accepted": 55963,
+          "routes": 2,
+          "recall": 0.007231752438614195,
+          "precision": 0.7818181818181819
+        }
+      }
+    },
+    "models": [
+      {
+        "training": {
+          "rays": 15961,
+          "epochs": 16,
+          "loss": [
+            0.5101774362504695,
+            0.33627426805136074,
+            0.2444366819297197,
+            0.1963722916899614,
+            0.17433174229991683,
+            0.16383748961756472,
+            0.1561941277081936,
+            0.15009573716211644,
+            0.1449962720049928,
+            0.1413125768924714,
+            0.13938637031315187,
+            0.13613487767397212,
+            0.13380825017659365,
+            0.13217194325534348,
+            0.13090951334253065,
+            0.12886486629552915
+          ],
+          "version": 1
+        },
+        "cutoff": 0.25000000000000006,
+        "per_scene": {
+          "ai_003_010": {
+            "hidden": 21614,
+            "seen": 71151,
+            "accepted_hidden": 15416,
+            "correct": 3163,
+            "foreground": 881,
+            "accepted": 140659,
+            "routes": 2,
+            "recall": 0.14634033496807625,
+            "precision": 0.20517644006227295
+          },
+          "ai_004_003": {
+            "hidden": 5946,
+            "seen": 126340,
+            "accepted_hidden": 8,
+            "correct": 6,
+            "foreground": 168,
+            "accepted": 59284,
+            "routes": 2,
+            "recall": 0.0010090817356205853,
+            "precision": 0.75
+          }
+        },
+        "passed": {
+          "ai_003_010": false,
+          "ai_004_003": false
+        }
+      },
+      {
+        "training": {
+          "rays": 15961,
+          "epochs": 16,
+          "loss": [
+            1.0392515406775285,
+            0.6722140765438088,
+            0.5571099418191472,
+            0.41255448058496835,
+            0.3334000630229646,
+            0.3026173462065813,
+            0.28563622525816657,
+            0.27349494938660396,
+            0.2658641700155043,
+            0.2611151862884627,
+            0.25754997377130934,
+            0.2522494758619162,
+            0.24976347918427833,
+            0.24690323712928694,
+            0.24441627541824312,
+            0.24216037174191632
+          ],
+          "version": 2
+        },
+        "cutoff": 0.3500000000000001,
+        "per_scene": {
+          "ai_003_010": {
+            "hidden": 21614,
+            "seen": 71151,
+            "accepted_hidden": 10867,
+            "correct": 3417,
+            "foreground": 888,
+            "accepted": 130818,
+            "routes": 2,
+            "recall": 0.15809197742204126,
+            "precision": 0.3144382074169504
+          },
+          "ai_004_003": {
+            "hidden": 5946,
+            "seen": 126340,
+            "accepted_hidden": 17,
+            "correct": 6,
+            "foreground": 189,
+            "accepted": 77072,
+            "routes": 2,
+            "recall": 0.0010090817356205853,
+            "precision": 0.35294117647058826
+          }
+        },
+        "passed": {
+          "ai_003_010": false,
+          "ai_004_003": false
+        }
+      }
+    ],
+    "selected_version": 2
+  },
+  "test": {
+    "gate_sha256": "9d4cda83cc89ab9efd24d209afb90dbe6dcf951eb24fc01be2e7f35b326b8292",
+    "model_sha256": "eb23e9524e478c0aa49b66941252d782b49603268eda5dfa12161e7608b971a8",
+    "version": 2,
+    "cutoff": 0.3500000000000001,
+    "baselines": {
+      "fixed2": {
+        "ai_001_010": {
+          "hidden": 34824,
+          "seen": 77224,
+          "accepted_hidden": 7964,
+          "correct": 4405,
+          "foreground": 56,
+          "accepted": 22162,
+          "routes": 2,
+          "recall": 0.12649322306455318,
+          "precision": 0.5531140130587644
+        },
+        "ai_003_007": {
+          "hidden": 1471,
+          "seen": 13548,
+          "accepted_hidden": 270,
+          "correct": 60,
+          "foreground": 1207,
+          "accepted": 89534,
+          "routes": 2,
+          "recall": 0.04078857919782461,
+          "precision": 0.2222222222222222
+        }
+      },
+      "fixed3": {
+        "ai_001_010": {
+          "hidden": 34824,
+          "seen": 77224,
+          "accepted_hidden": 10988,
+          "correct": 6953,
+          "foreground": 71,
+          "accepted": 36089,
+          "routes": 2,
+          "recall": 0.1996611532276591,
+          "precision": 0.6327812158718602
+        },
+        "ai_003_007": {
+          "hidden": 1471,
+          "seen": 13548,
+          "accepted_hidden": 464,
+          "correct": 247,
+          "foreground": 1715,
+          "accepted": 145285,
+          "routes": 2,
+          "recall": 0.167912984364378,
+          "precision": 0.5323275862068966
+        }
+      }
+    },
+    "per_scene": {
+      "ai_001_010": {
+        "hidden": 34824,
+        "seen": 77224,
+        "accepted_hidden": 11318,
+        "correct": 9181,
+        "foreground": 60,
+        "accepted": 17157,
+        "routes": 2,
+        "recall": 0.26364001837813,
+        "precision": 0.8111857218589856
+      },
+      "ai_003_007": {
+        "hidden": 1471,
+        "seen": 13548,
+        "accepted_hidden": 521,
+        "correct": 253,
+        "foreground": 1976,
+        "accepted": 183564,
+        "routes": 2,
+        "recall": 0.17199184228416042,
+        "precision": 0.4856046065259117
+      }
+    },
+    "passed": {
+      "ai_001_010": false,
+      "ai_003_007": false
+    },
+    "deploy": false
+  },
+  "render_test": {
+    "gate_sha256": "9d4cda83cc89ab9efd24d209afb90dbe6dcf951eb24fc01be2e7f35b326b8292",
+    "model_sha256": "eb23e9524e478c0aa49b66941252d782b49603268eda5dfa12161e7608b971a8",
+    "rows": [
+      {
+        "scene": "ai_001_010",
+        "old": 0,
+        "target_frame": 6,
+        "camera": "A",
+        "method": "harbor_AB",
+        "gaussians": 1615,
+        "hidden": 26277,
+        "new_hidden": 2336,
+        "correct_hidden": 1145,
+        "false_foreground_gt": 43,
+        "new_occlusion_of_old_render": 0
+      },
+      {
+        "scene": "ai_001_010",
+        "old": 0,
+        "target_frame": 12,
+        "camera": "new_camera",
+        "method": "harbor_AB",
+        "gaussians": 1615,
+        "hidden": 5594,
+        "new_hidden": 80,
+        "correct_hidden": 47,
+        "false_foreground_gt": 0,
+        "new_occlusion_of_old_render": 0
+      },
+      {
+        "scene": "ai_001_010",
+        "old": 0,
+        "target_frame": 6,
+        "camera": "A",
+        "method": "fixed2",
+        "gaussians": 11335,
+        "hidden": 26277,
+        "new_hidden": 8489,
+        "correct_hidden": 4615,
+        "false_foreground_gt": 40,
+        "new_occlusion_of_old_render": 0
+      },
+      {
+        "scene": "ai_001_010",
+        "old": 0,
+        "target_frame": 12,
+        "camera": "new_camera",
+        "method": "fixed2",
+        "gaussians": 11335,
+        "hidden": 5594,
+        "new_hidden": 333,
+        "correct_hidden": 305,
+        "false_foreground_gt": 0,
+        "new_occlusion_of_old_render": 0
+      },
+      {
+        "scene": "ai_001_010",
+        "old": 0,
+        "target_frame": 6,
+        "camera": "A",
+        "method": "fixed3",
+        "gaussians": 16964,
+        "hidden": 26277,
+        "new_hidden": 11109,
+        "correct_hidden": 6855,
+        "false_foreground_gt": 25,
+        "new_occlusion_of_old_render": 0
+      },
+      {
+        "scene": "ai_001_010",
+        "old": 0,
+        "target_frame": 12,
+        "camera": "new_camera",
+        "method": "fixed3",
+        "gaussians": 16964,
+        "hidden": 5594,
+        "new_hidden": 390,
+        "correct_hidden": 349,
+        "false_foreground_gt": 2,
+        "new_occlusion_of_old_render": 0
+      },
+      {
+        "scene": "ai_001_010",
+        "old": 0,
+        "target_frame": 6,
+        "camera": "A",
+        "method": "learned",
+        "gaussians": 16105,
+        "hidden": 26277,
+        "new_hidden": 11640,
+        "correct_hidden": 9418,
+        "false_foreground_gt": 13,
+        "new_occlusion_of_old_render": 0
+      },
+      {
+        "scene": "ai_001_010",
+        "old": 0,
+        "target_frame": 12,
+        "camera": "new_camera",
+        "method": "learned",
+        "gaussians": 16105,
+        "hidden": 5594,
+        "new_hidden": 472,
+        "correct_hidden": 435,
+        "false_foreground_gt": 1,
+        "new_occlusion_of_old_render": 9
+      },
+      {
+        "scene": "ai_001_010",
+        "old": 48,
+        "target_frame": 54,
+        "camera": "A",
+        "method": "harbor_AB",
+        "gaussians": 5014,
+        "hidden": 8547,
+        "new_hidden": 0,
+        "correct_hidden": 0,
+        "false_foreground_gt": 0,
+        "new_occlusion_of_old_render": 0
+      },
+      {
+        "scene": "ai_001_010",
+        "old": 48,
+        "target_frame": 60,
+        "camera": "new_camera",
+        "method": "harbor_AB",
+        "gaussians": 5014,
+        "hidden": 42558,
+        "new_hidden": 0,
+        "correct_hidden": 0,
+        "false_foreground_gt": 0,
+        "new_occlusion_of_old_render": 0
+      },
+      {
+        "scene": "ai_001_010",
+        "old": 48,
+        "target_frame": 54,
+        "camera": "A",
+        "method": "fixed2",
+        "gaussians": 5470,
+        "hidden": 8547,
+        "new_hidden": 0,
+        "correct_hidden": 0,
+        "false_foreground_gt": 0,
+        "new_occlusion_of_old_render": 0
+      },
+      {
+        "scene": "ai_001_010",
+        "old": 48,
+        "target_frame": 60,
+        "camera": "new_camera",
+        "method": "fixed2",
+        "gaussians": 5470,
+        "hidden": 42558,
+        "new_hidden": 0,
+        "correct_hidden": 0,
+        "false_foreground_gt": 0,
+        "new_occlusion_of_old_render": 0
+      },
+      {
+        "scene": "ai_001_010",
+        "old": 48,
+        "target_frame": 54,
+        "camera": "A",
+        "method": "fixed3",
+        "gaussians": 9576,
+        "hidden": 8547,
+        "new_hidden": 0,
+        "correct_hidden": 0,
+        "false_foreground_gt": 0,
+        "new_occlusion_of_old_render": 0
+      },
+      {
+        "scene": "ai_001_010",
+        "old": 48,
+        "target_frame": 60,
+        "camera": "new_camera",
+        "method": "fixed3",
+        "gaussians": 9576,
+        "hidden": 42558,
+        "new_hidden": 0,
+        "correct_hidden": 0,
+        "false_foreground_gt": 0,
+        "new_occlusion_of_old_render": 0
+      },
+      {
+        "scene": "ai_001_010",
+        "old": 48,
+        "target_frame": 54,
+        "camera": "A",
+        "method": "learned",
+        "gaussians": 0,
+        "hidden": 8547,
+        "new_hidden": 0,
+        "correct_hidden": 0,
+        "false_foreground_gt": 0,
+        "new_occlusion_of_old_render": 0
+      },
+      {
+        "scene": "ai_001_010",
+        "old": 48,
+        "target_frame": 60,
+        "camera": "new_camera",
+        "method": "learned",
+        "gaussians": 0,
+        "hidden": 42558,
+        "new_hidden": 0,
+        "correct_hidden": 0,
+        "false_foreground_gt": 0,
+        "new_occlusion_of_old_render": 0
+      },
+      {
+        "scene": "ai_003_007",
+        "old": 0,
+        "target_frame": 6,
+        "camera": "A",
+        "method": "harbor_AB",
+        "gaussians": 16759,
+        "hidden": 1471,
+        "new_hidden": 37,
+        "correct_hidden": 1,
+        "false_foreground_gt": 372,
+        "new_occlusion_of_old_render": 0
+      },
+      {
+        "scene": "ai_003_007",
+        "old": 0,
+        "target_frame": 12,
+        "camera": "new_camera",
+        "method": "harbor_AB",
+        "gaussians": 16759,
+        "hidden": 13971,
+        "new_hidden": 13,
+        "correct_hidden": 1,
+        "false_foreground_gt": 289,
+        "new_occlusion_of_old_render": 5
+      },
+      {
+        "scene": "ai_003_007",
+        "old": 0,
+        "target_frame": 6,
+        "camera": "A",
+        "method": "fixed2",
+        "gaussians": 35424,
+        "hidden": 1471,
+        "new_hidden": 188,
+        "correct_hidden": 19,
+        "false_foreground_gt": 631,
+        "new_occlusion_of_old_render": 0
+      },
+      {
+        "scene": "ai_003_007",
+        "old": 0,
+        "target_frame": 12,
+        "camera": "new_camera",
+        "method": "fixed2",
+        "gaussians": 35424,
+        "hidden": 13971,
+        "new_hidden": 24,
+        "correct_hidden": 3,
+        "false_foreground_gt": 640,
+        "new_occlusion_of_old_render": 8
+      },
+      {
+        "scene": "ai_003_007",
+        "old": 0,
+        "target_frame": 6,
+        "camera": "A",
+        "method": "fixed3",
+        "gaussians": 68244,
+        "hidden": 1471,
+        "new_hidden": 440,
+        "correct_hidden": 266,
+        "false_foreground_gt": 1543,
+        "new_occlusion_of_old_render": 0
+      },
+      {
+        "scene": "ai_003_007",
+        "old": 0,
+        "target_frame": 12,
+        "camera": "new_camera",
+        "method": "fixed3",
+        "gaussians": 68244,
+        "hidden": 13971,
+        "new_hidden": 55,
+        "correct_hidden": 3,
+        "false_foreground_gt": 657,
+        "new_occlusion_of_old_render": 8
+      },
+      {
+        "scene": "ai_003_007",
+        "old": 0,
+        "target_frame": 6,
+        "camera": "A",
+        "method": "learned",
+        "gaussians": 91422,
+        "hidden": 1471,
+        "new_hidden": 482,
+        "correct_hidden": 302,
+        "false_foreground_gt": 1886,
+        "new_occlusion_of_old_render": 0
+      },
+      {
+        "scene": "ai_003_007",
+        "old": 0,
+        "target_frame": 12,
+        "camera": "new_camera",
+        "method": "learned",
+        "gaussians": 91422,
+        "hidden": 13971,
+        "new_hidden": 0,
+        "correct_hidden": 0,
+        "false_foreground_gt": 1082,
+        "new_occlusion_of_old_render": 1
+      },
+      {
+        "scene": "ai_003_007",
+        "old": 48,
+        "target_frame": 54,
+        "camera": "A",
+        "method": "harbor_AB",
+        "gaussians": 3315,
+        "hidden": 0,
+        "new_hidden": 0,
+        "correct_hidden": 0,
+        "false_foreground_gt": 0,
+        "new_occlusion_of_old_render": 0
+      },
+      {
+        "scene": "ai_003_007",
+        "old": 48,
+        "target_frame": 60,
+        "camera": "new_camera",
+        "method": "harbor_AB",
+        "gaussians": 3315,
+        "hidden": 0,
+        "new_hidden": 0,
+        "correct_hidden": 0,
+        "false_foreground_gt": 0,
+        "new_occlusion_of_old_render": 0
+      },
+      {
+        "scene": "ai_003_007",
+        "old": 48,
+        "target_frame": 54,
+        "camera": "A",
+        "method": "fixed2",
+        "gaussians": 53122,
+        "hidden": 0,
+        "new_hidden": 0,
+        "correct_hidden": 0,
+        "false_foreground_gt": 0,
+        "new_occlusion_of_old_render": 0
+      },
+      {
+        "scene": "ai_003_007",
+        "old": 48,
+        "target_frame": 60,
+        "camera": "new_camera",
+        "method": "fixed2",
+        "gaussians": 53122,
+        "hidden": 0,
+        "new_hidden": 0,
+        "correct_hidden": 0,
+        "false_foreground_gt": 0,
+        "new_occlusion_of_old_render": 0
+      },
+      {
+        "scene": "ai_003_007",
+        "old": 48,
+        "target_frame": 54,
+        "camera": "A",
+        "method": "fixed3",
+        "gaussians": 76161,
+        "hidden": 0,
+        "new_hidden": 0,
+        "correct_hidden": 0,
+        "false_foreground_gt": 0,
+        "new_occlusion_of_old_render": 0
+      },
+      {
+        "scene": "ai_003_007",
+        "old": 48,
+        "target_frame": 60,
+        "camera": "new_camera",
+        "method": "fixed3",
+        "gaussians": 76161,
+        "hidden": 0,
+        "new_hidden": 0,
+        "correct_hidden": 0,
+        "false_foreground_gt": 0,
+        "new_occlusion_of_old_render": 0
+      },
+      {
+        "scene": "ai_003_007",
+        "old": 48,
+        "target_frame": 54,
+        "camera": "A",
+        "method": "learned",
+        "gaussians": 91550,
+        "hidden": 0,
+        "new_hidden": 0,
+        "correct_hidden": 0,
+        "false_foreground_gt": 0,
+        "new_occlusion_of_old_render": 0
+      },
+      {
+        "scene": "ai_003_007",
+        "old": 48,
+        "target_frame": 60,
+        "camera": "new_camera",
+        "method": "learned",
+        "gaussians": 91550,
+        "hidden": 0,
+        "new_hidden": 0,
+        "correct_hidden": 0,
+        "false_foreground_gt": 0,
+        "new_occlusion_of_old_render": 0
+      }
+    ]
+  },
+  "routes": [
+    {
+      "scene": "ai_001_001",
+      "split": "train",
+      "frame": 0,
+      "all_hidden": 160,
+      "hidden_with_edit_depth": 158,
+      "hidden_with_correct_candidate": 0,
+      "generated_sha256": [
+        "7615621fec4969b62ef69d6a38bcdaf2844230d8d78efedcc97215d8b9a4e28b",
+        "0e0f75fd6c8be8231218f69b0c60718057e93cbfc6841abbeb8c458253381d2c",
+        "182fab4de2050eaf6f9901db5bfdc8ce81eea93b14109931fe0bcb5c1bde5c60"
+      ]
+    },
+    {
+      "scene": "ai_001_001",
+      "split": "train",
+      "frame": 48,
+      "all_hidden": 947,
+      "hidden_with_edit_depth": 57,
+      "hidden_with_correct_candidate": 57,
+      "generated_sha256": [
+        "3c1746ed9529f92658ef7323688ed07d6480fe12c858d816a84876983d1eee42",
+        "f5e5d94ebf9acbb5be1eab5666bbf079621a078a129a11262cba6526d8d3c4f0",
+        "e31cf8b5e1550058894d3f99aeaf68b301ece9de67f8ab612c0aeca5ed9b853b"
+      ]
+    },
+    {
+      "scene": "ai_001_002",
+      "split": "train",
+      "frame": 0,
+      "all_hidden": 72924,
+      "hidden_with_edit_depth": 50749,
+      "hidden_with_correct_candidate": 8981,
+      "generated_sha256": [
+        "fe266c495f5349b068d8329d89ff728216664b36bc7ef9d383efc12c7b978453",
+        "3c5553ab12fa9b03e3ff653d81c0a3edbc5d68bcdf43cbf8adc6cfddff7089aa",
+        "3709c95392622c8c671e045ea176b8b9dd91d67da9bfdd8d8efeef9ce4cba3d8"
+      ]
+    },
+    {
+      "scene": "ai_001_002",
+      "split": "train",
+      "frame": 48,
+      "all_hidden": 0,
+      "hidden_with_edit_depth": 0,
+      "hidden_with_correct_candidate": 0,
+      "generated_sha256": [
+        "90b308f133a698832603aa09fa3ad53c5641c5dbdb0626155e0aae9333df4dd7",
+        "90b308f133a698832603aa09fa3ad53c5641c5dbdb0626155e0aae9333df4dd7",
+        "90b308f133a698832603aa09fa3ad53c5641c5dbdb0626155e0aae9333df4dd7"
+      ]
+    },
+    {
+      "scene": "ai_001_003",
+      "split": "train",
+      "frame": 0,
+      "all_hidden": 4006,
+      "hidden_with_edit_depth": 846,
+      "hidden_with_correct_candidate": 846,
+      "generated_sha256": [
+        "fd01eff70a8da00d4c3e19a3fd2f950bc4b0c643f5285bcf65cead0193330bff",
+        "424b0ff2c80fa60b3784954807c174bfe0dc745b9cd139c433ccad45f5ab4988",
+        "356718c65bb706b1c536a51de3102ebf15156ace87d26e232ced512ab8c6337a"
+      ]
+    },
+    {
+      "scene": "ai_001_003",
+      "split": "train",
+      "frame": 48,
+      "all_hidden": 5010,
+      "hidden_with_edit_depth": 119,
+      "hidden_with_correct_candidate": 119,
+      "generated_sha256": [
+        "0de9a3bddab744df6bac20a04c940d18a8dc05706ea7ad86a8a0bba331b146be",
+        "0fd3df40d0445af47caa22af893fa5fc395afe61e55e6c1a896e8738f9984b42",
+        "ad161f1e17524f9bd3bb7763067b36fca912ee8dbe881c38af3633c6bc68b4c1"
+      ]
+    },
+    {
+      "scene": "ai_001_004",
+      "split": "train",
+      "frame": 0,
+      "all_hidden": 10524,
+      "hidden_with_edit_depth": 6767,
+      "hidden_with_correct_candidate": 6402,
+      "generated_sha256": [
+        "54d14ca113561cf42bd57fb68fa05668319be42602a42c97b00ace738b002d97",
+        "7072268706b40ef659695fb3f52b879c972f92a9913972f60124b065059bb1f9",
+        "e9af4702a66ac0cf870e9d7374a31ac102ba306dfe1257b4b3e489bdb748e0ac"
+      ]
+    },
+    {
+      "scene": "ai_001_004",
+      "split": "train",
+      "frame": 48,
+      "all_hidden": 0,
+      "hidden_with_edit_depth": 0,
+      "hidden_with_correct_candidate": 0,
+      "generated_sha256": [
+        "90b308f133a698832603aa09fa3ad53c5641c5dbdb0626155e0aae9333df4dd7",
+        "90b308f133a698832603aa09fa3ad53c5641c5dbdb0626155e0aae9333df4dd7",
+        "90b308f133a698832603aa09fa3ad53c5641c5dbdb0626155e0aae9333df4dd7"
+      ]
+    },
+    {
+      "scene": "ai_003_010",
+      "split": "validation",
+      "frame": 0,
+      "all_hidden": 20765,
+      "hidden_with_edit_depth": 16577,
+      "hidden_with_correct_candidate": 16561,
+      "generated_sha256": [
+        "eccffa4591f1fe5587d4e18e73995bc6eecd47f0bb1b64f92909815bc0fcbf76",
+        "d6e23f301dd42d41560a4ebf63a216cfcf658c3a4e82f8ddb3122e863caaf9f1",
+        "df7415acf2f905ee16a55ba2d57c64236dd01459b9ed33544cf4f37d7d61e24b"
+      ]
+    },
+    {
+      "scene": "ai_003_010",
+      "split": "validation",
+      "frame": 48,
+      "all_hidden": 849,
+      "hidden_with_edit_depth": 0,
+      "hidden_with_correct_candidate": 0,
+      "generated_sha256": [
+        "afaf605b79c2deb31673e0f459c73912301c074bb07751e0e8059fa1398b1bcd",
+        "bcd66f1d63511992d594b04d99b69af623e630ca26470ca154e440e03205a2a7",
+        "35e86c216ad95d9b6130e830045442a292d73f26d91153023520a29674c19994"
+      ]
+    },
+    {
+      "scene": "ai_004_003",
+      "split": "validation",
+      "frame": 0,
+      "all_hidden": 930,
+      "hidden_with_edit_depth": 0,
+      "hidden_with_correct_candidate": 0,
+      "generated_sha256": [
+        "fbbd12a40805a67fd4319c0d91213d3d6d88c8cb7c962962942918799e76eace",
+        "281b7b76b36ad25751240733bdcd67d2014979d12c0c5441662fbf49bd31205d",
+        "c78309bbb07d2cf44ad0c528f697f3773d7e875da6977f4b34aef104286e4ad7"
+      ]
+    },
+    {
+      "scene": "ai_004_003",
+      "split": "validation",
+      "frame": 48,
+      "all_hidden": 5016,
+      "hidden_with_edit_depth": 2263,
+      "hidden_with_correct_candidate": 629,
+      "generated_sha256": [
+        "e997b2ca2e97982afe72870283e8c2456fe3abd90384512201db29aad5aa3007",
+        "075ab2528919a90a1677812f4048fe603857a44f5aff1cd8efad2f2807acbcdb",
+        "14bd1862b03dd82a80e5b10c0855ef957c2bd283fe9d8e12e9ae5f8dfeb80cbe"
+      ]
+    },
+    {
+      "scene": "ai_001_010",
+      "split": "test",
+      "frame": 0,
+      "all_hidden": 26277,
+      "hidden_with_edit_depth": 13842,
+      "hidden_with_correct_candidate": 13840,
+      "generated_sha256": [
+        "dc73aa37847562da3ddf635a5a4cd7ef27710ced184336407f3b56a5cec2bdda",
+        "4caf3cdf6235b867308016962888b5b84a92395b6f939e2da12d6316cf130ee4",
+        "c8058ed87279e23dd1dcabd5abe1a07b12b6a21772f0c009cad116d44c89f7fb"
+      ]
+    },
+    {
+      "scene": "ai_001_010",
+      "split": "test",
+      "frame": 48,
+      "all_hidden": 8547,
+      "hidden_with_edit_depth": 8547,
+      "hidden_with_correct_candidate": 0,
+      "generated_sha256": [
+        "176e3ca937f7b1df8d2bfc1501e5717d229a7edd8ab8fc1199b1e0a6686b93c5",
+        "eb4cb0abf95720da6cceef4200bdcb4e41b1ecec7f06c67fc9626522a7e5f2a4",
+        "0ff5fdeddc0511da2e02a86ec120fd99325e85c70eae79f4691d257688efc19e"
+      ]
+    },
+    {
+      "scene": "ai_003_007",
+      "split": "test",
+      "frame": 0,
+      "all_hidden": 1471,
+      "hidden_with_edit_depth": 591,
+      "hidden_with_correct_candidate": 590,
+      "generated_sha256": [
+        "e1057e09b915027d7d40179c32103c4da016da5fd2d146f1a32c7cf5fb1b9e6c",
+        "88517d8eb060b3ca62b7a88a7753e90cf84d5e22c7dea5f146496eab67fc72cb",
+        "f9dfbaa9ec44498a339ae0ce966cc74c71569bb79e9d856d9ae16f990c730d98"
+      ]
+    },
+    {
+      "scene": "ai_003_007",
+      "split": "test",
+      "frame": 48,
+      "all_hidden": 0,
+      "hidden_with_edit_depth": 0,
+      "hidden_with_correct_candidate": 0,
+      "generated_sha256": [
+        "8f153bb2f3729c8fa1acf765ecfd267994663b7856bd8a4d668c6a8eb81879e9",
+        "57843a1b5ddcf55e7bb3e97b9b1dbe450c94011d4050b6885aeaae13c51380d0",
+        "80d048c316c446e0ca86468e2d248a4c44a6084c4db22b863358d6818273eb08"
+      ]
+    }
+  ]
+}

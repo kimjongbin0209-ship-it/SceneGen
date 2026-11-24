@@ -191,29 +191,33 @@ class Renderer:
             }
 
 
-def fit_affine(old, layer, camera, renderer, *, fit_mask=None):
+def fit_affine(old, layer, camera, renderer, *, fit_mask=None, point_depth_weight=0., source_fit=None,
+               min_matches=(80, 25), linear_limit=ALIGN_SCALE, translation_limit=ALIGN_TRANSLATION_M):
     screen, _ = nearest_observations(old, camera, 4.5)
     src, dst, _ = correspondences(old, layer, camera, screen)
     uv, _ = camera.project(layer.means)
     pixels, _ = pixels_at(uv, camera)
-    if fit_mask is not None:
-        eligible = fit_mask[pixels[:, 1], pixels[:, 0]]
-        keep = eligible[src]
-        src, dst = src[keep], dst[keep]
+    eligible = (fit_mask[pixels[:, 1], pixels[:, 0]] if fit_mask is not None else
+                np.ones(len(layer), dtype=bool))
+    if source_fit is not None:
+        eligible &= source_fit
+    keep = eligible[src]
+    src, dst = src[keep], dst[keep]
     check_points = ((pixels[:, 0] // 12 + 2 * (pixels[:, 1] // 12)) % 5) == 0
     vs, vd = src[check_points[src]], dst[check_points[src]]
     train = ~check_points[src]
     identity = np.eye(3, dtype=np.float32)
     zero = np.zeros(3, np.float32)
     status = {"accepted": False, "matrix": identity.tolist(), "translation_m": zero.tolist(),
-              "training_matches": int(train.sum()), "validation_matches": len(vs)}
-    if train.sum() < 80 or len(vs) < 25:
+              "training_matches": int(train.sum()), "validation_matches": len(vs),
+              "optimizer_steps": 0, "render_depth_steps": 0}
+    if train.sum() < min_matches[0] or len(vs) < min_matches[1]:
         return layer, status | {"reason": "insufficient_overlap"}
     a, b = src[train], dst[train]
     pivot = np.median(layer.means[a], axis=0)
     n = old.normals[b]
-    jacobian = np.column_stack(((n[:, :, None] * (layer.means[a] - pivot)[:, None, :]).reshape(-1, 9) * ALIGN_SCALE,
-                                n * ALIGN_TRANSLATION_M))
+    jacobian = np.column_stack(((n[:, :, None] * (layer.means[a] - pivot)[:, None, :]).reshape(-1, 9) * linear_limit,
+                                n * translation_limit))
     _, spectrum, directions = np.linalg.svd(jacobian, full_matrices=False)
     basis = directions[spectrum >= spectrum[0] * 0.025]
     projector = to_gpu(basis.T @ basis)
@@ -232,8 +236,8 @@ def fit_affine(old, layer, camera, renderer, *, fit_mask=None):
     def transform():
         delta = projector @ parameters
         delta = delta / (1 + torch.linalg.vector_norm(delta))
-        matrix = eye + delta[:9].reshape(3, 3) * ALIGN_SCALE
-        offset = delta[9:] * ALIGN_TRANSLATION_M
+        matrix = eye + delta[:9].reshape(3, 3) * linear_limit
+        offset = delta[9:] * translation_limit
         positions = origin + (means - origin) @ matrix.T + offset
         return matrix, offset, positions
 
@@ -242,11 +246,12 @@ def fit_affine(old, layer, camera, renderer, *, fit_mask=None):
             mat, move, _ = transform()
             candidate = layer.transform(mat.cpu().numpy(), move.cpu().numpy(), pivot)
         src, dst, proposed_pixels = correspondences(old, candidate, camera, screen)
+        keep = eligible[src]
         if fit_mask is not None:
-            keep = eligible[src] & fit_mask[proposed_pixels[:, 1], proposed_pixels[:, 0]]
-            src, dst = src[keep], dst[keep]
+            keep &= fit_mask[proposed_pixels[:, 1], proposed_pixels[:, 0]]
+        src, dst = src[keep], dst[keep]
         a, b = src[~check_points[src]], dst[~check_points[src]]
-        if len(a) < 80:
+        if len(a) < min_matches[0]:
             break
         offset_xy, _ = cam.project(layer.means[a])
         p, inside = pixels_at(offset_xy, cam)
@@ -267,6 +272,7 @@ def fit_affine(old, layer, camera, renderer, *, fit_mask=None):
         indices = torch.as_tensor(a, device="cuda")
         r = to_gpu(camera.world_to_camera)
         k = to_gpu(camera.intrinsic)
+        anchor_depth = (anchor_points @ r[2, :3] + r[2, 3]).clamp(min=0.03)
         for _ in range(8):
             optimizer.zero_grad(set_to_none=True)
             mat, move, positions = transform()
@@ -276,6 +282,9 @@ def fit_affine(old, layer, camera, renderer, *, fit_mask=None):
             proj = (xyz @ r[:, :3].T + r[:, 3]) @ k.T
             reprojection = smooth_l1_loss(proj[:, :2] / proj[:, 2:3].clamp(min=0.03), original, beta=4.0)
             loss = plane_loss + 0.0015 * reprojection + 0.024 * ((mat - eye).square().sum() + move.square().sum())
+            if point_depth_weight:
+                relative_depth = (xyz @ r[2, :3] + r[2, 3]) / anchor_depth
+                loss = loss + point_depth_weight * smooth_l1_loss(relative_depth, torch.ones_like(relative_depth), beta=.05)
             if stable.any():
                 rendered, coverage, _ = renderer.raster(positions, mat @ covars @ mat.T, opacity, rgb, view)
                 estimate = rendered[0][stable]
@@ -286,8 +295,12 @@ def fit_affine(old, layer, camera, renderer, *, fit_mask=None):
                 rgb_loss = smooth_l1_loss(estimate[:, :3] / alpha[:, None], target[:, :3] / target_alpha[:, None],
                                           beta=0.1)
                 loss = loss + 0.19 * depth_loss + 0.045 * rgb_loss + 0.02 * (1 - alpha).mean()
+                status["render_depth_steps"] += 1
             loss.backward()
+            if not status["optimizer_steps"]:
+                status["first_gradient_l2"] = float(torch.linalg.vector_norm(parameters.grad))
             optimizer.step()
+            status["optimizer_steps"] += 1
 
     with torch.no_grad():
         mat, move, _ = transform()
@@ -301,9 +314,25 @@ def fit_affine(old, layer, camera, renderer, *, fit_mask=None):
     p90_before = float(np.percentile(error, 90))
     p90_after = float(np.percentile(aligned, 90)) if finite else None
     ok = finite and np.linalg.det(matrix) > 0 and after < before - 1e-4 and p90_after <= p90_before + 0.01
+    reason = "held_out_overlap_did_not_improve"
+    if point_depth_weight:
+        _, anchor_z = camera.project(old.means[vd])
+        _, before_z = camera.project(layer.means[vs])
+        _, after_z = camera.project(updated.means[vs])
+        before_rel = np.abs(before_z - anchor_z) / anchor_z
+        after_rel = np.abs(after_z - anchor_z) / anchor_z
+        before_median, before_p90 = np.percentile(before_rel, (50, 90)).tolist()
+        after_median, after_p90 = np.percentile(after_rel, (50, 90)).tolist()
+        depth_ok = np.all(after_z > .03) and after_median <= before_median and after_p90 <= before_p90 + .01
+        if ok and not depth_ok:
+            reason = "held_out_depth_did_not_improve"
+        ok = ok and depth_ok
+        status.update(validation_depth_relative_median=[before_median, after_median],
+                      validation_depth_relative_p90=[before_p90, after_p90])
     status.update(accepted=bool(ok), pivot_m=pivot.tolist(), identifiable_rank=len(basis),
+                  candidate_matrix=matrix.tolist(), candidate_translation_m=offset.tolist(),
                   validation_before_m=before, validation_candidate_m=after,
                   validation_p90_before_m=p90_before, validation_p90_candidate_m=p90_after)
     if ok:
         return updated, status | {"matrix": matrix.tolist(), "translation_m": offset.tolist()}
-    return layer, status | {"reason": "held_out_overlap_did_not_improve"}
+    return layer, status | {"reason": reason}

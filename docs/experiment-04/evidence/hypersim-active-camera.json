@@ -1,0 +1,3649 @@
+{
+  "ranked_parent": {
+    "parent": "ranked",
+    "gate_sha256": "9d4cda83cc89ab9efd24d209afb90dbe6dcf951eb24fc01be2e7f35b326b8292",
+    "rule": {
+      "probe_scales": [
+        0.85,
+        0.93,
+        1.0,
+        1.07,
+        1.15
+      ],
+      "max_relative_depth": 0.12,
+      "max_roundtrip_px": 1.5,
+      "max_patch_difference": 0.13725490196078433,
+      "min_parallax_sine": 0.035,
+      "side_disparity_weight": 0.75
+    },
+    "groups": {
+      "reserve": {
+        "methods": {
+          "fixed2": {
+            "ai_001_010": {
+              "hidden": 4275,
+              "seen": 19488,
+              "accepted_hidden": 0,
+              "correct": 0,
+              "foreground": 0,
+              "accepted": 0,
+              "routes": 2,
+              "recall": 0.0,
+              "precision": 0.0
+            },
+            "ai_003_007": {
+              "hidden": 169,
+              "seen": 33315,
+              "accepted_hidden": 123,
+              "correct": 0,
+              "foreground": 19741,
+              "accepted": 107491,
+              "routes": 2,
+              "recall": 0.0,
+              "precision": 0.0
+            }
+          },
+          "fixed3": {
+            "ai_001_010": {
+              "hidden": 4275,
+              "seen": 19488,
+              "accepted_hidden": 274,
+              "correct": 6,
+              "foreground": 405,
+              "accepted": 47220,
+              "routes": 2,
+              "recall": 0.0014035087719298245,
+              "precision": 0.021897810218978103
+            },
+            "ai_003_007": {
+              "hidden": 169,
+              "seen": 33315,
+              "accepted_hidden": 123,
+              "correct": 0,
+              "foreground": 26272,
+              "accepted": 150004,
+              "routes": 2,
+              "recall": 0.0,
+              "precision": 0.0
+            }
+          },
+          "parent": {
+            "ai_001_010": {
+              "hidden": 4275,
+              "seen": 19488,
+              "accepted_hidden": 24,
+              "correct": 0,
+              "foreground": 9,
+              "accepted": 218,
+              "routes": 2,
+              "recall": 0.0,
+              "precision": 0.0
+            },
+            "ai_003_007": {
+              "hidden": 169,
+              "seen": 33315,
+              "accepted_hidden": 0,
+              "correct": 0,
+              "foreground": 19,
+              "accepted": 243,
+              "routes": 2,
+              "recall": 0.0,
+              "precision": 0.0
+            }
+          },
+          "active": {
+            "ai_001_010": {
+              "hidden": 4275,
+              "seen": 19488,
+              "accepted_hidden": 124,
+              "correct": 61,
+              "foreground": 416,
+              "accepted": 8432,
+              "routes": 2,
+              "recall": 0.014269005847953216,
+              "precision": 0.49193548387096775
+            },
+            "ai_003_007": {
+              "hidden": 169,
+              "seen": 33315,
+              "accepted_hidden": 0,
+              "correct": 0,
+              "foreground": 1409,
+              "accepted": 2919,
+              "routes": 2,
+              "recall": 0.0,
+              "precision": 0.0
+            }
+          }
+        },
+        "baselines": {
+          "fixed2": {
+            "ai_001_010": {
+              "hidden": 4275,
+              "seen": 19488,
+              "accepted_hidden": 0,
+              "correct": 0,
+              "foreground": 0,
+              "accepted": 0,
+              "routes": 2,
+              "recall": 0.0,
+              "precision": 0.0
+            },
+            "ai_003_007": {
+              "hidden": 169,
+              "seen": 33315,
+              "accepted_hidden": 123,
+              "correct": 0,
+              "foreground": 19741,
+              "accepted": 107491,
+              "routes": 2,
+              "recall": 0.0,
+              "precision": 0.0
+            }
+          },
+          "fixed3": {
+            "ai_001_010": {
+              "hidden": 4275,
+              "seen": 19488,
+              "accepted_hidden": 274,
+              "correct": 6,
+              "foreground": 405,
+              "accepted": 47220,
+              "routes": 2,
+              "recall": 0.0014035087719298245,
+              "precision": 0.021897810218978103
+            },
+            "ai_003_007": {
+              "hidden": 169,
+              "seen": 33315,
+              "accepted_hidden": 123,
+              "correct": 0,
+              "foreground": 26272,
+              "accepted": 150004,
+              "routes": 2,
+              "recall": 0.0,
+              "precision": 0.0
+            }
+          }
+        },
+        "passed": {
+          "ai_001_010": false,
+          "ai_003_007": false
+        },
+        "matched_passed": {
+          "ai_001_010": false,
+          "ai_003_007": false
+        },
+        "rendered": {
+          "ai_001_010": {
+            "render": {
+              "holes_before": 209170,
+              "holes_after": 198075,
+              "filled": 11095,
+              "reopened": 0,
+              "filled_gt_hidden": 178,
+              "filled_correct_hidden": 109,
+              "filled_visible_in_front": 649,
+              "rendered_fg_before": 8858,
+              "rendered_fg_after": 9507,
+              "new_rendered_fg": 649,
+              "old_surface_occluded": 0
+            },
+            "source_to_pair": {
+              "holes_before": 209239,
+              "holes_after": 209239,
+              "filled": 0,
+              "reopened": 0,
+              "filled_gt_hidden": 0,
+              "filled_correct_hidden": 0,
+              "filled_visible_in_front": 0,
+              "rendered_fg_before": 8858,
+              "rendered_fg_after": 8858,
+              "new_rendered_fg": 0,
+              "old_surface_occluded": 0
+            },
+            "source_to_final": {
+              "holes_before": 209239,
+              "holes_after": 198075,
+              "filled": 11164,
+              "reopened": 0,
+              "filled_gt_hidden": 178,
+              "filled_correct_hidden": 109,
+              "filled_visible_in_front": 649,
+              "rendered_fg_before": 8858,
+              "rendered_fg_after": 9507,
+              "new_rendered_fg": 649,
+              "old_surface_occluded": 0
+            }
+          },
+          "ai_003_007": {
+            "render": {
+              "holes_before": 200459,
+              "holes_after": 195959,
+              "filled": 4500,
+              "reopened": 0,
+              "filled_gt_hidden": 0,
+              "filled_correct_hidden": 0,
+              "filled_visible_in_front": 2146,
+              "rendered_fg_before": 2978,
+              "rendered_fg_after": 5124,
+              "new_rendered_fg": 2146,
+              "old_surface_occluded": 0
+            },
+            "source_to_pair": {
+              "holes_before": 200704,
+              "holes_after": 88876,
+              "filled": 111828,
+              "reopened": 0,
+              "filled_gt_hidden": 129,
+              "filled_correct_hidden": 0,
+              "filled_visible_in_front": 20371,
+              "rendered_fg_before": 2965,
+              "rendered_fg_after": 23336,
+              "new_rendered_fg": 20371,
+              "old_surface_occluded": 0
+            },
+            "source_to_final": {
+              "holes_before": 200704,
+              "holes_after": 195959,
+              "filled": 4745,
+              "reopened": 0,
+              "filled_gt_hidden": 0,
+              "filled_correct_hidden": 0,
+              "filled_visible_in_front": 2159,
+              "rendered_fg_before": 2965,
+              "rendered_fg_after": 5124,
+              "new_rendered_fg": 2159,
+              "old_surface_occluded": 0
+            }
+          }
+        },
+        "routes": [
+          {
+            "scene": "ai_001_010",
+            "frame": 36,
+            "group": "reserve",
+            "plan": {
+              "offset_m": [
+                -0.7108257637023926,
+                0.0,
+                -0.4442661023139954
+              ],
+              "lens_factor": 1.0,
+              "score": 0.7947487081924502,
+              "weighted_gap_fraction": 0.9408536907085949,
+              "source_support": 0.15559895833333334
+            },
+            "wide": false,
+            "source_anchors": 16479,
+            "edit_pixels": 94113,
+            "depth_source": "source_aligned",
+            "parent": "ranked",
+            "input_sha256": "83f4b9390e7de2c89148f869bd071b1c5cbc3618d89f88a46579bcce90a0f3f4",
+            "rgb_sha256": "de0664eb03ed20ce22f9dd5cda93fb4e6281415d0a99507b7f30a55a8bca6c6b",
+            "depth_sha256": "aadf7f3a16b8e039182c5d8897e3125beb7494b455919b3ea6de161ef7d13f11",
+            "fusion_sha256": "31b57027456ccc45c0db74ae381ac48d18538255b0fe4ea2be8ffa5eb6528dc4",
+            "added": 8214,
+            "render": {
+              "holes_before": 98578,
+              "holes_after": 87483,
+              "filled": 11095,
+              "reopened": 0,
+              "filled_gt_hidden": 178,
+              "filled_correct_hidden": 109,
+              "filled_visible_in_front": 649,
+              "rendered_fg_before": 8858,
+              "rendered_fg_after": 9507,
+              "new_rendered_fg": 649,
+              "old_surface_occluded": 0
+            },
+            "source_to_pair": {
+              "holes_before": 98647,
+              "holes_after": 98647,
+              "filled": 0,
+              "reopened": 0,
+              "filled_gt_hidden": 0,
+              "filled_correct_hidden": 0,
+              "filled_visible_in_front": 0,
+              "rendered_fg_before": 8858,
+              "rendered_fg_after": 8858,
+              "new_rendered_fg": 0,
+              "old_surface_occluded": 0
+            },
+            "source_to_final": {
+              "holes_before": 98647,
+              "holes_after": 87483,
+              "filled": 11164,
+              "reopened": 0,
+              "filled_gt_hidden": 178,
+              "filled_correct_hidden": 109,
+              "filled_visible_in_front": 649,
+              "rendered_fg_before": 8858,
+              "rendered_fg_after": 9507,
+              "new_rendered_fg": 649,
+              "old_surface_occluded": 0
+            },
+            "funnel": {
+              "side_overlap": {
+                "rays": 80447,
+                "gt_hidden": 1372
+              },
+              "depth_agreement": {
+                "rays": 61810,
+                "gt_hidden": 844
+              },
+              "reciprocal": {
+                "rays": 8219,
+                "gt_hidden": 100
+              },
+              "appearance": {
+                "rays": 8214,
+                "gt_hidden": 100
+              },
+              "source_safe": {
+                "rays": 8214,
+                "gt_hidden": 100
+              }
+            },
+            "plane_cohort": {
+              "total": 2574,
+              "originally_empty": 2291,
+              "new_centers": 100,
+              "correct_new_centers": 61,
+              "new_render_pixels": 178,
+              "correct_new_render_pixels": 109
+            }
+          },
+          {
+            "scene": "ai_001_010",
+            "frame": 84,
+            "group": "reserve",
+            "plan": {
+              "offset_m": [
+                0.5507565892502327,
+                0.02394211666870346,
+                -0.7912824615114472
+              ],
+              "lens_factor": 0.5,
+              "score": 0.15673099945783894,
+              "weighted_gap_fraction": 1.0,
+              "source_support": 0.03369140625
+            },
+            "wide": true,
+            "source_anchors": 2968,
+            "edit_pixels": 107624,
+            "depth_source": "raw_metric",
+            "parent": "ranked",
+            "input_sha256": "13d6ff59de510f34cf04396f4ab475cd2dbc10194511ca5d51965ca7960c0b4d",
+            "rgb_sha256": "63a8d9574f263419ba40c89d38082a052ba9b71f6d20210c4d1e02942d0d040d",
+            "depth_sha256": "a1d2c7aafb6b43acde54b9d0d18d7422acf9341391336af0bb4dd894122d1a63",
+            "fusion_sha256": "a1f15ffdeda7148ec959f69fa7fd90d3ff7366ff56a072160404bda34e534f9c",
+            "added": 0,
+            "render": {
+              "holes_before": 110592,
+              "holes_after": 110592,
+              "filled": 0,
+              "reopened": 0,
+              "filled_gt_hidden": 0,
+              "filled_correct_hidden": 0,
+              "filled_visible_in_front": 0,
+              "rendered_fg_before": 0,
+              "rendered_fg_after": 0,
+              "new_rendered_fg": 0,
+              "old_surface_occluded": 0
+            },
+            "source_to_pair": {
+              "holes_before": 110592,
+              "holes_after": 110592,
+              "filled": 0,
+              "reopened": 0,
+              "filled_gt_hidden": 0,
+              "filled_correct_hidden": 0,
+              "filled_visible_in_front": 0,
+              "rendered_fg_before": 0,
+              "rendered_fg_after": 0,
+              "new_rendered_fg": 0,
+              "old_surface_occluded": 0
+            },
+            "source_to_final": {
+              "holes_before": 110592,
+              "holes_after": 110592,
+              "filled": 0,
+              "reopened": 0,
+              "filled_gt_hidden": 0,
+              "filled_correct_hidden": 0,
+              "filled_visible_in_front": 0,
+              "rendered_fg_before": 0,
+              "rendered_fg_after": 0,
+              "new_rendered_fg": 0,
+              "old_surface_occluded": 0
+            },
+            "funnel": {
+              "side_overlap": {
+                "rays": 108415,
+                "gt_hidden": 0
+              },
+              "depth_agreement": {
+                "rays": 0,
+                "gt_hidden": 0
+              },
+              "reciprocal": {
+                "rays": 0,
+                "gt_hidden": 0
+              },
+              "appearance": {
+                "rays": 0,
+                "gt_hidden": 0
+              },
+              "source_safe": {
+                "rays": 0,
+                "gt_hidden": 0
+              }
+            },
+            "plane_cohort": {
+              "total": 0,
+              "originally_empty": 0,
+              "new_centers": 0,
+              "correct_new_centers": 0,
+              "new_render_pixels": 0,
+              "correct_new_render_pixels": 0
+            }
+          },
+          {
+            "scene": "ai_003_007",
+            "frame": 36,
+            "group": "reserve",
+            "plan": {
+              "offset_m": [
+                0.6371079139709472,
+                0.0,
+                0.0
+              ],
+              "lens_factor": 1.0,
+              "score": 0.8858774839635826,
+              "weighted_gap_fraction": 0.8971184735697829,
+              "source_support": 0.21516927083333334
+            },
+            "wide": false,
+            "source_anchors": 23340,
+            "edit_pixels": 87252,
+            "depth_source": "source_aligned",
+            "parent": "ranked",
+            "input_sha256": "5e67869a3347d1ada26565893e05c822ae069c09aa60c784e123a0cf952e755a",
+            "rgb_sha256": "815a289852d4f15db1707012d4cac440710cfdb00878d07081a83552e1ed6b05",
+            "depth_sha256": "450d1468babbd85c59cead06885b1eddfd96bd61b7d6a3fa8c9de739e1549fb3",
+            "fusion_sha256": "b78b94b3c1c485fcdd883649743697e4122b2c8f92b77a065258272b415c2d5f",
+            "added": 1390,
+            "render": {
+              "holes_before": 98576,
+              "holes_after": 96430,
+              "filled": 2146,
+              "reopened": 0,
+              "filled_gt_hidden": 0,
+              "filled_correct_hidden": 0,
+              "filled_visible_in_front": 2146,
+              "rendered_fg_before": 2978,
+              "rendered_fg_after": 5124,
+              "new_rendered_fg": 2146,
+              "old_surface_occluded": 0
+            },
+            "source_to_pair": {
+              "holes_before": 98821,
+              "holes_after": 46117,
+              "filled": 52704,
+              "reopened": 0,
+              "filled_gt_hidden": 129,
+              "filled_correct_hidden": 0,
+              "filled_visible_in_front": 20371,
+              "rendered_fg_before": 2965,
+              "rendered_fg_after": 23336,
+              "new_rendered_fg": 20371,
+              "old_surface_occluded": 0
+            },
+            "source_to_final": {
+              "holes_before": 98821,
+              "holes_after": 96430,
+              "filled": 2391,
+              "reopened": 0,
+              "filled_gt_hidden": 0,
+              "filled_correct_hidden": 0,
+              "filled_visible_in_front": 2159,
+              "rendered_fg_before": 2965,
+              "rendered_fg_after": 5124,
+              "new_rendered_fg": 2159,
+              "old_surface_occluded": 0
+            },
+            "funnel": {
+              "side_overlap": {
+                "rays": 68997,
+                "gt_hidden": 169
+              },
+              "depth_agreement": {
+                "rays": 9417,
+                "gt_hidden": 0
+              },
+              "reciprocal": {
+                "rays": 1390,
+                "gt_hidden": 0
+              },
+              "appearance": {
+                "rays": 1390,
+                "gt_hidden": 0
+              },
+              "source_safe": {
+                "rays": 1390,
+                "gt_hidden": 0
+              }
+            },
+            "plane_cohort": {
+              "total": 130,
+              "originally_empty": 130,
+              "new_centers": 0,
+              "correct_new_centers": 0,
+              "new_render_pixels": 0,
+              "correct_new_render_pixels": 0
+            }
+          },
+          {
+            "scene": "ai_003_007",
+            "frame": 84,
+            "group": "reserve",
+            "plan": {
+              "offset_m": [
+                -0.7473538284301757,
+                0.0,
+                -0.46709614276885986
+              ],
+              "lens_factor": 1.0,
+              "score": 0.45076223685541456,
+              "weighted_gap_fraction": 0.9063717481462863,
+              "source_support": 0.09090169270833333
+            },
+            "wide": false,
+            "source_anchors": 9593,
+            "edit_pixels": 100999,
+            "depth_source": "source_aligned",
+            "parent": "ranked",
+            "input_sha256": "782472efd5729716fd9bfdf7480675b4afedf057f504ce3dcb65a2c1c923004a",
+            "rgb_sha256": "926ba2e73f9eaf7a7d2ae38c9e39708002f4660e4191a7fb1e6e28c000ace5a9",
+            "depth_sha256": "88896f10a693878c7d4e97112bfe432df628b639c7b7140e34d39ed097e99c00",
+            "fusion_sha256": "6efd3b97b6cdf5cb4a4e88e64591fc6cd382f47816da123e064748fe90cdf7f1",
+            "added": 1286,
+            "render": {
+              "holes_before": 101883,
+              "holes_after": 99529,
+              "filled": 2354,
+              "reopened": 0,
+              "filled_gt_hidden": 0,
+              "filled_correct_hidden": 0,
+              "filled_visible_in_front": 0,
+              "rendered_fg_before": 0,
+              "rendered_fg_after": 0,
+              "new_rendered_fg": 0,
+              "old_surface_occluded": 0
+            },
+            "source_to_pair": {
+              "holes_before": 101883,
+              "holes_after": 42759,
+              "filled": 59124,
+              "reopened": 0,
+              "filled_gt_hidden": 0,
+              "filled_correct_hidden": 0,
+              "filled_visible_in_front": 0,
+              "rendered_fg_before": 0,
+              "rendered_fg_after": 0,
+              "new_rendered_fg": 0,
+              "old_surface_occluded": 0
+            },
+            "source_to_final": {
+              "holes_before": 101883,
+              "holes_after": 99529,
+              "filled": 2354,
+              "reopened": 0,
+              "filled_gt_hidden": 0,
+              "filled_correct_hidden": 0,
+              "filled_visible_in_front": 0,
+              "rendered_fg_before": 0,
+              "rendered_fg_after": 0,
+              "new_rendered_fg": 0,
+              "old_surface_occluded": 0
+            },
+            "funnel": {
+              "side_overlap": {
+                "rays": 90164,
+                "gt_hidden": 0
+              },
+              "depth_agreement": {
+                "rays": 14441,
+                "gt_hidden": 0
+              },
+              "reciprocal": {
+                "rays": 1396,
+                "gt_hidden": 0
+              },
+              "appearance": {
+                "rays": 1396,
+                "gt_hidden": 0
+              },
+              "source_safe": {
+                "rays": 1392,
+                "gt_hidden": 0
+              }
+            },
+            "plane_cohort": {
+              "total": 0,
+              "originally_empty": 0,
+              "new_centers": 0,
+              "correct_new_centers": 0,
+              "new_render_pixels": 0,
+              "correct_new_render_pixels": 0
+            }
+          }
+        ]
+      },
+      "validation": {
+        "methods": {
+          "fixed2": {
+            "ai_003_010": {
+              "hidden": 21614,
+              "seen": 71151,
+              "accepted_hidden": 14831,
+              "correct": 12436,
+              "foreground": 889,
+              "accepted": 95571,
+              "routes": 2,
+              "recall": 0.5753678171555473,
+              "precision": 0.8385139235385342
+            },
+            "ai_004_003": {
+              "hidden": 5946,
+              "seen": 126340,
+              "accepted_hidden": 641,
+              "correct": 498,
+              "foreground": 74,
+              "accepted": 54701,
+              "routes": 2,
+              "recall": 0.08375378405650857,
+              "precision": 0.7769110764430577
+            }
+          },
+          "fixed3": {
+            "ai_003_010": {
+              "hidden": 21614,
+              "seen": 71151,
+              "accepted_hidden": 16722,
+              "correct": 9959,
+              "foreground": 1120,
+              "accepted": 135079,
+              "routes": 2,
+              "recall": 0.4607661700749514,
+              "precision": 0.5955627317306542
+            },
+            "ai_004_003": {
+              "hidden": 5946,
+              "seen": 126340,
+              "accepted_hidden": 1398,
+              "correct": 1201,
+              "foreground": 749,
+              "accepted": 73440,
+              "routes": 2,
+              "recall": 0.20198452741338715,
+              "precision": 0.8590844062947067
+            }
+          },
+          "parent": {
+            "ai_003_010": {
+              "hidden": 21614,
+              "seen": 71151,
+              "accepted_hidden": 8802,
+              "correct": 7484,
+              "foreground": 220,
+              "accepted": 17096,
+              "routes": 2,
+              "recall": 0.3462570556121033,
+              "precision": 0.8502613042490343
+            },
+            "ai_004_003": {
+              "hidden": 5946,
+              "seen": 126340,
+              "accepted_hidden": 1498,
+              "correct": 1298,
+              "foreground": 15,
+              "accepted": 3558,
+              "routes": 2,
+              "recall": 0.21829801547258662,
+              "precision": 0.8664886515353805
+            }
+          },
+          "active": {
+            "ai_003_010": {
+              "hidden": 21614,
+              "seen": 71151,
+              "accepted_hidden": 10504,
+              "correct": 7562,
+              "foreground": 220,
+              "accepted": 20252,
+              "routes": 2,
+              "recall": 0.3498658277042658,
+              "precision": 0.7199162223914699
+            },
+            "ai_004_003": {
+              "hidden": 5946,
+              "seen": 126340,
+              "accepted_hidden": 1498,
+              "correct": 1298,
+              "foreground": 15,
+              "accepted": 5473,
+              "routes": 2,
+              "recall": 0.21829801547258662,
+              "precision": 0.8664886515353805
+            }
+          }
+        },
+        "baselines": {
+          "fixed2": {
+            "ai_003_010": {
+              "hidden": 21614,
+              "seen": 71151,
+              "accepted_hidden": 8221,
+              "correct": 6247,
+              "foreground": 357,
+              "accepted": 80278,
+              "routes": 2,
+              "recall": 0.2890256315351161,
+              "precision": 0.7598832258849288
+            },
+            "ai_004_003": {
+              "hidden": 5946,
+              "seen": 126340,
+              "accepted_hidden": 54,
+              "correct": 47,
+              "foreground": 296,
+              "accepted": 47471,
+              "routes": 2,
+              "recall": 0.007904473595694584,
+              "precision": 0.8703703703703703
+            }
+          },
+          "fixed3": {
+            "ai_003_010": {
+              "hidden": 21614,
+              "seen": 71151,
+              "accepted_hidden": 12452,
+              "correct": 5768,
+              "foreground": 707,
+              "accepted": 121990,
+              "routes": 2,
+              "recall": 0.2668640695845286,
+              "precision": 0.463218760038548
+            },
+            "ai_004_003": {
+              "hidden": 5946,
+              "seen": 126340,
+              "accepted_hidden": 55,
+              "correct": 43,
+              "foreground": 333,
+              "accepted": 55963,
+              "routes": 2,
+              "recall": 0.007231752438614195,
+              "precision": 0.7818181818181819
+            }
+          }
+        },
+        "passed": {
+          "ai_003_010": false,
+          "ai_004_003": true
+        },
+        "matched_passed": {
+          "ai_003_010": false,
+          "ai_004_003": true
+        },
+        "rendered": {
+          "ai_003_010": {
+            "render": {
+              "holes_before": 132098,
+              "holes_after": 127282,
+              "filled": 4816,
+              "reopened": 0,
+              "filled_gt_hidden": 2502,
+              "filled_correct_hidden": 168,
+              "filled_visible_in_front": 0,
+              "rendered_fg_before": 7059,
+              "rendered_fg_after": 7055,
+              "new_rendered_fg": 0,
+              "old_surface_occluded": 0
+            },
+            "source_to_pair": {
+              "holes_before": 144720,
+              "holes_after": 52926,
+              "filled": 91794,
+              "reopened": 0,
+              "filled_gt_hidden": 13350,
+              "filled_correct_hidden": 11245,
+              "filled_visible_in_front": 910,
+              "rendered_fg_before": 6826,
+              "rendered_fg_after": 7678,
+              "new_rendered_fg": 910,
+              "old_surface_occluded": 0
+            },
+            "source_to_final": {
+              "holes_before": 144720,
+              "holes_after": 127282,
+              "filled": 17438,
+              "reopened": 0,
+              "filled_gt_hidden": 10733,
+              "filled_correct_hidden": 7260,
+              "filled_visible_in_front": 256,
+              "rendered_fg_before": 6826,
+              "rendered_fg_after": 7055,
+              "new_rendered_fg": 256,
+              "old_surface_occluded": 0
+            }
+          },
+          "ai_004_003": {
+            "render": {
+              "holes_before": 88845,
+              "holes_after": 86103,
+              "filled": 2742,
+              "reopened": 0,
+              "filled_gt_hidden": 0,
+              "filled_correct_hidden": 0,
+              "filled_visible_in_front": 0,
+              "rendered_fg_before": 46352,
+              "rendered_fg_after": 46352,
+              "new_rendered_fg": 0,
+              "old_surface_occluded": 0
+            },
+            "source_to_pair": {
+              "holes_before": 90218,
+              "holes_after": 35133,
+              "filled": 55085,
+              "reopened": 0,
+              "filled_gt_hidden": 86,
+              "filled_correct_hidden": 47,
+              "filled_visible_in_front": 1,
+              "rendered_fg_before": 46385,
+              "rendered_fg_after": 46384,
+              "new_rendered_fg": 1,
+              "old_surface_occluded": 0
+            },
+            "source_to_final": {
+              "holes_before": 90218,
+              "holes_after": 86103,
+              "filled": 4115,
+              "reopened": 0,
+              "filled_gt_hidden": 678,
+              "filled_correct_hidden": 532,
+              "filled_visible_in_front": 4,
+              "rendered_fg_before": 46385,
+              "rendered_fg_after": 46352,
+              "new_rendered_fg": 4,
+              "old_surface_occluded": 0
+            }
+          }
+        },
+        "routes": [
+          {
+            "scene": "ai_003_010",
+            "frame": 0,
+            "group": "validation",
+            "plan": {
+              "offset_m": [
+                0.8717265758514404,
+                0.0,
+                -0.5448291099071503
+              ],
+              "lens_factor": 1.0,
+              "score": 0.8933929512651665,
+              "weighted_gap_fraction": 0.9129844083586725,
+              "source_support": 0.2882486979166667
+            },
+            "wide": false,
+            "source_anchors": 29666,
+            "edit_pixels": 80926,
+            "depth_source": "source_aligned",
+            "parent": "ranked",
+            "input_sha256": "6ef512f86c9739c5f59c4fe41f91efca78e89c4ebf1aae3c6dbb6fe8c2d68180",
+            "rgb_sha256": "d8ed6acc2f5f1a775b7fad9a7c97392aaf773699b544cf28eab38a905ff7d1a9",
+            "depth_sha256": "b5ebeddea81b88a68189d63898c8cd9ef2f4c67bb5ea16c4a0f40a7136bd28f4",
+            "fusion_sha256": "fd076c98c6db088927fc4b218e8a977b8022903315b9334aa501ad72bd94dd97",
+            "added": 2357,
+            "render": {
+              "holes_before": 27137,
+              "holes_after": 23277,
+              "filled": 3860,
+              "reopened": 0,
+              "filled_gt_hidden": 2502,
+              "filled_correct_hidden": 168,
+              "filled_visible_in_front": 0,
+              "rendered_fg_before": 2339,
+              "rendered_fg_after": 2335,
+              "new_rendered_fg": 0,
+              "old_surface_occluded": 0
+            },
+            "source_to_pair": {
+              "holes_before": 39429,
+              "holes_after": 9993,
+              "filled": 29436,
+              "reopened": 0,
+              "filled_gt_hidden": 13325,
+              "filled_correct_hidden": 11227,
+              "filled_visible_in_front": 8,
+              "rendered_fg_before": 2349,
+              "rendered_fg_after": 2335,
+              "new_rendered_fg": 8,
+              "old_surface_occluded": 0
+            },
+            "source_to_final": {
+              "holes_before": 39429,
+              "holes_after": 23277,
+              "filled": 16152,
+              "reopened": 0,
+              "filled_gt_hidden": 10733,
+              "filled_correct_hidden": 7260,
+              "filled_visible_in_front": 8,
+              "rendered_fg_before": 2349,
+              "rendered_fg_after": 2335,
+              "new_rendered_fg": 8,
+              "old_surface_occluded": 0
+            },
+            "funnel": {
+              "side_overlap": {
+                "rays": 21435,
+                "gt_hidden": 7483
+              },
+              "depth_agreement": {
+                "rays": 14915,
+                "gt_hidden": 6923
+              },
+              "reciprocal": {
+                "rays": 2530,
+                "gt_hidden": 1751
+              },
+              "appearance": {
+                "rays": 2529,
+                "gt_hidden": 1750
+              },
+              "source_safe": {
+                "rays": 2523,
+                "gt_hidden": 1750
+              }
+            }
+          },
+          {
+            "scene": "ai_003_010",
+            "frame": 48,
+            "group": "validation",
+            "plan": {
+              "offset_m": [
+                1.02,
+                0.0,
+                0.0
+              ],
+              "lens_factor": 1.0,
+              "score": 0.5427461214201595,
+              "weighted_gap_fraction": 0.8367420683674207,
+              "source_support": 0.279296875
+            },
+            "wide": false,
+            "source_anchors": 29904,
+            "edit_pixels": 80688,
+            "depth_source": "source_aligned",
+            "parent": "ranked",
+            "input_sha256": "e20061f659019b2cbf81b3a81d1a37e5636723ad4ec6b5478954eb8ca06c4b8f",
+            "rgb_sha256": "8dad49b33037390fb9a241abbf9c45565f2325856901f66402cde03f57115ad4",
+            "depth_sha256": "2be83f949132c611c66daad7ae96686a6f7d73dd64389b919888b1eb2e82c22b",
+            "fusion_sha256": "dda65da11b1e262b3aff6e3386574a276ba5f960311b1b3ff24633a1a902d59d",
+            "added": 799,
+            "render": {
+              "holes_before": 104961,
+              "holes_after": 104005,
+              "filled": 956,
+              "reopened": 0,
+              "filled_gt_hidden": 0,
+              "filled_correct_hidden": 0,
+              "filled_visible_in_front": 0,
+              "rendered_fg_before": 4720,
+              "rendered_fg_after": 4720,
+              "new_rendered_fg": 0,
+              "old_surface_occluded": 0
+            },
+            "source_to_pair": {
+              "holes_before": 105291,
+              "holes_after": 42933,
+              "filled": 62358,
+              "reopened": 0,
+              "filled_gt_hidden": 25,
+              "filled_correct_hidden": 18,
+              "filled_visible_in_front": 902,
+              "rendered_fg_before": 4477,
+              "rendered_fg_after": 5343,
+              "new_rendered_fg": 902,
+              "old_surface_occluded": 0
+            },
+            "source_to_final": {
+              "holes_before": 105291,
+              "holes_after": 104005,
+              "filled": 1286,
+              "reopened": 0,
+              "filled_gt_hidden": 0,
+              "filled_correct_hidden": 0,
+              "filled_visible_in_front": 248,
+              "rendered_fg_before": 4477,
+              "rendered_fg_after": 4720,
+              "new_rendered_fg": 248,
+              "old_surface_occluded": 0
+            },
+            "funnel": {
+              "side_overlap": {
+                "rays": 65934,
+                "gt_hidden": 0
+              },
+              "depth_agreement": {
+                "rays": 1342,
+                "gt_hidden": 0
+              },
+              "reciprocal": {
+                "rays": 799,
+                "gt_hidden": 0
+              },
+              "appearance": {
+                "rays": 799,
+                "gt_hidden": 0
+              },
+              "source_safe": {
+                "rays": 799,
+                "gt_hidden": 0
+              }
+            }
+          },
+          {
+            "scene": "ai_004_003",
+            "frame": 0,
+            "group": "validation",
+            "plan": {
+              "offset_m": [
+                0.9868475239806735,
+                0.01163463075618014,
+                -0.2703997089324146
+              ],
+              "lens_factor": 1.0,
+              "score": 0.94236117771171,
+              "weighted_gap_fraction": 0.94236117771171,
+              "source_support": 0.3723958333333333
+            },
+            "wide": false,
+            "source_anchors": 40408,
+            "edit_pixels": 70184,
+            "depth_source": "source_aligned",
+            "parent": "ranked",
+            "input_sha256": "45a81f06301af328f977fc17d8c045fb562fd15c77ce4d37f9c849b0194f4c1c",
+            "rgb_sha256": "6f86c7841bd4d2e8611aad2b293d2f1273811adc0767d17623bc2ab84f95e5a9",
+            "depth_sha256": "3d6829f1b28ce4bd59d1a8fbca2f3b14d8d7f3013aaab1191db549d66ab7d24f",
+            "fusion_sha256": "1ea24e6184db5f7bdb9f2f6fd21d130c6b762a713c5a042b8387d4019640934c",
+            "added": 0,
+            "render": {
+              "holes_before": 47882,
+              "holes_after": 47882,
+              "filled": 0,
+              "reopened": 0,
+              "filled_gt_hidden": 0,
+              "filled_correct_hidden": 0,
+              "filled_visible_in_front": 0,
+              "rendered_fg_before": 13910,
+              "rendered_fg_after": 13910,
+              "new_rendered_fg": 0,
+              "old_surface_occluded": 0
+            },
+            "source_to_pair": {
+              "holes_before": 48627,
+              "holes_after": 17978,
+              "filled": 30649,
+              "reopened": 0,
+              "filled_gt_hidden": 0,
+              "filled_correct_hidden": 0,
+              "filled_visible_in_front": 0,
+              "rendered_fg_before": 13931,
+              "rendered_fg_after": 13931,
+              "new_rendered_fg": 0,
+              "old_surface_occluded": 0
+            },
+            "source_to_final": {
+              "holes_before": 48627,
+              "holes_after": 47882,
+              "filled": 745,
+              "reopened": 0,
+              "filled_gt_hidden": 89,
+              "filled_correct_hidden": 88,
+              "filled_visible_in_front": 2,
+              "rendered_fg_before": 13931,
+              "rendered_fg_after": 13910,
+              "new_rendered_fg": 2,
+              "old_surface_occluded": 0
+            },
+            "funnel": {
+              "side_overlap": {
+                "rays": 43052,
+                "gt_hidden": 0
+              },
+              "depth_agreement": {
+                "rays": 0,
+                "gt_hidden": 0
+              },
+              "reciprocal": {
+                "rays": 0,
+                "gt_hidden": 0
+              },
+              "appearance": {
+                "rays": 0,
+                "gt_hidden": 0
+              },
+              "source_safe": {
+                "rays": 0,
+                "gt_hidden": 0
+              }
+            }
+          },
+          {
+            "scene": "ai_004_003",
+            "frame": 48,
+            "group": "validation",
+            "plan": {
+              "offset_m": [
+                -0.8460716886520386,
+                0.0,
+                -0.5287948054075241
+              ],
+              "lens_factor": 1.0,
+              "score": 0.38730971950262394,
+              "weighted_gap_fraction": 0.4095637405795563,
+              "source_support": 0.6805013020833334
+            },
+            "wide": false,
+            "source_anchors": 72713,
+            "edit_pixels": 37879,
+            "depth_source": "source_aligned",
+            "parent": "ranked",
+            "input_sha256": "11d6cc2b608e998ed5798a50c642484afc09ad9911e26bec3dd233f6075465e4",
+            "rgb_sha256": "7123c9af757d10342a291ad98e9f83ef9acace94ebccea757c5e1c700d030536",
+            "depth_sha256": "d056f0f73c01c46297997e107cdfd2a25b5b21f14e88f7299b55f69fd3dfb5ce",
+            "fusion_sha256": "b1c53bba6744f43ff6ab7ed939de00b39a1a6ff4badfad1432ae16ec25ab2a20",
+            "added": 1915,
+            "render": {
+              "holes_before": 40963,
+              "holes_after": 38221,
+              "filled": 2742,
+              "reopened": 0,
+              "filled_gt_hidden": 0,
+              "filled_correct_hidden": 0,
+              "filled_visible_in_front": 0,
+              "rendered_fg_before": 32442,
+              "rendered_fg_after": 32442,
+              "new_rendered_fg": 0,
+              "old_surface_occluded": 0
+            },
+            "source_to_pair": {
+              "holes_before": 41591,
+              "holes_after": 17155,
+              "filled": 24436,
+              "reopened": 0,
+              "filled_gt_hidden": 86,
+              "filled_correct_hidden": 47,
+              "filled_visible_in_front": 1,
+              "rendered_fg_before": 32454,
+              "rendered_fg_after": 32453,
+              "new_rendered_fg": 1,
+              "old_surface_occluded": 0
+            },
+            "source_to_final": {
+              "holes_before": 41591,
+              "holes_after": 38221,
+              "filled": 3370,
+              "reopened": 0,
+              "filled_gt_hidden": 589,
+              "filled_correct_hidden": 444,
+              "filled_visible_in_front": 2,
+              "rendered_fg_before": 32454,
+              "rendered_fg_after": 32442,
+              "new_rendered_fg": 2,
+              "old_surface_occluded": 0
+            },
+            "funnel": {
+              "side_overlap": {
+                "rays": 14737,
+                "gt_hidden": 1698
+              },
+              "depth_agreement": {
+                "rays": 10920,
+                "gt_hidden": 129
+              },
+              "reciprocal": {
+                "rays": 1916,
+                "gt_hidden": 1
+              },
+              "appearance": {
+                "rays": 1916,
+                "gt_hidden": 1
+              },
+              "source_safe": {
+                "rays": 1915,
+                "gt_hidden": 0
+              }
+            }
+          }
+        ]
+      },
+      "test": {
+        "methods": {
+          "fixed2": {
+            "ai_001_010": {
+              "hidden": 34824,
+              "seen": 77224,
+              "accepted_hidden": 14054,
+              "correct": 3063,
+              "foreground": 865,
+              "accepted": 24200,
+              "routes": 2,
+              "recall": 0.0879565816678153,
+              "precision": 0.21794506901949623
+            },
+            "ai_003_007": {
+              "hidden": 1471,
+              "seen": 13548,
+              "accepted_hidden": 540,
+              "correct": 17,
+              "foreground": 1770,
+              "accepted": 109215,
+              "routes": 2,
+              "recall": 0.011556764106050306,
+              "precision": 0.03148148148148148
+            }
+          },
+          "fixed3": {
+            "ai_001_010": {
+              "hidden": 34824,
+              "seen": 77224,
+              "accepted_hidden": 15821,
+              "correct": 2842,
+              "foreground": 1117,
+              "accepted": 29297,
+              "routes": 2,
+              "recall": 0.08161038364346428,
+              "precision": 0.1796346627899627
+            },
+            "ai_003_007": {
+              "hidden": 1471,
+              "seen": 13548,
+              "accepted_hidden": 804,
+              "correct": 27,
+              "foreground": 2759,
+              "accepted": 157855,
+              "routes": 2,
+              "recall": 0.018354860639021073,
+              "precision": 0.033582089552238806
+            }
+          },
+          "parent": {
+            "ai_001_010": {
+              "hidden": 34824,
+              "seen": 77224,
+              "accepted_hidden": 1814,
+              "correct": 1120,
+              "foreground": 516,
+              "accepted": 5453,
+              "routes": 2,
+              "recall": 0.03216172754422238,
+              "precision": 0.61742006615215
+            },
+            "ai_003_007": {
+              "hidden": 1471,
+              "seen": 13548,
+              "accepted_hidden": 226,
+              "correct": 85,
+              "foreground": 1310,
+              "accepted": 3038,
+              "routes": 2,
+              "recall": 0.05778382053025153,
+              "precision": 0.37610619469026546
+            }
+          },
+          "active": {
+            "ai_001_010": {
+              "hidden": 34824,
+              "seen": 77224,
+              "accepted_hidden": 2989,
+              "correct": 1120,
+              "foreground": 516,
+              "accepted": 6735,
+              "routes": 2,
+              "recall": 0.03216172754422238,
+              "precision": 0.3747072599531616
+            },
+            "ai_003_007": {
+              "hidden": 1471,
+              "seen": 13548,
+              "accepted_hidden": 226,
+              "correct": 85,
+              "foreground": 1310,
+              "accepted": 3953,
+              "routes": 2,
+              "recall": 0.05778382053025153,
+              "precision": 0.37610619469026546
+            }
+          }
+        },
+        "baselines": {
+          "fixed2": {
+            "ai_001_010": {
+              "hidden": 34824,
+              "seen": 77224,
+              "accepted_hidden": 7964,
+              "correct": 4405,
+              "foreground": 56,
+              "accepted": 22162,
+              "routes": 2,
+              "recall": 0.12649322306455318,
+              "precision": 0.5531140130587644
+            },
+            "ai_003_007": {
+              "hidden": 1471,
+              "seen": 13548,
+              "accepted_hidden": 270,
+              "correct": 60,
+              "foreground": 1207,
+              "accepted": 89534,
+              "routes": 2,
+              "recall": 0.04078857919782461,
+              "precision": 0.2222222222222222
+            }
+          },
+          "fixed3": {
+            "ai_001_010": {
+              "hidden": 34824,
+              "seen": 77224,
+              "accepted_hidden": 10988,
+              "correct": 6953,
+              "foreground": 71,
+              "accepted": 36089,
+              "routes": 2,
+              "recall": 0.1996611532276591,
+              "precision": 0.6327812158718602
+            },
+            "ai_003_007": {
+              "hidden": 1471,
+              "seen": 13548,
+              "accepted_hidden": 464,
+              "correct": 247,
+              "foreground": 1715,
+              "accepted": 145285,
+              "routes": 2,
+              "recall": 0.167912984364378,
+              "precision": 0.5323275862068966
+            }
+          }
+        },
+        "passed": {
+          "ai_001_010": false,
+          "ai_003_007": false
+        },
+        "matched_passed": {
+          "ai_001_010": false,
+          "ai_003_007": false
+        },
+        "rendered": {
+          "ai_001_010": {
+            "render": {
+              "holes_before": 133069,
+              "holes_after": 130798,
+              "filled": 2271,
+              "reopened": 0,
+              "filled_gt_hidden": 2006,
+              "filled_correct_hidden": 0,
+              "filled_visible_in_front": 1,
+              "rendered_fg_before": 39376,
+              "rendered_fg_after": 39369,
+              "new_rendered_fg": 1,
+              "old_surface_occluded": 0
+            },
+            "source_to_pair": {
+              "holes_before": 136395,
+              "holes_after": 119538,
+              "filled": 16857,
+              "reopened": 0,
+              "filled_gt_hidden": 11171,
+              "filled_correct_hidden": 1640,
+              "filled_visible_in_front": 364,
+              "rendered_fg_before": 39601,
+              "rendered_fg_after": 39291,
+              "new_rendered_fg": 364,
+              "old_surface_occluded": 0
+            },
+            "source_to_final": {
+              "holes_before": 136395,
+              "holes_after": 130798,
+              "filled": 5597,
+              "reopened": 0,
+              "filled_gt_hidden": 2915,
+              "filled_correct_hidden": 805,
+              "filled_visible_in_front": 216,
+              "rendered_fg_before": 39601,
+              "rendered_fg_after": 39369,
+              "new_rendered_fg": 216,
+              "old_surface_occluded": 0
+            }
+          },
+          "ai_003_007": {
+            "render": {
+              "holes_before": 191177,
+              "holes_after": 189854,
+              "filled": 1323,
+              "reopened": 0,
+              "filled_gt_hidden": 0,
+              "filled_correct_hidden": 0,
+              "filled_visible_in_front": 0,
+              "rendered_fg_before": 6763,
+              "rendered_fg_after": 6763,
+              "new_rendered_fg": 0,
+              "old_surface_occluded": 0
+            },
+            "source_to_pair": {
+              "holes_before": 192896,
+              "holes_after": 78457,
+              "filled": 114439,
+              "reopened": 0,
+              "filled_gt_hidden": 368,
+              "filled_correct_hidden": 0,
+              "filled_visible_in_front": 1024,
+              "rendered_fg_before": 5824,
+              "rendered_fg_after": 6848,
+              "new_rendered_fg": 1024,
+              "old_surface_occluded": 0
+            },
+            "source_to_final": {
+              "holes_before": 192896,
+              "holes_after": 189854,
+              "filled": 3042,
+              "reopened": 0,
+              "filled_gt_hidden": 105,
+              "filled_correct_hidden": 3,
+              "filled_visible_in_front": 939,
+              "rendered_fg_before": 5824,
+              "rendered_fg_after": 6763,
+              "new_rendered_fg": 939,
+              "old_surface_occluded": 0
+            }
+          }
+        },
+        "routes": [
+          {
+            "scene": "ai_001_010",
+            "frame": 0,
+            "group": "test",
+            "plan": {
+              "offset_m": [
+                -0.8732752618789673,
+                0.0,
+                -0.5457970386743546
+              ],
+              "lens_factor": 1.0,
+              "score": 0.6648949827854996,
+              "weighted_gap_fraction": 0.6669471811713191,
+              "source_support": 0.5570475260416666
+            },
+            "wide": false,
+            "source_anchors": 56415,
+            "edit_pixels": 54177,
+            "depth_source": "source_aligned",
+            "parent": "ranked",
+            "input_sha256": "cc7287a6009816e2967d93c85a0cc83c656dd0933bd3dd76f7ebfed869fff247",
+            "rgb_sha256": "f5eaf606aaf517dd1b08c34092300e5c069801e4c9bcb1d9db66fa3280c4ef63",
+            "depth_sha256": "ba9cb2b8f08e142b58c04bac448fa6964f7b55bdd4618eaecf23e66ebb3e125e",
+            "fusion_sha256": "d41b765e5a4f27ef51623ac39880beae3c262c7f8f0bfa40be99ef3aa154bb61",
+            "added": 1282,
+            "render": {
+              "holes_before": 23164,
+              "holes_after": 20893,
+              "filled": 2271,
+              "reopened": 0,
+              "filled_gt_hidden": 2006,
+              "filled_correct_hidden": 0,
+              "filled_visible_in_front": 1,
+              "rendered_fg_before": 39376,
+              "rendered_fg_after": 39369,
+              "new_rendered_fg": 1,
+              "old_surface_occluded": 0
+            },
+            "source_to_pair": {
+              "holes_before": 26490,
+              "holes_after": 9633,
+              "filled": 16857,
+              "reopened": 0,
+              "filled_gt_hidden": 11171,
+              "filled_correct_hidden": 1640,
+              "filled_visible_in_front": 364,
+              "rendered_fg_before": 39601,
+              "rendered_fg_after": 39291,
+              "new_rendered_fg": 364,
+              "old_surface_occluded": 0
+            },
+            "source_to_final": {
+              "holes_before": 26490,
+              "holes_after": 20893,
+              "filled": 5597,
+              "reopened": 0,
+              "filled_gt_hidden": 2915,
+              "filled_correct_hidden": 805,
+              "filled_visible_in_front": 216,
+              "rendered_fg_before": 39601,
+              "rendered_fg_after": 39369,
+              "new_rendered_fg": 216,
+              "old_surface_occluded": 0
+            },
+            "funnel": {
+              "side_overlap": {
+                "rays": 18234,
+                "gt_hidden": 11666
+              },
+              "depth_agreement": {
+                "rays": 13940,
+                "gt_hidden": 11557
+              },
+              "reciprocal": {
+                "rays": 1629,
+                "gt_hidden": 1402
+              },
+              "appearance": {
+                "rays": 1428,
+                "gt_hidden": 1205
+              },
+              "source_safe": {
+                "rays": 1352,
+                "gt_hidden": 1199
+              }
+            }
+          },
+          {
+            "scene": "ai_001_010",
+            "frame": 48,
+            "group": "test",
+            "plan": {
+              "offset_m": [
+                -1.02,
+                0.0,
+                -0.6375
+              ],
+              "lens_factor": 1.0,
+              "score": 0.7960941762097649,
+              "weighted_gap_fraction": 0.811336717428088,
+              "source_support": 0.185302734375
+            },
+            "wide": false,
+            "source_anchors": 19496,
+            "edit_pixels": 91096,
+            "depth_source": "raw_metric",
+            "parent": "ranked",
+            "input_sha256": "64d106400f94a28aaed8fceb7d6272121a9761769d29132b7540155e1b2ed8fa",
+            "rgb_sha256": "a9078d3e8b93de97c1c2defb771a3ca8d92474b513af9d613a515c52408067ca",
+            "depth_sha256": "2129bd2d2fd55c025c0a629dbf2b2d6fde2cfc28abb5c41246131213687acd4d",
+            "fusion_sha256": "8e47f9efd02b29d9373381ca45a824243ea4f7b31a1bd35b2886fa8cdf0b3ed3",
+            "added": 0,
+            "render": {
+              "holes_before": 109905,
+              "holes_after": 109905,
+              "filled": 0,
+              "reopened": 0,
+              "filled_gt_hidden": 0,
+              "filled_correct_hidden": 0,
+              "filled_visible_in_front": 0,
+              "rendered_fg_before": 0,
+              "rendered_fg_after": 0,
+              "new_rendered_fg": 0,
+              "old_surface_occluded": 0
+            },
+            "source_to_pair": {
+              "holes_before": 109905,
+              "holes_after": 109905,
+              "filled": 0,
+              "reopened": 0,
+              "filled_gt_hidden": 0,
+              "filled_correct_hidden": 0,
+              "filled_visible_in_front": 0,
+              "rendered_fg_before": 0,
+              "rendered_fg_after": 0,
+              "new_rendered_fg": 0,
+              "old_surface_occluded": 0
+            },
+            "source_to_final": {
+              "holes_before": 109905,
+              "holes_after": 109905,
+              "filled": 0,
+              "reopened": 0,
+              "filled_gt_hidden": 0,
+              "filled_correct_hidden": 0,
+              "filled_visible_in_front": 0,
+              "rendered_fg_before": 0,
+              "rendered_fg_after": 0,
+              "new_rendered_fg": 0,
+              "old_surface_occluded": 0
+            },
+            "funnel": {
+              "side_overlap": {
+                "rays": 54461,
+                "gt_hidden": 0
+              },
+              "depth_agreement": {
+                "rays": 0,
+                "gt_hidden": 0
+              },
+              "reciprocal": {
+                "rays": 0,
+                "gt_hidden": 0
+              },
+              "appearance": {
+                "rays": 0,
+                "gt_hidden": 0
+              },
+              "source_safe": {
+                "rays": 0,
+                "gt_hidden": 0
+              }
+            }
+          },
+          {
+            "scene": "ai_003_007",
+            "frame": 0,
+            "group": "test",
+            "plan": {
+              "offset_m": [
+                1.5036833566621353,
+                0.3629059594270467,
+                0.4570813667761534
+              ],
+              "lens_factor": 1.0,
+              "score": 0.5572976572431745,
+              "weighted_gap_fraction": 0.5572976572431745,
+              "source_support": 0.4644368489583333
+            },
+            "wide": false,
+            "source_anchors": 48910,
+            "edit_pixels": 61682,
+            "depth_source": "source_aligned",
+            "parent": "ranked",
+            "input_sha256": "b467461f44ec6c9d93f15d4f78c567797a05b2477b91076a3f5bc9caa053df9d",
+            "rgb_sha256": "958a516ef07250db2c65a58bd59ecfc0c52382644a4964e8f07543de26961990",
+            "depth_sha256": "df98eb953a54733661b1a63d11bc0fc45b14adf6210b40ddc2909b9c61e18bd5",
+            "fusion_sha256": "6ced90b970dba0a3269d6341b99a01ab7bd931eab4e8a9089cb7ab29de1d89dd",
+            "added": 915,
+            "render": {
+              "holes_before": 92152,
+              "holes_after": 90829,
+              "filled": 1323,
+              "reopened": 0,
+              "filled_gt_hidden": 0,
+              "filled_correct_hidden": 0,
+              "filled_visible_in_front": 0,
+              "rendered_fg_before": 4712,
+              "rendered_fg_after": 4712,
+              "new_rendered_fg": 0,
+              "old_surface_occluded": 0
+            },
+            "source_to_pair": {
+              "holes_before": 93871,
+              "holes_after": 29596,
+              "filled": 64275,
+              "reopened": 0,
+              "filled_gt_hidden": 368,
+              "filled_correct_hidden": 0,
+              "filled_visible_in_front": 1024,
+              "rendered_fg_before": 3773,
+              "rendered_fg_after": 4797,
+              "new_rendered_fg": 1024,
+              "old_surface_occluded": 0
+            },
+            "source_to_final": {
+              "holes_before": 93871,
+              "holes_after": 90829,
+              "filled": 3042,
+              "reopened": 0,
+              "filled_gt_hidden": 105,
+              "filled_correct_hidden": 3,
+              "filled_visible_in_front": 939,
+              "rendered_fg_before": 3773,
+              "rendered_fg_after": 4712,
+              "new_rendered_fg": 939,
+              "old_surface_occluded": 0
+            },
+            "funnel": {
+              "side_overlap": {
+                "rays": 31843,
+                "gt_hidden": 405
+              },
+              "depth_agreement": {
+                "rays": 19972,
+                "gt_hidden": 90
+              },
+              "reciprocal": {
+                "rays": 915,
+                "gt_hidden": 0
+              },
+              "appearance": {
+                "rays": 915,
+                "gt_hidden": 0
+              },
+              "source_safe": {
+                "rays": 915,
+                "gt_hidden": 0
+              }
+            }
+          },
+          {
+            "scene": "ai_003_007",
+            "frame": 48,
+            "group": "test",
+            "plan": {
+              "offset_m": [
+                -1.1988592861527885,
+                0.038973046359331,
+                -0.788535153774033
+              ],
+              "lens_factor": 1.0,
+              "score": 0.9549364149649096,
+              "weighted_gap_fraction": 0.9549364149649096,
+              "source_support": 0.192626953125
+            },
+            "wide": false,
+            "source_anchors": 20240,
+            "edit_pixels": 90352,
+            "depth_source": "source_aligned",
+            "parent": "ranked",
+            "input_sha256": "dd3601e57b6e76c57ad359c53324ecb8b3fbd83893260c91288b4691f6059ff1",
+            "rgb_sha256": "12098ce372c7294dfb70ed7c3aadb4f5777ecd5fb01242bd4acd9d5481c3b790",
+            "depth_sha256": "27b094df10adf969b2bc7fade8ea21349ae43a3bf718c089446e9b93ba8d9341",
+            "fusion_sha256": "90a73502c3b76d8d48c97bba2569eb99e44a2cc777f50fd66cc25a70e693c3ec",
+            "added": 0,
+            "render": {
+              "holes_before": 99025,
+              "holes_after": 99025,
+              "filled": 0,
+              "reopened": 0,
+              "filled_gt_hidden": 0,
+              "filled_correct_hidden": 0,
+              "filled_visible_in_front": 0,
+              "rendered_fg_before": 2051,
+              "rendered_fg_after": 2051,
+              "new_rendered_fg": 0,
+              "old_surface_occluded": 0
+            },
+            "source_to_pair": {
+              "holes_before": 99025,
+              "holes_after": 48861,
+              "filled": 50164,
+              "reopened": 0,
+              "filled_gt_hidden": 0,
+              "filled_correct_hidden": 0,
+              "filled_visible_in_front": 0,
+              "rendered_fg_before": 2051,
+              "rendered_fg_after": 2051,
+              "new_rendered_fg": 0,
+              "old_surface_occluded": 0
+            },
+            "source_to_final": {
+              "holes_before": 99025,
+              "holes_after": 99025,
+              "filled": 0,
+              "reopened": 0,
+              "filled_gt_hidden": 0,
+              "filled_correct_hidden": 0,
+              "filled_visible_in_front": 0,
+              "rendered_fg_before": 2051,
+              "rendered_fg_after": 2051,
+              "new_rendered_fg": 0,
+              "old_surface_occluded": 0
+            },
+            "funnel": {
+              "side_overlap": {
+                "rays": 97881,
+                "gt_hidden": 0
+              },
+              "depth_agreement": {
+                "rays": 0,
+                "gt_hidden": 0
+              },
+              "reciprocal": {
+                "rays": 0,
+                "gt_hidden": 0
+              },
+              "appearance": {
+                "rays": 0,
+                "gt_hidden": 0
+              },
+              "source_safe": {
+                "rays": 0,
+                "gt_hidden": 0
+              }
+            }
+          }
+        ]
+      }
+    },
+    "deploy": false
+  },
+  "two_view_parent": {
+    "parent": "pair",
+    "gate_sha256": "9d4cda83cc89ab9efd24d209afb90dbe6dcf951eb24fc01be2e7f35b326b8292",
+    "rule": {
+      "probe_scales": [
+        0.85,
+        0.93,
+        1.0,
+        1.07,
+        1.15
+      ],
+      "max_relative_depth": 0.12,
+      "max_roundtrip_px": 1.5,
+      "max_patch_difference": 0.13725490196078433,
+      "min_parallax_sine": 0.035,
+      "side_disparity_weight": 0.75
+    },
+    "groups": {
+      "reserve": {
+        "methods": {
+          "fixed2": {
+            "ai_001_010": {
+              "hidden": 4275,
+              "seen": 19488,
+              "accepted_hidden": 0,
+              "correct": 0,
+              "foreground": 0,
+              "accepted": 0,
+              "routes": 2,
+              "recall": 0.0,
+              "precision": 0.0
+            },
+            "ai_003_007": {
+              "hidden": 169,
+              "seen": 33315,
+              "accepted_hidden": 123,
+              "correct": 0,
+              "foreground": 19741,
+              "accepted": 107491,
+              "routes": 2,
+              "recall": 0.0,
+              "precision": 0.0
+            }
+          },
+          "fixed3": {
+            "ai_001_010": {
+              "hidden": 4275,
+              "seen": 19488,
+              "accepted_hidden": 274,
+              "correct": 6,
+              "foreground": 405,
+              "accepted": 47220,
+              "routes": 2,
+              "recall": 0.0014035087719298245,
+              "precision": 0.021897810218978103
+            },
+            "ai_003_007": {
+              "hidden": 169,
+              "seen": 33315,
+              "accepted_hidden": 123,
+              "correct": 0,
+              "foreground": 26272,
+              "accepted": 150004,
+              "routes": 2,
+              "recall": 0.0,
+              "precision": 0.0
+            }
+          },
+          "parent": {
+            "ai_001_010": {
+              "hidden": 4275,
+              "seen": 19488,
+              "accepted_hidden": 0,
+              "correct": 0,
+              "foreground": 0,
+              "accepted": 0,
+              "routes": 2,
+              "recall": 0.0,
+              "precision": 0.0
+            },
+            "ai_003_007": {
+              "hidden": 169,
+              "seen": 33315,
+              "accepted_hidden": 123,
+              "correct": 0,
+              "foreground": 19741,
+              "accepted": 107491,
+              "routes": 2,
+              "recall": 0.0,
+              "precision": 0.0
+            }
+          },
+          "active": {
+            "ai_001_010": {
+              "hidden": 4275,
+              "seen": 19488,
+              "accepted_hidden": 0,
+              "correct": 0,
+              "foreground": 0,
+              "accepted": 6876,
+              "routes": 2,
+              "recall": 0.0,
+              "precision": 0.0
+            },
+            "ai_003_007": {
+              "hidden": 169,
+              "seen": 33315,
+              "accepted_hidden": 123,
+              "correct": 0,
+              "foreground": 19741,
+              "accepted": 107491,
+              "routes": 2,
+              "recall": 0.0,
+              "precision": 0.0
+            }
+          }
+        },
+        "baselines": {
+          "fixed2": {
+            "ai_001_010": {
+              "hidden": 4275,
+              "seen": 19488,
+              "accepted_hidden": 0,
+              "correct": 0,
+              "foreground": 0,
+              "accepted": 0,
+              "routes": 2,
+              "recall": 0.0,
+              "precision": 0.0
+            },
+            "ai_003_007": {
+              "hidden": 169,
+              "seen": 33315,
+              "accepted_hidden": 123,
+              "correct": 0,
+              "foreground": 19741,
+              "accepted": 107491,
+              "routes": 2,
+              "recall": 0.0,
+              "precision": 0.0
+            }
+          },
+          "fixed3": {
+            "ai_001_010": {
+              "hidden": 4275,
+              "seen": 19488,
+              "accepted_hidden": 274,
+              "correct": 6,
+              "foreground": 405,
+              "accepted": 47220,
+              "routes": 2,
+              "recall": 0.0014035087719298245,
+              "precision": 0.021897810218978103
+            },
+            "ai_003_007": {
+              "hidden": 169,
+              "seen": 33315,
+              "accepted_hidden": 123,
+              "correct": 0,
+              "foreground": 26272,
+              "accepted": 150004,
+              "routes": 2,
+              "recall": 0.0,
+              "precision": 0.0
+            }
+          }
+        },
+        "passed": {
+          "ai_001_010": false,
+          "ai_003_007": false
+        },
+        "matched_passed": {
+          "ai_001_010": false,
+          "ai_003_007": false
+        },
+        "rendered": {
+          "ai_001_010": {
+            "render": {
+              "holes_before": 209239,
+              "holes_after": 199259,
+              "filled": 9980,
+              "reopened": 0,
+              "filled_gt_hidden": 0,
+              "filled_correct_hidden": 0,
+              "filled_visible_in_front": 0,
+              "rendered_fg_before": 8858,
+              "rendered_fg_after": 8858,
+              "new_rendered_fg": 0,
+              "old_surface_occluded": 0
+            },
+            "source_to_pair": {
+              "holes_before": 209239,
+              "holes_after": 209239,
+              "filled": 0,
+              "reopened": 0,
+              "filled_gt_hidden": 0,
+              "filled_correct_hidden": 0,
+              "filled_visible_in_front": 0,
+              "rendered_fg_before": 8858,
+              "rendered_fg_after": 8858,
+              "new_rendered_fg": 0,
+              "old_surface_occluded": 0
+            },
+            "source_to_final": {
+              "holes_before": 209239,
+              "holes_after": 199259,
+              "filled": 9980,
+              "reopened": 0,
+              "filled_gt_hidden": 0,
+              "filled_correct_hidden": 0,
+              "filled_visible_in_front": 0,
+              "rendered_fg_before": 8858,
+              "rendered_fg_after": 8858,
+              "new_rendered_fg": 0,
+              "old_surface_occluded": 0
+            }
+          },
+          "ai_003_007": {
+            "render": {
+              "holes_before": 88876,
+              "holes_after": 88876,
+              "filled": 0,
+              "reopened": 0,
+              "filled_gt_hidden": 0,
+              "filled_correct_hidden": 0,
+              "filled_visible_in_front": 0,
+              "rendered_fg_before": 23336,
+              "rendered_fg_after": 23336,
+              "new_rendered_fg": 0,
+              "old_surface_occluded": 0
+            },
+            "source_to_pair": {
+              "holes_before": 200704,
+              "holes_after": 88876,
+              "filled": 111828,
+              "reopened": 0,
+              "filled_gt_hidden": 129,
+              "filled_correct_hidden": 0,
+              "filled_visible_in_front": 20371,
+              "rendered_fg_before": 2965,
+              "rendered_fg_after": 23336,
+              "new_rendered_fg": 20371,
+              "old_surface_occluded": 0
+            },
+            "source_to_final": {
+              "holes_before": 200704,
+              "holes_after": 88876,
+              "filled": 111828,
+              "reopened": 0,
+              "filled_gt_hidden": 129,
+              "filled_correct_hidden": 0,
+              "filled_visible_in_front": 20371,
+              "rendered_fg_before": 2965,
+              "rendered_fg_after": 23336,
+              "new_rendered_fg": 20371,
+              "old_surface_occluded": 0
+            }
+          }
+        },
+        "routes": [
+          {
+            "scene": "ai_001_010",
+            "frame": 36,
+            "group": "reserve",
+            "plan": {
+              "offset_m": [
+                -0.7107281770706178,
+                0.0,
+                -0.4442051106691361
+              ],
+              "score": 0.9028057389025946,
+              "weighted_gap_fraction": 0.9342544764268896,
+              "source_support": 0.19417317708333334
+            },
+            "wide": false,
+            "source_anchors": 20717,
+            "edit_pixels": 89875,
+            "depth_source": "source_aligned",
+            "parent": "pair",
+            "input_sha256": "fb9f2b0da86f869b7b65e0617b537b4033c9e179d88e4e8d6db8636f09dbdd27",
+            "rgb_sha256": "fbb3a446125795996f79657d3b9d9680a78a5732780167a3eca820aaec38ae68",
+            "depth_sha256": "2b640bd3ec06ffa5e92956f62e41b27305ff1d6425772d6c0539113ebc93d885",
+            "fusion_sha256": "54fb67f7ebce076f41cf76809372d0d47f22c6eae933e7c065e12877bb9e4d1c",
+            "added": 6876,
+            "render": {
+              "holes_before": 98647,
+              "holes_after": 88667,
+              "filled": 9980,
+              "reopened": 0,
+              "filled_gt_hidden": 0,
+              "filled_correct_hidden": 0,
+              "filled_visible_in_front": 0,
+              "rendered_fg_before": 8858,
+              "rendered_fg_after": 8858,
+              "new_rendered_fg": 0,
+              "old_surface_occluded": 0
+            },
+            "source_to_pair": {
+              "holes_before": 98647,
+              "holes_after": 98647,
+              "filled": 0,
+              "reopened": 0,
+              "filled_gt_hidden": 0,
+              "filled_correct_hidden": 0,
+              "filled_visible_in_front": 0,
+              "rendered_fg_before": 8858,
+              "rendered_fg_after": 8858,
+              "new_rendered_fg": 0,
+              "old_surface_occluded": 0
+            },
+            "source_to_final": {
+              "holes_before": 98647,
+              "holes_after": 88667,
+              "filled": 9980,
+              "reopened": 0,
+              "filled_gt_hidden": 0,
+              "filled_correct_hidden": 0,
+              "filled_visible_in_front": 0,
+              "rendered_fg_before": 8858,
+              "rendered_fg_after": 8858,
+              "new_rendered_fg": 0,
+              "old_surface_occluded": 0
+            },
+            "funnel": {
+              "side_overlap": {
+                "rays": 77143,
+                "gt_hidden": 1537
+              },
+              "depth_agreement": {
+                "rays": 70495,
+                "gt_hidden": 1021
+              },
+              "reciprocal": {
+                "rays": 7043,
+                "gt_hidden": 0
+              },
+              "appearance": {
+                "rays": 6876,
+                "gt_hidden": 0
+              },
+              "source_safe": {
+                "rays": 6876,
+                "gt_hidden": 0
+              }
+            },
+            "plane_cohort": {
+              "total": 2574,
+              "originally_empty": 2291,
+              "new_centers": 0,
+              "correct_new_centers": 0,
+              "new_render_pixels": 0,
+              "correct_new_render_pixels": 0
+            }
+          },
+          {
+            "scene": "ai_001_010",
+            "frame": 84,
+            "group": "reserve",
+            "plan": {
+              "offset_m": [
+                0.5507565892502327,
+                0.02394211666870346,
+                -0.7912824615114472
+              ],
+              "lens_factor": 0.5,
+              "score": 0.15673099945783894,
+              "weighted_gap_fraction": 1.0,
+              "source_support": 0.03369140625
+            },
+            "wide": true,
+            "source_anchors": 2968,
+            "edit_pixels": 107624,
+            "depth_source": "raw_metric",
+            "parent": "pair",
+            "input_sha256": "7d0a163801dbcebf12f8eab79f10061de9f860aa6aed1ed1bbb92853320a62db",
+            "rgb_sha256": "63a8d9574f263419ba40c89d38082a052ba9b71f6d20210c4d1e02942d0d040d",
+            "depth_sha256": "a1d2c7aafb6b43acde54b9d0d18d7422acf9341391336af0bb4dd894122d1a63",
+            "fusion_sha256": "a1f15ffdeda7148ec959f69fa7fd90d3ff7366ff56a072160404bda34e534f9c",
+            "added": 0,
+            "render": {
+              "holes_before": 110592,
+              "holes_after": 110592,
+              "filled": 0,
+              "reopened": 0,
+              "filled_gt_hidden": 0,
+              "filled_correct_hidden": 0,
+              "filled_visible_in_front": 0,
+              "rendered_fg_before": 0,
+              "rendered_fg_after": 0,
+              "new_rendered_fg": 0,
+              "old_surface_occluded": 0
+            },
+            "source_to_pair": {
+              "holes_before": 110592,
+              "holes_after": 110592,
+              "filled": 0,
+              "reopened": 0,
+              "filled_gt_hidden": 0,
+              "filled_correct_hidden": 0,
+              "filled_visible_in_front": 0,
+              "rendered_fg_before": 0,
+              "rendered_fg_after": 0,
+              "new_rendered_fg": 0,
+              "old_surface_occluded": 0
+            },
+            "source_to_final": {
+              "holes_before": 110592,
+              "holes_after": 110592,
+              "filled": 0,
+              "reopened": 0,
+              "filled_gt_hidden": 0,
+              "filled_correct_hidden": 0,
+              "filled_visible_in_front": 0,
+              "rendered_fg_before": 0,
+              "rendered_fg_after": 0,
+              "new_rendered_fg": 0,
+              "old_surface_occluded": 0
+            },
+            "funnel": {
+              "side_overlap": {
+                "rays": 108415,
+                "gt_hidden": 0
+              },
+              "depth_agreement": {
+                "rays": 0,
+                "gt_hidden": 0
+              },
+              "reciprocal": {
+                "rays": 0,
+                "gt_hidden": 0
+              },
+              "appearance": {
+                "rays": 0,
+                "gt_hidden": 0
+              },
+              "source_safe": {
+                "rays": 0,
+                "gt_hidden": 0
+              }
+            },
+            "plane_cohort": {
+              "total": 0,
+              "originally_empty": 0,
+              "new_centers": 0,
+              "correct_new_centers": 0,
+              "new_render_pixels": 0,
+              "correct_new_render_pixels": 0
+            }
+          },
+          {
+            "scene": "ai_003_007",
+            "frame": 36,
+            "group": "reserve",
+            "plan": {
+              "offset_m": [
+                0.9231609780836557,
+                -0.02216587503625625,
+                0.10465376512800288
+              ],
+              "score": 0.8502530481648802,
+              "weighted_gap_fraction": 0.8505760751031246,
+              "source_support": 0.179931640625
+            },
+            "wide": false,
+            "source_anchors": 19457,
+            "edit_pixels": 91135,
+            "depth_source": "source_aligned",
+            "parent": "pair",
+            "input_sha256": "86415171209fd179f47d4edf712ddd165f7944fd0105fe84f849eab61b302499",
+            "rgb_sha256": "27385717b920ee9c24d2ee83cf770efd40fabc08a5ad88a87c08028833ca6a5b",
+            "depth_sha256": "8ddad7ae78f02a0b670f70a1f85dc6b9cd4d1df5801b73cf62e23819a115f99d",
+            "fusion_sha256": "043f323857ad6ecc3ae9979db3e922226faf7831269dd529478261d78948539d",
+            "added": 0,
+            "render": {
+              "holes_before": 46117,
+              "holes_after": 46117,
+              "filled": 0,
+              "reopened": 0,
+              "filled_gt_hidden": 0,
+              "filled_correct_hidden": 0,
+              "filled_visible_in_front": 0,
+              "rendered_fg_before": 23336,
+              "rendered_fg_after": 23336,
+              "new_rendered_fg": 0,
+              "old_surface_occluded": 0
+            },
+            "source_to_pair": {
+              "holes_before": 98821,
+              "holes_after": 46117,
+              "filled": 52704,
+              "reopened": 0,
+              "filled_gt_hidden": 129,
+              "filled_correct_hidden": 0,
+              "filled_visible_in_front": 20371,
+              "rendered_fg_before": 2965,
+              "rendered_fg_after": 23336,
+              "new_rendered_fg": 20371,
+              "old_surface_occluded": 0
+            },
+            "source_to_final": {
+              "holes_before": 98821,
+              "holes_after": 46117,
+              "filled": 52704,
+              "reopened": 0,
+              "filled_gt_hidden": 129,
+              "filled_correct_hidden": 0,
+              "filled_visible_in_front": 20371,
+              "rendered_fg_before": 2965,
+              "rendered_fg_after": 23336,
+              "new_rendered_fg": 20371,
+              "old_surface_occluded": 0
+            },
+            "funnel": {
+              "side_overlap": {
+                "rays": 22135,
+                "gt_hidden": 40
+              },
+              "depth_agreement": {
+                "rays": 10566,
+                "gt_hidden": 0
+              },
+              "reciprocal": {
+                "rays": 0,
+                "gt_hidden": 0
+              },
+              "appearance": {
+                "rays": 0,
+                "gt_hidden": 0
+              },
+              "source_safe": {
+                "rays": 0,
+                "gt_hidden": 0
+              }
+            },
+            "plane_cohort": {
+              "total": 130,
+              "originally_empty": 6,
+              "new_centers": 0,
+              "correct_new_centers": 0,
+              "new_render_pixels": 0,
+              "correct_new_render_pixels": 0
+            }
+          },
+          {
+            "scene": "ai_003_007",
+            "frame": 84,
+            "group": "reserve",
+            "plan": {
+              "offset_m": [
+                -0.7181048183441162,
+                0.0,
+                -0.4488155114650727
+              ],
+              "score": 0.1678360669781901,
+              "weighted_gap_fraction": 0.9402857838759439,
+              "source_support": 0.032633463541666664
+            },
+            "wide": false,
+            "source_anchors": 3364,
+            "edit_pixels": 107228,
+            "depth_source": "source_aligned",
+            "parent": "pair",
+            "input_sha256": "4c7e52b16a5e9bcbb92ea7719e0054d0ca51d0aa32c2f23a9af3ad39be2a8f62",
+            "rgb_sha256": "f89b02df03e73a462010e79805eb6bb685e2bd1720a11c706058bcce58b6603f",
+            "depth_sha256": "348619bc8d31c40c660a381c40bf6096183daa694e4e93959b75847b00f3ec34",
+            "fusion_sha256": "a21c7d8cbcd6060a7d7110cecf104996405713ba49d7582cd6aab6003e23ca9a",
+            "added": 0,
+            "render": {
+              "holes_before": 42759,
+              "holes_after": 42759,
+              "filled": 0,
+              "reopened": 0,
+              "filled_gt_hidden": 0,
+              "filled_correct_hidden": 0,
+              "filled_visible_in_front": 0,
+              "rendered_fg_before": 0,
+              "rendered_fg_after": 0,
+              "new_rendered_fg": 0,
+              "old_surface_occluded": 0
+            },
+            "source_to_pair": {
+              "holes_before": 101883,
+              "holes_after": 42759,
+              "filled": 59124,
+              "reopened": 0,
+              "filled_gt_hidden": 0,
+              "filled_correct_hidden": 0,
+              "filled_visible_in_front": 0,
+              "rendered_fg_before": 0,
+              "rendered_fg_after": 0,
+              "new_rendered_fg": 0,
+              "old_surface_occluded": 0
+            },
+            "source_to_final": {
+              "holes_before": 101883,
+              "holes_after": 42759,
+              "filled": 59124,
+              "reopened": 0,
+              "filled_gt_hidden": 0,
+              "filled_correct_hidden": 0,
+              "filled_visible_in_front": 0,
+              "rendered_fg_before": 0,
+              "rendered_fg_after": 0,
+              "new_rendered_fg": 0,
+              "old_surface_occluded": 0
+            },
+            "funnel": {
+              "side_overlap": {
+                "rays": 39908,
+                "gt_hidden": 0
+              },
+              "depth_agreement": {
+                "rays": 0,
+                "gt_hidden": 0
+              },
+              "reciprocal": {
+                "rays": 0,
+                "gt_hidden": 0
+              },
+              "appearance": {
+                "rays": 0,
+                "gt_hidden": 0
+              },
+              "source_safe": {
+                "rays": 0,
+                "gt_hidden": 0
+              }
+            },
+            "plane_cohort": {
+              "total": 0,
+              "originally_empty": 0,
+              "new_centers": 0,
+              "correct_new_centers": 0,
+              "new_render_pixels": 0,
+              "correct_new_render_pixels": 0
+            }
+          }
+        ]
+      },
+      "validation": {
+        "methods": {
+          "fixed2": {
+            "ai_003_010": {
+              "hidden": 21614,
+              "seen": 71151,
+              "accepted_hidden": 14831,
+              "correct": 12436,
+              "foreground": 889,
+              "accepted": 95571,
+              "routes": 2,
+              "recall": 0.5753678171555473,
+              "precision": 0.8385139235385342
+            },
+            "ai_004_003": {
+              "hidden": 5946,
+              "seen": 126340,
+              "accepted_hidden": 641,
+              "correct": 498,
+              "foreground": 74,
+              "accepted": 54701,
+              "routes": 2,
+              "recall": 0.08375378405650857,
+              "precision": 0.7769110764430577
+            }
+          },
+          "fixed3": {
+            "ai_003_010": {
+              "hidden": 21614,
+              "seen": 71151,
+              "accepted_hidden": 16722,
+              "correct": 9959,
+              "foreground": 1120,
+              "accepted": 135079,
+              "routes": 2,
+              "recall": 0.4607661700749514,
+              "precision": 0.5955627317306542
+            },
+            "ai_004_003": {
+              "hidden": 5946,
+              "seen": 126340,
+              "accepted_hidden": 1398,
+              "correct": 1201,
+              "foreground": 749,
+              "accepted": 73440,
+              "routes": 2,
+              "recall": 0.20198452741338715,
+              "precision": 0.8590844062947067
+            }
+          },
+          "parent": {
+            "ai_003_010": {
+              "hidden": 21614,
+              "seen": 71151,
+              "accepted_hidden": 14831,
+              "correct": 12436,
+              "foreground": 889,
+              "accepted": 95571,
+              "routes": 2,
+              "recall": 0.5753678171555473,
+              "precision": 0.8385139235385342
+            },
+            "ai_004_003": {
+              "hidden": 5946,
+              "seen": 126340,
+              "accepted_hidden": 641,
+              "correct": 498,
+              "foreground": 74,
+              "accepted": 54701,
+              "routes": 2,
+              "recall": 0.08375378405650857,
+              "precision": 0.7769110764430577
+            }
+          },
+          "active": {
+            "ai_003_010": {
+              "hidden": 21614,
+              "seen": 71151,
+              "accepted_hidden": 14972,
+              "correct": 12570,
+              "foreground": 889,
+              "accepted": 97939,
+              "routes": 2,
+              "recall": 0.581567502544647,
+              "precision": 0.8395671920919049
+            },
+            "ai_004_003": {
+              "hidden": 5946,
+              "seen": 126340,
+              "accepted_hidden": 641,
+              "correct": 498,
+              "foreground": 74,
+              "accepted": 54721,
+              "routes": 2,
+              "recall": 0.08375378405650857,
+              "precision": 0.7769110764430577
+            }
+          }
+        },
+        "baselines": {
+          "fixed2": {
+            "ai_003_010": {
+              "hidden": 21614,
+              "seen": 71151,
+              "accepted_hidden": 8221,
+              "correct": 6247,
+              "foreground": 357,
+              "accepted": 80278,
+              "routes": 2,
+              "recall": 0.2890256315351161,
+              "precision": 0.7598832258849288
+            },
+            "ai_004_003": {
+              "hidden": 5946,
+              "seen": 126340,
+              "accepted_hidden": 54,
+              "correct": 47,
+              "foreground": 296,
+              "accepted": 47471,
+              "routes": 2,
+              "recall": 0.007904473595694584,
+              "precision": 0.8703703703703703
+            }
+          },
+          "fixed3": {
+            "ai_003_010": {
+              "hidden": 21614,
+              "seen": 71151,
+              "accepted_hidden": 12452,
+              "correct": 5768,
+              "foreground": 707,
+              "accepted": 121990,
+              "routes": 2,
+              "recall": 0.2668640695845286,
+              "precision": 0.463218760038548
+            },
+            "ai_004_003": {
+              "hidden": 5946,
+              "seen": 126340,
+              "accepted_hidden": 55,
+              "correct": 43,
+              "foreground": 333,
+              "accepted": 55963,
+              "routes": 2,
+              "recall": 0.007231752438614195,
+              "precision": 0.7818181818181819
+            }
+          }
+        },
+        "passed": {
+          "ai_003_010": false,
+          "ai_004_003": false
+        },
+        "matched_passed": {
+          "ai_003_010": false,
+          "ai_004_003": false
+        },
+        "rendered": {
+          "ai_003_010": {
+            "render": {
+              "holes_before": 52926,
+              "holes_after": 49566,
+              "filled": 3360,
+              "reopened": 0,
+              "filled_gt_hidden": 200,
+              "filled_correct_hidden": 186,
+              "filled_visible_in_front": 14,
+              "rendered_fg_before": 7678,
+              "rendered_fg_after": 7661,
+              "new_rendered_fg": 14,
+              "old_surface_occluded": 0
+            },
+            "source_to_pair": {
+              "holes_before": 144720,
+              "holes_after": 52926,
+              "filled": 91794,
+              "reopened": 0,
+              "filled_gt_hidden": 13350,
+              "filled_correct_hidden": 11245,
+              "filled_visible_in_front": 910,
+              "rendered_fg_before": 6826,
+              "rendered_fg_after": 7678,
+              "new_rendered_fg": 910,
+              "old_surface_occluded": 0
+            },
+            "source_to_final": {
+              "holes_before": 144720,
+              "holes_after": 49566,
+              "filled": 95154,
+              "reopened": 0,
+              "filled_gt_hidden": 13550,
+              "filled_correct_hidden": 11431,
+              "filled_visible_in_front": 909,
+              "rendered_fg_before": 6826,
+              "rendered_fg_after": 7661,
+              "new_rendered_fg": 909,
+              "old_surface_occluded": 0
+            }
+          },
+          "ai_004_003": {
+            "render": {
+              "holes_before": 35133,
+              "holes_after": 35111,
+              "filled": 22,
+              "reopened": 0,
+              "filled_gt_hidden": 0,
+              "filled_correct_hidden": 0,
+              "filled_visible_in_front": 0,
+              "rendered_fg_before": 46384,
+              "rendered_fg_after": 46384,
+              "new_rendered_fg": 0,
+              "old_surface_occluded": 0
+            },
+            "source_to_pair": {
+              "holes_before": 90218,
+              "holes_after": 35133,
+              "filled": 55085,
+              "reopened": 0,
+              "filled_gt_hidden": 86,
+              "filled_correct_hidden": 47,
+              "filled_visible_in_front": 1,
+              "rendered_fg_before": 46385,
+              "rendered_fg_after": 46384,
+              "new_rendered_fg": 1,
+              "old_surface_occluded": 0
+            },
+            "source_to_final": {
+              "holes_before": 90218,
+              "holes_after": 35111,
+              "filled": 55107,
+              "reopened": 0,
+              "filled_gt_hidden": 86,
+              "filled_correct_hidden": 47,
+              "filled_visible_in_front": 1,
+              "rendered_fg_before": 46385,
+              "rendered_fg_after": 46384,
+              "new_rendered_fg": 1,
+              "old_surface_occluded": 0
+            }
+          }
+        },
+        "routes": [
+          {
+            "scene": "ai_003_010",
+            "frame": 0,
+            "group": "validation",
+            "plan": {
+              "offset_m": [
+                0.9912655935287475,
+                0.0,
+                0.0
+              ],
+              "score": 0.7329941216784702,
+              "weighted_gap_fraction": 0.7336992569379692,
+              "source_support": 0.3167317708333333
+            },
+            "wide": false,
+            "source_anchors": 33583,
+            "edit_pixels": 77009,
+            "depth_source": "source_aligned",
+            "parent": "pair",
+            "input_sha256": "ec02ed4af70ce846d958a6eb609b12f19163587c2bd53d74897e1ca57ac58212",
+            "rgb_sha256": "b715267d792cf67ac660ae048b3dc2e4cf5dba4093c7b4aed7eacb65f19ab750",
+            "depth_sha256": "38c6a7cd085652c89004c59fc67b191595bafd076040111eb89c98d55cf96e2a",
+            "fusion_sha256": "d1a197070cb1815c7ec0831d0c1b248a1d501c7624214a4452190398d28336a5",
+            "added": 148,
+            "render": {
+              "holes_before": 9993,
+              "holes_after": 9767,
+              "filled": 226,
+              "reopened": 0,
+              "filled_gt_hidden": 200,
+              "filled_correct_hidden": 186,
+              "filled_visible_in_front": 0,
+              "rendered_fg_before": 2335,
+              "rendered_fg_after": 2335,
+              "new_rendered_fg": 0,
+              "old_surface_occluded": 0
+            },
+            "source_to_pair": {
+              "holes_before": 39429,
+              "holes_after": 9993,
+              "filled": 29436,
+              "reopened": 0,
+              "filled_gt_hidden": 13325,
+              "filled_correct_hidden": 11227,
+              "filled_visible_in_front": 8,
+              "rendered_fg_before": 2349,
+              "rendered_fg_after": 2335,
+              "new_rendered_fg": 8,
+              "old_surface_occluded": 0
+            },
+            "source_to_final": {
+              "holes_before": 39429,
+              "holes_after": 9767,
+              "filled": 29662,
+              "reopened": 0,
+              "filled_gt_hidden": 13525,
+              "filled_correct_hidden": 11413,
+              "filled_visible_in_front": 8,
+              "rendered_fg_before": 2349,
+              "rendered_fg_after": 2335,
+              "new_rendered_fg": 8,
+              "old_surface_occluded": 0
+            },
+            "funnel": {
+              "side_overlap": {
+                "rays": 5927,
+                "gt_hidden": 761
+              },
+              "depth_agreement": {
+                "rays": 1528,
+                "gt_hidden": 733
+              },
+              "reciprocal": {
+                "rays": 256,
+                "gt_hidden": 172
+              },
+              "appearance": {
+                "rays": 227,
+                "gt_hidden": 161
+              },
+              "source_safe": {
+                "rays": 213,
+                "gt_hidden": 161
+              }
+            }
+          },
+          {
+            "scene": "ai_003_010",
+            "frame": 48,
+            "group": "validation",
+            "plan": {
+              "offset_m": [
+                1.02,
+                0.0,
+                0.0
+              ],
+              "score": 0.44142555452835347,
+              "weighted_gap_fraction": 0.7601457736262959,
+              "source_support": 0.2532552083333333
+            },
+            "wide": false,
+            "source_anchors": 27240,
+            "edit_pixels": 83352,
+            "depth_source": "source_aligned",
+            "parent": "pair",
+            "input_sha256": "a2bc455c4a750891529b9411e4c67163de65c4cce662507911adb0e76ee05555",
+            "rgb_sha256": "8907c594f221f7b6f21ee242a14fb13e6a43071c4938c7ec705156c1fd9b346f",
+            "depth_sha256": "bad21d73b5551461197272d336553863a1194b5b4261fd50170bb32cdf70970c",
+            "fusion_sha256": "f3d610359129d1ca079b90507fba5d4b0cf218b4369ae0a38eda288a55e0ce32",
+            "added": 2220,
+            "render": {
+              "holes_before": 42933,
+              "holes_after": 39799,
+              "filled": 3134,
+              "reopened": 0,
+              "filled_gt_hidden": 0,
+              "filled_correct_hidden": 0,
+              "filled_visible_in_front": 14,
+              "rendered_fg_before": 5343,
+              "rendered_fg_after": 5326,
+              "new_rendered_fg": 14,
+              "old_surface_occluded": 0
+            },
+            "source_to_pair": {
+              "holes_before": 105291,
+              "holes_after": 42933,
+              "filled": 62358,
+              "reopened": 0,
+              "filled_gt_hidden": 25,
+              "filled_correct_hidden": 18,
+              "filled_visible_in_front": 902,
+              "rendered_fg_before": 4477,
+              "rendered_fg_after": 5343,
+              "new_rendered_fg": 902,
+              "old_surface_occluded": 0
+            },
+            "source_to_final": {
+              "holes_before": 105291,
+              "holes_after": 39799,
+              "filled": 65492,
+              "reopened": 0,
+              "filled_gt_hidden": 25,
+              "filled_correct_hidden": 18,
+              "filled_visible_in_front": 901,
+              "rendered_fg_before": 4477,
+              "rendered_fg_after": 5326,
+              "new_rendered_fg": 901,
+              "old_surface_occluded": 0
+            },
+            "funnel": {
+              "side_overlap": {
+                "rays": 21713,
+                "gt_hidden": 0
+              },
+              "depth_agreement": {
+                "rays": 8428,
+                "gt_hidden": 0
+              },
+              "reciprocal": {
+                "rays": 2220,
+                "gt_hidden": 0
+              },
+              "appearance": {
+                "rays": 2220,
+                "gt_hidden": 0
+              },
+              "source_safe": {
+                "rays": 2220,
+                "gt_hidden": 0
+              }
+            }
+          },
+          {
+            "scene": "ai_004_003",
+            "frame": 0,
+            "group": "validation",
+            "plan": {
+              "offset_m": [
+                0.9892747090392673,
+                0.01163463075618014,
+                -0.2703997089324146
+              ],
+              "score": 0.9400923230853193,
+              "weighted_gap_fraction": 0.9400923230853193,
+              "source_support": 0.3876139322916667
+            },
+            "wide": false,
+            "source_anchors": 42029,
+            "edit_pixels": 68563,
+            "depth_source": "source_aligned",
+            "parent": "pair",
+            "input_sha256": "380d834b501af3ed520ddaa5e01160c20d8e47b18e246c24c3d1e2d6387e71e2",
+            "rgb_sha256": "4b4ffef11b5c862a71147ac8f38165d295c260bac7e2e5a49618bc73342595ec",
+            "depth_sha256": "7ecfa6d0b47f6b2e36c7283a9e77ec6526340df28bb42c66e44ff9ccfcdb50d3",
+            "fusion_sha256": "9b508c7dd9951f1c5f830f3664d6de077d5cc2ada471ea3870c93c8b8e663399",
+            "added": 0,
+            "render": {
+              "holes_before": 17978,
+              "holes_after": 17978,
+              "filled": 0,
+              "reopened": 0,
+              "filled_gt_hidden": 0,
+              "filled_correct_hidden": 0,
+              "filled_visible_in_front": 0,
+              "rendered_fg_before": 13931,
+              "rendered_fg_after": 13931,
+              "new_rendered_fg": 0,
+              "old_surface_occluded": 0
+            },
+            "source_to_pair": {
+              "holes_before": 48627,
+              "holes_after": 17978,
+              "filled": 30649,
+              "reopened": 0,
+              "filled_gt_hidden": 0,
+              "filled_correct_hidden": 0,
+              "filled_visible_in_front": 0,
+              "rendered_fg_before": 13931,
+              "rendered_fg_after": 13931,
+              "new_rendered_fg": 0,
+              "old_surface_occluded": 0
+            },
+            "source_to_final": {
+              "holes_before": 48627,
+              "holes_after": 17978,
+              "filled": 30649,
+              "reopened": 0,
+              "filled_gt_hidden": 0,
+              "filled_correct_hidden": 0,
+              "filled_visible_in_front": 0,
+              "rendered_fg_before": 13931,
+              "rendered_fg_after": 13931,
+              "new_rendered_fg": 0,
+              "old_surface_occluded": 0
+            },
+            "funnel": {
+              "side_overlap": {
+                "rays": 16743,
+                "gt_hidden": 0
+              },
+              "depth_agreement": {
+                "rays": 0,
+                "gt_hidden": 0
+              },
+              "reciprocal": {
+                "rays": 0,
+                "gt_hidden": 0
+              },
+              "appearance": {
+                "rays": 0,
+                "gt_hidden": 0
+              },
+              "source_safe": {
+                "rays": 0,
+                "gt_hidden": 0
+              }
+            }
+          },
+          {
+            "scene": "ai_004_003",
+            "frame": 48,
+            "group": "validation",
+            "plan": {
+              "offset_m": [
+                -0.7458291606903077,
+                0.0,
+                0.0
+              ],
+              "score": 0.4362446351884822,
+              "weighted_gap_fraction": 0.49532048363434006,
+              "source_support": 0.7489420572916666
+            },
+            "wide": false,
+            "source_anchors": 80588,
+            "edit_pixels": 30004,
+            "depth_source": "source_aligned",
+            "parent": "pair",
+            "input_sha256": "505abc3b0840a4db21aba0236f149f701c678a7aa21d48c2c2bc6bd32298a145",
+            "rgb_sha256": "787837cf1b07cd105fc86a8744d6e5f7cf02974f99cc5ce719f27189f8020c28",
+            "depth_sha256": "54b8b5bbba870d2bd3261f3e0adb54da14c6f751a2f945a228958516af80b608",
+            "fusion_sha256": "7bb79748a4c013d863d4bac56e1c1b03ab0549e8cb51ab193b902d159b276b53",
+            "added": 20,
+            "render": {
+              "holes_before": 17155,
+              "holes_after": 17133,
+              "filled": 22,
+              "reopened": 0,
+              "filled_gt_hidden": 0,
+              "filled_correct_hidden": 0,
+              "filled_visible_in_front": 0,
+              "rendered_fg_before": 32453,
+              "rendered_fg_after": 32453,
+              "new_rendered_fg": 0,
+              "old_surface_occluded": 0
+            },
+            "source_to_pair": {
+              "holes_before": 41591,
+              "holes_after": 17155,
+              "filled": 24436,
+              "reopened": 0,
+              "filled_gt_hidden": 86,
+              "filled_correct_hidden": 47,
+              "filled_visible_in_front": 1,
+              "rendered_fg_before": 32454,
+              "rendered_fg_after": 32453,
+              "new_rendered_fg": 1,
+              "old_surface_occluded": 0
+            },
+            "source_to_final": {
+              "holes_before": 41591,
+              "holes_after": 17133,
+              "filled": 24458,
+              "reopened": 0,
+              "filled_gt_hidden": 86,
+              "filled_correct_hidden": 47,
+              "filled_visible_in_front": 1,
+              "rendered_fg_before": 32454,
+              "rendered_fg_after": 32453,
+              "new_rendered_fg": 1,
+              "old_surface_occluded": 0
+            },
+            "funnel": {
+              "side_overlap": {
+                "rays": 2467,
+                "gt_hidden": 2264
+              },
+              "depth_agreement": {
+                "rays": 141,
+                "gt_hidden": 52
+              },
+              "reciprocal": {
+                "rays": 20,
+                "gt_hidden": 0
+              },
+              "appearance": {
+                "rays": 20,
+                "gt_hidden": 0
+              },
+              "source_safe": {
+                "rays": 20,
+                "gt_hidden": 0
+              }
+            }
+          }
+        ]
+      },
+      "test": {
+        "methods": {
+          "fixed2": {
+            "ai_001_010": {
+              "hidden": 34824,
+              "seen": 77224,
+              "accepted_hidden": 14054,
+              "correct": 3063,
+              "foreground": 865,
+              "accepted": 24200,
+              "routes": 2,
+              "recall": 0.0879565816678153,
+              "precision": 0.21794506901949623
+            },
+            "ai_003_007": {
+              "hidden": 1471,
+              "seen": 13548,
+              "accepted_hidden": 540,
+              "correct": 17,
+              "foreground": 1770,
+              "accepted": 109215,
+              "routes": 2,
+              "recall": 0.011556764106050306,
+              "precision": 0.03148148148148148
+            }
+          },
+          "fixed3": {
+            "ai_001_010": {
+              "hidden": 34824,
+              "seen": 77224,
+              "accepted_hidden": 15821,
+              "correct": 2842,
+              "foreground": 1117,
+              "accepted": 29297,
+              "routes": 2,
+              "recall": 0.08161038364346428,
+              "precision": 0.1796346627899627
+            },
+            "ai_003_007": {
+              "hidden": 1471,
+              "seen": 13548,
+              "accepted_hidden": 804,
+              "correct": 27,
+              "foreground": 2759,
+              "accepted": 157855,
+              "routes": 2,
+              "recall": 0.018354860639021073,
+              "precision": 0.033582089552238806
+            }
+          },
+          "parent": {
+            "ai_001_010": {
+              "hidden": 34824,
+              "seen": 77224,
+              "accepted_hidden": 14054,
+              "correct": 3063,
+              "foreground": 865,
+              "accepted": 24200,
+              "routes": 2,
+              "recall": 0.0879565816678153,
+              "precision": 0.21794506901949623
+            },
+            "ai_003_007": {
+              "hidden": 1471,
+              "seen": 13548,
+              "accepted_hidden": 540,
+              "correct": 17,
+              "foreground": 1770,
+              "accepted": 109215,
+              "routes": 2,
+              "recall": 0.011556764106050306,
+              "precision": 0.03148148148148148
+            }
+          },
+          "active": {
+            "ai_001_010": {
+              "hidden": 34824,
+              "seen": 77224,
+              "accepted_hidden": 14054,
+              "correct": 3063,
+              "foreground": 865,
+              "accepted": 24200,
+              "routes": 2,
+              "recall": 0.0879565816678153,
+              "precision": 0.21794506901949623
+            },
+            "ai_003_007": {
+              "hidden": 1471,
+              "seen": 13548,
+              "accepted_hidden": 540,
+              "correct": 17,
+              "foreground": 1770,
+              "accepted": 109215,
+              "routes": 2,
+              "recall": 0.011556764106050306,
+              "precision": 0.03148148148148148
+            }
+          }
+        },
+        "baselines": {
+          "fixed2": {
+            "ai_001_010": {
+              "hidden": 34824,
+              "seen": 77224,
+              "accepted_hidden": 7964,
+              "correct": 4405,
+              "foreground": 56,
+              "accepted": 22162,
+              "routes": 2,
+              "recall": 0.12649322306455318,
+              "precision": 0.5531140130587644
+            },
+            "ai_003_007": {
+              "hidden": 1471,
+              "seen": 13548,
+              "accepted_hidden": 270,
+              "correct": 60,
+              "foreground": 1207,
+              "accepted": 89534,
+              "routes": 2,
+              "recall": 0.04078857919782461,
+              "precision": 0.2222222222222222
+            }
+          },
+          "fixed3": {
+            "ai_001_010": {
+              "hidden": 34824,
+              "seen": 77224,
+              "accepted_hidden": 10988,
+              "correct": 6953,
+              "foreground": 71,
+              "accepted": 36089,
+              "routes": 2,
+              "recall": 0.1996611532276591,
+              "precision": 0.6327812158718602
+            },
+            "ai_003_007": {
+              "hidden": 1471,
+              "seen": 13548,
+              "accepted_hidden": 464,
+              "correct": 247,
+              "foreground": 1715,
+              "accepted": 145285,
+              "routes": 2,
+              "recall": 0.167912984364378,
+              "precision": 0.5323275862068966
+            }
+          }
+        },
+        "passed": {
+          "ai_001_010": false,
+          "ai_003_007": false
+        },
+        "matched_passed": {
+          "ai_001_010": false,
+          "ai_003_007": false
+        },
+        "rendered": {
+          "ai_001_010": {
+            "render": {
+              "holes_before": 119538,
+              "holes_after": 119538,
+              "filled": 0,
+              "reopened": 0,
+              "filled_gt_hidden": 0,
+              "filled_correct_hidden": 0,
+              "filled_visible_in_front": 0,
+              "rendered_fg_before": 39291,
+              "rendered_fg_after": 39291,
+              "new_rendered_fg": 0,
+              "old_surface_occluded": 0
+            },
+            "source_to_pair": {
+              "holes_before": 136395,
+              "holes_after": 119538,
+              "filled": 16857,
+              "reopened": 0,
+              "filled_gt_hidden": 11171,
+              "filled_correct_hidden": 1640,
+              "filled_visible_in_front": 364,
+              "rendered_fg_before": 39601,
+              "rendered_fg_after": 39291,
+              "new_rendered_fg": 364,
+              "old_surface_occluded": 0
+            },
+            "source_to_final": {
+              "holes_before": 136395,
+              "holes_after": 119538,
+              "filled": 16857,
+              "reopened": 0,
+              "filled_gt_hidden": 11171,
+              "filled_correct_hidden": 1640,
+              "filled_visible_in_front": 364,
+              "rendered_fg_before": 39601,
+              "rendered_fg_after": 39291,
+              "new_rendered_fg": 364,
+              "old_surface_occluded": 0
+            }
+          },
+          "ai_003_007": {
+            "render": {
+              "holes_before": 78457,
+              "holes_after": 78457,
+              "filled": 0,
+              "reopened": 0,
+              "filled_gt_hidden": 0,
+              "filled_correct_hidden": 0,
+              "filled_visible_in_front": 0,
+              "rendered_fg_before": 6848,
+              "rendered_fg_after": 6848,
+              "new_rendered_fg": 0,
+              "old_surface_occluded": 0
+            },
+            "source_to_pair": {
+              "holes_before": 192896,
+              "holes_after": 78457,
+              "filled": 114439,
+              "reopened": 0,
+              "filled_gt_hidden": 368,
+              "filled_correct_hidden": 0,
+              "filled_visible_in_front": 1024,
+              "rendered_fg_before": 5824,
+              "rendered_fg_after": 6848,
+              "new_rendered_fg": 1024,
+              "old_surface_occluded": 0
+            },
+            "source_to_final": {
+              "holes_before": 192896,
+              "holes_after": 78457,
+              "filled": 114439,
+              "reopened": 0,
+              "filled_gt_hidden": 368,
+              "filled_correct_hidden": 0,
+              "filled_visible_in_front": 1024,
+              "rendered_fg_before": 5824,
+              "rendered_fg_after": 6848,
+              "new_rendered_fg": 1024,
+              "old_surface_occluded": 0
+            }
+          }
+        },
+        "routes": [
+          {
+            "scene": "ai_001_010",
+            "frame": 0,
+            "group": "test",
+            "plan": {
+              "offset_m": [
+                0.9547544403076171,
+                0.0,
+                -0.5967215251922607
+              ],
+              "score": 0.6869285471110068,
+              "weighted_gap_fraction": 0.6884232016332412,
+              "source_support": 0.234619140625
+            },
+            "wide": false,
+            "source_anchors": 23750,
+            "edit_pixels": 86842,
+            "depth_source": "source_aligned",
+            "parent": "pair",
+            "input_sha256": "695e1fdc5290fa6ee3e1ebf6c5c00420383c97e8dd9423808252e4591497050f",
+            "rgb_sha256": "2ad3fd1fe4580e2855d937a3144652eac23e860e4f9c6583705698fcd753927c",
+            "depth_sha256": "5c02645073d59769b60d773fb0575c3017ef3bcb73e4859ef18300622b0e4bfa",
+            "fusion_sha256": "8391a7560f57e50e15bb37869597c2a156fe868b33a6baf45a27389889dcc72b",
+            "added": 0,
+            "render": {
+              "holes_before": 9633,
+              "holes_after": 9633,
+              "filled": 0,
+              "reopened": 0,
+              "filled_gt_hidden": 0,
+              "filled_correct_hidden": 0,
+              "filled_visible_in_front": 0,
+              "rendered_fg_before": 39291,
+              "rendered_fg_after": 39291,
+              "new_rendered_fg": 0,
+              "old_surface_occluded": 0
+            },
+            "source_to_pair": {
+              "holes_before": 26490,
+              "holes_after": 9633,
+              "filled": 16857,
+              "reopened": 0,
+              "filled_gt_hidden": 11171,
+              "filled_correct_hidden": 1640,
+              "filled_visible_in_front": 364,
+              "rendered_fg_before": 39601,
+              "rendered_fg_after": 39291,
+              "new_rendered_fg": 364,
+              "old_surface_occluded": 0
+            },
+            "source_to_final": {
+              "holes_before": 26490,
+              "holes_after": 9633,
+              "filled": 16857,
+              "reopened": 0,
+              "filled_gt_hidden": 11171,
+              "filled_correct_hidden": 1640,
+              "filled_visible_in_front": 364,
+              "rendered_fg_before": 39601,
+              "rendered_fg_after": 39291,
+              "new_rendered_fg": 364,
+              "old_surface_occluded": 0
+            },
+            "funnel": {
+              "side_overlap": {
+                "rays": 6061,
+                "gt_hidden": 1820
+              },
+              "depth_agreement": {
+                "rays": 717,
+                "gt_hidden": 321
+              },
+              "reciprocal": {
+                "rays": 128,
+                "gt_hidden": 93
+              },
+              "appearance": {
+                "rays": 128,
+                "gt_hidden": 93
+              },
+              "source_safe": {
+                "rays": 0,
+                "gt_hidden": 0
+              }
+            }
+          },
+          {
+            "scene": "ai_001_010",
+            "frame": 48,
+            "group": "test",
+            "plan": {
+              "offset_m": [
+                -1.02,
+                0.0,
+                -0.6375
+              ],
+              "score": 0.7960941762097649,
+              "weighted_gap_fraction": 0.811336717428088,
+              "source_support": 0.185302734375
+            },
+            "wide": false,
+            "source_anchors": 19496,
+            "edit_pixels": 91096,
+            "depth_source": "raw_metric",
+            "parent": "pair",
+            "input_sha256": "6889da44d47a556ad1e85b69e016b9f1c1f8350c9193ac1cead9e1c449dca3ba",
+            "rgb_sha256": "a9078d3e8b93de97c1c2defb771a3ca8d92474b513af9d613a515c52408067ca",
+            "depth_sha256": "2129bd2d2fd55c025c0a629dbf2b2d6fde2cfc28abb5c41246131213687acd4d",
+            "fusion_sha256": "8e47f9efd02b29d9373381ca45a824243ea4f7b31a1bd35b2886fa8cdf0b3ed3",
+            "added": 0,
+            "render": {
+              "holes_before": 109905,
+              "holes_after": 109905,
+              "filled": 0,
+              "reopened": 0,
+              "filled_gt_hidden": 0,
+              "filled_correct_hidden": 0,
+              "filled_visible_in_front": 0,
+              "rendered_fg_before": 0,
+              "rendered_fg_after": 0,
+              "new_rendered_fg": 0,
+              "old_surface_occluded": 0
+            },
+            "source_to_pair": {
+              "holes_before": 109905,
+              "holes_after": 109905,
+              "filled": 0,
+              "reopened": 0,
+              "filled_gt_hidden": 0,
+              "filled_correct_hidden": 0,
+              "filled_visible_in_front": 0,
+              "rendered_fg_before": 0,
+              "rendered_fg_after": 0,
+              "new_rendered_fg": 0,
+              "old_surface_occluded": 0
+            },
+            "source_to_final": {
+              "holes_before": 109905,
+              "holes_after": 109905,
+              "filled": 0,
+              "reopened": 0,
+              "filled_gt_hidden": 0,
+              "filled_correct_hidden": 0,
+              "filled_visible_in_front": 0,
+              "rendered_fg_before": 0,
+              "rendered_fg_after": 0,
+              "new_rendered_fg": 0,
+              "old_surface_occluded": 0
+            },
+            "funnel": {
+              "side_overlap": {
+                "rays": 54461,
+                "gt_hidden": 0
+              },
+              "depth_agreement": {
+                "rays": 0,
+                "gt_hidden": 0
+              },
+              "reciprocal": {
+                "rays": 0,
+                "gt_hidden": 0
+              },
+              "appearance": {
+                "rays": 0,
+                "gt_hidden": 0
+              },
+              "source_safe": {
+                "rays": 0,
+                "gt_hidden": 0
+              }
+            }
+          },
+          {
+            "scene": "ai_003_007",
+            "frame": 0,
+            "group": "test",
+            "plan": {
+              "offset_m": [
+                1.5036833566621353,
+                0.3629059594270467,
+                0.4570813667761534
+              ],
+              "score": 0.6256273111463285,
+              "weighted_gap_fraction": 0.6256273111463285,
+              "source_support": 0.45458984375
+            },
+            "wide": false,
+            "source_anchors": 48025,
+            "edit_pixels": 62567,
+            "depth_source": "source_aligned",
+            "parent": "pair",
+            "input_sha256": "cd008cbfabe782852f1030eea31f0f9cf0110845a8c5edaee38feb7661e63604",
+            "rgb_sha256": "73cbc551f99cf40b998e377749a4ccedeabbe551f40b2092b1b106f0fb16655f",
+            "depth_sha256": "512f45ed64d926fe0fd554561d05d070e47ffa14b86d440e6ff3cc8ae37a4d9c",
+            "fusion_sha256": "a636730adfd1ba844343741f7a427417158185b5646303b970e800962ec1d065",
+            "added": 0,
+            "render": {
+              "holes_before": 29596,
+              "holes_after": 29596,
+              "filled": 0,
+              "reopened": 0,
+              "filled_gt_hidden": 0,
+              "filled_correct_hidden": 0,
+              "filled_visible_in_front": 0,
+              "rendered_fg_before": 4797,
+              "rendered_fg_after": 4797,
+              "new_rendered_fg": 0,
+              "old_surface_occluded": 0
+            },
+            "source_to_pair": {
+              "holes_before": 93871,
+              "holes_after": 29596,
+              "filled": 64275,
+              "reopened": 0,
+              "filled_gt_hidden": 368,
+              "filled_correct_hidden": 0,
+              "filled_visible_in_front": 1024,
+              "rendered_fg_before": 3773,
+              "rendered_fg_after": 4797,
+              "new_rendered_fg": 1024,
+              "old_surface_occluded": 0
+            },
+            "source_to_final": {
+              "holes_before": 93871,
+              "holes_after": 29596,
+              "filled": 64275,
+              "reopened": 0,
+              "filled_gt_hidden": 368,
+              "filled_correct_hidden": 0,
+              "filled_visible_in_front": 1024,
+              "rendered_fg_before": 3773,
+              "rendered_fg_after": 4797,
+              "new_rendered_fg": 1024,
+              "old_surface_occluded": 0
+            },
+            "funnel": {
+              "side_overlap": {
+                "rays": 5678,
+                "gt_hidden": 77
+              },
+              "depth_agreement": {
+                "rays": 5353,
+                "gt_hidden": 77
+              },
+              "reciprocal": {
+                "rays": 33,
+                "gt_hidden": 3
+              },
+              "appearance": {
+                "rays": 33,
+                "gt_hidden": 3
+              },
+              "source_safe": {
+                "rays": 33,
+                "gt_hidden": 3
+              }
+            }
+          },
+          {
+            "scene": "ai_003_007",
+            "frame": 48,
+            "group": "test",
+            "plan": {
+              "offset_m": [
+                -1.736887420498797,
+                0.038973046359331,
+                -0.788535153774033
+              ],
+              "score": 0.9101301352385812,
+              "weighted_gap_fraction": 0.9101301352385812,
+              "source_support": 0.2565104166666667
+            },
+            "wide": false,
+            "source_anchors": 27635,
+            "edit_pixels": 82957,
+            "depth_source": "source_aligned",
+            "parent": "pair",
+            "input_sha256": "a2bead325a35b04406469e8d8a94816cd9231aea0bff10f501373357d2eebb7e",
+            "rgb_sha256": "3e35d87b2d96c444a54aece2b3aeae1e68dca0b3590eb1b0dbff245c079e3cc9",
+            "depth_sha256": "38083c3479fb07d848c440f433dd890f96aaeaf73bb307be85f432c2ed7c04d1",
+            "fusion_sha256": "d23eb401ec46a3ee5eff6ea9a2605b40d8a00201ae98ef97931ea50ec7143194",
+            "added": 0,
+            "render": {
+              "holes_before": 48861,
+              "holes_after": 48861,
+              "filled": 0,
+              "reopened": 0,
+              "filled_gt_hidden": 0,
+              "filled_correct_hidden": 0,
+              "filled_visible_in_front": 0,
+              "rendered_fg_before": 2051,
+              "rendered_fg_after": 2051,
+              "new_rendered_fg": 0,
+              "old_surface_occluded": 0
+            },
+            "source_to_pair": {
+              "holes_before": 99025,
+              "holes_after": 48861,
+              "filled": 50164,
+              "reopened": 0,
+              "filled_gt_hidden": 0,
+              "filled_correct_hidden": 0,
+              "filled_visible_in_front": 0,
+              "rendered_fg_before": 2051,
+              "rendered_fg_after": 2051,
+              "new_rendered_fg": 0,
+              "old_surface_occluded": 0
+            },
+            "source_to_final": {
+              "holes_before": 99025,
+              "holes_after": 48861,
+              "filled": 50164,
+              "reopened": 0,
+              "filled_gt_hidden": 0,
+              "filled_correct_hidden": 0,
+              "filled_visible_in_front": 0,
+              "rendered_fg_before": 2051,
+              "rendered_fg_after": 2051,
+              "new_rendered_fg": 0,
+              "old_surface_occluded": 0
+            },
+            "funnel": {
+              "side_overlap": {
+                "rays": 44424,
+                "gt_hidden": 0
+              },
+              "depth_agreement": {
+                "rays": 2879,
+                "gt_hidden": 0
+              },
+              "reciprocal": {
+                "rays": 1,
+                "gt_hidden": 0
+              },
+              "appearance": {
+                "rays": 1,
+                "gt_hidden": 0
+              },
+              "source_safe": {
+                "rays": 1,
+                "gt_hidden": 0
+              }
+            }
+          }
+        ]
+      }
+    },
+    "deploy": false
+  }
+}

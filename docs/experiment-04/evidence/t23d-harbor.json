@@ -1,0 +1,344 @@
+{
+  "weights": {
+    "sdxl": {
+      "repo": "stabilityai/stable-diffusion-xl-base-1.0",
+      "revision": "462165984030d82259a11f4367a4eed129e94a7b",
+      "files": {
+        "text_encoder/model.fp16.safetensors": "660c6f5b1abae9dc498ac2d21e1347d2abdb0cf6c0c0c8576cd796491d9a6cdd",
+        "text_encoder_2/model.fp16.safetensors": "ec310df2af79c318e24d20511b601a591ca8cd4f1fce1d8dff822a356bcdb1f4",
+        "unet/diffusion_pytorch_model.fp16.safetensors": "83e012a805b84c7ca28e5646747c90a243c65c8ba4f070e2d7ddc9d74661e139",
+        "vae/diffusion_pytorch_model.fp16.safetensors": "bcb60880a46b63dea58e9bc591abe15f8350bde47b405f9c38f4be70c6161e68"
+      }
+    },
+    "da3": {
+      "repo": "depth-anything/DA3METRIC-LARGE",
+      "revision": "4010e39f3634a45bc60553321fb49fb760bd594e",
+      "files": {
+        "model.safetensors": "bbea5b0b3ee389849cffa7ddae89de064a90abd2b055fc5aa99aac68db324776"
+      }
+    },
+    "completion_lora": {
+      "source": "team training on DL3DV captured RGB",
+      "manifest_sha256": "fe83824650d37d7fddf4f74ac9edb8d8952fd20d00105de432687561d536a437",
+      "weights_sha256": "1740508aa4df489250419081a5ff90988063f2498b4ddb57e612b7374d7a9384",
+      "selected_step": 100
+    }
+  },
+  "training": {
+    "settings": {
+      "seed": 378040,
+      "rank": 8,
+      "learning_rate": 0.0001,
+      "warmup_steps": 10,
+      "learning_rate_schedule": "linear_warmup_then_constant",
+      "size_px": [
+        512,
+        288
+      ],
+      "steps": 100,
+      "development_interval": 25,
+      "effective_batch_size": 1,
+      "development_checkpoints": [
+        25,
+        50,
+        75,
+        100
+      ],
+      "target_profile": "attention",
+      "target_modules": [
+        "to_q",
+        "to_k",
+        "to_v",
+        "to_out.0"
+      ],
+      "training_unet_dtype": "bfloat16",
+      "frozen_offload_mib": 2304,
+      "latent_posterior": "mode",
+      "seam_weight": 1.5,
+      "manifest_sha256": "fe83824650d37d7fddf4f74ac9edb8d8952fd20d00105de432687561d536a437",
+      "train_pairs": 88,
+      "development_pairs": 14
+    },
+    "selected_step": 100,
+    "trainable_parameters": 11612160,
+    "development": [
+      {
+        "step": 0,
+        "development_noise_mse": 0.24687850049563817
+      },
+      {
+        "step": 25,
+        "development_noise_mse": 0.19819137640297413,
+        "training_noise_mse": 0.22745732881128788
+      },
+      {
+        "step": 50,
+        "development_noise_mse": 0.18977512286177703,
+        "training_noise_mse": 0.21159050468355417
+      },
+      {
+        "step": 75,
+        "development_noise_mse": 0.1858389297766345,
+        "training_noise_mse": 0.1609812928410247
+      },
+      {
+        "step": 100,
+        "development_noise_mse": 0.18273997652743543,
+        "training_noise_mse": 0.23944829347543417
+      }
+    ],
+    "seconds": 158.45928798988461
+  },
+  "heldout": {
+    "seed": [
+      378041
+    ],
+    "per_pixel_or_per_sparse_ray": {
+      "base": {
+        "pairs": 6,
+        "edited_pixels": 368661,
+        "edited_rgb_mae": 0.25468812159173665,
+        "edited_sparse_depth_rays": 868,
+        "edited_sparse_depth_target_rays": 868,
+        "edited_sparse_depth_absrel": 0.23346460468140065
+      },
+      "lora": {
+        "pairs": 6,
+        "edited_pixels": 368661,
+        "edited_rgb_mae": 0.20904549246164034,
+        "edited_sparse_depth_rays": 868,
+        "edited_sparse_depth_target_rays": 868,
+        "edited_sparse_depth_absrel": 0.2424098507368139
+      }
+    }
+  },
+  "anchor": {
+    "prompt_id": "S00",
+    "prompt": "An ancient harbor on a sheltered turquoise bay, broad worn limestone quay, timber sailing ships, pale stone warehouses, steep hillside houses with slate-blue roofs, a two-arched customs hall, octagonal library observatory above town, solitary round lighthouse on the distant cape, layered sea cliffs, warm afternoon light.",
+    "negative": "cartoon, anime, illustration, low-poly, toy, plastic textures, modern skyline, sci-fi, neon magic, warped buildings, duplicated structures, impossible perspective, heavy fog, blurry, watermark, text, crowded foreground",
+    "seed": 378401,
+    "size_px": [
+      1024,
+      576
+    ],
+    "sdxl": {
+      "pipeline": "StableDiffusionXLPipeline",
+      "unet_calls": 32,
+      "scheduler": "EulerDiscreteScheduler",
+      "steps": 32,
+      "cfg": 5.0,
+      "adapter_sha256": null,
+      "diffusers": "0.35.2",
+      "unet_input_channels": 4
+    },
+    "plan_sha256": "38d0310577613a18aa6c21f54be93eceed65246224c70a41f23974173bc09b99",
+    "rgb_sha256": "46f83fe49e89cba4791b89c0c2f788d494efe2077fedb275e1617e305d928813"
+  },
+  "world": {
+    "prompt_id": "S00",
+    "seed": 378401,
+    "anchor_sha256": "46f83fe49e89cba4791b89c0c2f788d494efe2077fedb275e1617e305d928813",
+    "plan_sha256": "38d0310577613a18aa6c21f54be93eceed65246224c70a41f23974173bc09b99",
+    "camera": {
+      "x_cells": 5.2,
+      "z_cells": 1.04,
+      "yaw_deg": 75,
+      "world_to_camera_m": [
+        [
+          -0.9659258262890683,
+          0.0,
+          0.25881904510252074,
+          2.376821244898267
+        ],
+        [
+          0.0,
+          -1.0,
+          0.0,
+          1.5
+        ],
+        [
+          0.25881904510252074,
+          0.0,
+          0.9659258262890683,
+          -1.1752109469368694
+        ]
+      ],
+      "intrinsic": [
+        [
+          381.3611496301472,
+          0.0,
+          319.5
+        ],
+        [
+          0.0,
+          381.3611496301472,
+          179.5
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    "assumed_horizontal_fov": 80.0,
+    "camera_size": [
+      640,
+      360
+    ],
+    "depth_model": "depth-anything/DA3METRIC-LARGE",
+    "infer_gs": false,
+    "aux_outputs": [
+      "sky"
+    ],
+    "depth_range_m": [
+      0.3,
+      200.0
+    ],
+    "keyframe_valid_fraction": 0.8673524305555556,
+    "gaussians": 49990,
+    "trained_parameters": [
+      "rgb",
+      "opacity"
+    ],
+    "optimizer": "Adam",
+    "lr": 0.025,
+    "fit": [
+      {
+        "step": 0,
+        "s00_valid_rgb_mae": 0.03184477239847183
+      },
+      {
+        "step": 20,
+        "s00_valid_rgb_mae": 0.010195109993219376
+      },
+      {
+        "step": 40,
+        "s00_valid_rgb_mae": 0.008672255091369152
+      },
+      {
+        "step": 60,
+        "s00_valid_rgb_mae": 0.008108964189887047
+      },
+      {
+        "step": 80,
+        "s00_valid_rgb_mae": 0.007788655813783407
+      }
+    ],
+    "s00_coverage": 0.8831553819444444,
+    "next_camera_coverage": 0.7474435763888889,
+    "world_sha256": "24b5a5ada1e97ddfd56cbc5a7341614285c4a34bfa0aff9f91e02023d931bc9f",
+    "keyframe_sha256": "9b3dae27c5b0ecf283a9c82c667b0dd86bd91ccfabd2a6b4af1f09dead9fe4c6"
+  },
+  "extension": {
+    "name": "S01-surfaces",
+    "camera": {
+      "x_cells": 8.0,
+      "z_cells": 1.44,
+      "yaw_deg": 76,
+      "world_to_camera_m": [
+        [
+          -0.9702957262759965,
+          0.0,
+          0.24192189559966767,
+          3.706999140272225
+        ],
+        [
+          0.0,
+          -1.0,
+          0.0,
+          1.5
+        ],
+        [
+          0.24192189559966767,
+          0.0,
+          0.9702957262759965,
+          -1.666300505317388
+        ]
+      ],
+      "intrinsic": [
+        [
+          381.3611496301472,
+          0.0,
+          319.5
+        ],
+        [
+          0.0,
+          381.3611496301472,
+          179.5
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    "old_screen_coverage": 0.7474435763888889,
+    "edit_rays": 57821,
+    "accepted": true,
+    "keyframe_sha256": "0812b8f6008d611feedaa86d2273083594584985abe9129afbcd5d19dc91569e",
+    "selected_seed": 378411,
+    "selected_method": "depth_only",
+    "added": 1833,
+    "new_screen_coverage": 0.8233723958333333,
+    "filled_edit_rays": 17494,
+    "filled_edit_fraction": 0.30255443523979175,
+    "source_world_sha256": "24b5a5ada1e97ddfd56cbc5a7341614285c4a34bfa0aff9f91e02023d931bc9f",
+    "target_pose": [
+      4.0,
+      0.72,
+      76
+    ],
+    "prompt_id": "S01",
+    "prompt": "Continue the same ancient harbor beyond the visible quay: connected limestone promenade, sailmaking sheds, wooden repair docks, stacked crates, coiled ropes, low warehouses with slate-blue roofs, old stone seawall, calm turquoise water and distant stratified cliffs. Same warm afternoon lighting, coherent walkable ground, matching materials and scale.",
+    "prior_parameters_unchanged": true,
+    "gaussians": 51823,
+    "world_sha256": "c2d204bf094ffc13e5da9cb575e0c4877333d8120ac1bbe0a09a0716630d21be"
+  },
+  "accepted_proposal": {
+    "method": "depth_only",
+    "candidates": 3167,
+    "added": 1833,
+    "left_edit": 0,
+    "protected_front_or_duplicate": 471,
+    "footprints_crossing_boundary": 863,
+    "filled_edit_rays": 17494,
+    "protection": {
+      "S00": {
+        "original_rays": 203479,
+        "supported_after": 203479,
+        "new_foreground_rays": 50,
+        "new_foreground_fraction": 0.0002457256031334929,
+        "median_abs_depth_m": 0.0,
+        "p90_abs_depth_m": 0.0,
+        "rgb": {
+          "rays": 203479,
+          "mae": 2.7373511329642497e-05,
+          "psnr_db": 58.55470657348633
+        }
+      },
+      "S01-surfaces": {
+        "original_rays": 172211,
+        "supported_after": 172211,
+        "new_foreground_rays": 0,
+        "new_foreground_fraction": 0.0,
+        "median_abs_depth_m": 0.0,
+        "p90_abs_depth_m": 0.0,
+        "rgb": {
+          "rays": 172211,
+          "mae": 0.0,
+          "psnr_db": 120.0
+        }
+      }
+    }
+  },
+  "baseline_center_only_rejection": "candidates_failed_overlap_or_fusion",
+  "sampled_device_peak_bytes": {
+    "training": 17501847552,
+    "anchor": 18903072768,
+    "world": 16675569664,
+    "extension": 19068747776,
+    "heldout": 17579442176
+  }
+}

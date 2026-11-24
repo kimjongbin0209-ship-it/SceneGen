@@ -1,0 +1,3305 @@
+{
+  "gate_sha256": "9d4cda83cc89ab9efd24d209afb90dbe6dcf951eb24fc01be2e7f35b326b8292",
+  "gate": {
+    "split": {
+      "train": [
+        "ai_001_001",
+        "ai_001_002",
+        "ai_001_003",
+        "ai_001_004"
+      ],
+      "validation": [
+        "ai_003_010",
+        "ai_004_003"
+      ],
+      "test": [
+        "ai_001_010",
+        "ai_003_007"
+      ]
+    },
+    "old_frame_ids": [
+      0,
+      48
+    ],
+    "target": "next available captured frame after old; A is target, B and C share target orientation and are displaced -0.20m and +0.20m in target-camera x",
+    "seed": 378431,
+    "inputs": "original source RGB, cached DA3 depth, camera poses, masked SDXL images and depths predicted from them. No target truth as input.",
+    "depth_relative_tolerance": 0.1,
+    "baseline": "fixed two-view A,B; also compare fixed three-view A,B,C",
+    "per_scene": {
+      "min_hidden_recall_gain_pp_over_two": 5,
+      "min_hidden_precision": 0.8,
+      "max_extra_false_foreground_pixels_over_two": 0,
+      "min_hidden_recall_gain_pp_over_fixed_three": 0
+    },
+    "foreground": "accepted depth on previously visible target truth more than max(0.05m, 2.5 percent of truth depth) in front",
+    "recall_denominator": "all GT disoccluded pixels inside old frustum, including pixels outside the proposed edit",
+    "precision_denominator": "all accepted estimates on GT disoccluded pixels",
+    "decision": "All validation and both test scenes must pass. Select checkpoints and cutoffs on validation only. If the first model fails validation, train the second with hard foreground negatives, depth perturbations and depth ranking. Evaluate test once after selection. If deployment fails, withhold new prompt-only world.",
+    "scope": "Learning the depth-hypothesis selection and fusion decision in the masked SDXL pipeline; correctness on indoor Hypersim is a prerequisite for a new creative run."
+  },
+  "previous": {
+    "previous_sha256": "6d17a62c8fa8fe5ec446e529e64389fb3df4e55b7fdcdd4cfdcb6d3caa5db034",
+    "quality_cutoff": -0.27500000000000435,
+    "risk_limit": 0.5,
+    "train": {
+      "scenes": {
+        "ai_001_001": {
+          "counts": {
+            "top_correct_without_plane_distance": 2778,
+            "wrong_restored_without_plane_distance": 0,
+            "correct_lost_without_plane_distance": 0,
+            "oracle": 2779,
+            "correct_top": 2778,
+            "correct_committed": 2402,
+            "quality_only": 292,
+            "risk_only": 65,
+            "both": 19,
+            "wrong_top": 1,
+            "wrong_nearer": 0,
+            "correct_wins_without_plane_distance": 0
+          },
+          "largest_commit_penalty": {
+            "plane_depth": 95,
+            "plane_distance": 176,
+            "mono": 0,
+            "support": 0,
+            "confidence": 12,
+            "ambiguity": 1,
+            "risk": 92
+          },
+          "recovered_if_one_penalty_removed": {
+            "plane_depth": 121,
+            "plane_distance": 198,
+            "mono": 8,
+            "support": 57,
+            "confidence": 65,
+            "ambiguity": 13,
+            "risk": 44
+          },
+          "largest_wrong_over_correct_term": {
+            "plane_depth": 1,
+            "plane_distance": 0,
+            "mono": 0,
+            "support": 0,
+            "learned_residual": 0
+          },
+          "medians": {
+            "rejected_q": -0.33716821670532227,
+            "rejected_risk": 0.006361344130709767,
+            "wrong_depth_ratio": 1.1046525239944458,
+            "first_correct_rank": 2.0,
+            "wrong_plane_px": 19.580078125,
+            "correct_plane_px": 19.580078125,
+            "ranking_gap": 0.13251380622386932
+          }
+        },
+        "ai_001_002": {
+          "counts": {
+            "top_correct_without_plane_distance": 3894,
+            "wrong_restored_without_plane_distance": 4,
+            "correct_lost_without_plane_distance": 4,
+            "oracle": 3926,
+            "correct_top": 3894,
+            "correct_committed": 2943,
+            "quality_only": 790,
+            "risk_only": 70,
+            "both": 91,
+            "wrong_top": 32,
+            "wrong_nearer": 24,
+            "correct_wins_without_plane_distance": 4
+          },
+          "largest_commit_penalty": {
+            "plane_depth": 266,
+            "plane_distance": 349,
+            "mono": 0,
+            "support": 3,
+            "confidence": 125,
+            "ambiguity": 0,
+            "risk": 208
+          },
+          "recovered_if_one_penalty_removed": {
+            "plane_depth": 436,
+            "plane_distance": 610,
+            "mono": 28,
+            "support": 181,
+            "confidence": 287,
+            "ambiguity": 9,
+            "risk": 122
+          },
+          "largest_wrong_over_correct_term": {
+            "plane_depth": 2,
+            "plane_distance": 18,
+            "mono": 0,
+            "support": 0,
+            "learned_residual": 12
+          },
+          "medians": {
+            "rejected_q": -0.3338097333908081,
+            "rejected_risk": 0.01968722976744175,
+            "wrong_depth_ratio": 0.7635209560394287,
+            "first_correct_rank": 2.0,
+            "wrong_plane_px": 8.197021484375,
+            "correct_plane_px": 12.890625,
+            "ranking_gap": 0.6784353852272034
+          }
+        },
+        "ai_001_003": {
+          "counts": {
+            "top_correct_without_plane_distance": 6345,
+            "wrong_restored_without_plane_distance": 194,
+            "correct_lost_without_plane_distance": 161,
+            "oracle": 6997,
+            "correct_top": 6312,
+            "correct_committed": 4036,
+            "quality_only": 1671,
+            "risk_only": 141,
+            "both": 464,
+            "wrong_top": 685,
+            "wrong_nearer": 575,
+            "correct_wins_without_plane_distance": 177
+          },
+          "largest_commit_penalty": {
+            "plane_depth": 859,
+            "plane_distance": 418,
+            "mono": 0,
+            "support": 0,
+            "confidence": 228,
+            "ambiguity": 49,
+            "risk": 722
+          },
+          "recovered_if_one_penalty_removed": {
+            "plane_depth": 927,
+            "plane_distance": 763,
+            "mono": 157,
+            "support": 237,
+            "confidence": 503,
+            "ambiguity": 150,
+            "risk": 461
+          },
+          "largest_wrong_over_correct_term": {
+            "plane_depth": 277,
+            "plane_distance": 294,
+            "mono": 0,
+            "support": 37,
+            "learned_residual": 77
+          },
+          "medians": {
+            "rejected_q": -0.34749212861061096,
+            "rejected_risk": 0.12057367339730263,
+            "wrong_depth_ratio": 0.8614187836647034,
+            "first_correct_rank": 3.0,
+            "wrong_plane_px": 2.00042724609375,
+            "correct_plane_px": 5.792236328125,
+            "ranking_gap": 0.5367010831832886
+          }
+        },
+        "ai_001_004": {
+          "counts": {
+            "top_correct_without_plane_distance": 4675,
+            "wrong_restored_without_plane_distance": 13,
+            "correct_lost_without_plane_distance": 14,
+            "oracle": 4717,
+            "correct_top": 4676,
+            "correct_committed": 1786,
+            "quality_only": 2524,
+            "risk_only": 69,
+            "both": 297,
+            "wrong_top": 41,
+            "wrong_nearer": 16,
+            "correct_wins_without_plane_distance": 13
+          },
+          "largest_commit_penalty": {
+            "plane_depth": 337,
+            "plane_distance": 2184,
+            "mono": 0,
+            "support": 0,
+            "confidence": 1,
+            "ambiguity": 2,
+            "risk": 366
+          },
+          "recovered_if_one_penalty_removed": {
+            "plane_depth": 373,
+            "plane_distance": 2113,
+            "mono": 97,
+            "support": 343,
+            "confidence": 82,
+            "ambiguity": 20,
+            "risk": 172
+          },
+          "largest_wrong_over_correct_term": {
+            "plane_depth": 25,
+            "plane_distance": 16,
+            "mono": 0,
+            "support": 0,
+            "learned_residual": 0
+          },
+          "medians": {
+            "rejected_q": -0.44462890923023224,
+            "rejected_risk": 0.018332655541598797,
+            "wrong_depth_ratio": 1.1014515161514282,
+            "first_correct_rank": 2.0,
+            "wrong_plane_px": 2.197265625,
+            "correct_plane_px": 2.801513671875,
+            "ranking_gap": 0.2463543862104416
+          }
+        }
+      },
+      "routes": [
+        {
+          "scene": "ai_001_001",
+          "frame": 0,
+          "top_correct_without_plane_distance": 0,
+          "wrong_restored_without_plane_distance": 0,
+          "correct_lost_without_plane_distance": 0,
+          "oracle": 0,
+          "correct_top": 0,
+          "correct_committed": 0,
+          "quality_only": 0,
+          "risk_only": 0,
+          "both": 0,
+          "wrong_top": 0
+        },
+        {
+          "scene": "ai_001_001",
+          "frame": 12,
+          "top_correct_without_plane_distance": 2680,
+          "wrong_restored_without_plane_distance": 0,
+          "correct_lost_without_plane_distance": 0,
+          "oracle": 2681,
+          "correct_top": 2680,
+          "correct_committed": 2310,
+          "quality_only": 286,
+          "risk_only": 65,
+          "both": 19,
+          "wrong_top": 1,
+          "wrong_nearer": 0,
+          "correct_wins_without_plane_distance": 0
+        },
+        {
+          "scene": "ai_001_001",
+          "frame": 24
+        },
+        {
+          "scene": "ai_001_001",
+          "frame": 48,
+          "top_correct_without_plane_distance": 98,
+          "wrong_restored_without_plane_distance": 0,
+          "correct_lost_without_plane_distance": 0,
+          "oracle": 98,
+          "correct_top": 98,
+          "correct_committed": 92,
+          "quality_only": 6,
+          "risk_only": 0,
+          "both": 0,
+          "wrong_top": 0
+        },
+        {
+          "scene": "ai_001_001",
+          "frame": 60
+        },
+        {
+          "scene": "ai_001_002",
+          "frame": 0,
+          "top_correct_without_plane_distance": 0,
+          "wrong_restored_without_plane_distance": 0,
+          "correct_lost_without_plane_distance": 0,
+          "oracle": 0,
+          "correct_top": 0,
+          "correct_committed": 0,
+          "quality_only": 0,
+          "risk_only": 0,
+          "both": 0,
+          "wrong_top": 0
+        },
+        {
+          "scene": "ai_001_002",
+          "frame": 12,
+          "top_correct_without_plane_distance": 2069,
+          "wrong_restored_without_plane_distance": 0,
+          "correct_lost_without_plane_distance": 1,
+          "oracle": 2074,
+          "correct_top": 2070,
+          "correct_committed": 1854,
+          "quality_only": 151,
+          "risk_only": 11,
+          "both": 54,
+          "wrong_top": 4,
+          "wrong_nearer": 0,
+          "correct_wins_without_plane_distance": 0
+        },
+        {
+          "scene": "ai_001_002",
+          "frame": 24,
+          "top_correct_without_plane_distance": 1108,
+          "wrong_restored_without_plane_distance": 0,
+          "correct_lost_without_plane_distance": 0,
+          "oracle": 1112,
+          "correct_top": 1108,
+          "correct_committed": 954,
+          "quality_only": 58,
+          "risk_only": 59,
+          "both": 37,
+          "wrong_top": 4,
+          "wrong_nearer": 0,
+          "correct_wins_without_plane_distance": 0
+        },
+        {
+          "scene": "ai_001_002",
+          "frame": 48
+        },
+        {
+          "scene": "ai_001_002",
+          "frame": 60,
+          "top_correct_without_plane_distance": 717,
+          "wrong_restored_without_plane_distance": 4,
+          "correct_lost_without_plane_distance": 3,
+          "oracle": 740,
+          "correct_top": 716,
+          "correct_committed": 135,
+          "quality_only": 581,
+          "risk_only": 0,
+          "both": 0,
+          "wrong_top": 24,
+          "wrong_nearer": 24,
+          "correct_wins_without_plane_distance": 4
+        },
+        {
+          "scene": "ai_001_003",
+          "frame": 0,
+          "top_correct_without_plane_distance": 2042,
+          "wrong_restored_without_plane_distance": 7,
+          "correct_lost_without_plane_distance": 114,
+          "oracle": 2340,
+          "correct_top": 2149,
+          "correct_committed": 1375,
+          "quality_only": 523,
+          "risk_only": 105,
+          "both": 146,
+          "wrong_top": 191,
+          "wrong_nearer": 123,
+          "correct_wins_without_plane_distance": 7
+        },
+        {
+          "scene": "ai_001_003",
+          "frame": 12,
+          "top_correct_without_plane_distance": 2828,
+          "wrong_restored_without_plane_distance": 1,
+          "correct_lost_without_plane_distance": 0,
+          "oracle": 2871,
+          "correct_top": 2827,
+          "correct_committed": 2053,
+          "quality_only": 513,
+          "risk_only": 33,
+          "both": 228,
+          "wrong_top": 44,
+          "wrong_nearer": 18,
+          "correct_wins_without_plane_distance": 1
+        },
+        {
+          "scene": "ai_001_003",
+          "frame": 24,
+          "top_correct_without_plane_distance": 107,
+          "wrong_restored_without_plane_distance": 0,
+          "correct_lost_without_plane_distance": 6,
+          "oracle": 124,
+          "correct_top": 113,
+          "correct_committed": 77,
+          "quality_only": 30,
+          "risk_only": 0,
+          "both": 6,
+          "wrong_top": 11,
+          "wrong_nearer": 11,
+          "correct_wins_without_plane_distance": 0
+        },
+        {
+          "scene": "ai_001_003",
+          "frame": 48,
+          "top_correct_without_plane_distance": 1368,
+          "wrong_restored_without_plane_distance": 186,
+          "correct_lost_without_plane_distance": 41,
+          "oracle": 1662,
+          "correct_top": 1223,
+          "correct_committed": 531,
+          "quality_only": 605,
+          "risk_only": 3,
+          "both": 84,
+          "wrong_top": 439,
+          "wrong_nearer": 423,
+          "correct_wins_without_plane_distance": 169
+        },
+        {
+          "scene": "ai_001_003",
+          "frame": 60,
+          "top_correct_without_plane_distance": 0,
+          "wrong_restored_without_plane_distance": 0,
+          "correct_lost_without_plane_distance": 0,
+          "oracle": 0,
+          "correct_top": 0,
+          "correct_committed": 0,
+          "quality_only": 0,
+          "risk_only": 0,
+          "both": 0,
+          "wrong_top": 0
+        },
+        {
+          "scene": "ai_001_004",
+          "frame": 0,
+          "top_correct_without_plane_distance": 3120,
+          "wrong_restored_without_plane_distance": 0,
+          "correct_lost_without_plane_distance": 13,
+          "oracle": 3158,
+          "correct_top": 3133,
+          "correct_committed": 665,
+          "quality_only": 2411,
+          "risk_only": 4,
+          "both": 53,
+          "wrong_top": 25,
+          "wrong_nearer": 0,
+          "correct_wins_without_plane_distance": 0
+        },
+        {
+          "scene": "ai_001_004",
+          "frame": 12
+        },
+        {
+          "scene": "ai_001_004",
+          "frame": 24,
+          "top_correct_without_plane_distance": 1555,
+          "wrong_restored_without_plane_distance": 13,
+          "correct_lost_without_plane_distance": 1,
+          "oracle": 1559,
+          "correct_top": 1543,
+          "correct_committed": 1121,
+          "quality_only": 113,
+          "risk_only": 65,
+          "both": 244,
+          "wrong_top": 16,
+          "wrong_nearer": 16,
+          "correct_wins_without_plane_distance": 13
+        },
+        {
+          "scene": "ai_001_004",
+          "frame": 48
+        },
+        {
+          "scene": "ai_001_004",
+          "frame": 60
+        }
+      ]
+    },
+    "test": {
+      "scenes": {
+        "ai_001_010": {
+          "counts": {
+            "top_correct_without_plane_distance": 6603,
+            "wrong_restored_without_plane_distance": 163,
+            "correct_lost_without_plane_distance": 387,
+            "oracle": 11478,
+            "correct_top": 6827,
+            "correct_committed": 1359,
+            "quality_only": 4898,
+            "risk_only": 119,
+            "both": 451,
+            "wrong_top": 4651,
+            "wrong_nearer": 2951,
+            "correct_wins_without_plane_distance": 171
+          },
+          "largest_commit_penalty": {
+            "plane_depth": 1315,
+            "plane_distance": 2230,
+            "mono": 0,
+            "support": 0,
+            "confidence": 1213,
+            "ambiguity": 38,
+            "risk": 672
+          },
+          "recovered_if_one_penalty_removed": {
+            "plane_depth": 1380,
+            "plane_distance": 1158,
+            "mono": 79,
+            "support": 163,
+            "confidence": 1202,
+            "ambiguity": 96,
+            "risk": 300
+          },
+          "largest_wrong_over_correct_term": {
+            "plane_depth": 3044,
+            "plane_distance": 528,
+            "mono": 0,
+            "support": 36,
+            "learned_residual": 1043
+          },
+          "medians": {
+            "rejected_q": -0.49519622325897217,
+            "rejected_risk": 0.003755830693989992,
+            "wrong_depth_ratio": 0.8787217736244202,
+            "first_correct_rank": 3.0,
+            "wrong_plane_px": 13.4033203125,
+            "correct_plane_px": 19.76318359375,
+            "ranking_gap": 1.009944200515747
+          }
+        },
+        "ai_003_007": {
+          "counts": {
+            "top_correct_without_plane_distance": 104,
+            "wrong_restored_without_plane_distance": 19,
+            "correct_lost_without_plane_distance": 30,
+            "oracle": 698,
+            "correct_top": 115,
+            "correct_committed": 103,
+            "quality_only": 12,
+            "risk_only": 0,
+            "both": 0,
+            "wrong_top": 583,
+            "wrong_nearer": 462,
+            "correct_wins_without_plane_distance": 119
+          },
+          "largest_commit_penalty": {
+            "plane_depth": 0,
+            "plane_distance": 4,
+            "mono": 0,
+            "support": 0,
+            "confidence": 8,
+            "ambiguity": 0,
+            "risk": 0
+          },
+          "recovered_if_one_penalty_removed": {
+            "plane_depth": 0,
+            "plane_distance": 8,
+            "mono": 1,
+            "support": 3,
+            "confidence": 8,
+            "ambiguity": 0,
+            "risk": 1
+          },
+          "largest_wrong_over_correct_term": {
+            "plane_depth": 31,
+            "plane_distance": 399,
+            "mono": 3,
+            "support": 0,
+            "learned_residual": 150
+          },
+          "medians": {
+            "rejected_q": -0.3131306320428848,
+            "rejected_risk": 0.0009781983389984816,
+            "wrong_depth_ratio": 0.6443076133728027,
+            "first_correct_rank": 4.0,
+            "wrong_plane_px": 10.186767578125,
+            "correct_plane_px": 21.97265625,
+            "ranking_gap": 1.2244895696640015
+          }
+        }
+      },
+      "routes": [
+        {
+          "scene": "ai_001_010",
+          "frame": 0,
+          "top_correct_without_plane_distance": 6603,
+          "wrong_restored_without_plane_distance": 163,
+          "correct_lost_without_plane_distance": 387,
+          "oracle": 11478,
+          "correct_top": 6827,
+          "correct_committed": 1359,
+          "quality_only": 4898,
+          "risk_only": 119,
+          "both": 451,
+          "wrong_top": 4651,
+          "wrong_nearer": 2951,
+          "correct_wins_without_plane_distance": 171
+        },
+        {
+          "scene": "ai_001_010",
+          "frame": 48,
+          "top_correct_without_plane_distance": 0,
+          "wrong_restored_without_plane_distance": 0,
+          "correct_lost_without_plane_distance": 0,
+          "oracle": 0,
+          "correct_top": 0,
+          "correct_committed": 0,
+          "quality_only": 0,
+          "risk_only": 0,
+          "both": 0,
+          "wrong_top": 0
+        },
+        {
+          "scene": "ai_003_007",
+          "frame": 0,
+          "top_correct_without_plane_distance": 104,
+          "wrong_restored_without_plane_distance": 19,
+          "correct_lost_without_plane_distance": 30,
+          "oracle": 698,
+          "correct_top": 115,
+          "correct_committed": 103,
+          "quality_only": 12,
+          "risk_only": 0,
+          "both": 0,
+          "wrong_top": 583,
+          "wrong_nearer": 462,
+          "correct_wins_without_plane_distance": 119
+        },
+        {
+          "scene": "ai_003_007",
+          "frame": 48,
+          "top_correct_without_plane_distance": 0,
+          "wrong_restored_without_plane_distance": 0,
+          "correct_lost_without_plane_distance": 0,
+          "oracle": 0,
+          "correct_top": 0,
+          "correct_committed": 0,
+          "quality_only": 0,
+          "risk_only": 0,
+          "both": 0,
+          "wrong_top": 0
+        }
+      ]
+    }
+  },
+  "training": {
+    "scenes": {
+      "ai_001_001": {
+        "missed": 446,
+        "wrong": 2
+      },
+      "ai_001_002": {
+        "missed": 1183,
+        "wrong": 354
+      },
+      "ai_001_003": {
+        "missed": 2916,
+        "wrong": 1451
+      },
+      "ai_001_004": {
+        "missed": 3415,
+        "wrong": 251
+      }
+    },
+    "routes": [
+      [
+        "ai_001_001",
+        0
+      ],
+      [
+        "ai_001_001",
+        12
+      ],
+      [
+        "ai_001_001",
+        24
+      ],
+      [
+        "ai_001_001",
+        48
+      ],
+      [
+        "ai_001_001",
+        60
+      ],
+      [
+        "ai_001_002",
+        0
+      ],
+      [
+        "ai_001_002",
+        12
+      ],
+      [
+        "ai_001_002",
+        24
+      ],
+      [
+        "ai_001_002",
+        48
+      ],
+      [
+        "ai_001_002",
+        60
+      ],
+      [
+        "ai_001_003",
+        0
+      ],
+      [
+        "ai_001_003",
+        12
+      ],
+      [
+        "ai_001_003",
+        24
+      ],
+      [
+        "ai_001_003",
+        48
+      ],
+      [
+        "ai_001_003",
+        60
+      ],
+      [
+        "ai_001_004",
+        0
+      ],
+      [
+        "ai_001_004",
+        12
+      ],
+      [
+        "ai_001_004",
+        24
+      ],
+      [
+        "ai_001_004",
+        48
+      ],
+      [
+        "ai_001_004",
+        60
+      ],
+      [
+        "ai_001_001",
+        6
+      ],
+      [
+        "ai_001_001",
+        72
+      ],
+      [
+        "ai_001_002",
+        6
+      ],
+      [
+        "ai_001_002",
+        72
+      ],
+      [
+        "ai_001_003",
+        6
+      ],
+      [
+        "ai_001_003",
+        72
+      ],
+      [
+        "ai_001_004",
+        6
+      ],
+      [
+        "ai_001_004",
+        72
+      ]
+    ],
+    "rank_seed": 440,
+    "commit_seed": 441,
+    "out_of_fold_by_scene": true
+  },
+  "coverage": {
+    "official_test": {
+      "ai_001_010": {
+        "hidden": 34824,
+        "inside_edit": 28237,
+        "depth_in_range": 19690,
+        "after_geometry_guard": 19626,
+        "source_supported": 19599,
+        "behind_occluder": 19560,
+        "near_plane_depth": 13425,
+        "near_plane_support": 11478,
+        "after_surface_guard": 11478
+      },
+      "ai_003_007": {
+        "hidden": 1471,
+        "inside_edit": 1030,
+        "depth_in_range": 1030,
+        "after_geometry_guard": 698,
+        "source_supported": 698,
+        "behind_occluder": 698,
+        "near_plane_depth": 698,
+        "near_plane_support": 698,
+        "after_surface_guard": 698
+      }
+    },
+    "audit": {
+      "ai_001_010": {
+        "hidden": 26172,
+        "inside_edit": 24102,
+        "depth_in_range": 24102,
+        "after_geometry_guard": 23785,
+        "source_supported": 23461,
+        "behind_occluder": 23390,
+        "near_plane_depth": 21330,
+        "near_plane_support": 15547,
+        "after_surface_guard": 15547
+      },
+      "ai_003_007": {
+        "hidden": 306,
+        "inside_edit": 306,
+        "depth_in_range": 306,
+        "after_geometry_guard": 306,
+        "source_supported": 217,
+        "behind_occluder": 217,
+        "near_plane_depth": 0,
+        "near_plane_support": 0,
+        "after_surface_guard": 0
+      }
+    },
+    "heldout": {
+      "ai_001_010": {
+        "hidden": 4275,
+        "inside_edit": 2574,
+        "depth_in_range": 2574,
+        "after_geometry_guard": 2574,
+        "source_supported": 2574,
+        "behind_occluder": 2574,
+        "near_plane_depth": 0,
+        "near_plane_support": 0,
+        "after_surface_guard": 0
+      },
+      "ai_003_007": {
+        "hidden": 169,
+        "inside_edit": 169,
+        "depth_in_range": 169,
+        "after_geometry_guard": 169,
+        "source_supported": 130,
+        "behind_occluder": 130,
+        "near_plane_depth": 0,
+        "near_plane_support": 0,
+        "after_surface_guard": 0
+      }
+    }
+  },
+  "unconstrained": {
+    "validation": {
+      "checkpoint_sha256": "503c4e0a530e9895099e121f5ce1544fdfa5a2626addcc5f750005710ed7a1c8",
+      "cutoffs": {
+        "old": [
+          -0.27500000000000435,
+          0.5
+        ],
+        "new": [
+          0.9000000000000002,
+          0.005
+        ]
+      },
+      "metrics": {
+        "ai_003_010": {
+          "hidden": 21614,
+          "seen": 71151,
+          "accepted_hidden": 8765,
+          "correct": 7308,
+          "foreground": 639,
+          "accepted": 17686,
+          "routes": 2,
+          "recall": 0.33811418525030074,
+          "precision": 0.8337706788362806
+        },
+        "ai_004_003": {
+          "hidden": 5946,
+          "seen": 126340,
+          "accepted_hidden": 529,
+          "correct": 448,
+          "foreground": 1,
+          "accepted": 1055,
+          "routes": 2,
+          "recall": 0.0753447695930037,
+          "precision": 0.8468809073724007
+        }
+      },
+      "passed": {
+        "ai_003_010": false,
+        "ai_004_003": true
+      },
+      "ablations": {
+        "old_old": {
+          "metrics": {
+            "ai_003_010": {
+              "hidden": 21614,
+              "seen": 71151,
+              "accepted_hidden": 9107,
+              "correct": 7442,
+              "foreground": 201,
+              "accepted": 19289,
+              "routes": 2,
+              "recall": 0.3443138706394004,
+              "precision": 0.81717360272318
+            },
+            "ai_004_003": {
+              "hidden": 5946,
+              "seen": 126340,
+              "accepted_hidden": 1893,
+              "correct": 1546,
+              "foreground": 25,
+              "accepted": 4477,
+              "routes": 2,
+              "recall": 0.2600067272115708,
+              "precision": 0.8166930797675647
+            }
+          },
+          "passed": {
+            "ai_003_010": true,
+            "ai_004_003": true
+          }
+        },
+        "old_new": {
+          "metrics": {
+            "ai_003_010": {
+              "hidden": 21614,
+              "seen": 71151,
+              "accepted_hidden": 8297,
+              "correct": 7166,
+              "foreground": 618,
+              "accepted": 16057,
+              "routes": 2,
+              "recall": 0.33154436939021004,
+              "precision": 0.8636856695191033
+            },
+            "ai_004_003": {
+              "hidden": 5946,
+              "seen": 126340,
+              "accepted_hidden": 576,
+              "correct": 523,
+              "foreground": 1,
+              "accepted": 1301,
+              "routes": 2,
+              "recall": 0.08795829128826102,
+              "precision": 0.9079861111111112
+            }
+          },
+          "passed": {
+            "ai_003_010": false,
+            "ai_004_003": true
+          }
+        },
+        "new_old": {
+          "metrics": {
+            "ai_003_010": {
+              "hidden": 21614,
+              "seen": 71151,
+              "accepted_hidden": 7158,
+              "correct": 6226,
+              "foreground": 148,
+              "accepted": 14979,
+              "routes": 2,
+              "recall": 0.2880540390487647,
+              "precision": 0.8697960324112881
+            },
+            "ai_004_003": {
+              "hidden": 5946,
+              "seen": 126340,
+              "accepted_hidden": 1351,
+              "correct": 1238,
+              "foreground": 19,
+              "accepted": 3217,
+              "routes": 2,
+              "recall": 0.20820719811638075,
+              "precision": 0.9163582531458179
+            }
+          },
+          "passed": {
+            "ai_003_010": false,
+            "ai_004_003": true
+          }
+        },
+        "new_new": {
+          "metrics": {
+            "ai_003_010": {
+              "hidden": 21614,
+              "seen": 71151,
+              "accepted_hidden": 8765,
+              "correct": 7308,
+              "foreground": 639,
+              "accepted": 17686,
+              "routes": 2,
+              "recall": 0.33811418525030074,
+              "precision": 0.8337706788362806
+            },
+            "ai_004_003": {
+              "hidden": 5946,
+              "seen": 126340,
+              "accepted_hidden": 529,
+              "correct": 448,
+              "foreground": 1,
+              "accepted": 1055,
+              "routes": 2,
+              "recall": 0.0753447695930037,
+              "precision": 0.8468809073724007
+            }
+          },
+          "passed": {
+            "ai_003_010": false,
+            "ai_004_003": true
+          }
+        }
+      },
+      "cohorts": {
+        "ai_003_010": {
+          "hidden_in_pool": 19132,
+          "old_old": {
+            "correct_top": 14331,
+            "correct_accepted": 7442,
+            "kept_correct_on_old_top": 7442,
+            "corrected_old_wrong_top": 0,
+            "lost_old_correct_top": 0
+          },
+          "old_new": {
+            "correct_top": 14331,
+            "correct_accepted": 7166,
+            "kept_correct_on_old_top": 7166,
+            "corrected_old_wrong_top": 0,
+            "lost_old_correct_top": 0
+          },
+          "new_old": {
+            "correct_top": 13797,
+            "correct_accepted": 6226,
+            "kept_correct_on_old_top": 5935,
+            "corrected_old_wrong_top": 2893,
+            "lost_old_correct_top": 3427
+          },
+          "new_new": {
+            "correct_top": 13797,
+            "correct_accepted": 7308,
+            "kept_correct_on_old_top": 6524,
+            "corrected_old_wrong_top": 2893,
+            "lost_old_correct_top": 3427
+          }
+        },
+        "ai_004_003": {
+          "hidden_in_pool": 4174,
+          "old_old": {
+            "correct_top": 3317,
+            "correct_accepted": 1546,
+            "kept_correct_on_old_top": 1546,
+            "corrected_old_wrong_top": 0,
+            "lost_old_correct_top": 0
+          },
+          "old_new": {
+            "correct_top": 3317,
+            "correct_accepted": 523,
+            "kept_correct_on_old_top": 523,
+            "corrected_old_wrong_top": 0,
+            "lost_old_correct_top": 0
+          },
+          "new_old": {
+            "correct_top": 3157,
+            "correct_accepted": 1238,
+            "kept_correct_on_old_top": 1193,
+            "corrected_old_wrong_top": 302,
+            "lost_old_correct_top": 462
+          },
+          "new_new": {
+            "correct_top": 3157,
+            "correct_accepted": 448,
+            "kept_correct_on_old_top": 430,
+            "corrected_old_wrong_top": 302,
+            "lost_old_correct_top": 462
+          }
+        }
+      },
+      "frozen_baselines": {
+        "fixed2": {
+          "ai_003_010": {
+            "hidden": 21614,
+            "seen": 71151,
+            "accepted_hidden": 8221,
+            "correct": 6247,
+            "foreground": 357,
+            "accepted": 80278,
+            "routes": 2,
+            "recall": 0.2890256315351161,
+            "precision": 0.7598832258849288
+          },
+          "ai_004_003": {
+            "hidden": 5946,
+            "seen": 126340,
+            "accepted_hidden": 54,
+            "correct": 47,
+            "foreground": 296,
+            "accepted": 47471,
+            "routes": 2,
+            "recall": 0.007904473595694584,
+            "precision": 0.8703703703703703
+          }
+        },
+        "fixed3": {
+          "ai_003_010": {
+            "hidden": 21614,
+            "seen": 71151,
+            "accepted_hidden": 12452,
+            "correct": 5768,
+            "foreground": 707,
+            "accepted": 121990,
+            "routes": 2,
+            "recall": 0.2668640695845286,
+            "precision": 0.463218760038548
+          },
+          "ai_004_003": {
+            "hidden": 5946,
+            "seen": 126340,
+            "accepted_hidden": 55,
+            "correct": 43,
+            "foreground": 333,
+            "accepted": 55963,
+            "routes": 2,
+            "recall": 0.007231752438614195,
+            "precision": 0.7818181818181819
+          }
+        }
+      },
+      "matched_fixed": {
+        "fixed2": {
+          "ai_003_010": {
+            "hidden": 21614,
+            "seen": 71151,
+            "accepted_hidden": 14831,
+            "correct": 12436,
+            "foreground": 889,
+            "accepted": 95571,
+            "routes": 2,
+            "recall": 0.5753678171555473,
+            "precision": 0.8385139235385342
+          },
+          "ai_004_003": {
+            "hidden": 5946,
+            "seen": 126340,
+            "accepted_hidden": 641,
+            "correct": 498,
+            "foreground": 74,
+            "accepted": 54701,
+            "routes": 2,
+            "recall": 0.08375378405650857,
+            "precision": 0.7769110764430577
+          }
+        },
+        "fixed3": {
+          "ai_003_010": {
+            "hidden": 21614,
+            "seen": 71151,
+            "accepted_hidden": 16722,
+            "correct": 9959,
+            "foreground": 1120,
+            "accepted": 135079,
+            "routes": 2,
+            "recall": 0.4607661700749514,
+            "precision": 0.5955627317306542
+          },
+          "ai_004_003": {
+            "hidden": 5946,
+            "seen": 126340,
+            "accepted_hidden": 1398,
+            "correct": 1201,
+            "foreground": 749,
+            "accepted": 73440,
+            "routes": 2,
+            "recall": 0.20198452741338715,
+            "precision": 0.8590844062947067
+          }
+        }
+      }
+    },
+    "test": {
+      "checkpoint_sha256": "503c4e0a530e9895099e121f5ce1544fdfa5a2626addcc5f750005710ed7a1c8",
+      "metrics": {
+        "ai_001_010": {
+          "hidden": 34824,
+          "seen": 77224,
+          "accepted_hidden": 1598,
+          "correct": 903,
+          "foreground": 92,
+          "accepted": 2892,
+          "routes": 2,
+          "recall": 0.02593039283252929,
+          "precision": 0.565081351689612
+        },
+        "ai_003_007": {
+          "hidden": 1471,
+          "seen": 13548,
+          "accepted_hidden": 347,
+          "correct": 10,
+          "foreground": 2192,
+          "accepted": 5399,
+          "routes": 2,
+          "recall": 0.006798096532970768,
+          "precision": 0.02881844380403458
+        }
+      },
+      "passed": {
+        "ai_001_010": false,
+        "ai_003_007": false
+      },
+      "ablations": {
+        "old_old": {
+          "metrics": {
+            "ai_001_010": {
+              "hidden": 34824,
+              "seen": 77224,
+              "accepted_hidden": 2154,
+              "correct": 1359,
+              "foreground": 840,
+              "accepted": 10289,
+              "routes": 2,
+              "recall": 0.03902481047553411,
+              "precision": 0.6309192200557103
+            },
+            "ai_003_007": {
+              "hidden": 1471,
+              "seen": 13548,
+              "accepted_hidden": 282,
+              "correct": 103,
+              "foreground": 1819,
+              "accepted": 3905,
+              "routes": 2,
+              "recall": 0.07002039428959891,
+              "precision": 0.36524822695035464
+            }
+          },
+          "passed": {
+            "ai_001_010": false,
+            "ai_003_007": false
+          }
+        },
+        "old_new": {
+          "metrics": {
+            "ai_001_010": {
+              "hidden": 34824,
+              "seen": 77224,
+              "accepted_hidden": 1628,
+              "correct": 1089,
+              "foreground": 65,
+              "accepted": 2969,
+              "routes": 2,
+              "recall": 0.031271536871123363,
+              "precision": 0.668918918918919
+            },
+            "ai_003_007": {
+              "hidden": 1471,
+              "seen": 13548,
+              "accepted_hidden": 261,
+              "correct": 89,
+              "foreground": 1819,
+              "accepted": 4632,
+              "routes": 2,
+              "recall": 0.060503059143439834,
+              "precision": 0.34099616858237547
+            }
+          },
+          "passed": {
+            "ai_001_010": false,
+            "ai_003_007": false
+          }
+        },
+        "new_old": {
+          "metrics": {
+            "ai_001_010": {
+              "hidden": 34824,
+              "seen": 77224,
+              "accepted_hidden": 1562,
+              "correct": 1154,
+              "foreground": 590,
+              "accepted": 7097,
+              "routes": 2,
+              "recall": 0.033138065701814844,
+              "precision": 0.7387964148527529
+            },
+            "ai_003_007": {
+              "hidden": 1471,
+              "seen": 13548,
+              "accepted_hidden": 163,
+              "correct": 8,
+              "foreground": 1358,
+              "accepted": 2308,
+              "routes": 2,
+              "recall": 0.005438477226376614,
+              "precision": 0.049079754601226995
+            }
+          },
+          "passed": {
+            "ai_001_010": false,
+            "ai_003_007": false
+          }
+        },
+        "new_new": {
+          "metrics": {
+            "ai_001_010": {
+              "hidden": 34824,
+              "seen": 77224,
+              "accepted_hidden": 1598,
+              "correct": 903,
+              "foreground": 92,
+              "accepted": 2892,
+              "routes": 2,
+              "recall": 0.02593039283252929,
+              "precision": 0.565081351689612
+            },
+            "ai_003_007": {
+              "hidden": 1471,
+              "seen": 13548,
+              "accepted_hidden": 347,
+              "correct": 10,
+              "foreground": 2192,
+              "accepted": 5399,
+              "routes": 2,
+              "recall": 0.006798096532970768,
+              "precision": 0.02881844380403458
+            }
+          },
+          "passed": {
+            "ai_001_010": false,
+            "ai_003_007": false
+          }
+        }
+      },
+      "cohorts": {
+        "ai_001_010": {
+          "hidden_in_pool": 11478,
+          "old_old": {
+            "correct_top": 6827,
+            "correct_accepted": 1359,
+            "kept_correct_on_old_top": 1359,
+            "corrected_old_wrong_top": 0,
+            "lost_old_correct_top": 0
+          },
+          "old_new": {
+            "correct_top": 6827,
+            "correct_accepted": 1089,
+            "kept_correct_on_old_top": 1089,
+            "corrected_old_wrong_top": 0,
+            "lost_old_correct_top": 0
+          },
+          "new_old": {
+            "correct_top": 6711,
+            "correct_accepted": 1154,
+            "kept_correct_on_old_top": 1068,
+            "corrected_old_wrong_top": 1259,
+            "lost_old_correct_top": 1375
+          },
+          "new_new": {
+            "correct_top": 6711,
+            "correct_accepted": 903,
+            "kept_correct_on_old_top": 784,
+            "corrected_old_wrong_top": 1259,
+            "lost_old_correct_top": 1375
+          }
+        },
+        "ai_003_007": {
+          "hidden_in_pool": 698,
+          "old_old": {
+            "correct_top": 115,
+            "correct_accepted": 103,
+            "kept_correct_on_old_top": 103,
+            "corrected_old_wrong_top": 0,
+            "lost_old_correct_top": 0
+          },
+          "old_new": {
+            "correct_top": 115,
+            "correct_accepted": 89,
+            "kept_correct_on_old_top": 89,
+            "corrected_old_wrong_top": 0,
+            "lost_old_correct_top": 0
+          },
+          "new_old": {
+            "correct_top": 27,
+            "correct_accepted": 8,
+            "kept_correct_on_old_top": 3,
+            "corrected_old_wrong_top": 20,
+            "lost_old_correct_top": 108
+          },
+          "new_new": {
+            "correct_top": 27,
+            "correct_accepted": 10,
+            "kept_correct_on_old_top": 3,
+            "corrected_old_wrong_top": 20,
+            "lost_old_correct_top": 108
+          }
+        }
+      },
+      "baselines": {
+        "fixed2": {
+          "ai_001_010": {
+            "hidden": 34824,
+            "seen": 77224,
+            "accepted_hidden": 7964,
+            "correct": 4405,
+            "foreground": 56,
+            "accepted": 22162,
+            "routes": 2,
+            "recall": 0.12649322306455318,
+            "precision": 0.5531140130587644
+          },
+          "ai_003_007": {
+            "hidden": 1471,
+            "seen": 13548,
+            "accepted_hidden": 270,
+            "correct": 60,
+            "foreground": 1207,
+            "accepted": 89534,
+            "routes": 2,
+            "recall": 0.04078857919782461,
+            "precision": 0.2222222222222222
+          }
+        },
+        "fixed3": {
+          "ai_001_010": {
+            "hidden": 34824,
+            "seen": 77224,
+            "accepted_hidden": 10988,
+            "correct": 6953,
+            "foreground": 71,
+            "accepted": 36089,
+            "routes": 2,
+            "recall": 0.1996611532276591,
+            "precision": 0.6327812158718602
+          },
+          "ai_003_007": {
+            "hidden": 1471,
+            "seen": 13548,
+            "accepted_hidden": 464,
+            "correct": 247,
+            "foreground": 1715,
+            "accepted": 145285,
+            "routes": 2,
+            "recall": 0.167912984364378,
+            "precision": 0.5323275862068966
+          }
+        }
+      },
+      "matched_fixed": {
+        "fixed2": {
+          "ai_001_010": {
+            "hidden": 34824,
+            "seen": 77224,
+            "accepted_hidden": 14054,
+            "correct": 3063,
+            "foreground": 865,
+            "accepted": 24200,
+            "routes": 2,
+            "recall": 0.0879565816678153,
+            "precision": 0.21794506901949623
+          },
+          "ai_003_007": {
+            "hidden": 1471,
+            "seen": 13548,
+            "accepted_hidden": 540,
+            "correct": 17,
+            "foreground": 1770,
+            "accepted": 109215,
+            "routes": 2,
+            "recall": 0.011556764106050306,
+            "precision": 0.03148148148148148
+          }
+        },
+        "fixed3": {
+          "ai_001_010": {
+            "hidden": 34824,
+            "seen": 77224,
+            "accepted_hidden": 15821,
+            "correct": 2842,
+            "foreground": 1117,
+            "accepted": 29297,
+            "routes": 2,
+            "recall": 0.08161038364346428,
+            "precision": 0.1796346627899627
+          },
+          "ai_003_007": {
+            "hidden": 1471,
+            "seen": 13548,
+            "accepted_hidden": 804,
+            "correct": 27,
+            "foreground": 2759,
+            "accepted": 157855,
+            "routes": 2,
+            "recall": 0.018354860639021073,
+            "precision": 0.033582089552238806
+          }
+        }
+      },
+      "routes": [
+        [
+          "ai_001_010",
+          0
+        ],
+        [
+          "ai_001_010",
+          48
+        ],
+        [
+          "ai_003_007",
+          0
+        ],
+        [
+          "ai_003_007",
+          48
+        ]
+      ],
+      "deploy": false
+    },
+    "audit": {
+      "checkpoint_sha256": "503c4e0a530e9895099e121f5ce1544fdfa5a2626addcc5f750005710ed7a1c8",
+      "metrics": {
+        "ai_001_010": {
+          "hidden": 26172,
+          "seen": 40560,
+          "accepted_hidden": 4949,
+          "correct": 3735,
+          "foreground": 40,
+          "accepted": 9501,
+          "routes": 2,
+          "recall": 0.14270976616231087,
+          "precision": 0.754697918771469
+        },
+        "ai_003_007": {
+          "hidden": 306,
+          "seen": 15946,
+          "accepted_hidden": 0,
+          "correct": 0,
+          "foreground": 1981,
+          "accepted": 6698,
+          "routes": 2,
+          "recall": 0.0,
+          "precision": 0.0
+        }
+      },
+      "passed": {
+        "ai_001_010": false,
+        "ai_003_007": false
+      },
+      "ablations": {
+        "old_old": {
+          "metrics": {
+            "ai_001_010": {
+              "hidden": 26172,
+              "seen": 40560,
+              "accepted_hidden": 1912,
+              "correct": 1513,
+              "foreground": 22,
+              "accepted": 10992,
+              "routes": 2,
+              "recall": 0.057809873146874524,
+              "precision": 0.7913179916317992
+            },
+            "ai_003_007": {
+              "hidden": 306,
+              "seen": 15946,
+              "accepted_hidden": 0,
+              "correct": 0,
+              "foreground": 1003,
+              "accepted": 2105,
+              "routes": 2,
+              "recall": 0.0,
+              "precision": 0.0
+            }
+          },
+          "passed": {
+            "ai_001_010": false,
+            "ai_003_007": false
+          }
+        },
+        "old_new": {
+          "metrics": {
+            "ai_001_010": {
+              "hidden": 26172,
+              "seen": 40560,
+              "accepted_hidden": 3323,
+              "correct": 2437,
+              "foreground": 31,
+              "accepted": 7342,
+              "routes": 2,
+              "recall": 0.0931147791532936,
+              "precision": 0.7333734577189287
+            },
+            "ai_003_007": {
+              "hidden": 306,
+              "seen": 15946,
+              "accepted_hidden": 0,
+              "correct": 0,
+              "foreground": 2151,
+              "accepted": 7072,
+              "routes": 2,
+              "recall": 0.0,
+              "precision": 0.0
+            }
+          },
+          "passed": {
+            "ai_001_010": false,
+            "ai_003_007": false
+          }
+        },
+        "new_old": {
+          "metrics": {
+            "ai_001_010": {
+              "hidden": 26172,
+              "seen": 40560,
+              "accepted_hidden": 1551,
+              "correct": 1285,
+              "foreground": 23,
+              "accepted": 7956,
+              "routes": 2,
+              "recall": 0.04909827296347241,
+              "precision": 0.8284977433913604
+            },
+            "ai_003_007": {
+              "hidden": 306,
+              "seen": 15946,
+              "accepted_hidden": 0,
+              "correct": 0,
+              "foreground": 865,
+              "accepted": 1620,
+              "routes": 2,
+              "recall": 0.0,
+              "precision": 0.0
+            }
+          },
+          "passed": {
+            "ai_001_010": false,
+            "ai_003_007": false
+          }
+        },
+        "new_new": {
+          "metrics": {
+            "ai_001_010": {
+              "hidden": 26172,
+              "seen": 40560,
+              "accepted_hidden": 4949,
+              "correct": 3735,
+              "foreground": 40,
+              "accepted": 9501,
+              "routes": 2,
+              "recall": 0.14270976616231087,
+              "precision": 0.754697918771469
+            },
+            "ai_003_007": {
+              "hidden": 306,
+              "seen": 15946,
+              "accepted_hidden": 0,
+              "correct": 0,
+              "foreground": 1981,
+              "accepted": 6698,
+              "routes": 2,
+              "recall": 0.0,
+              "precision": 0.0
+            }
+          },
+          "passed": {
+            "ai_001_010": false,
+            "ai_003_007": false
+          }
+        }
+      },
+      "cohorts": {
+        "ai_001_010": {
+          "hidden_in_pool": 15547,
+          "old_old": {
+            "correct_top": 9941,
+            "correct_accepted": 1513,
+            "kept_correct_on_old_top": 1513,
+            "corrected_old_wrong_top": 0,
+            "lost_old_correct_top": 0
+          },
+          "old_new": {
+            "correct_top": 9941,
+            "correct_accepted": 2437,
+            "kept_correct_on_old_top": 2437,
+            "corrected_old_wrong_top": 0,
+            "lost_old_correct_top": 0
+          },
+          "new_old": {
+            "correct_top": 10126,
+            "correct_accepted": 1285,
+            "kept_correct_on_old_top": 1282,
+            "corrected_old_wrong_top": 1619,
+            "lost_old_correct_top": 1434
+          },
+          "new_new": {
+            "correct_top": 10126,
+            "correct_accepted": 3735,
+            "kept_correct_on_old_top": 3167,
+            "corrected_old_wrong_top": 1619,
+            "lost_old_correct_top": 1434
+          }
+        },
+        "ai_003_007": {
+          "hidden_in_pool": 0,
+          "old_old": {
+            "correct_top": 0,
+            "correct_accepted": 0,
+            "kept_correct_on_old_top": 0,
+            "corrected_old_wrong_top": 0,
+            "lost_old_correct_top": 0
+          },
+          "old_new": {
+            "correct_top": 0,
+            "correct_accepted": 0,
+            "kept_correct_on_old_top": 0,
+            "corrected_old_wrong_top": 0,
+            "lost_old_correct_top": 0
+          },
+          "new_old": {
+            "correct_top": 0,
+            "correct_accepted": 0,
+            "kept_correct_on_old_top": 0,
+            "corrected_old_wrong_top": 0,
+            "lost_old_correct_top": 0
+          },
+          "new_new": {
+            "correct_top": 0,
+            "correct_accepted": 0,
+            "kept_correct_on_old_top": 0,
+            "corrected_old_wrong_top": 0,
+            "lost_old_correct_top": 0
+          }
+        }
+      },
+      "baselines": {
+        "fixed2": {
+          "ai_001_010": {
+            "hidden": 26172,
+            "seen": 40560,
+            "accepted_hidden": 11664,
+            "correct": 7734,
+            "foreground": 0,
+            "accepted": 60098,
+            "routes": 2,
+            "recall": 0.29550664832645573,
+            "precision": 0.6630658436213992
+          },
+          "ai_003_007": {
+            "hidden": 306,
+            "seen": 15946,
+            "accepted_hidden": 112,
+            "correct": 0,
+            "foreground": 7342,
+            "accepted": 125566,
+            "routes": 2,
+            "recall": 0.0,
+            "precision": 0.0
+          }
+        },
+        "fixed3": {
+          "ai_001_010": {
+            "hidden": 26172,
+            "seen": 40560,
+            "accepted_hidden": 16179,
+            "correct": 10548,
+            "foreground": 20,
+            "accepted": 116272,
+            "routes": 2,
+            "recall": 0.4030261348005502,
+            "precision": 0.6519562395698127
+          },
+          "ai_003_007": {
+            "hidden": 306,
+            "seen": 15946,
+            "accepted_hidden": 306,
+            "correct": 0,
+            "foreground": 10360,
+            "accepted": 168213,
+            "routes": 2,
+            "recall": 0.0,
+            "precision": 0.0
+          }
+        }
+      },
+      "matched_fixed": {
+        "fixed2": {
+          "ai_001_010": {
+            "hidden": 26172,
+            "seen": 40560,
+            "accepted_hidden": 11664,
+            "correct": 7734,
+            "foreground": 0,
+            "accepted": 60098,
+            "routes": 2,
+            "recall": 0.29550664832645573,
+            "precision": 0.6630658436213992
+          },
+          "ai_003_007": {
+            "hidden": 306,
+            "seen": 15946,
+            "accepted_hidden": 112,
+            "correct": 0,
+            "foreground": 7342,
+            "accepted": 125566,
+            "routes": 2,
+            "recall": 0.0,
+            "precision": 0.0
+          }
+        },
+        "fixed3": {
+          "ai_001_010": {
+            "hidden": 26172,
+            "seen": 40560,
+            "accepted_hidden": 16179,
+            "correct": 10548,
+            "foreground": 20,
+            "accepted": 116272,
+            "routes": 2,
+            "recall": 0.4030261348005502,
+            "precision": 0.6519562395698127
+          },
+          "ai_003_007": {
+            "hidden": 306,
+            "seen": 15946,
+            "accepted_hidden": 306,
+            "correct": 0,
+            "foreground": 10360,
+            "accepted": 168213,
+            "routes": 2,
+            "recall": 0.0,
+            "precision": 0.0
+          }
+        }
+      },
+      "routes": [
+        [
+          "ai_001_010",
+          24
+        ],
+        [
+          "ai_001_010",
+          72
+        ],
+        [
+          "ai_003_007",
+          24
+        ],
+        [
+          "ai_003_007",
+          72
+        ]
+      ]
+    }
+  },
+  "anchored": {
+    "validation": {
+      "checkpoint_sha256": "b5244fa85337bc2cc7e730f7503ea2318742a56b99178b5b114c150ca16a1ce9",
+      "cutoffs": {
+        "old": [
+          -0.27500000000000435,
+          0.5
+        ],
+        "new": [
+          -0.14999999999999947,
+          0.2
+        ]
+      },
+      "metrics": {
+        "ai_003_010": {
+          "hidden": 21614,
+          "seen": 71151,
+          "accepted_hidden": 8802,
+          "correct": 7484,
+          "foreground": 220,
+          "accepted": 17096,
+          "routes": 2,
+          "recall": 0.3462570556121033,
+          "precision": 0.8502613042490343
+        },
+        "ai_004_003": {
+          "hidden": 5946,
+          "seen": 126340,
+          "accepted_hidden": 1498,
+          "correct": 1298,
+          "foreground": 15,
+          "accepted": 3558,
+          "routes": 2,
+          "recall": 0.21829801547258662,
+          "precision": 0.8664886515353805
+        }
+      },
+      "passed": {
+        "ai_003_010": true,
+        "ai_004_003": true
+      },
+      "ablations": {
+        "old_old": {
+          "metrics": {
+            "ai_003_010": {
+              "hidden": 21614,
+              "seen": 71151,
+              "accepted_hidden": 9107,
+              "correct": 7442,
+              "foreground": 201,
+              "accepted": 19289,
+              "routes": 2,
+              "recall": 0.3443138706394004,
+              "precision": 0.81717360272318
+            },
+            "ai_004_003": {
+              "hidden": 5946,
+              "seen": 126340,
+              "accepted_hidden": 1893,
+              "correct": 1546,
+              "foreground": 25,
+              "accepted": 4477,
+              "routes": 2,
+              "recall": 0.2600067272115708,
+              "precision": 0.8166930797675647
+            }
+          },
+          "passed": {
+            "ai_003_010": true,
+            "ai_004_003": true
+          }
+        },
+        "old_new": {
+          "metrics": {
+            "ai_003_010": {
+              "hidden": 21614,
+              "seen": 71151,
+              "accepted_hidden": 8293,
+              "correct": 6897,
+              "foreground": 233,
+              "accepted": 16470,
+              "routes": 2,
+              "recall": 0.31909873230313685,
+              "precision": 0.8316652598577113
+            },
+            "ai_004_003": {
+              "hidden": 5946,
+              "seen": 126340,
+              "accepted_hidden": 1474,
+              "correct": 1192,
+              "foreground": 15,
+              "accepted": 3591,
+              "routes": 2,
+              "recall": 0.20047090480995627,
+              "precision": 0.8086838534599728
+            }
+          },
+          "passed": {
+            "ai_003_010": false,
+            "ai_004_003": true
+          }
+        },
+        "new_old": {
+          "metrics": {
+            "ai_003_010": {
+              "hidden": 21614,
+              "seen": 71151,
+              "accepted_hidden": 8829,
+              "correct": 7529,
+              "foreground": 189,
+              "accepted": 18520,
+              "routes": 2,
+              "recall": 0.3483390395114278,
+              "precision": 0.8527579567334919
+            },
+            "ai_004_003": {
+              "hidden": 5946,
+              "seen": 126340,
+              "accepted_hidden": 1747,
+              "correct": 1539,
+              "foreground": 22,
+              "accepted": 4274,
+              "routes": 2,
+              "recall": 0.2588294651866801,
+              "precision": 0.8809387521465369
+            }
+          },
+          "passed": {
+            "ai_003_010": true,
+            "ai_004_003": true
+          }
+        },
+        "new_new": {
+          "metrics": {
+            "ai_003_010": {
+              "hidden": 21614,
+              "seen": 71151,
+              "accepted_hidden": 8802,
+              "correct": 7484,
+              "foreground": 220,
+              "accepted": 17096,
+              "routes": 2,
+              "recall": 0.3462570556121033,
+              "precision": 0.8502613042490343
+            },
+            "ai_004_003": {
+              "hidden": 5946,
+              "seen": 126340,
+              "accepted_hidden": 1498,
+              "correct": 1298,
+              "foreground": 15,
+              "accepted": 3558,
+              "routes": 2,
+              "recall": 0.21829801547258662,
+              "precision": 0.8664886515353805
+            }
+          },
+          "passed": {
+            "ai_003_010": true,
+            "ai_004_003": true
+          }
+        }
+      },
+      "cohorts": {
+        "ai_003_010": {
+          "hidden_in_pool": 19132,
+          "old_old": {
+            "correct_top": 14331,
+            "correct_accepted": 7442,
+            "kept_correct_on_old_top": 7442,
+            "corrected_old_wrong_top": 0,
+            "lost_old_correct_top": 0
+          },
+          "old_new": {
+            "correct_top": 14331,
+            "correct_accepted": 6897,
+            "kept_correct_on_old_top": 6897,
+            "corrected_old_wrong_top": 0,
+            "lost_old_correct_top": 0
+          },
+          "new_old": {
+            "correct_top": 16288,
+            "correct_accepted": 7529,
+            "kept_correct_on_old_top": 7142,
+            "corrected_old_wrong_top": 2545,
+            "lost_old_correct_top": 588
+          },
+          "new_new": {
+            "correct_top": 16288,
+            "correct_accepted": 7484,
+            "kept_correct_on_old_top": 7131,
+            "corrected_old_wrong_top": 2545,
+            "lost_old_correct_top": 588
+          }
+        },
+        "ai_004_003": {
+          "hidden_in_pool": 4174,
+          "old_old": {
+            "correct_top": 3317,
+            "correct_accepted": 1546,
+            "kept_correct_on_old_top": 1546,
+            "corrected_old_wrong_top": 0,
+            "lost_old_correct_top": 0
+          },
+          "old_new": {
+            "correct_top": 3317,
+            "correct_accepted": 1192,
+            "kept_correct_on_old_top": 1192,
+            "corrected_old_wrong_top": 0,
+            "lost_old_correct_top": 0
+          },
+          "new_old": {
+            "correct_top": 3368,
+            "correct_accepted": 1539,
+            "kept_correct_on_old_top": 1460,
+            "corrected_old_wrong_top": 311,
+            "lost_old_correct_top": 260
+          },
+          "new_new": {
+            "correct_top": 3368,
+            "correct_accepted": 1298,
+            "kept_correct_on_old_top": 1227,
+            "corrected_old_wrong_top": 311,
+            "lost_old_correct_top": 260
+          }
+        }
+      },
+      "frozen_baselines": {
+        "fixed2": {
+          "ai_003_010": {
+            "hidden": 21614,
+            "seen": 71151,
+            "accepted_hidden": 8221,
+            "correct": 6247,
+            "foreground": 357,
+            "accepted": 80278,
+            "routes": 2,
+            "recall": 0.2890256315351161,
+            "precision": 0.7598832258849288
+          },
+          "ai_004_003": {
+            "hidden": 5946,
+            "seen": 126340,
+            "accepted_hidden": 54,
+            "correct": 47,
+            "foreground": 296,
+            "accepted": 47471,
+            "routes": 2,
+            "recall": 0.007904473595694584,
+            "precision": 0.8703703703703703
+          }
+        },
+        "fixed3": {
+          "ai_003_010": {
+            "hidden": 21614,
+            "seen": 71151,
+            "accepted_hidden": 12452,
+            "correct": 5768,
+            "foreground": 707,
+            "accepted": 121990,
+            "routes": 2,
+            "recall": 0.2668640695845286,
+            "precision": 0.463218760038548
+          },
+          "ai_004_003": {
+            "hidden": 5946,
+            "seen": 126340,
+            "accepted_hidden": 55,
+            "correct": 43,
+            "foreground": 333,
+            "accepted": 55963,
+            "routes": 2,
+            "recall": 0.007231752438614195,
+            "precision": 0.7818181818181819
+          }
+        }
+      },
+      "matched_fixed": {
+        "fixed2": {
+          "ai_003_010": {
+            "hidden": 21614,
+            "seen": 71151,
+            "accepted_hidden": 14831,
+            "correct": 12436,
+            "foreground": 889,
+            "accepted": 95571,
+            "routes": 2,
+            "recall": 0.5753678171555473,
+            "precision": 0.8385139235385342
+          },
+          "ai_004_003": {
+            "hidden": 5946,
+            "seen": 126340,
+            "accepted_hidden": 641,
+            "correct": 498,
+            "foreground": 74,
+            "accepted": 54701,
+            "routes": 2,
+            "recall": 0.08375378405650857,
+            "precision": 0.7769110764430577
+          }
+        },
+        "fixed3": {
+          "ai_003_010": {
+            "hidden": 21614,
+            "seen": 71151,
+            "accepted_hidden": 16722,
+            "correct": 9959,
+            "foreground": 1120,
+            "accepted": 135079,
+            "routes": 2,
+            "recall": 0.4607661700749514,
+            "precision": 0.5955627317306542
+          },
+          "ai_004_003": {
+            "hidden": 5946,
+            "seen": 126340,
+            "accepted_hidden": 1398,
+            "correct": 1201,
+            "foreground": 749,
+            "accepted": 73440,
+            "routes": 2,
+            "recall": 0.20198452741338715,
+            "precision": 0.8590844062947067
+          }
+        }
+      }
+    },
+    "test": {
+      "checkpoint_sha256": "b5244fa85337bc2cc7e730f7503ea2318742a56b99178b5b114c150ca16a1ce9",
+      "metrics": {
+        "ai_001_010": {
+          "hidden": 34824,
+          "seen": 77224,
+          "accepted_hidden": 1814,
+          "correct": 1120,
+          "foreground": 516,
+          "accepted": 5453,
+          "routes": 2,
+          "recall": 0.03216172754422238,
+          "precision": 0.61742006615215
+        },
+        "ai_003_007": {
+          "hidden": 1471,
+          "seen": 13548,
+          "accepted_hidden": 226,
+          "correct": 85,
+          "foreground": 1310,
+          "accepted": 3038,
+          "routes": 2,
+          "recall": 0.05778382053025153,
+          "precision": 0.37610619469026546
+        }
+      },
+      "passed": {
+        "ai_001_010": false,
+        "ai_003_007": false
+      },
+      "ablations": {
+        "old_old": {
+          "metrics": {
+            "ai_001_010": {
+              "hidden": 34824,
+              "seen": 77224,
+              "accepted_hidden": 2154,
+              "correct": 1359,
+              "foreground": 840,
+              "accepted": 10289,
+              "routes": 2,
+              "recall": 0.03902481047553411,
+              "precision": 0.6309192200557103
+            },
+            "ai_003_007": {
+              "hidden": 1471,
+              "seen": 13548,
+              "accepted_hidden": 282,
+              "correct": 103,
+              "foreground": 1819,
+              "accepted": 3905,
+              "routes": 2,
+              "recall": 0.07002039428959891,
+              "precision": 0.36524822695035464
+            }
+          },
+          "passed": {
+            "ai_001_010": false,
+            "ai_003_007": false
+          }
+        },
+        "old_new": {
+          "metrics": {
+            "ai_001_010": {
+              "hidden": 34824,
+              "seen": 77224,
+              "accepted_hidden": 1821,
+              "correct": 1066,
+              "foreground": 514,
+              "accepted": 6266,
+              "routes": 2,
+              "recall": 0.030611072823340225,
+              "precision": 0.5853926414058209
+            },
+            "ai_003_007": {
+              "hidden": 1471,
+              "seen": 13548,
+              "accepted_hidden": 158,
+              "correct": 89,
+              "foreground": 1361,
+              "accepted": 3104,
+              "routes": 2,
+              "recall": 0.060503059143439834,
+              "precision": 0.5632911392405063
+            }
+          },
+          "passed": {
+            "ai_001_010": false,
+            "ai_003_007": false
+          }
+        },
+        "new_old": {
+          "metrics": {
+            "ai_001_010": {
+              "hidden": 34824,
+              "seen": 77224,
+              "accepted_hidden": 2257,
+              "correct": 1377,
+              "foreground": 675,
+              "accepted": 8591,
+              "routes": 2,
+              "recall": 0.03954169538249483,
+              "precision": 0.6101019051838724
+            },
+            "ai_003_007": {
+              "hidden": 1471,
+              "seen": 13548,
+              "accepted_hidden": 236,
+              "correct": 87,
+              "foreground": 1619,
+              "accepted": 3383,
+              "routes": 2,
+              "recall": 0.05914343983684568,
+              "precision": 0.3686440677966102
+            }
+          },
+          "passed": {
+            "ai_001_010": false,
+            "ai_003_007": false
+          }
+        },
+        "new_new": {
+          "metrics": {
+            "ai_001_010": {
+              "hidden": 34824,
+              "seen": 77224,
+              "accepted_hidden": 1814,
+              "correct": 1120,
+              "foreground": 516,
+              "accepted": 5453,
+              "routes": 2,
+              "recall": 0.03216172754422238,
+              "precision": 0.61742006615215
+            },
+            "ai_003_007": {
+              "hidden": 1471,
+              "seen": 13548,
+              "accepted_hidden": 226,
+              "correct": 85,
+              "foreground": 1310,
+              "accepted": 3038,
+              "routes": 2,
+              "recall": 0.05778382053025153,
+              "precision": 0.37610619469026546
+            }
+          },
+          "passed": {
+            "ai_001_010": false,
+            "ai_003_007": false
+          }
+        }
+      },
+      "cohorts": {
+        "ai_001_010": {
+          "hidden_in_pool": 11478,
+          "old_old": {
+            "correct_top": 6827,
+            "correct_accepted": 1359,
+            "kept_correct_on_old_top": 1359,
+            "corrected_old_wrong_top": 0,
+            "lost_old_correct_top": 0
+          },
+          "old_new": {
+            "correct_top": 6827,
+            "correct_accepted": 1066,
+            "kept_correct_on_old_top": 1066,
+            "corrected_old_wrong_top": 0,
+            "lost_old_correct_top": 0
+          },
+          "new_old": {
+            "correct_top": 7055,
+            "correct_accepted": 1377,
+            "kept_correct_on_old_top": 1323,
+            "corrected_old_wrong_top": 626,
+            "lost_old_correct_top": 398
+          },
+          "new_new": {
+            "correct_top": 7055,
+            "correct_accepted": 1120,
+            "kept_correct_on_old_top": 1099,
+            "corrected_old_wrong_top": 626,
+            "lost_old_correct_top": 398
+          }
+        },
+        "ai_003_007": {
+          "hidden_in_pool": 698,
+          "old_old": {
+            "correct_top": 115,
+            "correct_accepted": 103,
+            "kept_correct_on_old_top": 103,
+            "corrected_old_wrong_top": 0,
+            "lost_old_correct_top": 0
+          },
+          "old_new": {
+            "correct_top": 115,
+            "correct_accepted": 89,
+            "kept_correct_on_old_top": 89,
+            "corrected_old_wrong_top": 0,
+            "lost_old_correct_top": 0
+          },
+          "new_old": {
+            "correct_top": 145,
+            "correct_accepted": 87,
+            "kept_correct_on_old_top": 82,
+            "corrected_old_wrong_top": 52,
+            "lost_old_correct_top": 22
+          },
+          "new_new": {
+            "correct_top": 145,
+            "correct_accepted": 85,
+            "kept_correct_on_old_top": 79,
+            "corrected_old_wrong_top": 52,
+            "lost_old_correct_top": 22
+          }
+        }
+      },
+      "baselines": {
+        "fixed2": {
+          "ai_001_010": {
+            "hidden": 34824,
+            "seen": 77224,
+            "accepted_hidden": 7964,
+            "correct": 4405,
+            "foreground": 56,
+            "accepted": 22162,
+            "routes": 2,
+            "recall": 0.12649322306455318,
+            "precision": 0.5531140130587644
+          },
+          "ai_003_007": {
+            "hidden": 1471,
+            "seen": 13548,
+            "accepted_hidden": 270,
+            "correct": 60,
+            "foreground": 1207,
+            "accepted": 89534,
+            "routes": 2,
+            "recall": 0.04078857919782461,
+            "precision": 0.2222222222222222
+          }
+        },
+        "fixed3": {
+          "ai_001_010": {
+            "hidden": 34824,
+            "seen": 77224,
+            "accepted_hidden": 10988,
+            "correct": 6953,
+            "foreground": 71,
+            "accepted": 36089,
+            "routes": 2,
+            "recall": 0.1996611532276591,
+            "precision": 0.6327812158718602
+          },
+          "ai_003_007": {
+            "hidden": 1471,
+            "seen": 13548,
+            "accepted_hidden": 464,
+            "correct": 247,
+            "foreground": 1715,
+            "accepted": 145285,
+            "routes": 2,
+            "recall": 0.167912984364378,
+            "precision": 0.5323275862068966
+          }
+        }
+      },
+      "matched_fixed": {
+        "fixed2": {
+          "ai_001_010": {
+            "hidden": 34824,
+            "seen": 77224,
+            "accepted_hidden": 14054,
+            "correct": 3063,
+            "foreground": 865,
+            "accepted": 24200,
+            "routes": 2,
+            "recall": 0.0879565816678153,
+            "precision": 0.21794506901949623
+          },
+          "ai_003_007": {
+            "hidden": 1471,
+            "seen": 13548,
+            "accepted_hidden": 540,
+            "correct": 17,
+            "foreground": 1770,
+            "accepted": 109215,
+            "routes": 2,
+            "recall": 0.011556764106050306,
+            "precision": 0.03148148148148148
+          }
+        },
+        "fixed3": {
+          "ai_001_010": {
+            "hidden": 34824,
+            "seen": 77224,
+            "accepted_hidden": 15821,
+            "correct": 2842,
+            "foreground": 1117,
+            "accepted": 29297,
+            "routes": 2,
+            "recall": 0.08161038364346428,
+            "precision": 0.1796346627899627
+          },
+          "ai_003_007": {
+            "hidden": 1471,
+            "seen": 13548,
+            "accepted_hidden": 804,
+            "correct": 27,
+            "foreground": 2759,
+            "accepted": 157855,
+            "routes": 2,
+            "recall": 0.018354860639021073,
+            "precision": 0.033582089552238806
+          }
+        }
+      },
+      "routes": [
+        [
+          "ai_001_010",
+          0
+        ],
+        [
+          "ai_001_010",
+          48
+        ],
+        [
+          "ai_003_007",
+          0
+        ],
+        [
+          "ai_003_007",
+          48
+        ]
+      ],
+      "deploy": false
+    },
+    "audit": {
+      "checkpoint_sha256": "b5244fa85337bc2cc7e730f7503ea2318742a56b99178b5b114c150ca16a1ce9",
+      "metrics": {
+        "ai_001_010": {
+          "hidden": 26172,
+          "seen": 40560,
+          "accepted_hidden": 1478,
+          "correct": 1171,
+          "foreground": 8,
+          "accepted": 5398,
+          "routes": 2,
+          "recall": 0.04474247287177136,
+          "precision": 0.7922868741542625
+        },
+        "ai_003_007": {
+          "hidden": 306,
+          "seen": 15946,
+          "accepted_hidden": 0,
+          "correct": 0,
+          "foreground": 1054,
+          "accepted": 2099,
+          "routes": 2,
+          "recall": 0.0,
+          "precision": 0.0
+        }
+      },
+      "passed": {
+        "ai_001_010": false,
+        "ai_003_007": false
+      },
+      "ablations": {
+        "old_old": {
+          "metrics": {
+            "ai_001_010": {
+              "hidden": 26172,
+              "seen": 40560,
+              "accepted_hidden": 1912,
+              "correct": 1513,
+              "foreground": 22,
+              "accepted": 10992,
+              "routes": 2,
+              "recall": 0.057809873146874524,
+              "precision": 0.7913179916317992
+            },
+            "ai_003_007": {
+              "hidden": 306,
+              "seen": 15946,
+              "accepted_hidden": 0,
+              "correct": 0,
+              "foreground": 1003,
+              "accepted": 2105,
+              "routes": 2,
+              "recall": 0.0,
+              "precision": 0.0
+            }
+          },
+          "passed": {
+            "ai_001_010": false,
+            "ai_003_007": false
+          }
+        },
+        "old_new": {
+          "metrics": {
+            "ai_001_010": {
+              "hidden": 26172,
+              "seen": 40560,
+              "accepted_hidden": 1576,
+              "correct": 1182,
+              "foreground": 3,
+              "accepted": 5746,
+              "routes": 2,
+              "recall": 0.04516276937184777,
+              "precision": 0.75
+            },
+            "ai_003_007": {
+              "hidden": 306,
+              "seen": 15946,
+              "accepted_hidden": 0,
+              "correct": 0,
+              "foreground": 1105,
+              "accepted": 2335,
+              "routes": 2,
+              "recall": 0.0,
+              "precision": 0.0
+            }
+          },
+          "passed": {
+            "ai_001_010": false,
+            "ai_003_007": false
+          }
+        },
+        "new_old": {
+          "metrics": {
+            "ai_001_010": {
+              "hidden": 26172,
+              "seen": 40560,
+              "accepted_hidden": 1723,
+              "correct": 1431,
+              "foreground": 23,
+              "accepted": 9697,
+              "routes": 2,
+              "recall": 0.0546767537826685,
+              "precision": 0.8305281485780616
+            },
+            "ai_003_007": {
+              "hidden": 306,
+              "seen": 15946,
+              "accepted_hidden": 0,
+              "correct": 0,
+              "foreground": 984,
+              "accepted": 1927,
+              "routes": 2,
+              "recall": 0.0,
+              "precision": 0.0
+            }
+          },
+          "passed": {
+            "ai_001_010": false,
+            "ai_003_007": false
+          }
+        },
+        "new_new": {
+          "metrics": {
+            "ai_001_010": {
+              "hidden": 26172,
+              "seen": 40560,
+              "accepted_hidden": 1478,
+              "correct": 1171,
+              "foreground": 8,
+              "accepted": 5398,
+              "routes": 2,
+              "recall": 0.04474247287177136,
+              "precision": 0.7922868741542625
+            },
+            "ai_003_007": {
+              "hidden": 306,
+              "seen": 15946,
+              "accepted_hidden": 0,
+              "correct": 0,
+              "foreground": 1054,
+              "accepted": 2099,
+              "routes": 2,
+              "recall": 0.0,
+              "precision": 0.0
+            }
+          },
+          "passed": {
+            "ai_001_010": false,
+            "ai_003_007": false
+          }
+        }
+      },
+      "cohorts": {
+        "ai_001_010": {
+          "hidden_in_pool": 15547,
+          "old_old": {
+            "correct_top": 9941,
+            "correct_accepted": 1513,
+            "kept_correct_on_old_top": 1513,
+            "corrected_old_wrong_top": 0,
+            "lost_old_correct_top": 0
+          },
+          "old_new": {
+            "correct_top": 9941,
+            "correct_accepted": 1182,
+            "kept_correct_on_old_top": 1182,
+            "corrected_old_wrong_top": 0,
+            "lost_old_correct_top": 0
+          },
+          "new_old": {
+            "correct_top": 12510,
+            "correct_accepted": 1431,
+            "kept_correct_on_old_top": 1430,
+            "corrected_old_wrong_top": 2627,
+            "lost_old_correct_top": 58
+          },
+          "new_new": {
+            "correct_top": 12510,
+            "correct_accepted": 1171,
+            "kept_correct_on_old_top": 1171,
+            "corrected_old_wrong_top": 2627,
+            "lost_old_correct_top": 58
+          }
+        },
+        "ai_003_007": {
+          "hidden_in_pool": 0,
+          "old_old": {
+            "correct_top": 0,
+            "correct_accepted": 0,
+            "kept_correct_on_old_top": 0,
+            "corrected_old_wrong_top": 0,
+            "lost_old_correct_top": 0
+          },
+          "old_new": {
+            "correct_top": 0,
+            "correct_accepted": 0,
+            "kept_correct_on_old_top": 0,
+            "corrected_old_wrong_top": 0,
+            "lost_old_correct_top": 0
+          },
+          "new_old": {
+            "correct_top": 0,
+            "correct_accepted": 0,
+            "kept_correct_on_old_top": 0,
+            "corrected_old_wrong_top": 0,
+            "lost_old_correct_top": 0
+          },
+          "new_new": {
+            "correct_top": 0,
+            "correct_accepted": 0,
+            "kept_correct_on_old_top": 0,
+            "corrected_old_wrong_top": 0,
+            "lost_old_correct_top": 0
+          }
+        }
+      },
+      "baselines": {
+        "fixed2": {
+          "ai_001_010": {
+            "hidden": 26172,
+            "seen": 40560,
+            "accepted_hidden": 11664,
+            "correct": 7734,
+            "foreground": 0,
+            "accepted": 60098,
+            "routes": 2,
+            "recall": 0.29550664832645573,
+            "precision": 0.6630658436213992
+          },
+          "ai_003_007": {
+            "hidden": 306,
+            "seen": 15946,
+            "accepted_hidden": 112,
+            "correct": 0,
+            "foreground": 7342,
+            "accepted": 125566,
+            "routes": 2,
+            "recall": 0.0,
+            "precision": 0.0
+          }
+        },
+        "fixed3": {
+          "ai_001_010": {
+            "hidden": 26172,
+            "seen": 40560,
+            "accepted_hidden": 16179,
+            "correct": 10548,
+            "foreground": 20,
+            "accepted": 116272,
+            "routes": 2,
+            "recall": 0.4030261348005502,
+            "precision": 0.6519562395698127
+          },
+          "ai_003_007": {
+            "hidden": 306,
+            "seen": 15946,
+            "accepted_hidden": 306,
+            "correct": 0,
+            "foreground": 10360,
+            "accepted": 168213,
+            "routes": 2,
+            "recall": 0.0,
+            "precision": 0.0
+          }
+        }
+      },
+      "matched_fixed": {
+        "fixed2": {
+          "ai_001_010": {
+            "hidden": 26172,
+            "seen": 40560,
+            "accepted_hidden": 11664,
+            "correct": 7734,
+            "foreground": 0,
+            "accepted": 60098,
+            "routes": 2,
+            "recall": 0.29550664832645573,
+            "precision": 0.6630658436213992
+          },
+          "ai_003_007": {
+            "hidden": 306,
+            "seen": 15946,
+            "accepted_hidden": 112,
+            "correct": 0,
+            "foreground": 7342,
+            "accepted": 125566,
+            "routes": 2,
+            "recall": 0.0,
+            "precision": 0.0
+          }
+        },
+        "fixed3": {
+          "ai_001_010": {
+            "hidden": 26172,
+            "seen": 40560,
+            "accepted_hidden": 16179,
+            "correct": 10548,
+            "foreground": 20,
+            "accepted": 116272,
+            "routes": 2,
+            "recall": 0.4030261348005502,
+            "precision": 0.6519562395698127
+          },
+          "ai_003_007": {
+            "hidden": 306,
+            "seen": 15946,
+            "accepted_hidden": 306,
+            "correct": 0,
+            "foreground": 10360,
+            "accepted": 168213,
+            "routes": 2,
+            "recall": 0.0,
+            "precision": 0.0
+          }
+        }
+      },
+      "routes": [
+        [
+          "ai_001_010",
+          24
+        ],
+        [
+          "ai_001_010",
+          72
+        ],
+        [
+          "ai_003_007",
+          24
+        ],
+        [
+          "ai_003_007",
+          72
+        ]
+      ]
+    },
+    "heldout": {
+      "checkpoint_sha256": "b5244fa85337bc2cc7e730f7503ea2318742a56b99178b5b114c150ca16a1ce9",
+      "metrics": {
+        "ai_001_010": {
+          "hidden": 4275,
+          "seen": 19488,
+          "accepted_hidden": 24,
+          "correct": 0,
+          "foreground": 9,
+          "accepted": 218,
+          "routes": 2,
+          "recall": 0.0,
+          "precision": 0.0
+        },
+        "ai_003_007": {
+          "hidden": 169,
+          "seen": 33315,
+          "accepted_hidden": 0,
+          "correct": 0,
+          "foreground": 19,
+          "accepted": 243,
+          "routes": 2,
+          "recall": 0.0,
+          "precision": 0.0
+        }
+      },
+      "passed": {
+        "ai_001_010": false,
+        "ai_003_007": false
+      },
+      "ablations": {
+        "old_old": {
+          "metrics": {
+            "ai_001_010": {
+              "hidden": 4275,
+              "seen": 19488,
+              "accepted_hidden": 100,
+              "correct": 0,
+              "foreground": 14,
+              "accepted": 437,
+              "routes": 2,
+              "recall": 0.0,
+              "precision": 0.0
+            },
+            "ai_003_007": {
+              "hidden": 169,
+              "seen": 33315,
+              "accepted_hidden": 0,
+              "correct": 0,
+              "foreground": 520,
+              "accepted": 729,
+              "routes": 2,
+              "recall": 0.0,
+              "precision": 0.0
+            }
+          },
+          "passed": {
+            "ai_001_010": false,
+            "ai_003_007": false
+          }
+        },
+        "old_new": {
+          "metrics": {
+            "ai_001_010": {
+              "hidden": 4275,
+              "seen": 19488,
+              "accepted_hidden": 30,
+              "correct": 0,
+              "foreground": 10,
+              "accepted": 275,
+              "routes": 2,
+              "recall": 0.0,
+              "precision": 0.0
+            },
+            "ai_003_007": {
+              "hidden": 169,
+              "seen": 33315,
+              "accepted_hidden": 0,
+              "correct": 0,
+              "foreground": 19,
+              "accepted": 245,
+              "routes": 2,
+              "recall": 0.0,
+              "precision": 0.0
+            }
+          },
+          "passed": {
+            "ai_001_010": false,
+            "ai_003_007": false
+          }
+        },
+        "new_old": {
+          "metrics": {
+            "ai_001_010": {
+              "hidden": 4275,
+              "seen": 19488,
+              "accepted_hidden": 86,
+              "correct": 0,
+              "foreground": 11,
+              "accepted": 385,
+              "routes": 2,
+              "recall": 0.0,
+              "precision": 0.0
+            },
+            "ai_003_007": {
+              "hidden": 169,
+              "seen": 33315,
+              "accepted_hidden": 0,
+              "correct": 0,
+              "foreground": 437,
+              "accepted": 628,
+              "routes": 2,
+              "recall": 0.0,
+              "precision": 0.0
+            }
+          },
+          "passed": {
+            "ai_001_010": false,
+            "ai_003_007": false
+          }
+        },
+        "new_new": {
+          "metrics": {
+            "ai_001_010": {
+              "hidden": 4275,
+              "seen": 19488,
+              "accepted_hidden": 24,
+              "correct": 0,
+              "foreground": 9,
+              "accepted": 218,
+              "routes": 2,
+              "recall": 0.0,
+              "precision": 0.0
+            },
+            "ai_003_007": {
+              "hidden": 169,
+              "seen": 33315,
+              "accepted_hidden": 0,
+              "correct": 0,
+              "foreground": 19,
+              "accepted": 243,
+              "routes": 2,
+              "recall": 0.0,
+              "precision": 0.0
+            }
+          },
+          "passed": {
+            "ai_001_010": false,
+            "ai_003_007": false
+          }
+        }
+      },
+      "cohorts": {
+        "ai_001_010": {
+          "hidden_in_pool": 0,
+          "old_old": {
+            "correct_top": 0,
+            "correct_accepted": 0,
+            "kept_correct_on_old_top": 0,
+            "corrected_old_wrong_top": 0,
+            "lost_old_correct_top": 0
+          },
+          "old_new": {
+            "correct_top": 0,
+            "correct_accepted": 0,
+            "kept_correct_on_old_top": 0,
+            "corrected_old_wrong_top": 0,
+            "lost_old_correct_top": 0
+          },
+          "new_old": {
+            "correct_top": 0,
+            "correct_accepted": 0,
+            "kept_correct_on_old_top": 0,
+            "corrected_old_wrong_top": 0,
+            "lost_old_correct_top": 0
+          },
+          "new_new": {
+            "correct_top": 0,
+            "correct_accepted": 0,
+            "kept_correct_on_old_top": 0,
+            "corrected_old_wrong_top": 0,
+            "lost_old_correct_top": 0
+          }
+        },
+        "ai_003_007": {
+          "hidden_in_pool": 0,
+          "old_old": {
+            "correct_top": 0,
+            "correct_accepted": 0,
+            "kept_correct_on_old_top": 0,
+            "corrected_old_wrong_top": 0,
+            "lost_old_correct_top": 0
+          },
+          "old_new": {
+            "correct_top": 0,
+            "correct_accepted": 0,
+            "kept_correct_on_old_top": 0,
+            "corrected_old_wrong_top": 0,
+            "lost_old_correct_top": 0
+          },
+          "new_old": {
+            "correct_top": 0,
+            "correct_accepted": 0,
+            "kept_correct_on_old_top": 0,
+            "corrected_old_wrong_top": 0,
+            "lost_old_correct_top": 0
+          },
+          "new_new": {
+            "correct_top": 0,
+            "correct_accepted": 0,
+            "kept_correct_on_old_top": 0,
+            "corrected_old_wrong_top": 0,
+            "lost_old_correct_top": 0
+          }
+        }
+      },
+      "baselines": {
+        "fixed2": {
+          "ai_001_010": {
+            "hidden": 4275,
+            "seen": 19488,
+            "accepted_hidden": 0,
+            "correct": 0,
+            "foreground": 0,
+            "accepted": 0,
+            "routes": 2,
+            "recall": 0.0,
+            "precision": 0.0
+          },
+          "ai_003_007": {
+            "hidden": 169,
+            "seen": 33315,
+            "accepted_hidden": 123,
+            "correct": 0,
+            "foreground": 19741,
+            "accepted": 107491,
+            "routes": 2,
+            "recall": 0.0,
+            "precision": 0.0
+          }
+        },
+        "fixed3": {
+          "ai_001_010": {
+            "hidden": 4275,
+            "seen": 19488,
+            "accepted_hidden": 274,
+            "correct": 6,
+            "foreground": 405,
+            "accepted": 47220,
+            "routes": 2,
+            "recall": 0.0014035087719298245,
+            "precision": 0.021897810218978103
+          },
+          "ai_003_007": {
+            "hidden": 169,
+            "seen": 33315,
+            "accepted_hidden": 123,
+            "correct": 0,
+            "foreground": 26272,
+            "accepted": 150004,
+            "routes": 2,
+            "recall": 0.0,
+            "precision": 0.0
+          }
+        }
+      },
+      "matched_fixed": {
+        "fixed2": {
+          "ai_001_010": {
+            "hidden": 4275,
+            "seen": 19488,
+            "accepted_hidden": 0,
+            "correct": 0,
+            "foreground": 0,
+            "accepted": 0,
+            "routes": 2,
+            "recall": 0.0,
+            "precision": 0.0
+          },
+          "ai_003_007": {
+            "hidden": 169,
+            "seen": 33315,
+            "accepted_hidden": 123,
+            "correct": 0,
+            "foreground": 19741,
+            "accepted": 107491,
+            "routes": 2,
+            "recall": 0.0,
+            "precision": 0.0
+          }
+        },
+        "fixed3": {
+          "ai_001_010": {
+            "hidden": 4275,
+            "seen": 19488,
+            "accepted_hidden": 274,
+            "correct": 6,
+            "foreground": 405,
+            "accepted": 47220,
+            "routes": 2,
+            "recall": 0.0014035087719298245,
+            "precision": 0.021897810218978103
+          },
+          "ai_003_007": {
+            "hidden": 169,
+            "seen": 33315,
+            "accepted_hidden": 123,
+            "correct": 0,
+            "foreground": 26272,
+            "accepted": 150004,
+            "routes": 2,
+            "recall": 0.0,
+            "precision": 0.0
+          }
+        }
+      },
+      "routes": [
+        [
+          "ai_001_010",
+          36
+        ],
+        [
+          "ai_001_010",
+          84
+        ],
+        [
+          "ai_003_007",
+          36
+        ],
+        [
+          "ai_003_007",
+          84
+        ]
+      ]
+    },
+    "render-test": {
+      "checkpoint_sha256": "b5244fa85337bc2cc7e730f7503ea2318742a56b99178b5b114c150ca16a1ce9",
+      "rows": [
+        {
+          "scene": "ai_001_010",
+          "source_frame": 0,
+          "camera": "A",
+          "method": "commit-rank",
+          "accepted_candidates": 5453,
+          "added_gaussians": 3016,
+          "hidden": 26277,
+          "correct_hidden": 805,
+          "false_foreground_gt": 216,
+          "new_occlusion_of_old_render": 0
+        },
+        {
+          "scene": "ai_001_010",
+          "source_frame": 0,
+          "camera": "new_camera",
+          "method": "commit-rank",
+          "accepted_candidates": 5453,
+          "added_gaussians": 3016,
+          "hidden": 5594,
+          "correct_hidden": 42,
+          "false_foreground_gt": 2,
+          "new_occlusion_of_old_render": 0
+        },
+        {
+          "scene": "ai_001_010",
+          "source_frame": 48,
+          "camera": "A",
+          "method": "commit-rank",
+          "accepted_candidates": 0,
+          "added_gaussians": 0,
+          "hidden": 8547,
+          "correct_hidden": 0,
+          "false_foreground_gt": 0,
+          "new_occlusion_of_old_render": 0
+        },
+        {
+          "scene": "ai_001_010",
+          "source_frame": 48,
+          "camera": "new_camera",
+          "method": "commit-rank",
+          "accepted_candidates": 0,
+          "added_gaussians": 0,
+          "hidden": 42558,
+          "correct_hidden": 0,
+          "false_foreground_gt": 0,
+          "new_occlusion_of_old_render": 0
+        },
+        {
+          "scene": "ai_003_007",
+          "source_frame": 0,
+          "camera": "A",
+          "method": "commit-rank",
+          "accepted_candidates": 3038,
+          "added_gaussians": 1380,
+          "hidden": 1471,
+          "correct_hidden": 3,
+          "false_foreground_gt": 939,
+          "new_occlusion_of_old_render": 0
+        },
+        {
+          "scene": "ai_003_007",
+          "source_frame": 0,
+          "camera": "new_camera",
+          "method": "commit-rank",
+          "accepted_candidates": 3038,
+          "added_gaussians": 1380,
+          "hidden": 13971,
+          "correct_hidden": 13,
+          "false_foreground_gt": 1005,
+          "new_occlusion_of_old_render": 199
+        },
+        {
+          "scene": "ai_003_007",
+          "source_frame": 48,
+          "camera": "A",
+          "method": "commit-rank",
+          "accepted_candidates": 0,
+          "added_gaussians": 0,
+          "hidden": 0,
+          "correct_hidden": 0,
+          "false_foreground_gt": 0,
+          "new_occlusion_of_old_render": 0
+        },
+        {
+          "scene": "ai_003_007",
+          "source_frame": 48,
+          "camera": "new_camera",
+          "method": "commit-rank",
+          "accepted_candidates": 0,
+          "added_gaussians": 0,
+          "hidden": 0,
+          "correct_hidden": 0,
+          "false_foreground_gt": 0,
+          "new_occlusion_of_old_render": 0
+        }
+      ]
+    }
+  }
+}

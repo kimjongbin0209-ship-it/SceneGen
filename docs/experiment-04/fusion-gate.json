@@ -1,0 +1,15 @@
+{
+  "split": {"train":["ai_001_001","ai_001_002","ai_001_003","ai_001_004"],"validation":["ai_003_010","ai_004_003"],"test":["ai_001_010","ai_003_007"]},
+  "old_frame_ids": [0,48],
+  "target": "next available captured frame after old; A is target, B and C share target orientation and are displaced -0.20m and +0.20m in target-camera x",
+  "seed": 378431,
+  "inputs": "original source RGB, cached DA3 depth, camera poses, masked SDXL images and depths predicted from them. No target truth as input.",
+  "depth_relative_tolerance": 0.10,
+  "baseline": "fixed two-view A,B; also compare fixed three-view A,B,C",
+  "per_scene": {"min_hidden_recall_gain_pp_over_two":5,"min_hidden_precision":0.80,"max_extra_false_foreground_pixels_over_two":0,"min_hidden_recall_gain_pp_over_fixed_three":0},
+  "foreground": "accepted depth on previously visible target truth more than max(0.05m, 2.5 percent of truth depth) in front",
+  "recall_denominator": "all GT disoccluded pixels inside old frustum, including pixels outside the proposed edit",
+  "precision_denominator": "all accepted estimates on GT disoccluded pixels",
+  "decision": "All validation and both test scenes must pass. Select checkpoints and cutoffs on validation only. If the first model fails validation, train the second with hard foreground negatives, depth perturbations and depth ranking. Evaluate test once after selection. If deployment fails, withhold new prompt-only world.",
+  "scope": "Learning the depth-hypothesis selection and fusion decision in the masked SDXL pipeline; correctness on indoor Hypersim is a prerequisite for a new creative run."
+}

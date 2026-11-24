@@ -1,0 +1,163 @@
+{
+  "frames": {
+    "W1": {
+      "grid": {
+        "screen_alpha_coverage": 0.7619184027777778,
+        "normal_relief": {
+          "brick": {
+            "rays": 12472,
+            "common_fraction": 1.0,
+            "median_m": -0.0011869339616903212,
+            "p90_abs_m": 0.014925954898799856
+          },
+          "window": {
+            "rays": 12726,
+            "common_fraction": 1.0,
+            "median_m": 0.015589550638513935,
+            "p90_abs_m": 0.034834425579326436
+          },
+          "door": {
+            "rays": 2508,
+            "common_fraction": 1.0,
+            "median_m": 0.011439043055493526,
+            "p90_abs_m": 0.023425209769642817
+          }
+        }
+      },
+      "da3": {
+        "screen_alpha_coverage": 0.7623394097222222,
+        "normal_relief": {
+          "brick": {
+            "rays": 12472,
+            "common_fraction": 1.0,
+            "median_m": -0.004237887580233359,
+            "p90_abs_m": 0.01870127825823135
+          },
+          "window": {
+            "rays": 12726,
+            "common_fraction": 1.0,
+            "median_m": 0.043037785868789355,
+            "p90_abs_m": 0.055913093799208724
+          },
+          "door": {
+            "rays": 2508,
+            "common_fraction": 1.0,
+            "median_m": 0.2007845520655936,
+            "p90_abs_m": 0.20612623851875617
+          }
+        }
+      }
+    },
+    "middle": {
+      "grid": {
+        "screen_alpha_coverage": 0.7722569444444445
+      },
+      "da3": {
+        "screen_alpha_coverage": 0.7686631944444444
+      }
+    },
+    "W2": {
+      "grid": {
+        "screen_alpha_coverage": 0.7821223958333333,
+        "normal_relief": {
+          "brick": {
+            "rays": 14444,
+            "common_fraction": 1.0,
+            "median_m": -0.0017947606908504427,
+            "p90_abs_m": 0.016528286015926538
+          },
+          "window": {
+            "rays": 10332,
+            "common_fraction": 1.0,
+            "median_m": 0.017478598105417128,
+            "p90_abs_m": 0.035545981536439765
+          },
+          "door": {
+            "rays": 2737,
+            "common_fraction": 1.0,
+            "median_m": 0.013640122138264562,
+            "p90_abs_m": 0.024182502963195227
+          }
+        }
+      },
+      "da3": {
+        "screen_alpha_coverage": 0.7677213541666666,
+        "normal_relief": {
+          "brick": {
+            "rays": 14444,
+            "common_fraction": 1.0,
+            "median_m": -0.0030524002962667995,
+            "p90_abs_m": 0.014137292212600532
+          },
+          "window": {
+            "rays": 10332,
+            "common_fraction": 1.0,
+            "median_m": 0.046054723373886816,
+            "p90_abs_m": 0.053576072541946074
+          },
+          "door": {
+            "rays": 2737,
+            "common_fraction": 1.0,
+            "median_m": 0.19743806789659057,
+            "p90_abs_m": 0.2032882485705168
+          }
+        }
+      }
+    }
+  },
+  "gsplat": "1.5.3",
+  "vram": {
+    "gpu": "GRID A100D-20C",
+    "visible_devices": 1,
+    "nvidia_smi_start": "GRID A100D-20C, 20480, 11881, 550.90.07",
+    "device_total_bytes": 21470511104,
+    "budget_bytes": 20000000000,
+    "allocator_limit_bytes": 5377738752,
+    "device_used_at_start_bytes": 14085390336,
+    "device_used_peak_bytes": 14591000576,
+    "sample_count": 31,
+    "sample_interval_s": 0.075,
+    "torch_version": "2.6.0+cu124",
+    "cuda_version": "12.4",
+    "stages": {
+      "W1-grid": {
+        "sampled_device_peak_bytes": 14412742656,
+        "allocated_peak_bytes": 235634688,
+        "reserved_peak_bytes": 247463936,
+        "seconds": 0.8865815112367272
+      },
+      "W1-da3": {
+        "sampled_device_peak_bytes": 14591000576,
+        "allocated_peak_bytes": 247897088,
+        "reserved_peak_bytes": 425721856,
+        "seconds": 0.03658762760460377
+      },
+      "middle-grid": {
+        "sampled_device_peak_bytes": 14591000576,
+        "allocated_peak_bytes": 246128640,
+        "reserved_peak_bytes": 425721856,
+        "seconds": 0.018000934273004532
+      },
+      "middle-da3": {
+        "sampled_device_peak_bytes": 14591000576,
+        "allocated_peak_bytes": 227498496,
+        "reserved_peak_bytes": 425721856,
+        "seconds": 0.01636070478707552
+      },
+      "W2-grid": {
+        "sampled_device_peak_bytes": 14591000576,
+        "allocated_peak_bytes": 255190016,
+        "reserved_peak_bytes": 425721856,
+        "seconds": 0.006055155768990517
+      },
+      "W2-da3": {
+        "sampled_device_peak_bytes": 14591000576,
+        "allocated_peak_bytes": 210295808,
+        "reserved_peak_bytes": 425721856,
+        "seconds": 0.013185051269829273
+      }
+    },
+    "measurement_error": null
+  },
+  "outcome": "Positive relief is behind the brick plane. No metric depth ground truth is available."
+}
