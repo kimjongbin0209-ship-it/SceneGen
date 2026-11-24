@@ -50,11 +50,27 @@ def anchor_to_cylinder(rgb, anchor):
     return pano, known
 
 
-def outpaint(pipe, embeddings, pano, known, seed, strength=1.0):
-    """Fill the cylinder left and right of the anchor with two SDXL inpainting calls."""
+def join_score(rgb, generated):
+    """Visible-seam score of a composite: low-pass gradient on the join over 12 px away."""
+    from .meadow_dust import seam_step
+
+    labels = generated.astype(np.int64)
+    score, _ = seam_step(rgb, labels, np.ones(generated.shape, "f4"), min_region=50)
+    return score["ratio"] if score else float("inf")
+
+
+def outpaint(pipe, embeddings, pano, known, seed, strength=1.0, band=96, candidates=4):
+    """Fill the cylinder left and right of the anchor with SDXL inpainting.
+
+    The edit is widened by `band` px into the anchor so SDXL redraws the join itself; the result
+    is Poisson-blended onto the untouched anchor, and among `candidates` seeds the one with the
+    least visible join is kept (inference-time search, as in CreativeGen's seam search).
+    """
+    import cv2
     import torch
     from PIL import Image
 
+    from .inpaint import poisson
     from .town_memory import guide_image
 
     h, w = known.shape
@@ -63,24 +79,33 @@ def outpaint(pipe, embeddings, pano, known, seed, strength=1.0):
     calls = []
     for k, start in enumerate((0, w - window)):
         sl = slice(start, start + window)
-        part, have = pano[:, sl], known[:, sl]
-        edit = ~have
-        if not edit.any():
+        part, have = pano[:, sl].copy(), known[:, sl].copy()
+        hole = ~have
+        if not hole.any():
             continue
+        # Widen only sideways: the small top/bottom gaps of the cylinder warp must not release
+        # the anchor's own sky and ground.
+        edit = cv2.dilate(hole.astype("u1"), np.ones((1, 2 * band + 1), "u1")) > 0
 
         class View:
             rgb, supported = part, have
 
-        init = guide_image(View, edit)
-        with torch.inference_mode():
-            out = pipe(**embeddings, image=Image.fromarray(init), mask_image=Image.fromarray(edit.astype("u1") * 255),
-                       strength=strength, width=window, height=h, original_size=(h, window),
-                       target_size=(h, window), num_inference_steps=32, guidance_scale=5.0,
-                       generator=torch.Generator(device="cpu").manual_seed(seed + k)).images[0]
-        out = np.asarray(out)
-        part = np.where(edit[..., None], out, part)
-        pano[:, sl], known[:, sl] = part, True
-        calls.append({"window": [start, start + window], "seed": seed + k, "edited_px": int(edit.sum())})
+        init = guide_image(View, hole)
+        best = None
+        for c in range(candidates):
+            s = seed + 100 * k + c
+            with torch.inference_mode():
+                out = pipe(**embeddings, image=Image.fromarray(init), mask_image=Image.fromarray(edit.astype("u1") * 255),
+                           strength=strength, width=window, height=h, original_size=(h, window),
+                           target_size=(h, window), num_inference_steps=32, guidance_scale=5.0,
+                           generator=torch.Generator(device="cpu").manual_seed(s)).images[0]
+            joined = poisson(np.asarray(out), part, edit)
+            score = join_score(joined, edit)
+            calls.append({"window": [start, start + window], "seed": s, "join_ratio": score})
+            if best is None or score < best[0]:
+                best = (score, joined, s)
+        pano[:, sl], known[:, sl] = best[1], True
+        calls.append({"window": [start, start + window], "selected_seed": best[2], "edited_px": int(edit.sum())})
     return pano, calls
 
 

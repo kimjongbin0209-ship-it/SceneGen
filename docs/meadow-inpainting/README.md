@@ -62,6 +62,28 @@ README의 명령을 KCLOUD에서 처음부터 다시 실행했다(`runs/meadow_p
 - **남은 이음선은 내용이 서로 다른 데서 온다.** 프레임 123 왼쪽 언덕의 세로 이음선은 세 조건 모두에 있다. 원래 화면 밖의 언덕을 채운 정거장이 앵커와 다른 모양의 언덕을 그렸기 때문이다. 색이나 깊이를 경계에서 맞춰도 두 언덕의 윤곽은 이어지지 않는다. 이것은 시점마다 따로 생성하는 구조의 한계이며, 필요한 시야를 한 번에 생성하는 방향(공유 파노라마)이 다음 단계다. [기준선·edge-aware·깊이 맞춤](evidence/base-edge-depthseat.jpg)
 - 이음선 지표는 장면 하나, 시드 하나, 25프레임에서 잰 것이다. 2,810과 2,995의 차이처럼 작은 차이는 잡음 범위일 수 있다.
 
+## 공유 파노라마 (`--panorama`, 2026-11-24)
+
+정거장마다 서로 무관한 좌·우·후방 참고 이미지를 쓰는 대신, 앵커를 Front 카메라 중심의 원통에 펴고 SDXL Base로 좌우를 ±80°까지 바깥 그리기했다. 각 정거장은 광선 방향으로 이 한 장에서 참고 이미지를 가져온다(먼 풍경으로 보고 이동량은 무시). `reconstruction/meadow_panorama.py`
+
+- v1: 좌우 각 1회 인페인팅. 왼쪽 접합에 세로 경계가 남았다. [파노라마](evidence/panorama-v1.jpg)
+- v2: 접합 안쪽 96 px를 다시 그리게 하고, 포아송으로 앵커에 붙이고, 시드 4개 중 접합 점수가 가장 낮은 것을 골랐다(CreativeGen의 seam search). 그런데 원통 변환의 위·아래 빈틈까지 함께 넓어져 앵커의 하늘과 땅을 다시 그려 버렸다. [실패 예](evidence/panorama-v2-band-too-wide.jpg)
+- v3: 넓히는 방향을 좌우로만 제한했다. 두 접합 모두 거의 보이지 않는다. 하늘 위쪽에 작은 어두운 얼룩이 하나 남는다. [파노라마](evidence/panorama-v3.jpg) · [시드별 점수](evidence/panorama-v3-calls.json)
+
+| 조건 (모두 `--edge-aware --depth-poisson`) | 융합 직후 | 가림 해제 보정 후 | 보이는 이음선 | 경계 그래디언트 비 | 고립 가우시안 (A / B) |
+|---|---:|---:|---:|---:|---:|
+| 기준선 (옵션 없음) | 92.20 / 88.08% | 94.84 / 92.11% | 2,995 | 0.902 | 3,787 / 3,107 |
+| 정거장별 참고 이미지 | 94.24 / 90.04% | 96.91 / 94.26% | 2,967 | 0.891 | 2,962 / 3,105 |
+| 파노라마 v1 | **95.37 / 92.31%** | **97.82 / 95.92%** | **2,850** | **0.859** | 3,047 / 3,155 |
+| 파노라마 v3 | 94.76 / 90.83% | 97.10 / 94.05% | 3,025 | 0.893 | 2,819 / 3,017 |
+
+지지율은 138개 보간 프레임의 평균/최저다. 다섯 조건 모두 최종 지지율은 99.99%이고 기존 73프레임 보호 위반은 0이다.
+
+- **지지율은 확실히 오른다.** 파노라마 v1은 기준선보다 융합 직후 +3.2 pp(최저 +4.2 pp), 가림 해제 보정 후 +3.0 pp(최저 +3.8 pp)다. 새 표면이 기존 표면과 맞아 보호 검사를 더 많이 통과한다.
+- **이음선은 줄었다고 말할 수 없다.** v1이 가장 낮지만 기준선과의 차이가 5% 안팎이고, 파노라마 자체가 더 깨끗한 v3은 기준선과 같다. 장면 하나·시드 하나의 차이다.
+- **월드에 남는 이음선은 파노라마가 아니라 정거장 단계에서 생긴다.** v3의 파노라마에는 보이는 접합이 없는데도 월드에는 세로 경계가 남는다(오른쪽 끝 언덕과 앵커의 나무, 왼쪽 언덕). 정거장마다 (1) 파노라마를 무한원으로 보고 재투영해서 이동 시차가 무시되고, (2) SDXL이 strength 0.55로 다시 그리고, (3) DA2가 그 결과에서 깊이를 따로 추정하기 때문에 같은 언덕이 정거장마다 조금씩 다른 위치와 모양으로 놓인다. [기준선과 파노라마 v3](evidence/base-vs-panorama.jpg)
+- **다음 단계.** 먼 풍경을 정거장마다 다시 만들지 않고, 파노라마 한 장에서 RGB-D를 한 번 만들어 모든 정거장이 같은 배경 표면을 공유하게 한다. 정거장 인페인팅은 가까운 땅과 가림 해제 영역에만 쓴다.
+
 ## 재현
 
 ~~~sh
@@ -69,6 +91,7 @@ bash scripts/setup_kcloud_gsplat_env.sh   # 최초 1회
 scripts/meadow_pipeline.sh runs/meadow-base                    # 기준선
 EA=--edge-aware scripts/meadow_pipeline.sh runs/meadow-edge   # 옵션
 EA=--edge-aware BLEND=--depth-poisson FROM=runs/meadow-edge scripts/meadow_pipeline.sh runs/meadow-edge-dpoisson
+EA=--edge-aware BLEND="--depth-poisson --panorama" FROM=runs/meadow-edge scripts/meadow_pipeline.sh runs/meadow-edge-dp-pano
 python -m reconstruction.meadow_dust --world OUT/expanded/explore/world.npz --path OUT/expanded/explore/world.json \
   --anchor-rgbd BASE/world/Front-rgbd.npz --boxes-from BASE/expanded/explore/world.npz --frames 41 102 123 --seam-every 6 --output DUST
 ~~~
