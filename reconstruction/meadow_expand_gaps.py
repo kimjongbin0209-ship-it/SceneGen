@@ -213,7 +213,11 @@ if __name__ == "__main__":
         action="store_true",
         help="Build a render-only RGB-D background for residual holes",
     )
+    parser.add_argument("--edge-aware", action="store_true", help="Snap silhouette depths of new splats")
     args = parser.parse_args()
+    from . import meadow_world
+
+    meadow_world.EDGE_AWARE = args.edge_aware
     if args.background:
         background(args.root, args.source, args.output)
     else:

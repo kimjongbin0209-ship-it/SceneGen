@@ -16,6 +16,7 @@ from .cuda import MemoryBudget, Renderer
 from .harbor_kcloud_placement import screen, transport
 from .harbor_pose_sampling import BUDGET_BYTES, EMB_KEYS, checksum, write_record
 from .lucid_da2 import MetricDepth
+from . import meadow_world
 from .lucid_station_world import fit_depth
 from .meadow_disocclusion import select_safe
 from .meadow_world import GRID, KEYFRAMES, route, surface
@@ -101,28 +102,33 @@ def landscape_plates(pipe, out):
     return plates
 
 
-def fill(pipe, embeddings, guide, seed, plate):
+def fill(pipe, embeddings, guide, seed, plate, depth=None):
     edit = ~guide.supported
     if not edit.any():
         return guide.rgb.copy()
-    extended = guide_image(guide, edit)
+    # With --edge-aware, pixels clearly in front of their surroundings (the animals) are not
+    # extended or mirrored into the hole: only the background side of a silhouette is.
+    source = guide if depth is None else meadow_world.background_sources(guide, depth)[0]
+    extended = guide_image(source, edit)
     distance, labels = cv2.distanceTransformWithLabels(
-        edit.astype("u1"), cv2.DIST_L2, 5, labelType=cv2.DIST_LABEL_PIXEL
+        (~source.supported).astype("u1"), cv2.DIST_L2, 5, labelType=cv2.DIST_LABEL_PIXEL
     )
     # Reflect a short, actually observed strip to carry grass texture and the hillside
     # silhouette through the join. Beyond that strip SDXL supplies a new landscape.
     yy, xx = np.indices(edit.shape, dtype="f4")
     coords = np.zeros((int(labels.max()) + 1, 2), "f4")
-    coords[labels[~edit]] = np.stack((xx[~edit], yy[~edit]), axis=-1)
+    coords[labels[source.supported]] = np.stack((xx[source.supported], yy[source.supported]), axis=-1)
     near = coords[labels]
     offset = near - np.stack((xx, yy), axis=-1)
     uv = near + offset * np.minimum(1.0, 96.0 / np.maximum(distance, 1.0))[..., None]
+    if depth is not None:
+        distance = cv2.distanceTransform(edit.astype("u1"), cv2.DIST_L2, 5)
     reflected = cv2.remap(
         guide.rgb, uv, None, cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE
     )
     reliable = (
         cv2.remap(
-            guide.supported.astype("f4"),
+            source.supported.astype("f4"),
             uv,
             None,
             cv2.INTER_LINEAR,
@@ -206,6 +212,7 @@ def build(args):
         "prompt": LANDSCAPE,
         "negative": NEGATIVE,
         "strength": STRENGTH,
+        **({"edge_aware": True} if meadow_world.EDGE_AWARE else {}),
         "plate_prompts": PLATE_PROMPTS,
         "depth_sha256": old["depth_weights"],
         "original_sources": {
@@ -271,7 +278,8 @@ def build(args):
                     side = (
                         "Left" if pose[2] < -1 else "Right" if pose[2] > 1 else "Rear"
                     )
-                    rgb = fill(pipe, embeddings, guide, seed, plates[side])
+                    rgb = fill(pipe, embeddings, guide, seed, plates[side],
+                               obs.depth if meadow_world.EDGE_AWARE else None)
                     Image.fromarray(rgb).save(img)
                     raw, hw = da.estimate(rgb)
                     raw = cv2.resize(raw, GRID, interpolation=cv2.INTER_AREA)
@@ -331,4 +339,7 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     for arg in ("root", "output", "model", "depth"):
         parser.add_argument("--" + arg, type=Path, required=True)
-    build(parser.parse_args())
+    parser.add_argument("--edge-aware", action="store_true", help="Snap silhouette depths, no foreground colour in fills")
+    args = parser.parse_args()
+    meadow_world.EDGE_AWARE = args.edge_aware
+    build(args)

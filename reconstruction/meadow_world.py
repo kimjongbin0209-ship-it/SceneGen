@@ -38,10 +38,47 @@ KEYFRAMES = [
 ]
 STRENGTH = 0.78
 STRIDE = 2
+# Opt-in (--edge-aware): snap silhouette depths and keep foreground colour out of hole fills.
+EDGE_AWARE = False
+EDGE_WINDOW = 5
+EDGE_JUMP = 0.10
+FOREGROUND_RATIO = 0.8
+FOREGROUND_WINDOW = 41
+
+
+def snap_edges(depth, window=EDGE_WINDOW, jump=EDGE_JUMP):
+    """Move depths on a discontinuity to the nearer local extreme so no splat floats between layers."""
+    finite = np.isfinite(depth) & (depth > 0)
+    kernel = np.ones((window, window), np.uint8)
+    lo = cv2.erode(np.where(finite, depth, np.inf).astype("f4"), kernel)
+    hi = cv2.dilate(np.where(finite, depth, 0).astype("f4"), kernel)
+    edge = finite & np.isfinite(lo) & (hi - lo > jump * lo)
+    snapped = np.where(np.abs(depth - lo) <= np.abs(hi - depth), lo, hi)
+    return np.where(edge, snapped, depth), edge
+
+
+def foreground(depth, near, ratio=FOREGROUND_RATIO, window=FOREGROUND_WINDOW):
+    """Supported pixels clearly in front of their surroundings next to a hole (an animal's outline)."""
+    d = np.nan_to_num(depth, nan=0.0, posinf=0.0).astype("f4")
+    kernel = np.ones((window, window), np.uint8)
+    return (d > 0) & (d < ratio * cv2.dilate(d, kernel)) & (cv2.dilate(near.astype("u1"), kernel) > 0)
+
+
+def background_sources(guide, depth):
+    """The guide with foreground pixels removed as colour sources for extension into the hole."""
+    from types import SimpleNamespace
+
+    edit = ~guide.supported
+    size = edit.shape[::-1]
+    small = cv2.resize(edit.astype("u1"), depth.shape[::-1], interpolation=cv2.INTER_NEAREST) > 0
+    fg = cv2.resize(foreground(depth, small).astype("u1"), size, interpolation=cv2.INTER_NEAREST) > 0
+    return SimpleNamespace(rgb=guide.rgb, supported=guide.supported & ~fg), fg
 
 
 def surface(cam, rgb, depth, valid, source):
     """Set splat footprints from local depth derivatives in the two image directions."""
+    if EDGE_AWARE:
+        depth, _ = snap_edges(depth)
     select = valid & np.isfinite(depth) & (depth > 0.15) & (depth < 160)
     y, x = np.nonzero(select[1::STRIDE, 1::STRIDE])
     if not len(x):
@@ -80,11 +117,12 @@ def surface(cam, rgb, depth, valid, source):
     return layer
 
 
-def complete(pipe, emb, guide, seed):
+def complete(pipe, emb, guide, seed, depth=None):
     mask = ~guide.supported
     if not mask.any():
         return guide.rgb.copy(), 0
-    extended = guide_image(guide, mask)
+    source = guide if depth is None else background_sources(guide, depth)[0]
+    extended = guide_image(source, mask)
     pil, calls = sample_pose(
         pipe,
         emb,
@@ -221,6 +259,8 @@ def build(args):
     stamp = {
         "anchor_sha256": record["sha256"],
         "seed": args.seed,
+        **({"edge_aware": {"window": EDGE_WINDOW, "jump": EDGE_JUMP, "foreground_ratio": FOREGROUND_RATIO,
+                           "foreground_window": FOREGROUND_WINDOW}} if EDGE_AWARE else {}),
         "poses": KEYFRAMES,
         "grid": GRID,
         "native": sdxl.SIZE,
@@ -260,7 +300,8 @@ def build(args):
                 with meter.measure("reference_" + name):
                     if i:
                         guide, counts = transport(renderer, cloud, cam, src)
-                        rgb, calls = complete(pipe, emb, guide, args.seed + 100 * i)
+                        depth = screen(renderer, cloud, cam).depth if EDGE_AWARE else None
+                        rgb, calls = complete(pipe, emb, guide, args.seed + 100 * i, depth)
                         original = int(guide.supported.sum())
                         if np.any(rgb[guide.supported] != guide.rgb[guide.supported]):
                             raise ValueError("Changed observed pixels")
@@ -350,7 +391,9 @@ if __name__ == "__main__":
     for k in ("model", "depth", "anchors", "output"):
         parser.add_argument("--" + k, type=Path, required=True)
     parser.add_argument("--seed", type=int, required=True)
+    parser.add_argument("--edge-aware", action="store_true", help="Snap silhouette depths, no foreground colour in fills")
     args = parser.parse_args()
+    EDGE_AWARE = args.edge_aware
     args.output.mkdir(parents=True, exist_ok=True)
     with (args.output / "build.lock").open("a") as lock:
         fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)

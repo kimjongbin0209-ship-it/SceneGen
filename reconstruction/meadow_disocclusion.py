@@ -169,5 +169,9 @@ if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--source", type=Path, required=True)
     p.add_argument("--output", type=Path, required=True)
+    p.add_argument("--edge-aware", action="store_true", help="Snap silhouette depths of new splats")
     a = p.parse_args()
+    from . import meadow_world
+
+    meadow_world.EDGE_AWARE = a.edge_aware
     replay(a.source, a.output)
