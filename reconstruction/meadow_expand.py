@@ -16,7 +16,7 @@ from .cuda import MemoryBudget, Renderer
 from .harbor_kcloud_placement import screen, transport
 from .harbor_pose_sampling import BUDGET_BYTES, EMB_KEYS, checksum, write_record
 from .lucid_da2 import MetricDepth
-from . import meadow_world
+from . import meadow_panorama, meadow_world
 from .lucid_station_world import fit_depth
 from .meadow_disocclusion import select_safe
 from .meadow_world import GRID, KEYFRAMES, route, surface
@@ -33,6 +33,7 @@ NEGATIVE = "cattle, cow, animal, house, cabin, building, people, fence posts, co
 STRENGTH = 0.55
 SEED = 241113
 POISSON = False  # --poisson: Poisson-blend each station's SDXL fill onto its observed pixels
+PANORAMA = False  # --panorama: every station's plate comes from one shared cylindrical panorama
 DEPTH_POISSON = False  # --depth-poisson: integrate DA2 log-depth gradients from the background boundary
 
 
@@ -162,7 +163,9 @@ def fill(pipe, embeddings, guide, seed, plate, depth=None):
     )
     reflected = np.where(reliable[..., None], reflected, extended)
     distance = distance[..., None]
-    blend = np.clip((distance - 22.0) / 215.0, 0.0, 1.0)
+    # With a shared panorama the plate is already aligned with what the station observes, so it
+    # takes over a few pixels inside the hole instead of after a long mirrored strip.
+    blend = np.clip((distance - 4.0) / 24.0, 0.0, 1.0) if PANORAMA else np.clip((distance - 22.0) / 215.0, 0.0, 1.0)
     blend = blend * blend * (3.0 - 2.0 * blend)
     init = np.rint((1 - blend) * reflected + blend * plate).astype("u1")
     width, height = sdxl.SIZE
@@ -193,6 +196,22 @@ def fill(pipe, embeddings, guide, seed, plate, depth=None):
     if not np.array_equal(img[~edit], guide.rgb[~edit]):
         raise ValueError("Observed colors changed")
     return img
+
+
+def shared_panorama(pipe, root, out):
+    """Generate (or reload) the panorama that every station's plate is sampled from."""
+    path = out / "references" / "panorama.png"
+    anchor = camera_at(0.0, 0.0, 0.0, size=sdxl.SIZE)
+    if path.exists():
+        return np.asarray(Image.open(path).convert("RGB")), anchor
+    front = np.asarray(Image.open(root / "world" / "Front.png").convert("RGB"))
+    warped, known = meadow_panorama.anchor_to_cylinder(front, anchor)
+    pano, calls = meadow_panorama.outpaint(pipe, encode(pipe, LANDSCAPE), warped, known, SEED + 500)
+    Image.fromarray(pano).save(path)
+    write_record(out / "references" / "panorama.json",
+                 {"anchor_sha256": checksum(root / "world" / "Front.png"), "calls": calls,
+                  "half_yaw_deg": 80.0, "shape": list(pano.shape), "panorama_sha256": checksum(path)})
+    return pano, anchor
 
 
 def read_json(path):
@@ -245,6 +264,7 @@ def build(args):
         **({"edge_aware": True} if meadow_world.EDGE_AWARE else {}),
         **({"blend": "poisson"} if POISSON else {}),
         **({"depth": "poisson-seated"} if DEPTH_POISSON else {}),
+        **({"plates": "shared-panorama"} if PANORAMA else {}),
         "plate_prompts": PLATE_PROMPTS,
         "depth_sha256": old["depth_weights"],
         "original_sources": {
@@ -276,6 +296,8 @@ def build(args):
             gc.collect()
             embeddings = encode(pipe, LANDSCAPE)
         plates = landscape_plates(pipe, refs_dir)
+        if PANORAMA:
+            pano, anchor = shared_panorama(pipe, root, out)
         guards = []
         for _, x, z, yaw in route()[::12]:
             cam = camera_at(x, z, yaw, size=GRID)
@@ -310,7 +332,11 @@ def build(args):
                     side = (
                         "Left" if pose[2] < -1 else "Right" if pose[2] > 1 else "Rear"
                     )
-                    rgb = fill(pipe, embeddings, guide, seed, plates[side],
+                    station_plate = plates[side]
+                    if PANORAMA:
+                        station_plate, covered = meadow_panorama.plate(pano, anchor, cam.resized(*sdxl.SIZE))
+                        station_plate[~covered] = plates[side][~covered]
+                    rgb = fill(pipe, embeddings, guide, seed, station_plate,
                                obs.depth if meadow_world.EDGE_AWARE else None)
                     Image.fromarray(rgb).save(img)
                     raw, hw = da.estimate(rgb)
@@ -375,9 +401,11 @@ if __name__ == "__main__":
         parser.add_argument("--" + arg, type=Path, required=True)
     parser.add_argument("--edge-aware", action="store_true", help="Snap silhouette depths, no foreground colour in fills")
     parser.add_argument("--poisson", action="store_true", help="Poisson-blend station fills (default: 30 px ramp)")
+    parser.add_argument("--panorama", action="store_true", help="Sample every station's plate from one shared panorama")
     parser.add_argument("--depth-poisson", action="store_true", help="Seat new depth on the existing surface at the hole boundary")
     args = parser.parse_args()
     meadow_world.EDGE_AWARE = args.edge_aware
     POISSON = args.poisson
     DEPTH_POISSON = args.depth_poisson
+    PANORAMA = args.panorama
     build(args)
