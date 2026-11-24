@@ -1,6 +1,7 @@
 """Experiment 3: complete the fixed bedroom world one SDXL image at a time."""
 
 from argparse import ArgumentParser
+from dataclasses import asdict
 from importlib.metadata import version
 from pathlib import Path
 from shutil import copyfile
@@ -16,6 +17,7 @@ from .completion_geometry import (
     doorway_candidates, guide_image, opportunity, project,
 )
 from .completion_metrics import inspect, pool, seam_holdout, seam_metrics
+from .inpaint import ARMS
 from .geometry import Cloud, fit_depth, initialize, pixels_at
 from .metrics import ALPHA, error_statistics
 
@@ -162,7 +164,7 @@ def try_fusion(world, layer, surface, coordinates, camera, baseline, priors, ren
     return proposed, prediction, status | {"accepted": True, "protection": rows}
 
 
-def complete(output, layout, references, tests, initial, sdxl, model, renderer, memory, report):
+def complete(output, layout, references, tests, initial, sdxl, model, renderer, memory, report, inpaint=None):
     from .cuda import estimate_all, fit_affine
 
     with memory.measure("freeze_reference_projections"):
@@ -195,7 +197,7 @@ def complete(output, layout, references, tests, initial, sdxl, model, renderer, 
         save_rgb(shot_dir / "guide.png", guide)
         cv2.imwrite(str(shot_dir / "hole.png"), surface.hole.astype(np.uint8) * 255)
         cv2.imwrite(str(shot_dir / "edit.png"), edit.astype(np.uint8) * 255)
-        rgb_full, generation = generate(sdxl, guide, edit, seed, memory, label)
+        rgb_full, generation = generate(sdxl, guide, edit, seed, memory, label, inpaint=inpaint)
         shot["sdxl"] = generation
         save_rgb(shot_dir / "sdxl.png", rgb_full)
         rgb = cv2.resize(rgb_full, (camera.width, camera.height), interpolation=cv2.INTER_AREA)
@@ -256,9 +258,11 @@ def complete(output, layout, references, tests, initial, sdxl, model, renderer, 
     return worlds
 
 
-def run(bundle, initial_path, output, sdxl, model):
+def run(bundle, initial_path, output, sdxl, model, inpaint_arm=None):
     from .cuda import MemoryBudget, Renderer
     import torch
+
+    inpaint = ARMS[inpaint_arm] if inpaint_arm else None
 
     layout, references, tests, manifest = load_bundle(bundle)
     if digest(initial_path.parent / "input-manifest.json") != digest(manifest):
@@ -280,6 +284,7 @@ def run(bundle, initial_path, output, sdxl, model):
                      "seed_start": SEED, "requested_inference_steps": STEPS, "strength": STRENGTH, "cfg": CFG,
                      "prompt": PROMPT, "negative_prompt": NEGATIVE, "previous_surface_gate": GATE,
                      "seam_holdout": "12px blocks group 1, within 32px of H, excluded from both fits"},
+        **({"inpaint_arm": inpaint_arm, "inpaint": asdict(inpaint)} if inpaint else {}),
         "shots": [], "scouts": [], "inspection": [],
     }
     memory = None
@@ -287,7 +292,8 @@ def run(bundle, initial_path, output, sdxl, model):
         with MemoryBudget(BUDGET) as memory:
             renderer = Renderer()
             report["gsplat"] = renderer.version
-            worlds = complete(output, layout, references, tests, initial, sdxl, model, renderer, memory, report)
+            worlds = complete(output, layout, references, tests, initial, sdxl, model, renderer, memory, report,
+                              inpaint)
             reference_truth = [(view.camera, view.read_inspection_depth()) for view in references]
             all_errors = {arm: [] for arm in worlds}
             for view in tests:
@@ -318,8 +324,10 @@ def main():
     parser.add_argument("--output", required=True, type=Path)
     parser.add_argument("--sdxl", required=True, type=Path)
     parser.add_argument("--da3", required=True)
+    parser.add_argument("--inpaint", choices=sorted(ARMS),
+                        help="Optional inpainting arm (default: the original call)")
     args = parser.parse_args()
-    run(args.bundle, args.initial, args.output, args.sdxl, args.da3)
+    run(args.bundle, args.initial, args.output, args.sdxl, args.da3, args.inpaint)
 
 
 if __name__ == "__main__":
