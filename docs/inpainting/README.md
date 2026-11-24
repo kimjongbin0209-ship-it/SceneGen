@@ -14,7 +14,8 @@
 - **dev 최종 조합**(레시피 + 재학습 LoRA, 시드 2개 평균, [표](evidence/dev-e0o3-lora-regions.md)): 기존 호출 대비 접합 깊이 −5.8pp, seen 깊이 −9.3pp, 생성 깊이 −7.8pp, 경계 −0.19. 모두 구간이 0을 포함하지 않는다. LoRA는 RGB와 경계를 더 낫게 하지만 깊이는 거의 바꾸지 않는다.
 - **월드와 비슷한 조건에서의 최종 비교**(dev, 센서 깊이 없는 가이드 + 재학습 LoRA, 시드 2개, 21쌍): 현재 월드 방식(침식 6 px + nearest-hard)과 제안 레시피(opening 3 px + telea-poisson)를 비교했다. 제안 레시피에서 접합 깊이 16.4% → 15.3%(15/21), seen 깊이 13.4% → 10.0%(19/21), 생성 깊이 17.8% → 16.9%(16/21)로 모두 유의하게 줄었다. RGB는 같고 선명도는 0.70 → 0.85로 올랐다. 자기 마스크 경계 오차는 +0.041로 나빠진다(회복한 마스크의 경계가 더 들쭉날쭉하다). [현재](evidence/dev-ws-current-regions.md) · [제안](evidence/dev-ws-proposed-regions.md)
 - **효과가 없었던 것**: 경계 확장 8 px, strength 0.85/1.0(나쁨)과 0.55/0.40(흐려질 뿐 깊이는 그대로), push-pull·하이브리드 초기화, 방 평면 확장, CFG 3.0/7.5, 추론 시점 신호로 하는 시드 선택.
-- **남은 것**: 월드 수준 확인(gsplat 환경 필요), 월드 스크립트 이전, 시야 밖이 넓은 시점의 생성 품질.
+- **월드 수준(자작 침실, 2026-11-24)**: 팀 최종 실내 월드에서 기존 호출과 레시피를 비교했다. 기존 호출은 실험 3 기록을 지표 단위까지 그대로 재현했다. 포아송 합성을 넣으면 커버리지가 77.15%에서 78.37%로 올랐고 잃은 광선이 15,108개에서 0개로 줄었다. 하지만 이것은 생성 품질의 개선이 아니라 경로가 바뀐 결과다. S2가 바로 채택되면서, 덮인 광선을 잃게 만들던 S4가 만들어지지 않았다. 새로 덮은 광선은 2,105개에서 약 360개로 줄었고, 보호 영역 깊이는 초기 월드와 같다. 장면 1개·시드 1개라 월드 수준 개선은 입증하지 못했다. Telea 초기화는 이 파이프라인에서 지도의 평면 색 가이드를 덮어써 없는 물체를 만들었으므로 쓰지 않는다. [표](evidence/bedroom-world.md)
+- **남은 것**: 침실에서 시드를 바꿔 경로 효과를 걷어낸 비교, 시야 밖이 넓은 시점의 생성 품질.
 
 ![dev 4쌍: 기존 호출, 현재 월드 방식, 레시피, 레시피+LoRA, 보류 목표(시드 378041)](evidence/dev-final-sheet.jpg)
 
@@ -243,3 +244,21 @@ dev의 결론이 test에서도 같은 방향으로, 더 크게 나왔다. 2행�
 - **월드 수준 확인**: `replica_completion --inpaint telea-poisson`으로 실험 3의 방 월드(9개 입력, 보류 시점 4개)에서 커버리지·깊이 오차를 비교한다. gsplat이 설치된 환경이 필요하다.
 - **월드 스크립트 이전**: 실내 Hypersim 월드(`hypersim_fusion generate`)에 `--blend poisson`을 추가했다. 기본값 `hard`는 기존 `np.where` 복사와 같은 식이고 단위 테스트로 확인했다. 따라서 기본 출력은 바뀌지 않는다. `generate`가 이미 있는 폴더를 건너뛰므로, 포아송 비교는 `runs/experiment-04/hypersim-fusion` 복사본에서 돌린다. 팀 LoRA·ControlNet과 Hypersim 프레임이 필요하다. 항구·창고 스크립트는 실내 방향 전환으로 손대지 않았다.
 - **넓은 시야 밖 영역**: test 2행처럼 시야 밖이 넓으면 모든 조건이 잘못된 큰 평면을 만든다. 맵의 벽·바닥 깊이를 조건으로 주는 ControlNet(팀 `structural_control`)이나 카메라 경로 설계로 그런 시점을 줄이는 것이 다음 후보다.
+
+## 월드 수준: 자작 침실 (2026-11-24)
+
+팀의 실내 최종 월드인 자작 침실 9뷰(`reconstruction.completion`, SDXL Base만 사용, LoRA·ControlNet 없음)에서 인페인팅 조건만 바꿔 실행했다. 입력 번들의 manifest SHA-256은 팀 기록과 같고(`90b1cefd…`), 초기 월드도 실험 3과 같다(`f52a3056…`). 기존 호출(base)은 실험 3의 지표를 모두 그대로 재현했다. [표](evidence/bedroom-world.md)
+
+- **경로가 결과를 정한다.** 포아송 합성을 쓴 두 조건에서는 S2가 바로 채택돼 채택 한도 3장이 S3에서 찼다. base에서는 S2가 `no_supported_new_gaussians`로 거부돼 S4(`M4-M5-2--30`)까지 갔다. 실험 3이 지적한 대로 이 S4가 E1·E2에서 덮인 광선 15,108개를 잃게 했다. 그래서 포아송 조건의 커버리지(78.37%)가 base(77.15%)보다 높다. 하지만 새로 덮은 광선은 2,105개에서 361·368개로 줄었고, 보호 영역 깊이 MAE는 초기 월드와 같은 3.73 cm다(base는 3.67 cm). 생성 품질이 좋아져 이긴 것이 아니라, 문제가 된 샷을 피했기 때문에 이긴 것이다.
+- **S2가 채택된 이유(추정).** base는 합성 없이 SDXL 출력 전체를 DA3에 넣는다. 그러면 VAE를 거친 보존 영역도 함께 바뀐다. 포아송은 보존 영역을 가이드 그대로 두므로, 깊이 보정 기준이 되는 픽셀이 지도와 일치한다. 이 추정은 따로 검증하지 않았다.
+- **Telea 초기화는 이 파이프라인에 맞지 않는다.** 여기서는 가이드가 구멍을 이미 지도 평면의 중앙값 색으로 채운다. Telea가 이 색을 주변 질감으로 덮어쓰면 SDXL이 S1·S2에 커튼·가구 같은 없는 물체를 그린다. Replica에서 Telea가 효과를 낸 것은 가이드의 빈 곳이 단색 덩어리였기 때문이다. 포아송만 쓴 조건에서는 이런 물체가 생기지 않았다. [기존 호출과 telea-poisson의 샷](evidence/bedroom-shots-base-vs-telea.jpg) · [poisson의 샷](evidence/bedroom-shots-poisson.jpg)
+- **레시피의 "꺼낼 수 있는 픽셀 잠금"은 해당하지 않는다.** 이 파이프라인은 구멍을 지도 기하로 정하므로, 재투영 마스크를 침식하는 단계가 없다.
+- **한계.** 장면 1개·시드 1개라 경로 효과와 생성 품질 효과를 분리하지 못했다. 시드를 바꾼 반복이 다음 단계다. `poisson` 조건은 결과를 보기 전에 추가하기로 정했다.
+
+~~~sh
+bash scripts/setup_kcloud_gsplat_env.sh && source ~/worldgen/runs/gsplat_activate.sh   # 최초 1회 / 매 세션
+B=runs/experiment-02/bedroom-9view-input-check; O=runs/inpainting/bedroom
+python -m reconstruction $B --model "$DA3_DIR" --output $O/initial
+python -m reconstruction.completion $B --initial $O/initial/world-before.npz --sdxl "$SDXL_DIR" --da3 "$DA3_DIR" --output $O/base
+python -m reconstruction.completion $B --initial $O/initial/world-before.npz --sdxl "$SDXL_DIR" --da3 "$DA3_DIR" --output $O/poisson --inpaint poisson
+~~~
