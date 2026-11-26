@@ -1,0 +1,126 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=22mm]{geometry}
+\usepackage{kotex}
+\usepackage{amsmath,booktabs,graphicx}
+\usepackage[labelsep=quad]{caption}
+\usepackage[hidelinks]{hyperref}
+\graphicspath{{figures/}{docs/scene-generation/figures/}}
+\urlstyle{same}
+\setlength{\parskip}{0.25em}
+\newcommand{\repourl}{https://github.com/kimjongbin0209-ship-it/worldgen-cs378-creativegen/blob/jongbin/world/docs/scene-generation}
+\newcommand{\figurelink}[1]{\href{\repourl/figures/#1-six-stages.png}{GitHub 원본 PNG}}
+\renewcommand{\abstractname}{초록}
+\renewcommand{\figurename}{그림}
+\renewcommand{\tablename}{표}
+
+\title{파리 거리에서 옥스퍼드 중정까지\\지속형 3D 씬 생성 실험}
+\author{}
+\date{2026년 11월 26일}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+파리 오스만 양식 거리, 뉴욕 타임스퀘어, 옥스퍼드풍 빈 석조 중정의 생성 과정을 실행 순서대로 기록했다. 파리에서는 구도와 맵 정합을, 타임스퀘어에서는 하늘과 유한 깊이 표면의 분리를 검증했다. 옥스퍼드에서는 프롬프트 전용 입력으로 전환하고, 기존 3D 씬의 빈 영역을 SDXL로 보강했다. 같은 45개 카메라에서 보강 전후 평균 표면 커버리지는 93.3\%에서 95.2\%로 변했다. 더 상세한 재질과 조명을 지정한 후속 씬에서는 평균 91.1\%를 기록했다. 다섯 개의 6단계 그림과 실행별 측정 근거를 첨부했다.
+\end{abstract}
+
+\section{공통 생성 및 검증 절차}
+
+SDXL Base로 첫 레퍼런스 RGB를 생성했다. DA3 metric으로 광축 깊이를 추정하고, 카메라 내부 파라미터와 포즈로 픽셀을 역투영해 3D 가우시안을 초기화했다. 이후 시점에서는 기존 3D 씬을 렌더해 워핑 가이드와 편집 마스크를 만들었다. SDXL 후보의 깊이를 겹치는 표면에 스케일과 오프셋으로 정렬하고, 재투영·가림·재방문 검사를 통과한 새 표면을 누적했다. SegFormer는 생성 RGB의 분할과 지면·하늘 판정에 사용했다. 각 결과는 저장된 3D 씬을 카메라 15곳에서 정면과 소폭 좌우 회전으로 각각 렌더한 $1024\times576$ 이미지 45장으로 확인했다.
+
+맵 조건 실행에서는 기존 Stage C의 문구--상자 및 공간 어댑터를 재사용했다. 지면 폴리곤과 랜드마크 부피를 해당 카메라에 투영해 조건을 구성했다. Grounding DINO에는 생성 RGB와 검출 문구를 입력하고, 그 출력 상자를 입력 맵의 투영 상자와 나중에 비교했다. 표면 커버리지는 각 렌더에서 유효한 가우시안 표면이 잡힌 픽셀 비율의 평균이다. 파리의 초기 실행에는 별도 하늘 제외가 적용되기 전의 표면도 포함된다. 씬이나 경로가 바뀌는 수치는 진행 기록이며, 보강의 직접 비교에는 동일한 카메라를 사용했다.
+
+\section{실행 순서와 변경점}
+\subsection{파리 거리에서 구도와 맵 정합 확인}
+
+먼저 프롬프트만으로 석회암 외벽과 발코니가 있는 거리를 생성했다. 다음 실행에서는 횡단보도에서 대로를 내려다보는 눈높이 28\,mm 구도, 중앙 소실점과 깊은 초점을 명시했다. 변경한 프롬프트의 첫 실행에서 후속 후보 5장이 기존 렌더 보호 검사에 걸렸다. 첫 관측을 재사용해 마스크와 추가 카메라를 적용한 재실행에서 5장을 더 융합했다. 최종 씬의 가우시안은 64{,}332개였다. 생성 결과의 분할과 깊이에서 도로 중심선을 추정하고, 좌우 건물 관측을 B01과 B02로 표시했다(그림~\ref{fig:paris-prompt}).
+
+같은 대로 프롬프트와 기본 시드로 맵 조건 실행을 추가했다. 차도 폭 11\,m, 양쪽 보도 폭 3\,m, 외벽군 높이 16.0\,m와 15.5\,m를 입력 맵에 지정했다. 첫 카메라의 두 후보는 외벽 정합 기준에서 보류됐다. 최종 융합 5장의 독립 외벽 검출 상자 10개에서 평균 IoU는 0.533이었고, 7개가 0.5 이상이었다. 첫 채택 RGB의 깊이 중앙값은 지면 정렬 전 16.64\,m, 정렬 후 11.06\,m였다. 먼 외벽과 하늘 경계에 공백이 남았다(그림~\ref{fig:paris-map}).
+
+\subsection{타임스퀘어에서 하늘을 방향성 배경으로 분리}
+
+보행광장, 갈라지는 차도, 좌우 전광판 외벽군과 중앙 타워를 입력 맵에 배치했다. 이전 씬에서 SDXL이 채운 하늘에 유한 깊이가 붙는 문제를 처리하기 위해 첫 RGB의 하늘을 광선 방향에 따른 배경으로 저장했다. 새 카메라에 배경을 재투영해 이미 관측한 하늘을 인페인트에서 보호하고, 새 후보에서 다시 분할한 하늘의 깊이 신뢰도를 0으로 설정했다. 융합한 확장 시점의 보호 하늘 11{,}782픽셀은 SDXL 합성 전후에 같았다. 유한 깊이 신뢰도가 있던 광선 중 3{,}331개를 융합에서 제외했고, 제외 마스크의 가우시안 중심은 0개였다.
+
+SDXL 후보 9장 중 서로 다른 4개 위치를 융합했다. 좌우 외벽 상자의 평균 IoU는 0.567이었고, 중앙 타워는 0.000--0.177으로 0.30 기준에 미달했다. 최종 평균 표면 커버리지는 74.7\%였다(그림~\ref{fig:times-square}).
+
+\subsection{옥스퍼드에서 사람 없는 정적 씬으로 전환}
+
+복잡한 도심을 빈 석조 중정으로 바꿨다. 맵 조건 실행에서는 $20.5\times14.4$\,m의 포장면, 외벽, 아치 A01, 나무문 D01과 우물 W01을 지정했다. 초기 구도를 확인한 뒤 카메라 방향과 아치 프록시 치수를 조정했다. 6개 획득 위치 중 5개를 융합했고, 아치의 평균 IoU는 0.519였다. 나무문과 우물은 위치 검증 기준에서 보류됐다. 융합한 5개 RGB에서 Grounding DINO의 사람 검출은 0건이고 SegFormer의 사람 라벨은 0픽셀이었다. 최종 표면 커버리지는 84.5\%였다(그림~\ref{fig:oxford-map}).
+
+\subsection{프롬프트 전용 중정과 SDXL 구멍 보강}
+
+프롬프트와 시드 378로 다시 시작했다. 입력 맵의 구역과 랜드마크는 비웠고 카메라는 코드가 일정한 간격의 전진 경로로 생성했다. 저장된 씬을 다시 불러와 기존 표면과 관측 하늘이 모두 없는 광선을 편집 마스크로 만들었다. SDXL로 보완한 후보 5장 중 한 장에서 검증에 성공했다. \texttt{View07.center}의 빈 광선 23{,}088개 중 21{,}979개에 지지 표면이 추가됐다. 별도의 석회암 판석 프롬프트로 생성한 RGB에서 새 가우시안 2{,}474개의 색을 샘플링한 뒤 재방문 검사를 수행했다. 그 시점의 커버리지는 96.1\%에서 99.8\%로, 45개 뷰의 평균은 93.3\%에서 95.2\%로 변했다.
+
+\subsection{상세 프롬프트로 중정 재생성}
+
+시드 378, 동일한 카메라, 26스텝, CFG 6.5를 유지했다. 레퍼런스 프롬프트에는 사선 구도, 마모된 회색 판석, 풍화된 석회암, 깊은 고딕 회랑, 납살 창, 철물 달린 참나무 문, 팔각 석조 수반과 오후 사광을 넣었다. 이 프롬프트는 두 SDXL 토크나이저에서 각각 67/77토큰을 사용했다. 보강 프롬프트에는 기존 석재 줄눈과 조명을 이어 붙이도록 지시했다. 초기 후보 6장 중 3장과 보강 후보 5장 중 1장을 융합했다. \texttt{View04.center}의 빈 광선 11{,}622개 중 7{,}385개에 표면이 추가됐다. 첫 시점은 99.97\%, 수반에 가까운 \texttt{View14.center}는 70.6\%였다. 수반과 줄눈의 시각적 디테일이 늘었고, 근접 시점에는 가림 해제로 드러난 공백과 수반 경계의 줄무늬가 남았다(그림~\ref{fig:oxford-detailed}).
+
+관측 맵은 생성 RGB의 분할과 DA3 깊이를 바닥의 0.25\,m 격자에 투영해 만들었다. B01--B03은 관측된 수직 파사드 그룹이다. 수반 윗부분은 \texttt{fountain}, 일부 하단은 \texttt{building}으로 분류됐다. 레퍼런스에서 추정한 깊이의 5·50·95백분위는 2.43\,m, 8.33\,m, 10.97\,m였다. 3D 렌더 패널은 저장된 씬을 레퍼런스와 같은 카메라에서 그린 결과다.
+
+\clearpage
+\section{측정 결과와 실행 출처}
+\begin{center}
+\small
+\begin{tabular}{lrrr}
+\toprule
+실행 & 융합 관측 & 가우시안 수 & 평균 표면 커버리지 \\
+\midrule
+파리 최초 프롬프트 & 6 & 71{,}312 & 97.5\% \\
+파리 대로 프롬프트 & 6 & 64{,}332 & 84.0\% \\
+파리 맵 조건 & 5 & 59{,}931 & 80.7\% \\
+타임스퀘어 맵 조건 & 4 & 57{,}917 & 74.7\% \\
+옥스퍼드 맵 조건 & 5 & 62{,}435 & 84.5\% \\
+옥스퍼드 프롬프트 전용 초기 & 2 & 67{,}208 & 93.3\% \\
+옥스퍼드 프롬프트 전용 보강 & 3 & 69{,}682 & 95.2\% \\
+옥스퍼드 상세 프롬프트 및 보강 & 4 & 72{,}218 & 91.1\% \\
+\bottomrule
+\end{tabular}
+\captionof{table}{저장된 상태를 렌더한 실행별 결과. 융합 관측은 초기 레퍼런스를 포함한다.}
+\end{center}
+
+AI 도구로 작성한 입력 배치를 사용한 맵 조건 실행은 내부 연구 기록이다. 최종 옥스퍼드 프롬프트 전용 실행에는 영어 프롬프트 브레인스토밍에 LLM을 사용했고, RGB는 SDXL Base와 시드로 생성했다. 그림의 평면도는 생성 후 관측에서 계산했다. 최종 프롬프트, 단계별 채택 시드, 확산 호출 수 및 렌더 상태 해시를 실행 기록에 수록했다. \href{\repourl/evidence/run-evidence.json}{실행 근거 JSON} · \href{https://generative-models.kaist.ac.kr/creativegen/#important-notes}{CreativeGen 입력 규정}
+
+\begin{center}
+  \includegraphics[width=0.83\linewidth]{oxford-detailed-six-stages.png}
+  \captionof{figure}{최종 옥스퍼드 석조 중정의 6단계. 관측 맵, 건물 표기, RGB 세그멘테이션, SDXL 레퍼런스, DA3 깊이, 3D 가우시안 렌더 순서. \figurelink{oxford-detailed}}
+  \label{fig:oxford-detailed}
+\end{center}
+
+\paragraph{사용 모델과 렌더러}
+\href{https://huggingface.co/stabilityai/stable-diffusion-xl-base-1.0}{SDXL Base} ·
+\href{https://huggingface.co/depth-anything/DA3METRIC-LARGE}{Depth Anything 3 metric} ·
+\href{https://huggingface.co/nvidia/segformer-b0-finetuned-ade-512-512}{SegFormer-B0 ADE20K} ·
+\href{https://github.com/IDEA-Research/GroundingDINO}{Grounding DINO} ·
+\href{https://docs.gsplat.studio/versions/1.5.3/apis/rasterization.html}{gsplat}
+
+\clearpage
+\begin{figure}[p]
+  \centering
+  \includegraphics[width=0.69\linewidth]{paris-prompt-six-stages.png}
+  \caption{파리 대로 프롬프트 실행. 맵과 B01/B02는 생성 RGB와 깊이에서 추정했다. \figurelink{paris-prompt}}
+  \label{fig:paris-prompt}
+\end{figure}
+
+\begin{figure}[p]
+  \centering
+  \includegraphics[width=0.69\linewidth]{paris-map-six-stages.png}
+  \caption{파리 맵 조건 실행. 왼쪽 상단 패널은 입력 배치와 카메라이고, B01/B02는 독립 검출을 대조한 외벽군이다. \figurelink{paris-map}}
+  \label{fig:paris-map}
+\end{figure}
+
+\clearpage
+\begin{figure}[p]
+  \centering
+  \includegraphics[width=0.69\linewidth]{times-square-six-stages.png}
+  \caption{타임스퀘어 맵 조건과 하늘을 분리한 씬. 3D 표면 커버리지는 렌더에 합성된 하늘 배경을 제외한다. \figurelink{times-square}}
+  \label{fig:times-square}
+\end{figure}
+
+\begin{figure}[p]
+  \centering
+  \includegraphics[width=0.69\linewidth]{oxford-map-six-stages.png}
+  \caption{옥스퍼드 맵 조건 실행. 입력에는 외벽과 아치·문·우물을 포함했다. \figurelink{oxford-map}}
+  \label{fig:oxford-map}
+\end{figure}
+
+\end{document}

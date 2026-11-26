@@ -1,0 +1,1636 @@
+{
+  "description": "Measurements extracted from local inference and render exports. Source paths are relative to the reconstruction repository. The report contact sheets preserve every source panel and standardize the last heading to '3D scene'.",
+  "image_size_px": [
+    1024,
+    576
+  ],
+  "coverage_definition": "Fraction of rays with visible Gaussian surfaces, averaged across the listed cameras. Directional sky backgrounds, when enabled, do not count as Gaussian surfaces.",
+  "runs": [
+    {
+      "id": "paris-initial",
+      "variant": "baseline",
+      "plan_source": "runs/map-guided/paris-street-prompt/final/plan.json",
+      "plan_sha256": "ae9acf8f2d41ff0286c86379356bc69ed5c7ce14e2b00f0be953d63550f1979e",
+      "input_regions": 0,
+      "input_landmarks": 0,
+      "camera_source": "stored_camera_position_plan",
+      "reference_prompt": "A quiet Paris boulevard lined with pale limestone Haussmann buildings, wrought-iron balconies and slate mansard roofs. A corner cafe with a dark burgundy awning, wide sidewalks and a clear road receding to one vanishing point.",
+      "negative_prompt": "Eiffel Tower, close-up, people, traffic, crowds, fisheye, distorted buildings, crooked horizon, shallow focus, blur, painting, collage, legible text, watermark",
+      "phases": [
+        {
+          "source": "runs/map-guided/paris-street-prompt/final/main-inference/run.json",
+          "source_sha256": "7252ced38f31853a603c544bcf97399409ae13d745064f51f4782efd0c112f9f",
+          "seed": 261126,
+          "steps": 24,
+          "cfg": 6.5,
+          "diffusion_calls": 6,
+          "views": [
+            {
+              "id": "StreetStart.center",
+              "seed": 261126,
+              "status": "accepted",
+              "added": 65472
+            },
+            {
+              "id": "CafeStep.center",
+              "seed": 261129,
+              "status": "accepted",
+              "added": 1194
+            },
+            {
+              "id": "CurbNear.center",
+              "seed": 261132,
+              "status": "accepted",
+              "added": 1889
+            },
+            {
+              "id": "BoulevardMiddle.center",
+              "seed": 261141,
+              "status": "accepted",
+              "added": 1434
+            },
+            {
+              "id": "ArcadeWalk.center",
+              "seed": 261147,
+              "status": "accepted",
+              "added": 458
+            },
+            {
+              "id": "StreetEnd.center",
+              "seed": 261153,
+              "status": "accepted",
+              "added": 865
+            }
+          ]
+        }
+      ],
+      "render_source": "runs/map-guided/paris-street-prompt/final/views/render.json",
+      "render_source_sha256": "63249027aa97defe0dd67de3e1a87a778b75b0c5a06669261f8de757aaa9ba11",
+      "state_sha256": "bf7bca218efc33be015b2cb3d13d44941ec113b4bf664eff5ae6bd4e7cc4190b",
+      "gaussians": 71312,
+      "fused_observations": 6,
+      "camera_positions": 15,
+      "coverage_mean": 0.9747173921561536,
+      "coverage_by_view": {
+        "StreetStart.center": 0.9998321533203125,
+        "StreetStart.left": 0.8557518853081597,
+        "StreetStart.right": 0.8539750840928819,
+        "CafeStep.center": 1.0,
+        "CafeStep.left": 0.90631103515625,
+        "CafeStep.right": 0.9006703694661459,
+        "CurbNear.center": 0.9976314968532987,
+        "CurbNear.left": 0.9738396538628472,
+        "CurbNear.right": 0.8989054361979166,
+        "SideLow.center": 0.9995880126953125,
+        "SideLow.left": 0.9656185574001737,
+        "SideLow.right": 0.9417368570963541,
+        "CafeCorner.center": 0.9843970404730903,
+        "CafeCorner.left": 0.8607889811197916,
+        "CafeCorner.right": 0.99578857421875,
+        "BoulevardMiddle.center": 0.9976026746961806,
+        "BoulevardMiddle.left": 0.9944474962022569,
+        "BoulevardMiddle.right": 0.9436696370442709,
+        "EastCurb.center": 0.9972500271267362,
+        "EastCurb.left": 0.9949578179253472,
+        "EastCurb.right": 0.9970635308159722,
+        "ArcadeWalk.center": 0.9993336995442709,
+        "ArcadeWalk.left": 0.9970906575520834,
+        "ArcadeWalk.right": 0.9980841742621528,
+        "WestWalk.center": 0.9991505940755209,
+        "WestWalk.left": 0.9977586534288194,
+        "WestWalk.right": 0.9983045789930556,
+        "StreetEnd.center": 0.9998575846354166,
+        "StreetEnd.left": 0.9998151991102431,
+        "StreetEnd.right": 0.9992607964409722,
+        "StreetDiagonal.center": 0.9998406304253472,
+        "StreetDiagonal.left": 0.9995981852213541,
+        "StreetDiagonal.right": 0.9997049967447916,
+        "FarWalk.center": 0.9991285536024306,
+        "FarWalk.left": 0.9989301893446181,
+        "FarWalk.right": 0.9992811414930556,
+        "LowFacade.center": 0.9979977077907987,
+        "LowFacade.left": 0.9953850640190972,
+        "LowFacade.right": 0.9983350965711806,
+        "RaisedWalk.center": 0.9981553819444444,
+        "RaisedWalk.left": 0.9967973497178819,
+        "RaisedWalk.right": 0.9775153266059028,
+        "Overlook.center": 0.9629940456814237,
+        "Overlook.left": 0.9613664415147569,
+        "Overlook.right": 0.9287702772352431
+      }
+    },
+    {
+      "id": "paris-boulevard",
+      "variant": "baseline",
+      "plan_source": "runs/map-guided/paris-street-prompt/boulevard/final/plan.json",
+      "plan_sha256": "db4b46a7120ca5eaadc37050a2ca4ad001185f58cd0a9fd9e50a1afca6b82136",
+      "input_regions": 0,
+      "input_landmarks": 0,
+      "camera_source": "stored_camera_position_plan",
+      "reference_prompt": "Looking straight down a long Paris boulevard from a pedestrian crossing, a central vanishing point. Continuous rows of pale Haussmann apartments and iron balconies recede along both sides of the open roadway. Wide sidewalks and blue sky above the street.",
+      "negative_prompt": "close-up, front elevation, facade fills the frame, view across the street, isolated building, storefront close-up, traffic, crowds, Eiffel Tower, fisheye, collage, text, watermark",
+      "phases": [
+        {
+          "source": "runs/map-guided/paris-street-prompt/boulevard/final/boulevard-inference/run.json",
+          "source_sha256": "8eff8984cfbf840ca255ed0f417d1bc4b5adda72130a4cab33ca3ff330d97ba7",
+          "seed": 502874,
+          "steps": 26,
+          "cfg": 6.5,
+          "diffusion_calls": 6,
+          "views": [
+            {
+              "id": "StreetStart.center",
+              "seed": 502874,
+              "status": "accepted",
+              "added": 59997
+            },
+            {
+              "id": "CafeStep.center",
+              "seed": 502877,
+              "status": "prior_render_held",
+              "added": 0
+            },
+            {
+              "id": "CurbNear.center",
+              "seed": 502880,
+              "status": "prior_render_held",
+              "added": 0
+            },
+            {
+              "id": "BoulevardMiddle.center",
+              "seed": 502889,
+              "status": "prior_render_held",
+              "added": 0
+            },
+            {
+              "id": "ArcadeWalk.center",
+              "seed": 502895,
+              "status": "prior_render_held",
+              "added": 0
+            },
+            {
+              "id": "StreetEnd.center",
+              "seed": 502901,
+              "status": "prior_render_held",
+              "added": 0
+            }
+          ]
+        },
+        {
+          "source": "runs/map-guided/paris-street-prompt/boulevard/final/guarded-inference/run.json",
+          "source_sha256": "e23ec6184e959e380ea482f06f6b06202d52e12c085db6b634b8ecc1c0fe4779",
+          "seed": 502874,
+          "steps": 26,
+          "cfg": 6.5,
+          "diffusion_calls": 7,
+          "ground_registration": {
+            "model": "SegFormer",
+            "weights_sha256": "6ae39addd01de6b1b8bde2cf677d43a5cd733424b8d186de3f95d1c51fee23f9",
+            "holdout_median_absrel_max": 0.12,
+            "holdout_p75_absrel_max": 0.22
+          },
+          "views": [
+            {
+              "id": "CafeStep.center",
+              "seed": 502877,
+              "status": "accepted",
+              "added": 2087
+            },
+            {
+              "id": "CurbNear.center",
+              "seed": 502880,
+              "status": "accepted",
+              "added": 527
+            },
+            {
+              "id": "BoulevardMiddle.center",
+              "seed": 502889,
+              "status": "accepted",
+              "added": 1711
+            },
+            {
+              "id": "ArcadeWalk.center",
+              "seed": 502895,
+              "status": "prior_visibility_held",
+              "added": 0
+            },
+            {
+              "id": "StreetEnd.center",
+              "seed": 502901,
+              "status": "prior_visibility_held",
+              "added": 0
+            },
+            {
+              "id": "WestWalk.center",
+              "seed": 502898,
+              "status": "accepted",
+              "added": 1
+            },
+            {
+              "id": "EastCurb.center",
+              "seed": 502892,
+              "status": "accepted",
+              "added": 9
+            }
+          ]
+        }
+      ],
+      "render_source": "runs/map-guided/paris-street-prompt/boulevard/final/views/render.json",
+      "render_source_sha256": "310fdbe8a1f72b3882650f5756653818851d7542f775ed9c845ffb08f18cd9ae",
+      "state_sha256": "e17d58ba16d471b7352528cb5322e340adb0c7ff756bed66c5a74f622dfc6525",
+      "gaussians": 64332,
+      "fused_observations": 6,
+      "camera_positions": 15,
+      "coverage_mean": 0.8400032702787423,
+      "coverage_by_view": {
+        "StreetStart.center": 0.9758961995442709,
+        "StreetStart.left": 0.8336978488498263,
+        "StreetStart.right": 0.831634521484375,
+        "CafeStep.center": 0.9559156629774306,
+        "CafeStep.left": 0.8613874647352431,
+        "CafeStep.right": 0.8464999728732638,
+        "CurbNear.center": 0.9071248372395834,
+        "CurbNear.left": 0.8804711235894097,
+        "CurbNear.right": 0.800872802734375,
+        "SideLow.center": 0.9693383110894097,
+        "SideLow.left": 0.93231201171875,
+        "SideLow.right": 0.8760019938151041,
+        "CafeCorner.center": 0.8532223171657987,
+        "CafeCorner.left": 0.7474941677517362,
+        "CafeCorner.right": 0.8693084716796875,
+        "BoulevardMiddle.center": 0.8667941623263888,
+        "BoulevardMiddle.left": 0.8660820855034722,
+        "BoulevardMiddle.right": 0.7914666069878472,
+        "EastCurb.center": 0.8521965874565972,
+        "EastCurb.left": 0.8411407470703125,
+        "EastCurb.right": 0.8375430636935763,
+        "ArcadeWalk.center": 0.8386722140842013,
+        "ArcadeWalk.left": 0.8406880696614584,
+        "ArcadeWalk.right": 0.8344828287760416,
+        "WestWalk.center": 0.8305630154079862,
+        "WestWalk.left": 0.8350101047092013,
+        "WestWalk.right": 0.7977854410807291,
+        "StreetEnd.center": 0.8232201470269097,
+        "StreetEnd.left": 0.8250461154513888,
+        "StreetEnd.right": 0.8116302490234375,
+        "StreetDiagonal.center": 0.8258514404296875,
+        "StreetDiagonal.left": 0.8279554578993056,
+        "StreetDiagonal.right": 0.8255445692274306,
+        "FarWalk.center": 0.8189375135633681,
+        "FarWalk.left": 0.8229014078776041,
+        "FarWalk.right": 0.8159162733289931,
+        "LowFacade.center": 0.8616231282552084,
+        "LowFacade.left": 0.8639356825086806,
+        "LowFacade.right": 0.8421054416232638,
+        "RaisedWalk.center": 0.8132086859809028,
+        "RaisedWalk.left": 0.8168707953559028,
+        "RaisedWalk.right": 0.7589196099175347,
+        "Overlook.center": 0.7800699869791666,
+        "Overlook.left": 0.7777862548828125,
+        "Overlook.right": 0.7150217692057291
+      },
+      "stage_source": "runs/map-guided/paris-street-prompt/boulevard/evidence/stages.json",
+      "stage_source_sha256": "e991fa9e1625c2a53ac19d9798029f51f7092e865aef55c415780de50e854af8",
+      "figure": "figures/paris-prompt-six-stages.png",
+      "figure_sha256": "63ab74a9d92887f9c2170d4a2c542a96ed3611a79f14a88a3e6289982b63700c",
+      "figure_source": "runs/map-guided/paris-street-prompt/boulevard/evidence/pipeline-overview.png",
+      "figure_source_sha256": "19fe58256fecab149c367d62da5901c0715d1c7568a73d3de68a12dd7f0841e0",
+      "first_fused_view": "StreetStart.center",
+      "first_rgb_sha256": "7402587a8fc83f144ea0a1d2cfdce55d7733d932746563d2d35e953a55b3071f",
+      "fused_views": [
+        {
+          "id": "StreetStart.center",
+          "seed": 502874
+        },
+        {
+          "id": "CafeStep.center",
+          "seed": 502877
+        },
+        {
+          "id": "CurbNear.center",
+          "seed": 502880
+        },
+        {
+          "id": "BoulevardMiddle.center",
+          "seed": 502889
+        },
+        {
+          "id": "WestWalk.center",
+          "seed": 502898
+        },
+        {
+          "id": "EastCurb.center",
+          "seed": 502892
+        }
+      ],
+      "reference_depth_p05_p50_p95_m": [
+        4.265368938446045,
+        15.175208568572998,
+        50.712725639343255
+      ],
+      "aligned_depth_quantiles_m": [
+        4.265368938446045,
+        15.175208568572998,
+        50.712725639343255
+      ],
+      "observed_map": {
+        "cell_size_m": 0.5,
+        "bounds_x0_x1_z0_z1_m": [
+          -2.0,
+          45.0,
+          -18.0,
+          18.0
+        ],
+        "road_axis_z_per_x": [
+          0.3431561550925962,
+          -2.224534060417525
+        ],
+        "first_frame_cells": 1507,
+        "final_observed_cells": 1800,
+        "building_groups": {
+          "B01": {
+            "cells": 465,
+            "rule": "Observed building-class cells on the left of the observed road centerline"
+          },
+          "B02": {
+            "cells": 296,
+            "rule": "Observed building-class cells on the right of the observed road centerline"
+          }
+        }
+      }
+    },
+    {
+      "id": "paris-map",
+      "variant": "full",
+      "plan_source": "runs/map-guided/paris-street-prompt/guided/final/plan.json",
+      "plan_sha256": "300652f397dab0092e8dd1268fdd4e2f9c8d87681b6d6ea90afae467d716d7f1",
+      "input_regions": 4,
+      "input_landmarks": 2,
+      "camera_source": "stored_camera_position_plan",
+      "reference_prompt": "Looking straight down a long Paris boulevard from a pedestrian crossing, a central vanishing point. Continuous rows of pale Haussmann apartments and iron balconies recede along both sides of the open roadway. Wide sidewalks and blue sky above the street.",
+      "negative_prompt": "close-up, front elevation, facade fills the frame, view across the street, isolated building, storefront close-up, traffic, crowds, Eiffel Tower, fisheye, collage, text, watermark",
+      "phases": [
+        {
+          "source": "runs/map-guided/paris-street-prompt/guided/final/guided-inference/run.json",
+          "source_sha256": "fc0613eef6679983b39fa38367528abb0727f4e20c6866a60fa23ac1f9ae66cc",
+          "seed": 502874,
+          "steps": 26,
+          "cfg": 6.5,
+          "diffusion_calls": 8,
+          "ground_registration": {
+            "model": "SegFormer",
+            "weights_sha256": "6ae39addd01de6b1b8bde2cf677d43a5cd733424b8d186de3f95d1c51fee23f9",
+            "holdout_median_absrel_max": 0.12,
+            "holdout_p75_absrel_max": 0.22
+          },
+          "views": [
+            {
+              "id": "StreetStart.center",
+              "seed": 502919,
+              "status": "map_held",
+              "added": 0
+            },
+            {
+              "id": "CafeStep.center",
+              "seed": 502877,
+              "status": "accepted",
+              "added": 50652
+            },
+            {
+              "id": "CurbNear.center",
+              "seed": 502925,
+              "status": "accepted",
+              "added": 878
+            },
+            {
+              "id": "BoulevardMiddle.center",
+              "seed": 502889,
+              "status": "accepted",
+              "added": 7920
+            },
+            {
+              "id": "ArcadeWalk.center",
+              "seed": 502895,
+              "status": "accepted",
+              "added": 350
+            },
+            {
+              "id": "StreetEnd.center",
+              "seed": 502901,
+              "status": "accepted",
+              "added": 131
+            }
+          ]
+        }
+      ],
+      "render_source": "runs/map-guided/paris-street-prompt/guided/final/views/render.json",
+      "render_source_sha256": "fb48a7f523d9741dfd6446df8cb67daf63b6259d46378bebc79fb7c57a7b0eb0",
+      "state_sha256": "1f189dfdb60c84d1624af6286f7396ddd8770d265ec9350d90880d748c3c03ba",
+      "gaussians": 59931,
+      "fused_observations": 5,
+      "camera_positions": 15,
+      "coverage_mean": 0.8072509765625,
+      "coverage_by_view": {
+        "StreetStart.center": 0.7653520372178819,
+        "StreetStart.left": 0.6859130859375,
+        "StreetStart.right": 0.68963623046875,
+        "CafeStep.center": 0.9053853352864584,
+        "CafeStep.left": 0.7695787217881944,
+        "CafeStep.right": 0.7677968343098959,
+        "CurbNear.center": 0.9037916395399306,
+        "CurbNear.left": 0.8603888617621528,
+        "CurbNear.right": 0.7804124620225694,
+        "SideLow.center": 0.9017859564887153,
+        "SideLow.left": 0.8389010959201388,
+        "SideLow.right": 0.8061150444878472,
+        "CafeCorner.center": 0.8467254638671875,
+        "CafeCorner.left": 0.7269643147786459,
+        "CafeCorner.right": 0.8831193712022569,
+        "BoulevardMiddle.center": 0.8857811821831597,
+        "BoulevardMiddle.left": 0.8882429334852431,
+        "BoulevardMiddle.right": 0.8138800726996528,
+        "EastCurb.center": 0.8593088785807291,
+        "EastCurb.left": 0.8368971082899306,
+        "EastCurb.right": 0.8283606635199653,
+        "ArcadeWalk.center": 0.8511793348524306,
+        "ArcadeWalk.left": 0.8359934488932291,
+        "ArcadeWalk.right": 0.8411509195963541,
+        "WestWalk.center": 0.8250630696614584,
+        "WestWalk.left": 0.8159315321180556,
+        "WestWalk.right": 0.8044009738498263,
+        "StreetEnd.center": 0.8183322482638888,
+        "StreetEnd.left": 0.7937350802951388,
+        "StreetEnd.right": 0.8106180826822916,
+        "StreetDiagonal.center": 0.8056386311848959,
+        "StreetDiagonal.left": 0.7830725775824653,
+        "StreetDiagonal.right": 0.8068118625217013,
+        "FarWalk.center": 0.7884233262803819,
+        "FarWalk.left": 0.7655215793185763,
+        "FarWalk.right": 0.7960408528645834,
+        "LowFacade.center": 0.8868662516276041,
+        "LowFacade.left": 0.8622148301866319,
+        "LowFacade.right": 0.8728349473741319,
+        "RaisedWalk.center": 0.7807244194878472,
+        "RaisedWalk.left": 0.7879282633463541,
+        "RaisedWalk.right": 0.7273983425564237,
+        "Overlook.center": 0.7039133707682291,
+        "Overlook.left": 0.6757592095269097,
+        "Overlook.right": 0.6424034966362847
+      },
+      "stage_source": "runs/map-guided/paris-street-prompt/guided/evidence/stages.json",
+      "stage_source_sha256": "0d4f63cf8cce4d8ed5bd0116d7e186beaae7affc923c69c1179ad253751e1a09",
+      "figure": "figures/paris-map-six-stages.png",
+      "figure_sha256": "abdeab786d5ddb31d8ad93f991511389e4e43a0a84a5ab0190f48d016bc1d1e8",
+      "figure_source": "runs/map-guided/paris-street-prompt/guided/evidence/pipeline-overview.png",
+      "figure_source_sha256": "d10ecfb37e873eb777668fe62a54c185796f43f0ad908d7511101272d8131771",
+      "first_fused_view": "CafeStep.center",
+      "first_rgb_sha256": "dcbf9b0865cd8e10a027e828668b6a677ec30212741d9a421bb898a8f85e33c8",
+      "fused_views": [
+        {
+          "id": "CafeStep.center",
+          "seed": 502877
+        },
+        {
+          "id": "CurbNear.center",
+          "seed": 502925
+        },
+        {
+          "id": "BoulevardMiddle.center",
+          "seed": 502889
+        },
+        {
+          "id": "ArcadeWalk.center",
+          "seed": 502895
+        },
+        {
+          "id": "StreetEnd.center",
+          "seed": 502901
+        }
+      ],
+      "reference_depth_p05_p50_p95_m": [
+        10.256940412521363,
+        16.636240005493164,
+        45.55054359436033
+      ],
+      "aligned_depth_quantiles_m": [
+        4.168928837776184,
+        11.062113285064697,
+        23.887292766571044
+      ],
+      "observed_map": {
+        "cell_size_m": 0.5,
+        "bounds_x0_x1_z0_z1_m": [
+          -2.0,
+          30.0,
+          -12.0,
+          12.0
+        ],
+        "road_axis_z_per_x": [
+          0.07390814683514374,
+          0.11750339972548597
+        ],
+        "first_frame_cells": 1175,
+        "final_observed_cells": 1353,
+        "building_groups": {
+          "B01": {
+            "cells": 529,
+            "rule": "Observed building-class cells on the left of the observed road centerline"
+          },
+          "B02": {
+            "cells": 421,
+            "rule": "Observed building-class cells on the right of the observed road centerline"
+          }
+        }
+      },
+      "independent_landmark_iou": {
+        "CafeStep.center": {
+          "B01": 0.3836676686258172,
+          "B02": 0.4547937060406323
+        },
+        "CurbNear.center": {
+          "B01": 0.38441122458397964,
+          "B02": 0.5525773211130784
+        },
+        "BoulevardMiddle.center": {
+          "B01": 0.6157437387436893,
+          "B02": 0.7563630212722956
+        },
+        "ArcadeWalk.center": {
+          "B01": 0.5355395748344113,
+          "B02": 0.5047933563469659
+        },
+        "StreetEnd.center": {
+          "B01": 0.5439866156481253,
+          "B02": 0.6016429185808955
+        }
+      }
+    },
+    {
+      "id": "times-square-map",
+      "variant": "full",
+      "plan_source": "runs/map-guided/times-square/guided/final/plan.json",
+      "plan_sha256": "e7860dfa37171a5fbac4156de6f31272a21b0fd14ff31645af4c5b10b7244325",
+      "input_regions": 6,
+      "input_landmarks": 3,
+      "camera_source": "stored_camera_position_plan",
+      "reference_prompt": "Looking south down New York Times Square from the open Broadway pedestrian plaza. Long rows of rectangular LED billboards on tall facades frame both sides. One Times Square, a narrow illuminated billboard tower, rises ahead above the split streets.",
+      "negative_prompt": "close-up, aerial view, building elevation, fisheye, empty signs, night, heavy traffic, crowds, blurred geometry, rain streaks, collage, watermark",
+      "phases": [
+        {
+          "source": "runs/map-guided/times-square/guided/final/square-inference/run.json",
+          "source_sha256": "ed3e531f236a5f7be83e89944195b66f2a8e3fb402fa2e38895284c1b4f75b6d",
+          "seed": 261126,
+          "steps": 26,
+          "cfg": 6.5,
+          "diffusion_calls": 9,
+          "ground_registration": {
+            "model": "SegFormer",
+            "weights_sha256": "6ae39addd01de6b1b8bde2cf677d43a5cd733424b8d186de3f95d1c51fee23f9",
+            "holdout_median_absrel_max": 0.12,
+            "holdout_p75_absrel_max": 0.22
+          },
+          "sky_policy": {
+            "semantic_probability_minimum": 0.5,
+            "mode": "directional_background"
+          },
+          "views": [
+            {
+              "id": "PlazaStart.center",
+              "seed": 261126,
+              "status": "accepted",
+              "added": 46209
+            },
+            {
+              "id": "PlazaNear.center",
+              "seed": 261174,
+              "status": "accepted",
+              "added": 5068
+            },
+            {
+              "id": "BroadwayNear.center",
+              "seed": 261132,
+              "status": "accepted",
+              "added": 6426
+            },
+            {
+              "id": "PlazaMiddle.center",
+              "seed": 261183,
+              "status": "map_held",
+              "added": 0
+            },
+            {
+              "id": "PlazaWalk.center",
+              "seed": 261189,
+              "status": "map_held",
+              "added": 0
+            },
+            {
+              "id": "PlazaEnd.center",
+              "seed": 261150,
+              "status": "accepted",
+              "added": 214
+            }
+          ]
+        }
+      ],
+      "render_source": "runs/map-guided/times-square/guided/final/views/render.json",
+      "render_source_sha256": "1781183260015fc056903186fb567ce7839ef2415957551165d034e4c852ba61",
+      "state_sha256": "ec6c7ec3cea039f069c4c185db9c063c965ab653d28510a565c62d785ea80cb7",
+      "gaussians": 57917,
+      "fused_observations": 4,
+      "camera_positions": 15,
+      "coverage_mean": 0.7474897219810956,
+      "coverage_by_view": {
+        "PlazaStart.center": 0.8879784478081597,
+        "PlazaStart.left": 0.7761111789279513,
+        "PlazaStart.right": 0.7609710693359375,
+        "PlazaNear.center": 0.8774007161458334,
+        "PlazaNear.left": 0.8087022569444444,
+        "PlazaNear.right": 0.7700449625651041,
+        "BroadwayNear.center": 0.8283538818359375,
+        "BroadwayNear.left": 0.7663557264539931,
+        "BroadwayNear.right": 0.7479604085286459,
+        "EastBillboards.center": 0.6937154134114584,
+        "EastBillboards.left": 0.7928992377387153,
+        "EastBillboards.right": 0.6013692220052084,
+        "PlazaMiddle.center": 0.7863616943359375,
+        "PlazaMiddle.left": 0.7543470594618056,
+        "PlazaMiddle.right": 0.729400634765625,
+        "WestBillboards.center": 0.7096489800347222,
+        "WestBillboards.left": 0.6358862982855903,
+        "WestBillboards.right": 0.7629004584418403,
+        "PlazaWalk.center": 0.7693057590060763,
+        "PlazaWalk.left": 0.7533586290147569,
+        "PlazaWalk.right": 0.75384521484375,
+        "SeventhAve.center": 0.7684105767144097,
+        "SeventhAve.left": 0.7519683837890625,
+        "SeventhAve.right": 0.7530975341796875,
+        "PlazaEnd.center": 0.7338460286458334,
+        "PlazaEnd.left": 0.7536671956380209,
+        "PlazaEnd.right": 0.7313232421875,
+        "WideCrossing.center": 0.7219458685980903,
+        "WideCrossing.left": 0.7212626139322916,
+        "WideCrossing.right": 0.6984405517578125,
+        "LowWalk.center": 0.9012010362413194,
+        "LowWalk.left": 0.8359137641059028,
+        "LowWalk.right": 0.8335300021701388,
+        "TowerLook.center": 0.7228274875217013,
+        "TowerLook.left": 0.7183973524305556,
+        "TowerLook.right": 0.7092675103081597,
+        "FarPlaza.center": 0.7452545166015625,
+        "FarPlaza.left": 0.7619866265190972,
+        "FarPlaza.right": 0.7369757758246528,
+        "RaisedWalk.center": 0.7211998833550347,
+        "RaisedWalk.left": 0.7003173828125,
+        "RaisedWalk.right": 0.6896497938368056,
+        "Overlook.center": 0.6689215766059028,
+        "Overlook.left": 0.6625010172526041,
+        "Overlook.right": 0.6282145182291666
+      },
+      "stage_source": "runs/map-guided/times-square/guided/evidence/stages.json",
+      "stage_source_sha256": "da1e96c7ef1327eed9f28bed9197c390af9834310ea4e8f3393b0ad84cf1e4c5",
+      "figure": "figures/times-square-six-stages.png",
+      "figure_sha256": "260bd504e1481e8bc70282eac6b57c00137823fc6ac1ec8c5a89992bf695e7ff",
+      "figure_source": "runs/map-guided/times-square/guided/evidence/pipeline-overview.png",
+      "figure_source_sha256": "f8c626a21ad082f050fe89a6bfd2489ee455f77492a6251d9e88b88c98cd7aed",
+      "first_fused_view": "PlazaStart.center",
+      "first_rgb_sha256": "26500113dbf88b9db274c5c1f2bc48ec4addb4fe5d802ac5b7031c04c85e0966",
+      "fused_views": [
+        {
+          "id": "PlazaStart.center",
+          "seed": 261126
+        },
+        {
+          "id": "PlazaNear.center",
+          "seed": 261174
+        },
+        {
+          "id": "BroadwayNear.center",
+          "seed": 261132
+        },
+        {
+          "id": "PlazaEnd.center",
+          "seed": 261150
+        }
+      ],
+      "reference_depth_p05_p50_p95_m": [
+        4.149956178665161,
+        15.2506103515625,
+        73.92118835449217
+      ],
+      "aligned_depth_quantiles_m": [
+        3.9857067108154296,
+        22.323827743530273,
+        70.9954879760742
+      ],
+      "sky": {
+        "background_pixels": 12542,
+        "preserved_pixels": 11782,
+        "preserved_pixels_changed": 0,
+        "new_inpaint_pixels": 2805,
+        "extension_finite_depth_held_pixels": 3331,
+        "sky_gaussian_centers": 0
+      },
+      "observed_map": {
+        "cell_size_m": 0.5,
+        "bounds_x0_x1_z0_z1_m": [
+          -2.0,
+          40.0,
+          -18.0,
+          18.0
+        ],
+        "road_axis_z_per_x": [
+          0.0,
+          1.8003344535827637
+        ],
+        "first_frame_cells": 1076,
+        "final_observed_cells": 1657,
+        "building_groups": {
+          "B01": {
+            "cells": 457,
+            "rule": "Observed building-class cells on the left of the observed road centerline"
+          },
+          "B02": {
+            "cells": 467,
+            "rule": "Observed building-class cells on the right of the observed road centerline"
+          }
+        }
+      },
+      "independent_landmark_iou": {
+        "PlazaStart.center": {
+          "B01": 0.7615061516708792,
+          "B02": 0.5707833838297284,
+          "T01": 0.0
+        },
+        "PlazaNear.center": {
+          "B01": 0.5849442996076148,
+          "B02": 0.7918352714141557,
+          "T01": 0.1766560490591931
+        },
+        "BroadwayNear.center": {
+          "B01": 0.5805918338086717,
+          "B02": 0.3093203255263166,
+          "T01": 0.0
+        },
+        "PlazaEnd.center": {
+          "B01": 0.3939540958918921,
+          "B02": 0.5452515046702567,
+          "T01": 0.0
+        }
+      }
+    },
+    {
+      "id": "oxford-map",
+      "variant": "full",
+      "plan_source": "runs/map-guided/oxford-quadrangle/guided/final/plan.json",
+      "plan_sha256": "ade83df1f8dd0603c2af2168668e9798a61dddbd30ae0e8123dbb2239595da50",
+      "input_regions": 1,
+      "input_landmarks": 5,
+      "camera_source": "stored_camera_position_plan",
+      "reference_prompt": "Open-air Oxford college quadrangle, empty with sky visible. A broad flagstone courtyard, Gothic college buildings with rows of windows on three sides. A low round limestone well in the right foreground, a distant pointed archway ahead, and a dark oak door on the left.",
+      "negative_prompt": "people, students, tourists, pedestrians, statues, portraits, furniture, vehicles, interior, roofed cloister, corridor, narrow alley, close-up wall, close-up door, grass, trees, fountains spraying, blur, fisheye, lettering, watermark",
+      "phases": [
+        {
+          "source": "runs/map-guided/oxford-quadrangle/guided/final/wide-inference/run.json",
+          "source_sha256": "23144e7717ef723f128b088a9deda10be331ed35f5a3ee51f66d8c4dc6ee1bb6",
+          "seed": 630182,
+          "steps": 30,
+          "cfg": 6.5,
+          "diffusion_calls": 6,
+          "ground_registration": {
+            "model": "SegFormer",
+            "weights_sha256": "6ae39addd01de6b1b8bde2cf677d43a5cd733424b8d186de3f95d1c51fee23f9",
+            "holdout_median_absrel_max": 0.12,
+            "holdout_p75_absrel_max": 0.22
+          },
+          "sky_policy": {
+            "semantic_probability_minimum": 0.5,
+            "mode": "directional_background"
+          },
+          "views": [
+            {
+              "id": "CourtEntrance.center",
+              "seed": 630182,
+              "status": "accepted",
+              "added": 54123
+            },
+            {
+              "id": "EntryStep.center",
+              "seed": 630185,
+              "status": "map_held",
+              "added": 0
+            },
+            {
+              "id": "WestWalk.center",
+              "seed": 630188,
+              "status": "accepted",
+              "added": 2264
+            },
+            {
+              "id": "InnerCourt.center",
+              "seed": 630194,
+              "status": "accepted",
+              "added": 275
+            },
+            {
+              "id": "EastWalk.center",
+              "seed": 630197,
+              "status": "accepted",
+              "added": 5649
+            },
+            {
+              "id": "WellApproach.center",
+              "seed": 630206,
+              "status": "accepted",
+              "added": 124
+            }
+          ]
+        }
+      ],
+      "render_source": "runs/map-guided/oxford-quadrangle/guided/final/views/render.json",
+      "render_source_sha256": "6e5a4fa4d58d787d40e0d87483e800260c8f7b725b32cf8fc6d182102bc54177",
+      "state_sha256": "e0957c80d8cfb4c38e75277d62a2774af153c1667d6dc80cd63c5af4ce51f747",
+      "gaussians": 62435,
+      "fused_observations": 5,
+      "camera_positions": 15,
+      "coverage_mean": 0.8449179566936729,
+      "coverage_by_view": {
+        "CourtEntrance.center": 0.8900061713324653,
+        "CourtEntrance.left": 0.7624020046657987,
+        "CourtEntrance.right": 0.7520345052083334,
+        "EntryStep.center": 0.8821139865451388,
+        "EntryStep.left": 0.7933247884114584,
+        "EntryStep.right": 0.7814924452039931,
+        "WestWalk.center": 0.8679029676649306,
+        "WestWalk.left": 0.8028886583116319,
+        "WestWalk.right": 0.8011220296223959,
+        "WestOblique.center": 0.7870229085286459,
+        "WestOblique.left": 0.6791585286458334,
+        "WestOblique.right": 0.8606126573350694,
+        "InnerCourt.center": 0.8723415798611112,
+        "InnerCourt.left": 0.8672841389973959,
+        "InnerCourt.right": 0.8406575520833334,
+        "EastWalk.center": 0.887664794921875,
+        "EastWalk.left": 0.8770497639973959,
+        "EastWalk.right": 0.8681013319227431,
+        "RightOblique.center": 0.8297203911675347,
+        "RightOblique.left": 0.8722551133897569,
+        "RightOblique.right": 0.7106475830078125,
+        "LowPaving.center": 0.8821326361762153,
+        "LowPaving.left": 0.8818935818142362,
+        "LowPaving.right": 0.8727450900607638,
+        "WellApproach.center": 0.8825242784288194,
+        "WellApproach.left": 0.8749627007378472,
+        "WellApproach.right": 0.8795945909288194,
+        "WellWest.center": 0.8739471435546875,
+        "WellWest.left": 0.8706648084852431,
+        "WellWest.right": 0.8690897623697916,
+        "WellEast.center": 0.866119384765625,
+        "WellEast.left": 0.8599768744574653,
+        "WellEast.right": 0.8667772081163194,
+        "ArchApproach.center": 0.8782975938585069,
+        "ArchApproach.left": 0.8782636854383681,
+        "ArchApproach.right": 0.8780483669704862,
+        "RaisedWalk.center": 0.8590528700086806,
+        "RaisedWalk.left": 0.8527848985460069,
+        "RaisedWalk.right": 0.8458455403645834,
+        "Overlook.center": 0.8099890814887153,
+        "Overlook.left": 0.8130883110894097,
+        "Overlook.right": 0.8031514485677084,
+        "FarCourt.center": 0.8770412868923612,
+        "FarCourt.left": 0.8823021782769097,
+        "FarCourt.right": 0.8772108289930556
+      },
+      "stage_source": "runs/map-guided/oxford-quadrangle/guided/evidence/stages.json",
+      "stage_source_sha256": "a5605bcf6efd4225cbff115b897b1928b2e8549f0f9367b728f2d625ff4a8370",
+      "figure": "figures/oxford-map-six-stages.png",
+      "figure_sha256": "41151540a81dad078c030cfc112f6d509fec776c38a81a6c243cc748e19d1ecf",
+      "figure_source": "runs/map-guided/oxford-quadrangle/guided/evidence/pipeline-overview.png",
+      "figure_source_sha256": "1140a2158a0e81e0037de0045e5b080a007025ac78176a0ca6bb522d6f9ae603",
+      "first_fused_view": "CourtEntrance.center",
+      "first_rgb_sha256": "daf004ef67bdba8931f8af932991fec27d822ed905229215fe42873778e3c542",
+      "fused_views": [
+        {
+          "id": "CourtEntrance.center",
+          "seed": 630182
+        },
+        {
+          "id": "WestWalk.center",
+          "seed": 630188
+        },
+        {
+          "id": "InnerCourt.center",
+          "seed": 630194
+        },
+        {
+          "id": "EastWalk.center",
+          "seed": 630197
+        },
+        {
+          "id": "WellApproach.center",
+          "seed": 630206
+        }
+      ],
+      "reference_depth_p05_p50_p95_m": [
+        4.985317707061768,
+        13.770913124084473,
+        22.27552032470703
+      ],
+      "aligned_depth_quantiles_m": [
+        4.989589691162109,
+        13.782712936401367,
+        22.294607162475586
+      ],
+      "sky": {
+        "background_pixels": 54677,
+        "preserved_pixels": 137982,
+        "preserved_pixels_changed": 0,
+        "new_inpaint_pixels": 22185,
+        "extension_finite_depth_held_pixels": 4041,
+        "sky_gaussian_centers": 0
+      },
+      "person_check": {
+        "query": "person",
+        "detector": "Grounding DINO",
+        "score_min": 0.3,
+        "segmentation_label": 12,
+        "observations": [
+          {
+            "id": "CourtEntrance.center",
+            "person_pixels": 0,
+            "detections": []
+          },
+          {
+            "id": "WestWalk.center",
+            "person_pixels": 0,
+            "detections": []
+          },
+          {
+            "id": "InnerCourt.center",
+            "person_pixels": 0,
+            "detections": []
+          },
+          {
+            "id": "EastWalk.center",
+            "person_pixels": 0,
+            "detections": []
+          },
+          {
+            "id": "WellApproach.center",
+            "person_pixels": 0,
+            "detections": []
+          }
+        ],
+        "fused_pixels": 0,
+        "detections": 0
+      },
+      "observed_map": {
+        "cell_size_m": 0.5,
+        "bounds_x0_x1_z0_z1_m": [
+          -2.0,
+          25.0,
+          -10.0,
+          10.0
+        ],
+        "first_frame_cells": 640,
+        "final_observed_cells": 937,
+        "wall_cells": 305,
+        "paving_cells": 632
+      },
+      "independent_landmark_iou": {
+        "CourtEntrance.center": {
+          "A01": 0.49640959481491936,
+          "D01": 0.0,
+          "W01": 0.022060743033823178
+        },
+        "WestWalk.center": {
+          "A01": 0.37535892267732146,
+          "D01": 0.0,
+          "W01": 0.022309569697036846
+        },
+        "InnerCourt.center": {
+          "A01": 0.600688472870079,
+          "D01": 0.0,
+          "W01": 0.02393743036760612
+        },
+        "EastWalk.center": {
+          "A01": 0.8222536916195163,
+          "D01": 0.0,
+          "W01": 0.01963491559218335
+        },
+        "WellApproach.center": {
+          "A01": 0.30104447843727555,
+          "D01": 0.0,
+          "W01": 0.02184858123481287
+        }
+      }
+    },
+    {
+      "id": "oxford-prompt-initial",
+      "variant": "baseline",
+      "plan_source": "runs/map-guided/oxford-quadrangle/prompt-only/final/plan.json",
+      "plan_sha256": "118cc033e2d4ec7237a7fa46f1b5564a7ac2ebff7f8677fb39bb29f1e386282a",
+      "input_regions": 0,
+      "input_landmarks": 0,
+      "camera_source": "procedural_sweep",
+      "reference_prompt": "Empty Oxford-style stone courtyard, wide eye-level architectural photograph. Pale Gothic college facades surround a broad flagstone court in soft daylight.",
+      "negative_prompt": "people, pedestrians, crowd, students, statues, vehicles, text, watermark, fisheye, close-up, narrow corridor",
+      "phases": [
+        {
+          "source": "runs/map-guided/oxford-quadrangle/prompt-only/initial/run.json",
+          "source_sha256": "19f2e8f7e586351528e79c843b313c3b9c76299848644fdb8d2cef616fb1c524",
+          "seed": 378,
+          "steps": 26,
+          "cfg": 6.5,
+          "diffusion_calls": 6,
+          "ground_registration": {
+            "model": "SegFormer",
+            "weights_sha256": "6ae39addd01de6b1b8bde2cf677d43a5cd733424b8d186de3f95d1c51fee23f9",
+            "holdout_median_absrel_max": 0.12,
+            "holdout_p75_absrel_max": 0.22
+          },
+          "sky_policy": {
+            "semantic_probability_minimum": 0.5,
+            "mode": "directional_background"
+          },
+          "views": [
+            {
+              "id": "View00.center",
+              "seed": 378,
+              "status": "accepted",
+              "added": 65472
+            },
+            {
+              "id": "View02.center",
+              "seed": 384,
+              "status": "prior_visibility_held",
+              "added": 0
+            },
+            {
+              "id": "View05.center",
+              "seed": 393,
+              "status": "prior_visibility_held",
+              "added": 0
+            },
+            {
+              "id": "View08.center",
+              "seed": 402,
+              "status": "prior_visibility_held",
+              "added": 0
+            },
+            {
+              "id": "View11.center",
+              "seed": 411,
+              "status": "accepted",
+              "added": 1736
+            },
+            {
+              "id": "View14.center",
+              "seed": 420,
+              "status": "prior_visibility_held",
+              "added": 0
+            }
+          ]
+        }
+      ],
+      "render_source": "runs/map-guided/oxford-quadrangle/prompt-only/initial/views/render.json",
+      "render_source_sha256": "b4a4f9f2adf0d72bdf3a146e6df3e1b734515e6c641819821d32c18244e30d08",
+      "state_sha256": "671acca90d505e47ac2226de56e602276e4e81ea05668a5a106d3a31d95e2d8a",
+      "gaussians": 67208,
+      "fused_observations": 2,
+      "camera_positions": 15,
+      "coverage_mean": 0.9330055519386574,
+      "coverage_by_view": {
+        "View00.center": 0.99951171875,
+        "View00.left": 0.8395911322699653,
+        "View00.right": 0.8378024631076388,
+        "View01.center": 0.9852210150824653,
+        "View01.left": 0.8751712375217013,
+        "View01.right": 0.8372311062282987,
+        "View02.center": 0.9744076199001737,
+        "View02.left": 0.9049241807725694,
+        "View02.right": 0.8354763454861112,
+        "View03.center": 0.9665357801649306,
+        "View03.left": 0.9298570421006944,
+        "View03.right": 0.8414255777994791,
+        "View04.center": 0.9633975558810763,
+        "View04.left": 0.9487270779079862,
+        "View04.right": 0.8584408230251737,
+        "View05.center": 0.9573822021484375,
+        "View05.left": 0.9448818630642362,
+        "View05.right": 0.8851725260416666,
+        "View06.center": 0.9596455891927084,
+        "View06.left": 0.9388902452256944,
+        "View06.right": 0.9155934651692709,
+        "View07.center": 0.9608561197916666,
+        "View07.left": 0.9397362603081597,
+        "View07.right": 0.9337734646267362,
+        "View08.center": 0.9575568305121528,
+        "View08.left": 0.9395836724175347,
+        "View08.right": 0.9236128065321181,
+        "View09.center": 0.9548814561631944,
+        "View09.left": 0.9393039279513888,
+        "View09.right": 0.924530029296875,
+        "View10.center": 0.9533369276258681,
+        "View10.left": 0.9394175211588541,
+        "View10.right": 0.9350416395399306,
+        "View11.center": 0.9524959988064237,
+        "View11.left": 0.9516415066189237,
+        "View11.right": 0.9443528917100694,
+        "View12.center": 0.9513973659939237,
+        "View12.left": 0.9675326877170138,
+        "View12.right": 0.9522857666015625,
+        "View13.center": 0.9496171739366319,
+        "View13.left": 0.9787462022569444,
+        "View13.right": 0.9582112630208334,
+        "View14.center": 0.9436832004123263,
+        "View14.left": 0.973541259765625,
+        "View14.right": 0.9608272976345487
+      }
+    },
+    {
+      "id": "oxford-prompt-repaired",
+      "variant": "baseline",
+      "plan_source": "runs/map-guided/oxford-quadrangle/prompt-only/final/plan.json",
+      "plan_sha256": "118cc033e2d4ec7237a7fa46f1b5564a7ac2ebff7f8677fb39bb29f1e386282a",
+      "input_regions": 0,
+      "input_landmarks": 0,
+      "camera_source": "procedural_sweep",
+      "reference_prompt": "Empty Oxford-style stone courtyard, wide eye-level architectural photograph. Pale Gothic college facades surround a broad flagstone court in soft daylight.",
+      "negative_prompt": "people, pedestrians, crowd, students, statues, vehicles, text, watermark, fisheye, close-up, narrow corridor",
+      "phases": [
+        {
+          "source": "runs/map-guided/oxford-quadrangle/prompt-only/initial/run.json",
+          "source_sha256": "19f2e8f7e586351528e79c843b313c3b9c76299848644fdb8d2cef616fb1c524",
+          "seed": 378,
+          "steps": 26,
+          "cfg": 6.5,
+          "diffusion_calls": 6,
+          "ground_registration": {
+            "model": "SegFormer",
+            "weights_sha256": "6ae39addd01de6b1b8bde2cf677d43a5cd733424b8d186de3f95d1c51fee23f9",
+            "holdout_median_absrel_max": 0.12,
+            "holdout_p75_absrel_max": 0.22
+          },
+          "sky_policy": {
+            "semantic_probability_minimum": 0.5,
+            "mode": "directional_background"
+          },
+          "views": [
+            {
+              "id": "View00.center",
+              "seed": 378,
+              "status": "accepted",
+              "added": 65472
+            },
+            {
+              "id": "View02.center",
+              "seed": 384,
+              "status": "prior_visibility_held",
+              "added": 0
+            },
+            {
+              "id": "View05.center",
+              "seed": 393,
+              "status": "prior_visibility_held",
+              "added": 0
+            },
+            {
+              "id": "View08.center",
+              "seed": 402,
+              "status": "prior_visibility_held",
+              "added": 0
+            },
+            {
+              "id": "View11.center",
+              "seed": 411,
+              "status": "accepted",
+              "added": 1736
+            },
+            {
+              "id": "View14.center",
+              "seed": 420,
+              "status": "prior_visibility_held",
+              "added": 0
+            }
+          ]
+        },
+        {
+          "source": "runs/map-guided/oxford-quadrangle/prompt-only/final/run.json",
+          "source_sha256": "d71156b87191594bae2d49d26c19a045f0e1cf3dda6cb6507574f9a2c10eda0d",
+          "seed": 378,
+          "steps": 26,
+          "cfg": 6.5,
+          "diffusion_calls": 5,
+          "ground_registration": {
+            "model": "SegFormer",
+            "weights_sha256": "6ae39addd01de6b1b8bde2cf677d43a5cd733424b8d186de3f95d1c51fee23f9",
+            "holdout_median_absrel_max": 0.12,
+            "holdout_p75_absrel_max": 0.22
+          },
+          "sky_policy": {
+            "semantic_probability_minimum": 0.5,
+            "mode": "directional_background"
+          },
+          "repair_holes": true,
+          "views": [
+            {
+              "id": "View00.center",
+              "seed": 423,
+              "status": "no_supported_new_surface",
+              "added": 0
+            },
+            {
+              "id": "View04.center",
+              "seed": 435,
+              "status": "prior_visibility_held",
+              "added": 0
+            },
+            {
+              "id": "View07.center",
+              "seed": 444,
+              "status": "accepted",
+              "added": 2474
+            },
+            {
+              "id": "View10.center",
+              "seed": 453,
+              "status": "prior_visibility_held",
+              "added": 0
+            },
+            {
+              "id": "View14.center",
+              "seed": 465,
+              "status": "prior_visibility_held",
+              "added": 0
+            }
+          ]
+        },
+        {
+          "source": "runs/map-guided/oxford-quadrangle/prompt-only/final/appearance-run.json",
+          "source_sha256": "777035646cb3b7d088649a7b6836b355223d4d71a64f85ad77ff6e14c1df7597",
+          "seed": 378,
+          "steps": 28,
+          "cfg": 7.0,
+          "diffusion_calls": 2,
+          "ground_registration": {
+            "model": "SegFormer",
+            "weights_sha256": "6ae39addd01de6b1b8bde2cf677d43a5cd733424b8d186de3f95d1c51fee23f9",
+            "holdout_median_absrel_max": 0.12,
+            "holdout_p75_absrel_max": 0.22
+          },
+          "sky_policy": {
+            "semantic_probability_minimum": 0.5,
+            "mode": "directional_background"
+          },
+          "repair_holes": true,
+          "views": [
+            {
+              "id": "View07.center",
+              "seed": 444,
+              "status": "prior_visibility_held",
+              "added": 0
+            },
+            {
+              "id": "View10.center",
+              "seed": 453,
+              "status": "prior_visibility_held",
+              "added": 0
+            }
+          ]
+        }
+      ],
+      "render_source": "runs/map-guided/oxford-quadrangle/prompt-only/final/views/render.json",
+      "render_source_sha256": "d60d5b5764836a86fa1f709827f203f93d445ac5d6ba0c6a4cdb885592495834",
+      "state_sha256": "8df81c9261de0faf3d428e89232d33f86283e07a4116bebac306f57acdb23e30",
+      "gaussians": 69682,
+      "fused_observations": 3,
+      "camera_positions": 15,
+      "coverage_mean": 0.9515132574387538,
+      "coverage_by_view": {
+        "View00.center": 0.99951171875,
+        "View00.left": 0.8396775987413194,
+        "View00.right": 0.8379143608940972,
+        "View01.center": 0.9903242323133681,
+        "View01.left": 0.8809068467881944,
+        "View01.right": 0.8432498508029513,
+        "View02.center": 0.9837239583333334,
+        "View02.left": 0.9149017333984375,
+        "View02.right": 0.8457675509982638,
+        "View03.center": 0.9810418023003472,
+        "View03.left": 0.9438561333550347,
+        "View03.right": 0.8562639024522569,
+        "View04.center": 0.9813351101345487,
+        "View04.left": 0.9667426215277778,
+        "View04.right": 0.8766326904296875,
+        "View05.center": 0.9800448947482638,
+        "View05.left": 0.9667612711588541,
+        "View05.right": 0.9059787326388888,
+        "View06.center": 0.9893680148654513,
+        "View06.left": 0.9667612711588541,
+        "View06.right": 0.9413130018446181,
+        "View07.center": 0.9981197781032987,
+        "View07.left": 0.9662984212239584,
+        "View07.right": 0.9645402696397569,
+        "View08.center": 0.9920535617404513,
+        "View08.left": 0.9629380967881944,
+        "View08.right": 0.9546898735894097,
+        "View09.center": 0.9862755669487847,
+        "View09.left": 0.9585181342230903,
+        "View09.right": 0.9532725016276041,
+        "View10.center": 0.9822540283203125,
+        "View10.left": 0.954376220703125,
+        "View10.right": 0.9620632595486112,
+        "View11.center": 0.9791717529296875,
+        "View11.left": 0.9640231662326388,
+        "View11.right": 0.9671240912543403,
+        "View12.center": 0.9755978054470487,
+        "View12.left": 0.9781578911675347,
+        "View12.right": 0.9718983968098959,
+        "View13.center": 0.9703860812717013,
+        "View13.left": 0.9881201850043403,
+        "View13.right": 0.9756554497612847,
+        "View14.center": 0.9621751573350694,
+        "View14.left": 0.9819607204861112,
+        "View14.right": 0.976348876953125
+      },
+      "hole_repair": {
+        "source": "runs/map-guided/oxford-quadrangle/prompt-only/evidence/comparison.json",
+        "source_sha256": "552d2b034b0dc0144eca70751cd685d9743a5f877bc91001b4dc0ef67dca10bc",
+        "view": "View07.center",
+        "before_view_coverage": 0.9608561197916666,
+        "after_view_coverage": 0.9981197781032987,
+        "before_mean_coverage": 0.9330055519386574,
+        "after_mean_coverage": 0.9515132574387539,
+        "repair_prompt": "Empty Oxford-style stone courtyard. Continue the existing beige limestone flagstone paving with matching stone slabs and seams in the foreground. The courtyard floor is paved throughout.",
+        "gap_pixels_before": 23088,
+        "repaired_geometry_pixels": 21979,
+        "appearance_seed": 444,
+        "recolored_gaussians": 2474
+      }
+    },
+    {
+      "id": "oxford-detailed",
+      "variant": "baseline",
+      "plan_source": "runs/map-guided/oxford-quadrangle/prompt-detailed/final/plan.json",
+      "plan_sha256": "b716e56b58e0247548a5f78b86e09b3a9a3bfe4cad465636ad97124c5c6a2622",
+      "input_regions": 0,
+      "input_landmarks": 0,
+      "camera_source": "procedural_sweep",
+      "reference_prompt": "Wide oblique photograph of an empty Oxford college quadrangle. A dry octagonal stone well on worn gray flagstones. Weathered honey limestone, deep Gothic cloisters, leaded windows, carved shields and ironbound oak doors. Blue sky, raking late-afternoon light, crisp masonry and long soft shadows.",
+      "negative_prompt": "people, students, crowd, statues, vehicles, grass, bushes, wet ground, mirrored surfaces, indoor corridor, blank facade, fisheye, blurred texture, overexposure, lettering, watermark",
+      "phases": [
+        {
+          "source": "runs/map-guided/oxford-quadrangle/prompt-detailed/final/initial/run.json",
+          "source_sha256": "7171c619fbdd542977b7f8fc24ddb82853f03d3d2c3d532d1818c40611656f20",
+          "seed": 378,
+          "steps": 26,
+          "cfg": 6.5,
+          "diffusion_calls": 6,
+          "ground_registration": {
+            "model": "SegFormer",
+            "weights_sha256": "6ae39addd01de6b1b8bde2cf677d43a5cd733424b8d186de3f95d1c51fee23f9",
+            "holdout_median_absrel_max": 0.12,
+            "holdout_p75_absrel_max": 0.22
+          },
+          "sky_policy": {
+            "semantic_probability_minimum": 0.5,
+            "mode": "directional_background"
+          },
+          "views": [
+            {
+              "id": "View00.center",
+              "seed": 378,
+              "status": "accepted",
+              "added": 65472
+            },
+            {
+              "id": "View02.center",
+              "seed": 384,
+              "status": "accepted",
+              "added": 2887
+            },
+            {
+              "id": "View05.center",
+              "seed": 393,
+              "status": "prior_visibility_held",
+              "added": 0
+            },
+            {
+              "id": "View08.center",
+              "seed": 402,
+              "status": "prior_visibility_held",
+              "added": 0
+            },
+            {
+              "id": "View11.center",
+              "seed": 411,
+              "status": "prior_visibility_held",
+              "added": 0
+            },
+            {
+              "id": "View14.center",
+              "seed": 420,
+              "status": "accepted",
+              "added": 2719
+            }
+          ]
+        },
+        {
+          "source": "runs/map-guided/oxford-quadrangle/prompt-detailed/final/repaired/run.json",
+          "source_sha256": "9299b6712458704ecd4300e60d89ab987c0cfff5c6e8f94155eba62d72d42d13",
+          "seed": 378,
+          "steps": 26,
+          "cfg": 6.5,
+          "diffusion_calls": 5,
+          "ground_registration": {
+            "model": "SegFormer",
+            "weights_sha256": "6ae39addd01de6b1b8bde2cf677d43a5cd733424b8d186de3f95d1c51fee23f9",
+            "holdout_median_absrel_max": 0.12,
+            "holdout_p75_absrel_max": 0.22
+          },
+          "sky_policy": {
+            "semantic_probability_minimum": 0.5,
+            "mode": "directional_background"
+          },
+          "repair_holes": true,
+          "views": [
+            {
+              "id": "View00.center",
+              "seed": 423,
+              "status": "no_supported_new_surface",
+              "added": 0
+            },
+            {
+              "id": "View04.center",
+              "seed": 435,
+              "status": "accepted",
+              "added": 1140
+            },
+            {
+              "id": "View07.center",
+              "seed": 444,
+              "status": "prior_visibility_held",
+              "added": 0
+            },
+            {
+              "id": "View10.center",
+              "seed": 453,
+              "status": "prior_visibility_held",
+              "added": 0
+            },
+            {
+              "id": "View14.center",
+              "seed": 465,
+              "status": "prior_visibility_held",
+              "added": 0
+            }
+          ]
+        }
+      ],
+      "render_source": "runs/map-guided/oxford-quadrangle/prompt-detailed/final/views/render.json",
+      "render_source_sha256": "9f46d5735c4fcf15fdec110709e325fa75462b34c4f4ff23e68c520c6c3daecf",
+      "state_sha256": "3fe79d0ae386a1a0a230befe9849fedaf3a65ef89b9ad91c6b6b2b544b68bfdb",
+      "gaussians": 72218,
+      "fused_observations": 4,
+      "camera_positions": 15,
+      "coverage_mean": 0.9107502124927662,
+      "coverage_by_view": {
+        "View00.center": 0.999725341796875,
+        "View00.left": 0.8398708767361112,
+        "View00.right": 0.8382822672526041,
+        "View01.center": 0.9990827772352431,
+        "View01.left": 0.8944413926866319,
+        "View01.right": 0.8519524468315972,
+        "View02.center": 0.9991353352864584,
+        "View02.left": 0.9299468994140625,
+        "View02.right": 0.8581220838758681,
+        "View03.center": 0.9959225124782987,
+        "View03.left": 0.9501681857638888,
+        "View03.right": 0.8700527615017362,
+        "View04.center": 0.9928165011935763,
+        "View04.left": 0.9620395236545138,
+        "View04.right": 0.8890872531467013,
+        "View05.center": 0.9865587022569444,
+        "View05.left": 0.9602847629123263,
+        "View05.right": 0.9116736518012153,
+        "View06.center": 0.9744042290581597,
+        "View06.left": 0.9477301703559028,
+        "View06.right": 0.9282565646701388,
+        "View07.center": 0.9554104275173612,
+        "View07.left": 0.9324374728732638,
+        "View07.right": 0.9392174614800347,
+        "View08.center": 0.9214240180121528,
+        "View08.left": 0.8990597195095487,
+        "View08.right": 0.9134250217013888,
+        "View09.center": 0.8983527289496528,
+        "View09.left": 0.8954298231336806,
+        "View09.right": 0.8837856716579862,
+        "View10.center": 0.8995869954427084,
+        "View10.left": 0.8939158121744791,
+        "View10.right": 0.8915727403428819,
+        "View11.center": 0.9018825954861112,
+        "View11.left": 0.9000176323784722,
+        "View11.right": 0.9017622205946181,
+        "View12.center": 0.9145185682508681,
+        "View12.left": 0.9073605007595487,
+        "View12.right": 0.9185214572482638,
+        "View13.center": 0.9669257269965278,
+        "View13.left": 0.9579993353949653,
+        "View13.right": 0.9838731553819444,
+        "View14.center": 0.7060902913411459,
+        "View14.left": 0.7151811387803819,
+        "View14.right": 0.7064548068576388
+      },
+      "stage_source": "runs/map-guided/oxford-quadrangle/prompt-detailed/evidence/stages.json",
+      "stage_source_sha256": "b759787794443bb790c72ab676626643d1ed56875f8d6f99d3a97fe6b56ff923",
+      "figure": "figures/oxford-detailed-six-stages.png",
+      "figure_sha256": "c6ca6d7914db4ff10d4b4361683a0c68eb59dae381d9df49a02a9734f9e59ec4",
+      "figure_source": "runs/map-guided/oxford-quadrangle/prompt-detailed/evidence/pipeline-overview.png",
+      "figure_source_sha256": "df258c4cdcd31edf450e3bb0a39e9286b26acd17e6e4a124c9b0c48806050e5e",
+      "first_fused_view": "View00.center",
+      "first_rgb_sha256": "d48dba0bfe8166a2fe7ee4125a61111105cbb31f42b01754152b174d0ef9b2df",
+      "fused_views": [
+        {
+          "id": "View00.center",
+          "seed": 378
+        },
+        {
+          "id": "View02.center",
+          "seed": 384
+        },
+        {
+          "id": "View14.center",
+          "seed": 420
+        },
+        {
+          "id": "View04.center",
+          "seed": 435
+        }
+      ],
+      "reference_depth_p05_p50_p95_m": [
+        2.43062881231308,
+        8.33459758758545,
+        10.970226383209228
+      ],
+      "reference_labels": {
+        "building": 455066,
+        "sidewalk": 112373,
+        "fountain": 17974,
+        "stairs": 4411
+      },
+      "observed_map": {
+        "cell_m": 0.25,
+        "cells": 1204,
+        "facades": {
+          "B01": 153,
+          "B02": 92,
+          "B03": 87
+        },
+        "stone_object_cells": 45
+      },
+      "hole_repair": {
+        "id": "View04.center",
+        "prompt": "Empty Oxford Gothic quadrangle. Continue the same weathered honey-colored limestone or gray flagstone paving, matching the masonry joints and the warm raking afternoon light of the existing image. Detailed stone texture and clean dry paving.",
+        "seed": 435,
+        "gap_pixels_before": 11622,
+        "repaired_geometry_pixels": 7385,
+        "gap_pixels_remaining": 4237,
+        "added": 1140,
+        "calibration": {
+          "reference": "overlap",
+          "fit_rays": 10369,
+          "heldout_rays": 2609,
+          "source_depth_quantiles_m": [
+            1.5847567796707154,
+            8.4844970703125,
+            8.842788887023925
+          ],
+          "reference_depth_quantiles_m": [
+            1.9457677125930786,
+            9.49338150024414,
+            9.908106803894043
+          ],
+          "scale": 1.10249324241239,
+          "shift": 0.15234681330318411,
+          "heldout_absrel": 0.008337229490280151,
+          "overlap_depth_interval": [
+            -2.1927278518676756,
+            12.620695304870605
+          ],
+          "status": "aligned"
+        }
+      },
+      "reference_prompt_tokens": {
+        "text_encoder_1": 67,
+        "text_encoder_2": 67,
+        "limit_each": 77
+      },
+      "camera_offsets_yaw_deg": [
+        0.0,
+        -9.0,
+        9.0
+      ]
+    }
+  ]
+}
