@@ -47,14 +47,44 @@ change the appearance and surface support across the same camera sweep.
 
 \begin{figure}[H]
   \centering
-  \includegraphics[width=0.93\linewidth]{figures/View00.center.png}
-  \caption{The selected detailed courtyard, rendered at \texttt{View00.center} from 72,218
-  stored Gaussians. Late-afternoon light crosses the facade and outlines the central basin.}
+  \begingroup
+  \setlength{\fboxsep}{6pt}
+  \colorbox{black!5}{%
+    \parbox{\dimexpr\linewidth-2\fboxsep\relax}{\small\raggedright
+      \textbf{Reference prompt (seed 378)}\par
+      \emph{``Wide oblique photograph of an empty Oxford college quadrangle. A dry octagonal stone
+well on worn gray flagstones. Weathered honey limestone, deep Gothic cloisters, leaded
+windows, carved shields and ironbound oak doors. Blue sky, raking late-afternoon
+light, crisp masonry and long soft shadows.''}\par\smallskip
+      \textbf{Hole-repair prompt}\par
+      \emph{``Empty Oxford Gothic quadrangle. Continue the same weathered honey-colored limestone
+or gray flagstone paving, matching the masonry joints and the warm raking afternoon
+light of the existing image. Detailed stone texture and clean dry paving.''}}}
+  \endgroup
+  \par\vspace{5pt}
+  \begin{minipage}[c]{0.46\linewidth}
+    \includegraphics[width=\linewidth]{figures/reference.png}\par
+    {\small (a) SDXL reference RGB}
+  \end{minipage}\hfill
+  \(\rightarrow\)\hfill
+  \begin{minipage}[c]{0.46\linewidth}
+    \includegraphics[width=\linewidth]{figures/View00.center.png}\par
+    {\small (b) Final 3D Gaussian render}
+  \end{minipage}
+  \caption{Prompt to scene. The reference prompt generates (a). Depth and subsequent
+  masked completions build and repair the world, which is rendered at the same camera in (b).
+  The full inference plans, including negative prompts, are in \texttt{inputs/}.}
   \label{fig:hero}
 \end{figure}
 
 \clearpage
-\section{Model and geometry workflow}
+\section{Related Work}
+Text2Room \citep{text2room} aligns diffusion-generated RGB-D views into a textured mesh.
+LucidDreamer \citep{luciddreamer} inpaints projected views and aligns them in a point cloud
+that initializes Gaussian splats. We maintain a Gaussian world during acquisition and
+rerender earlier keyframes to decide whether to fuse each proposed update.
+
+\section{Method}
 \begin{figure}[H]
   \centering
   \begin{tikzpicture}[
@@ -79,9 +109,8 @@ change the appearance and surface support across the same camera sweep.
     \draw[flow] (render) -- (guide);
     \draw[flow] (guide) -- (sdxl);
   \end{tikzpicture}
-  \caption{Generation and fusion loop. The first camera starts with an empty world and a
-  fully editable frame. Later cameras render the current state to condition SDXL. The world
-  is saved after an accepted update.}
+  \caption{Generation and fusion loop. SDXL starts with a fully editable first frame.
+  Each accepted update provides the saved world for the next camera.}
   \label{fig:workflow}
 \end{figure}
 
@@ -91,10 +120,9 @@ and a sinusoidal lateral displacement of up to 0.5~m. Each position is rendered 
 yaw offsets \(0^\circ\) and \(\pm9^\circ\).
 
 \paragraph{Image generation.}
-We use the official four-channel SDXL Base checkpoint through Diffusers \citep{sdxl,software}.
-The first camera generates a full RGB image. For later cameras, gsplat \citep{gaussians}
-rasterizes the current world into RGB, depth, and visibility. SDXL fills the editable
-region and the code restores protected RGB pixels from the guide after decoding.
+Four-channel SDXL Base \citep{sdxl,software} generates the first RGB image. At later cameras,
+gsplat \citep{gaussians} renders RGB, depth, and visibility. SDXL fills the editable region,
+then the code restores protected pixels from the guide.
 
 \paragraph{Depth, semantics, and alignment.}
 DA3 Metric Large \citep{da3} estimates camera-axis depth using focal-length scaling.
@@ -121,11 +149,14 @@ Median relative error on 2,609 held-out overlap rays was 0.83\%.
 
 \begin{figure}[H]
   \centering
-  \panel{0.49\linewidth}{reference}{(a) SDXL reference RGB, seed 378}\hfill
-  \panel{0.49\linewidth}{reference-depth}{(b) DA3 depth, dark near and light far}
-  \caption{First observation for the detailed prompt. The DA3 color scale spans the
-  5th to 95th depth percentiles (2.43 to 10.97~m). This depth initializes the shared scene.}
-  \label{fig:reference}
+  \begin{minipage}[c]{0.47\linewidth}
+    \includegraphics[width=\linewidth]{figures/reference-depth.png}
+  \end{minipage}\hfill
+  \begin{minipage}[c]{0.49\linewidth}
+    \caption{DA3 depth for Figure~\ref{fig:hero}a. The color scale marks 2.43~m
+    (dark) to 10.97~m (light), the 5th and 95th percentiles. This depth initializes the shared scene.}
+    \label{fig:reference}
+  \end{minipage}
 \end{figure}
 
 \clearpage
@@ -200,10 +231,8 @@ pixels.
 \end{figure}
 
 \paragraph{Selection and seeds.}
-The two prompt variants used 24 diffusion calls across all logged stages. We selected the
-detailed version for the basin, carved stone details, and directional light. We retained the
-paired simple-prompt renders to show the repair effect and report the least-covered detailed
-view in Figure~\ref{fig:detailed}b.
+The two variants used 24 logged diffusion calls. We selected the detailed scene for its
+basin, masonry, and directional light.
 
 \begin{table}[H]
   \centering
@@ -222,30 +251,31 @@ view in Figure~\ref{fig:detailed}b.
 \end{table}
 
 \paragraph{Reproduction.}
-The archived runs used one GRID A100D-20C vGPU, PyTorch 2.6.0+cu124, and gsplat 1.5.3.
-Peak device usage was 7.62~GiB for the recorded synthesis stages and 2.05~GiB for rendering.
-Install the environment from the
-\href{https://github.com/kimjongbin0209-ship-it/worldgen-cs378-creativegen/tree/submission/final/submission}{submission README},
-then run the following from the submission directory.
+The archived runs used one GRID A100D-20C, PyTorch 2.6.0+cu124, and gsplat 1.5.3.
+Peak device usage was 7.62~GiB for synthesis and 2.05~GiB for rendering.
+After setup in the
+\href{https://github.com/kimjongbin0209-ship-it/worldgen-cs378-creativegen/tree/submission/final/submission}{README},
+run these commands in the submission directory.
 \begin{quote}\small\ttfamily
 python models.py models --download\\
 CUDA\_VISIBLE\_DEVICES=0 ./reproduce.sh models replay-detailed\\
 CUDA\_VISIBLE\_DEVICES=0 ./reproduce.sh models replay-simple simple\\
 python export\_figures.py replay-detailed replay-simple figures
 \end{quote}
-The plans, candidate decisions, seed lists, model hashes, and before/after render
-statistics are included under \texttt{inputs/} and \texttt{evidence/}.
+Inputs, seed lists, model hashes, and run logs are in \texttt{inputs/} and \texttt{evidence/}.
 
 \paragraph{Inputs and AI-tool disclosure.}
-Inference used the supplied prompts and seed, programmatic cameras, and masks computed
-from the generated world. The pipeline used the official SDXL Base weights, without
-adapters, team training data, or external reference images or assets. We used an LLM
-to brainstorm the English prompts and Codex to assist with implementation and drafting.
-The figures show pipeline outputs and diagnostic views.
+The pipeline uses the supplied prompts and seed, code-generated cameras and masks, and the
+official SDXL Base weights. It uses zero adapters, team training datasets, or external
+visual inputs. We used an LLM to brainstorm prompts and Codex for implementation and drafting.
 
 \setlength{\bibsep}{1pt}
 \begin{thebibliography}{9}
 \small
+\bibitem{text2room} H{\"o}llein et al. Text2Room: Extracting Textured 3D Meshes from 2D
+Text-to-Image Models. ICCV, 2023. \href{https://arxiv.org/abs/2303.11989}{Paper}.
+\bibitem{luciddreamer} Chung et al. LucidDreamer: Domain-Free Generation of 3D Gaussian
+Splatting Scenes. IEEE TVCG, 2025. \href{https://doi.org/10.1109/TVCG.2025.3611489}{Paper}.
 \bibitem{sdxl} Podell et al. SDXL: Improving Latent Diffusion Models for High-Resolution
 Image Synthesis. ICLR, 2024. \href{https://arxiv.org/abs/2307.01952}{Paper}.
 \href{https://huggingface.co/stabilityai/stable-diffusion-xl-base-1.0}{Base weights and license}.
