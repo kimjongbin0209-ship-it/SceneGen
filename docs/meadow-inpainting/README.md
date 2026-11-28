@@ -84,6 +84,39 @@ README의 명령을 KCLOUD에서 처음부터 다시 실행했다(`runs/meadow_p
 - **월드에 남는 이음선은 파노라마가 아니라 정거장 단계에서 생긴다.** v3의 파노라마에는 보이는 접합이 없는데도 월드에는 세로 경계가 남는다(오른쪽 끝 언덕과 앵커의 나무, 왼쪽 언덕). 정거장마다 (1) 파노라마를 무한원으로 보고 재투영해서 이동 시차가 무시되고, (2) SDXL이 strength 0.55로 다시 그리고, (3) DA2가 그 결과에서 깊이를 따로 추정하기 때문에 같은 언덕이 정거장마다 조금씩 다른 위치와 모양으로 놓인다. [기준선과 파노라마 v3](evidence/base-vs-panorama.jpg)
 - **다음 단계.** 먼 풍경을 정거장마다 다시 만들지 않고, 파노라마 한 장에서 RGB-D를 한 번 만들어 모든 정거장이 같은 배경 표면을 공유하게 한다. 정거장 인페인팅은 가까운 땅과 가림 해제 영역에만 쓴다.
 
+## 이음선의 출처: 단계·정거장별 분해 (2026-11-28)
+
+파노라마로 이음선이 줄지 않은 이유를 찾으려고, 이음선 지표가 센 보이는 이음선 픽셀을 그 픽셀이 가르는 두 출처로 나눴다(`reconstruction/meadow_seam_by_station.py`). 프레임은 기존 지표와 같은 6프레임 간격이다. 평균은 출처 경계가 있는 24프레임으로 냈기 때문에 합계가 위 표보다 약 4% 크다.
+
+**1. 이동한 정거장에서는 파노라마 plate가 시차만큼 어긋난다.** 정거장마다 그 전까지의 월드를 렌더하고, 받은 plate와의 optical flow를 쟀다. 예측값은 관측한 3D 점을 파노라마 중심에 있는 같은 회전의 카메라로 투영해서 구했다. 앵커가 보는 영역만 쓰고, 단위는 1536×864 px다.
+
+| 정거장 | 먼 영역(>25 m) 예측 어긋남 | 측정 flow의 잔차: 0 가정 | 측정 flow의 잔차: 시차 가정 |
+|---|---:|---:|---:|
+| Pan 4개 (회전만) | 0 px | 0.7–1.3 px | 0.7–1.3 px |
+| 이동한 14개 | 18–81 px | 18.6–88.1 px | 0.8–1.3 px |
+
+**2. 그런데 이음선은 plate 정렬과 상관이 없다.**
+
+- plate 오차가 1 px 수준인 Pan 정거장 경계의 이음선 비율은 11.8–15.8%다. 이동한 정거장은 10.1–14.1%로 같은 수준이다.
+- 정거장 가우시안 25.2만 개 중 84%가 Pan 4개에서 나온다. 이동한 정거장은 대부분 보호 검사에서 걸러져 정거장마다 49–16,447개만 남는다.
+- Pan 정거장에서 SDXL(strength 0.55)이 정렬된 plate를 다시 그리면서 구멍 안쪽(경계에서 30 px 이상)의 저역 색을 중앙값 5–7.5/255 바꾸고, 구조를 중앙값 8–15 px(p90 25–56 px) 옮겼다. 다시 그린 텍스처도 flow에 섞이므로 구조 이동값은 상한으로 본다.
+
+**3. 이음선의 3분의 1은 파노라마가 닿지 않는 키프레임 단계에서 생긴다.**
+
+| 조건 | 보이는 이음선 | 앵커│키프레임 | 정거장 관련 | 배경층·틈 보정 |
+|---|---:|---:|---:|---:|
+| 기준선 | 3,119 | 857 (27%) | 1,534 (49%) | 728 (23%) |
+| `--edge-aware --depth-poisson` | 3,090 | 1,078 (35%) | 1,529 (49%) | 481 (16%) |
+| + 파노라마 v1 | 2,969 | 1,055 (36%) | 1,437 (48%) | 477 (16%) |
+| + 파노라마 v3 | 3,151 | 1,059 (34%) | 1,586 (50%) | 504 (16%) |
+
+- 쌍 하나로 가장 큰 것은 앵커와 키프레임(Left·Right·Near)의 경계다. 이음선 비율이 네 조건 모두 16.0–16.1%로 같다. 키프레임은 `meadow_world.complete()`가 strength 0.78로 따로 인페인팅하고, `--panorama`는 정거장 단계만 바꾼다. 프레임 123 왼쪽 언덕의 세로 이음선이 이 경계다(아래 그림의 빨강).
+- 정거장 관련 이음선은 정거장별 참고 이미지, 파노라마 v1, v3에서 1,437–1,586으로 거의 같다.
+
+![프레임 41·123: 렌더(왼쪽)와 보이는 이음선의 단계별 색(오른쪽). 빨강 앵커│키프레임, 파랑 정거장, 노랑 배경층·틈 보정](evidence/seams-by-stage.jpg)
+
+**결론.** 파노라마의 효과가 없었던 이유는 두 가지다. 이음선의 절반만 정거장 단계에서 생기고, 그 절반에서도 이음선을 만드는 것은 plate의 정렬이 아니라 정거장마다 SDXL로 다시 그리는 단계다. 시차 보정만으로는 나아지지 않는다. 공유 배경이 효과를 내려면 키프레임 단계까지 포함하고, 한 번 만든 RGB-D를 다시 그리지 않고 렌더만 해야 한다. 정거장마다 깊이를 다시 추정하는 것의 몫은 따로 재지 않았다. 장면 하나, 시드 하나의 결과다. [정거장별 수치: 기준선](evidence/seam-by-station-meadow-base.json) · [깊이 맞춤](evidence/seam-by-station-meadow-edge-dpoisson.json) · [파노라마 v1](evidence/seam-by-station-meadow-edge-dp-pano.json) · [파노라마 v3](evidence/seam-by-station-meadow-edge-dp-pano3.json)
+
 ## 재현
 
 ~~~sh
@@ -94,4 +127,6 @@ EA=--edge-aware BLEND=--depth-poisson FROM=runs/meadow-edge scripts/meadow_pipel
 EA=--edge-aware BLEND="--depth-poisson --panorama" FROM=runs/meadow-edge scripts/meadow_pipeline.sh runs/meadow-edge-dp-pano
 python -m reconstruction.meadow_dust --world OUT/expanded/explore/world.npz --path OUT/expanded/explore/world.json \
   --anchor-rgbd BASE/world/Front-rgbd.npz --boxes-from BASE/expanded/explore/world.npz --frames 41 102 123 --seam-every 6 --output DUST
+python -m reconstruction.meadow_seam_by_station --run OUT --output SEAMS/OUT.json          # 파노라마가 있으면 plate 정렬도 잰다
+python -m reconstruction.meadow_seam_by_station --run OUT --output SEAMS/overlay --overlay 41 123
 ~~~

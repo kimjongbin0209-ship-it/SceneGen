@@ -1,0 +1,420 @@
+{
+  "run": "meadow-edge-dpoisson",
+  "frames": [
+    0,
+    6,
+    12,
+    18,
+    24,
+    30,
+    36,
+    42,
+    48,
+    54,
+    60,
+    66,
+    78,
+    84,
+    90,
+    96,
+    102,
+    108,
+    114,
+    120,
+    126,
+    132,
+    138,
+    144
+  ],
+  "mean_strong_pixels": 3090.2916666666665,
+  "groups": {
+    "pan": {
+      "stations": 4,
+      "boundary_per_frame": 8017.125,
+      "strong_per_frame": 1080.625,
+      "strong_rate": 0.13478959103169777
+    },
+    "moved": {
+      "stations": 14,
+      "boundary_per_frame": 8197.0,
+      "strong_per_frame": 1083.9583333333333,
+      "strong_rate": 0.1322384205603676
+    }
+  },
+  "pairs": [
+    {
+      "pair": "anchor | keyframes",
+      "boundary_per_frame": 6678.125,
+      "strong_per_frame": 1077.7916666666667,
+      "strong_rate": 0.1613913586024021
+    },
+    {
+      "pair": "station-moved | station-moved",
+      "boundary_per_frame": 2653.1666666666665,
+      "strong_per_frame": 312.0416666666667,
+      "strong_rate": 0.11761103084364596
+    },
+    {
+      "pair": "keyframes | station-pan",
+      "boundary_per_frame": 1820.5833333333333,
+      "strong_per_frame": 296.75,
+      "strong_rate": 0.16299720785462535
+    },
+    {
+      "pair": "station-moved | station-pan",
+      "boundary_per_frame": 1293.375,
+      "strong_per_frame": 247.08333333333334,
+      "strong_rate": 0.19103765986920523
+    },
+    {
+      "pair": "background | station-pan",
+      "boundary_per_frame": 1106.125,
+      "strong_per_frame": 210.66666666666666,
+      "strong_rate": 0.19045466531058122
+    },
+    {
+      "pair": "gaps | station-moved",
+      "boundary_per_frame": 1009.2916666666666,
+      "strong_per_frame": 159.41666666666666,
+      "strong_rate": 0.15794905668166617
+    },
+    {
+      "pair": "background | keyframes",
+      "boundary_per_frame": 1030.875,
+      "strong_per_frame": 154.875,
+      "strong_rate": 0.15023644961804292
+    },
+    {
+      "pair": "gaps | station-pan",
+      "boundary_per_frame": 1289.4583333333333,
+      "strong_per_frame": 154.04166666666666,
+      "strong_rate": 0.11946230652405726
+    },
+    {
+      "pair": "gaps | keyframes",
+      "boundary_per_frame": 652.9583333333334,
+      "strong_per_frame": 121.45833333333333,
+      "strong_rate": 0.1860123795545913
+    },
+    {
+      "pair": "anchor | gaps",
+      "boundary_per_frame": 881.5416666666666,
+      "strong_per_frame": 82.95833333333333,
+      "strong_rate": 0.09410596965543319
+    },
+    {
+      "pair": "station-pan | station-pan",
+      "boundary_per_frame": 1143.9166666666667,
+      "strong_per_frame": 76.125,
+      "strong_rate": 0.06654767975522692
+    },
+    {
+      "pair": "anchor | background",
+      "boundary_per_frame": 471.9166666666667,
+      "strong_per_frame": 71.66666666666667,
+      "strong_rate": 0.15186297015716052
+    },
+    {
+      "pair": "background | gaps",
+      "boundary_per_frame": 401.125,
+      "strong_per_frame": 47.708333333333336,
+      "strong_rate": 0.11893632491949725
+    },
+    {
+      "pair": "anchor | station-moved",
+      "boundary_per_frame": 423.2083333333333,
+      "strong_per_frame": 25.958333333333332,
+      "strong_rate": 0.061337008959338385
+    },
+    {
+      "pair": "anchor | station-pan",
+      "boundary_per_frame": 219.75,
+      "strong_per_frame": 19.833333333333332,
+      "strong_rate": 0.09025407660219947
+    },
+    {
+      "pair": "keyframes | station-moved",
+      "boundary_per_frame": 45.125,
+      "strong_per_frame": 14.25,
+      "strong_rate": 0.3157894736842105
+    },
+    {
+      "pair": "background | station-moved",
+      "boundary_per_frame": 119.66666666666667,
+      "strong_per_frame": 13.166666666666666,
+      "strong_rate": 0.11002785515320335
+    },
+    {
+      "pair": "keyframes | keyframes",
+      "boundary_per_frame": 15.083333333333334,
+      "strong_per_frame": 2.375,
+      "strong_rate": 0.1574585635359116
+    },
+    {
+      "pair": "background | background",
+      "boundary_per_frame": 21.833333333333332,
+      "strong_per_frame": 1.4166666666666667,
+      "strong_rate": 0.0648854961832061
+    },
+    {
+      "pair": "gaps | gaps",
+      "boundary_per_frame": 5.041666666666667,
+      "strong_per_frame": 0.7083333333333334,
+      "strong_rate": 0.14049586776859505
+    }
+  ],
+  "stations": [
+    {
+      "station": "PanLeft20",
+      "pose_x_z_yaw": [
+        0.0,
+        0.0,
+        -20
+      ],
+      "kind": "pan",
+      "translation_m": 0.0,
+      "lateral_m": 0.0,
+      "boundary_per_frame": 3102.5833333333335,
+      "strong_per_frame": 445.0416666666667,
+      "strong_rate": 0.1434422927130617
+    },
+    {
+      "station": "PanLeft40",
+      "pose_x_z_yaw": [
+        0.0,
+        0.0,
+        -40
+      ],
+      "kind": "pan",
+      "translation_m": 0.0,
+      "lateral_m": 0.0,
+      "boundary_per_frame": 973.9583333333334,
+      "strong_per_frame": 138.95833333333334,
+      "strong_rate": 0.14267379679144385
+    },
+    {
+      "station": "PanRight20",
+      "pose_x_z_yaw": [
+        0.0,
+        0.0,
+        20
+      ],
+      "kind": "pan",
+      "translation_m": 0.0,
+      "lateral_m": 0.0,
+      "boundary_per_frame": 2797.7083333333335,
+      "strong_per_frame": 368.0416666666667,
+      "strong_rate": 0.13155112070891353
+    },
+    {
+      "station": "PanRight40",
+      "pose_x_z_yaw": [
+        0.0,
+        0.0,
+        40
+      ],
+      "kind": "pan",
+      "translation_m": 0.0,
+      "lateral_m": 0.0,
+      "boundary_per_frame": 1142.875,
+      "strong_per_frame": 128.58333333333334,
+      "strong_rate": 0.11250865871887418
+    },
+    {
+      "station": "Middle",
+      "pose_x_z_yaw": [
+        -1.6,
+        0.0,
+        0.0
+      ],
+      "kind": "moved",
+      "translation_m": 1.6,
+      "lateral_m": 0.0,
+      "boundary_per_frame": 3244.875,
+      "strong_per_frame": 400.875,
+      "strong_rate": 0.12354096845024846
+    },
+    {
+      "station": "Back",
+      "pose_x_z_yaw": [
+        -3.2,
+        0.0,
+        0.0
+      ],
+      "kind": "moved",
+      "translation_m": 3.2,
+      "lateral_m": 0.0,
+      "boundary_per_frame": 3062.8333333333335,
+      "strong_per_frame": 411.125,
+      "strong_rate": 0.13423028785982477
+    },
+    {
+      "station": "LeftInnerBack",
+      "pose_x_z_yaw": [
+        -3.2,
+        -1.8,
+        6.54
+      ],
+      "kind": "moved",
+      "translation_m": 3.6715119501371642,
+      "lateral_m": 1.8,
+      "boundary_per_frame": 808.9166666666666,
+      "strong_per_frame": 112.625,
+      "strong_rate": 0.13922942206654992
+    },
+    {
+      "station": "LeftInnerMiddle",
+      "pose_x_z_yaw": [
+        -1.6,
+        -1.8,
+        7.275
+      ],
+      "kind": "moved",
+      "translation_m": 2.4083189157584592,
+      "lateral_m": 1.8,
+      "boundary_per_frame": 0.0,
+      "strong_per_frame": 0.0,
+      "strong_rate": null
+    },
+    {
+      "station": "LeftInnerFront",
+      "pose_x_z_yaw": [
+        0.0,
+        -1.8,
+        8.194
+      ],
+      "kind": "moved",
+      "translation_m": 1.8,
+      "lateral_m": 1.8,
+      "boundary_per_frame": 0.0,
+      "strong_per_frame": 0.0,
+      "strong_rate": null
+    },
+    {
+      "station": "LeftOuterBack",
+      "pose_x_z_yaw": [
+        -3.2,
+        -3.6,
+        12.915
+      ],
+      "kind": "moved",
+      "translation_m": 4.8166378315169185,
+      "lateral_m": 3.6,
+      "boundary_per_frame": 526.125,
+      "strong_per_frame": 91.125,
+      "strong_rate": 0.17320028510334998
+    },
+    {
+      "station": "LeftOuterMiddle",
+      "pose_x_z_yaw": [
+        -1.6,
+        -3.6,
+        14.323
+      ],
+      "kind": "moved",
+      "translation_m": 3.939543120718442,
+      "lateral_m": 3.6,
+      "boundary_per_frame": 0.0,
+      "strong_per_frame": 0.0,
+      "strong_rate": null
+    },
+    {
+      "station": "LeftOuterFront",
+      "pose_x_z_yaw": [
+        0.0,
+        -3.6,
+        16.066
+      ],
+      "kind": "moved",
+      "translation_m": 3.6,
+      "lateral_m": 3.6,
+      "boundary_per_frame": 0.0,
+      "strong_per_frame": 0.0,
+      "strong_rate": null
+    },
+    {
+      "station": "RightInnerBack",
+      "pose_x_z_yaw": [
+        -3.2,
+        1.8,
+        -6.54
+      ],
+      "kind": "moved",
+      "translation_m": 3.6715119501371642,
+      "lateral_m": 1.8,
+      "boundary_per_frame": 360.5833333333333,
+      "strong_per_frame": 39.833333333333336,
+      "strong_rate": 0.11046914721516062
+    },
+    {
+      "station": "RightInnerMiddle",
+      "pose_x_z_yaw": [
+        -1.6,
+        1.8,
+        -7.275
+      ],
+      "kind": "moved",
+      "translation_m": 2.4083189157584592,
+      "lateral_m": 1.8,
+      "boundary_per_frame": 0.0,
+      "strong_per_frame": 0.0,
+      "strong_rate": null
+    },
+    {
+      "station": "RightInnerFront",
+      "pose_x_z_yaw": [
+        0.0,
+        1.8,
+        -8.194
+      ],
+      "kind": "moved",
+      "translation_m": 1.8,
+      "lateral_m": 1.8,
+      "boundary_per_frame": 0.0,
+      "strong_per_frame": 0.0,
+      "strong_rate": null
+    },
+    {
+      "station": "RightOuterBack",
+      "pose_x_z_yaw": [
+        -3.2,
+        3.6,
+        -12.915
+      ],
+      "kind": "moved",
+      "translation_m": 4.8166378315169185,
+      "lateral_m": 3.6,
+      "boundary_per_frame": 193.66666666666666,
+      "strong_per_frame": 28.375,
+      "strong_rate": 0.1465146299483649
+    },
+    {
+      "station": "RightOuterMiddle",
+      "pose_x_z_yaw": [
+        -1.6,
+        3.6,
+        -14.323
+      ],
+      "kind": "moved",
+      "translation_m": 3.939543120718442,
+      "lateral_m": 3.6,
+      "boundary_per_frame": 0.0,
+      "strong_per_frame": 0.0,
+      "strong_rate": null
+    },
+    {
+      "station": "RightOuterFront",
+      "pose_x_z_yaw": [
+        0.0,
+        3.6,
+        -16.066
+      ],
+      "kind": "moved",
+      "translation_m": 3.6,
+      "lateral_m": 3.6,
+      "boundary_per_frame": 0.0,
+      "strong_per_frame": 0.0,
+      "strong_rate": null
+    }
+  ]
+}

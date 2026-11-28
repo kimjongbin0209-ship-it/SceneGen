@@ -125,6 +125,12 @@ def seam_step(rgb, labels, depth, sigma=3.0, shift=12, min_region=300, depth_jum
     that are on no boundary and no depth edge, so scene structure (hill vs sky) cancels.
     Returns (ratio, boundary pixels); 1.0 means a source change is invisible in tone.
     """
+    score, strong, _ = seam_pixels(rgb, labels, depth, sigma, shift, min_region, depth_jump)
+    return score, strong
+
+
+def seam_pixels(rgb, labels, depth, sigma=3.0, shift=12, min_region=300, depth_jump=0.5):
+    """`seam_step` plus its scored boundary pixels: y, x, strong flag and the two sources met there."""
     import cv2
 
     z = np.nan_to_num(depth, nan=0.0).astype("f4")
@@ -135,7 +141,7 @@ def seam_step(rgb, labels, depth, sigma=3.0, shift=12, min_region=300, depth_jum
     ids, counts = np.unique(keep[keep >= 0], return_counts=True)
     keep[np.isin(keep, ids[counts < min_region])] = -1
     if not (keep >= 0).any():
-        return None, 0
+        return None, 0, None
     # Pixels blended from two sources carry no label; give them the nearest labelled source.
     _, nearest = cv2.distanceTransformWithLabels((keep < 0).astype("u1"), cv2.DIST_L2, 5,
                                                  labelType=cv2.DIST_LABEL_PIXEL)
@@ -149,7 +155,7 @@ def seam_step(rgb, labels, depth, sigma=3.0, shift=12, min_region=300, depth_jum
     grad = np.hypot(cv2.Sobel(blurred, cv2.CV_32F, 1, 0), cv2.Sobel(blurred, cv2.CV_32F, 0, 1)).max(axis=-1)
     y, x = np.nonzero(boundary)
     if len(y) < 50:
-        return None, 0
+        return None, 0, None
     h, w = boundary.shape
     blocked = cv2.dilate(boundary.astype("u1"), np.ones((7, 7), "u1")).astype(bool) | edge
     controls = []
@@ -159,10 +165,16 @@ def seam_step(rgb, labels, depth, sigma=3.0, shift=12, min_region=300, depth_jum
     control = np.nanmean(np.stack(controls), axis=0)
     ok = np.isfinite(control)
     if ok.sum() < 50:
-        return None, 0
+        return None, 0, None
     g, c = grad[y, x][ok], control[ok]
-    strong = int(((g > 2 * c) & (g > 4.0)).sum())
-    return {"ratio": float(g.mean() / c.mean()), "strong_pixels": strong, "boundary_pixels": int(ok.sum())}, strong
+    hit = (g > 2 * c) & (g > 4.0)
+    strong = int(hit.sum())
+    # The two sources a boundary pixel separates: lowest and highest id within the 5x5 band.
+    k5 = np.ones((5, 5), "u1")
+    lo, hi = cv2.erode(lab, k5), cv2.dilate(lab, k5)
+    yy, xx = y[ok], x[ok]
+    pixels = {"y": yy, "x": xx, "strong": hit, "lo": lo[yy, xx].astype(np.int64), "hi": hi[yy, xx].astype(np.int64)}
+    return {"ratio": float(g.mean() / c.mean()), "strong_pixels": strong, "boundary_pixels": int(ok.sum())}, strong, pixels
 
 
 def stage_colours(sources):
