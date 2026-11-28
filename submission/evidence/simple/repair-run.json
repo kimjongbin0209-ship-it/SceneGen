@@ -1,0 +1,791 @@
+{
+  "status": "completed",
+  "variant": "baseline",
+  "map_sha256": "063042e64257dc8f96759714db843385eac014adf12d7543675dae66d230640c",
+  "input_sha256": "118cc033e2d4ec7237a7fa46f1b5564a7ac2ebff7f8677fb39bb29f1e386282a",
+  "size_px": [
+    1024,
+    576
+  ],
+  "seed": 378,
+  "steps": 26,
+  "cfg": 6.5,
+  "group_offload": false,
+  "grounding_strength": 1.0,
+  "offload_type": "model",
+  "depth_device": "cuda",
+  "vae_tiling": false,
+  "state_sha256": "671acca90d505e47ac2226de56e602276e4e81ea05668a5a106d3a31d95e2d8a",
+  "camera_positions": {
+    "View00": {
+      "label": "\uc2dc\uc810 1",
+      "position_m": [
+        0.0,
+        1.65,
+        0.0
+      ],
+      "angles": [
+        {
+          "id": "center",
+          "yaw_offset_deg": 0.0,
+          "pitch_offset_deg": 0.0,
+          "view_id": "View00.center",
+          "yaw_deg": 0.0,
+          "pitch_deg": 0.0
+        }
+      ]
+    },
+    "View04": {
+      "label": "\uc2dc\uc810 5",
+      "position_m": [
+        1.0,
+        1.65,
+        0.4874639560909118
+      ],
+      "angles": [
+        {
+          "id": "center",
+          "yaw_offset_deg": 0.0,
+          "pitch_offset_deg": 0.0,
+          "view_id": "View04.center",
+          "yaw_deg": 0.0,
+          "pitch_deg": 0.0
+        }
+      ]
+    },
+    "View07": {
+      "label": "\uc2dc\uc810 8",
+      "position_m": [
+        1.75,
+        1.65,
+        6.123233995736766e-17
+      ],
+      "angles": [
+        {
+          "id": "center",
+          "yaw_offset_deg": 0.0,
+          "pitch_offset_deg": 0.0,
+          "view_id": "View07.center",
+          "yaw_deg": 0.0,
+          "pitch_deg": 0.0
+        }
+      ]
+    },
+    "View10": {
+      "label": "\uc2dc\uc810 11",
+      "position_m": [
+        2.5,
+        1.65,
+        -0.4874639560909118
+      ],
+      "angles": [
+        {
+          "id": "center",
+          "yaw_offset_deg": 0.0,
+          "pitch_offset_deg": 0.0,
+          "view_id": "View10.center",
+          "yaw_deg": 0.0,
+          "pitch_deg": 0.0
+        }
+      ]
+    },
+    "View14": {
+      "label": "\uc2dc\uc810 15",
+      "position_m": [
+        3.5,
+        1.65,
+        -1.2246467991473532e-16
+      ],
+      "angles": [
+        {
+          "id": "center",
+          "yaw_offset_deg": 0.0,
+          "pitch_offset_deg": 0.0,
+          "view_id": "View14.center",
+          "yaw_deg": 0.0,
+          "pitch_deg": 0.0
+        }
+      ]
+    }
+  },
+  "adapters": {},
+  "sdxl": "/root/cs378-map-guided.p4RRHT/model-cache/SDXL",
+  "sdxl_unet_sha256": "83e012a805b84c7ca28e5646747c90a243c65c8ba4f070e2d7ddc9d74661e139",
+  "da3_metric": "/root/cs378-map-guided.p4RRHT/model-cache/DA3METRIC-LARGE",
+  "da3_weights_sha256": "bbea5b0b3ee389849cffa7ddae89de064a90abd2b055fc5aa99aac68db324776",
+  "views": [
+    {
+      "id": "View00.center",
+      "camera": {
+        "size_px": [
+          1024,
+          576
+        ],
+        "intrinsic": [
+          [
+            610.1778394082355,
+            0.0,
+            511.5
+          ],
+          [
+            0.0,
+            610.1778394082355,
+            287.5
+          ],
+          [
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "world_to_camera": [
+          [
+            -0.0,
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            -1.0,
+            0.0,
+            1.65
+          ],
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        ]
+      },
+      "prompt": "Empty Oxford-style stone courtyard, wide eye-level architectural photograph. Pale Gothic college facades surround a broad flagstone court in soft daylight.",
+      "known_fraction": 0.9477284749348959,
+      "map_coverage": 0.0,
+      "grounding": [],
+      "diffusion": true,
+      "inpaint_preserved_fraction": 0.9950324164496528,
+      "ground_only": false,
+      "sky_preserved_pixels": 0,
+      "gap_pixels_before": 288,
+      "calibration": {
+        "reference": "overlap",
+        "fit_rays": 11609,
+        "heldout_rays": 2893,
+        "source_depth_quantiles_m": [
+          5.1810955047607425,
+          10.711603164672852,
+          12.414933776855468
+        ],
+        "reference_depth_quantiles_m": [
+          5.66389741897583,
+          11.712616920471191,
+          13.364715576171875
+        ],
+        "scale": 1.062668183409192,
+        "shift": 0.2187330145223632,
+        "heldout_absrel": 0.007479652296751738,
+        "overlap_depth_interval": [
+          0.8013919353485108,
+          16.797448873519897
+        ],
+        "status": "aligned"
+      },
+      "added": 0,
+      "held_proxy_rays": 0,
+      "held_extrapolated_rays": 0,
+      "status": "no_supported_new_surface",
+      "repaired_geometry_pixels": 0,
+      "repaired_sky_pixels": 0,
+      "gap_pixels_remaining": 288,
+      "sky_segmented_pixels": 0,
+      "sky_new_inpaint_pixels": 0,
+      "sky_finite_depth_held_pixels": 0,
+      "seed": 423,
+      "gaussians": 67208,
+      "seconds": 24.0022243950516
+    },
+    {
+      "id": "View04.center",
+      "camera": {
+        "size_px": [
+          1024,
+          576
+        ],
+        "intrinsic": [
+          [
+            610.1778394082355,
+            0.0,
+            511.5
+          ],
+          [
+            0.0,
+            610.1778394082355,
+            287.5
+          ],
+          [
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "world_to_camera": [
+          [
+            -0.0,
+            0.0,
+            1.0,
+            -0.4874639560909118
+          ],
+          [
+            0.0,
+            -1.0,
+            0.0,
+            1.65
+          ],
+          [
+            1.0,
+            0.0,
+            0.0,
+            -1.0
+          ]
+        ]
+      },
+      "prompt": "Empty Oxford-style stone courtyard, wide eye-level architectural photograph. Pale Gothic college facades surround a broad flagstone court in soft daylight.",
+      "known_fraction": 0.9308963351779513,
+      "map_coverage": 0.0,
+      "grounding": [],
+      "diffusion": true,
+      "inpaint_preserved_fraction": 0.8818274603949653,
+      "ground_only": false,
+      "sky_preserved_pixels": 0,
+      "gap_pixels_before": 21589,
+      "calibration": {
+        "reference": "overlap",
+        "fit_rays": 11082,
+        "heldout_rays": 2764,
+        "source_depth_quantiles_m": [
+          5.74782657623291,
+          10.31369400024414,
+          11.448386287689209
+        ],
+        "reference_depth_quantiles_m": [
+          6.481712913513183,
+          11.162063121795654,
+          12.400441455841065
+        ],
+        "scale": 1.0496232253707436,
+        "shift": 0.39025559761374984,
+        "heldout_absrel": 0.008279900997877121,
+        "overlap_depth_interval": [
+          1.0212776839733118,
+          15.325331348180772
+        ],
+        "status": "aligned"
+      },
+      "added": 0,
+      "held_proxy_rays": 0,
+      "held_extrapolated_rays": 0,
+      "occluding_centers_held": 2385,
+      "status": "prior_visibility_held",
+      "repaired_geometry_pixels": 0,
+      "repaired_sky_pixels": 0,
+      "gap_pixels_remaining": 21589,
+      "sky_segmented_pixels": 0,
+      "sky_new_inpaint_pixels": 0,
+      "sky_finite_depth_held_pixels": 0,
+      "seed": 435,
+      "gaussians": 67208,
+      "seconds": 16.165278727188706
+    },
+    {
+      "id": "View07.center",
+      "camera": {
+        "size_px": [
+          1024,
+          576
+        ],
+        "intrinsic": [
+          [
+            610.1778394082355,
+            0.0,
+            511.5
+          ],
+          [
+            0.0,
+            610.1778394082355,
+            287.5
+          ],
+          [
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "world_to_camera": [
+          [
+            -0.0,
+            0.0,
+            1.0,
+            -6.123233995736766e-17
+          ],
+          [
+            0.0,
+            -1.0,
+            0.0,
+            1.65
+          ],
+          [
+            1.0,
+            0.0,
+            0.0,
+            -1.75
+          ]
+        ]
+      },
+      "prompt": "Empty Oxford-style stone courtyard, wide eye-level architectural photograph. Pale Gothic college facades surround a broad flagstone court in soft daylight.",
+      "known_fraction": 0.9302402072482638,
+      "map_coverage": 0.0,
+      "grounding": [],
+      "diffusion": true,
+      "inpaint_preserved_fraction": 0.9003228081597222,
+      "ground_only": false,
+      "sky_preserved_pixels": 0,
+      "gap_pixels_before": 23088,
+      "calibration": {
+        "reference": "overlap",
+        "fit_rays": 11354,
+        "heldout_rays": 2849,
+        "source_depth_quantiles_m": [
+          5.623357820510864,
+          9.48671007156372,
+          10.618836784362793
+        ],
+        "reference_depth_quantiles_m": [
+          6.509919548034668,
+          10.521839618682861,
+          11.938582706451417
+        ],
+        "scale": 1.042457819401352,
+        "shift": 0.6888330337998343,
+        "heldout_absrel": 0.00766755873337388,
+        "overlap_depth_interval": [
+          1.9209318220615388,
+          13.858447104692459
+        ],
+        "status": "aligned"
+      },
+      "added": 2474,
+      "held_proxy_rays": 0,
+      "held_extrapolated_rays": 0,
+      "occluding_centers_held": 52,
+      "status": "accepted",
+      "revisit_guard": [
+        {
+          "protected_rays": 562243,
+          "mean_rgb_drift": 0.003505564294755459,
+          "mean_depth_drift_m": 0.011466034688055515,
+          "new_occlusion_rays": 2768,
+          "new_occlusion_fraction": 0.004923138216038261
+        },
+        {
+          "protected_rays": 540424,
+          "mean_rgb_drift": 0.0013486109673976898,
+          "mean_depth_drift_m": 0.0016060080379247665,
+          "new_occlusion_rays": 45,
+          "new_occlusion_fraction": 8.326795257057422e-05
+        }
+      ],
+      "repaired_geometry_pixels": 21979,
+      "repaired_sky_pixels": 0,
+      "gap_pixels_remaining": 1109,
+      "sky_segmented_pixels": 0,
+      "sky_new_inpaint_pixels": 0,
+      "sky_finite_depth_held_pixels": 0,
+      "seed": 444,
+      "gaussians": 69682,
+      "seconds": 18.19119845982641
+    },
+    {
+      "id": "View10.center",
+      "camera": {
+        "size_px": [
+          1024,
+          576
+        ],
+        "intrinsic": [
+          [
+            610.1778394082355,
+            0.0,
+            511.5
+          ],
+          [
+            0.0,
+            610.1778394082355,
+            287.5
+          ],
+          [
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "world_to_camera": [
+          [
+            -0.0,
+            0.0,
+            1.0,
+            0.4874639560909118
+          ],
+          [
+            0.0,
+            -1.0,
+            0.0,
+            1.65
+          ],
+          [
+            1.0,
+            0.0,
+            0.0,
+            -2.5
+          ]
+        ]
+      },
+      "prompt": "Empty Oxford-style stone courtyard, wide eye-level architectural photograph. Pale Gothic college facades surround a broad flagstone court in soft daylight.",
+      "known_fraction": 0.9439866807725694,
+      "map_coverage": 0.0,
+      "grounding": [],
+      "diffusion": true,
+      "inpaint_preserved_fraction": 0.9347212049696181,
+      "ground_only": false,
+      "sky_preserved_pixels": 0,
+      "gap_pixels_before": 10467,
+      "calibration": {
+        "reference": "overlap",
+        "fit_rays": 11680,
+        "heldout_rays": 2920,
+        "source_depth_quantiles_m": [
+          4.820690679550171,
+          8.371552467346191,
+          9.499689292907714
+        ],
+        "reference_depth_quantiles_m": [
+          5.92022213935852,
+          9.851830005645752,
+          11.294724273681641
+        ],
+        "scale": 1.1577999974788018,
+        "shift": 0.32197207779597886,
+        "heldout_absrel": 0.011313560418784618,
+        "overlap_depth_interval": [
+          1.6664672374725336,
+          12.266298818588258
+        ],
+        "status": "aligned"
+      },
+      "added": 0,
+      "held_proxy_rays": 0,
+      "held_extrapolated_rays": 0,
+      "occluding_centers_held": 1139,
+      "status": "prior_visibility_held",
+      "repaired_geometry_pixels": 0,
+      "repaired_sky_pixels": 0,
+      "gap_pixels_remaining": 10467,
+      "sky_segmented_pixels": 0,
+      "sky_new_inpaint_pixels": 0,
+      "sky_finite_depth_held_pixels": 0,
+      "seed": 453,
+      "gaussians": 69682,
+      "seconds": 16.46400787960738
+    },
+    {
+      "id": "View14.center",
+      "camera": {
+        "size_px": [
+          1024,
+          576
+        ],
+        "intrinsic": [
+          [
+            610.1778394082355,
+            0.0,
+            511.5
+          ],
+          [
+            0.0,
+            610.1778394082355,
+            287.5
+          ],
+          [
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "world_to_camera": [
+          [
+            -0.0,
+            0.0,
+            1.0,
+            1.2246467991473532e-16
+          ],
+          [
+            0.0,
+            -1.0,
+            0.0,
+            1.65
+          ],
+          [
+            1.0,
+            0.0,
+            0.0,
+            -3.5
+          ]
+        ]
+      },
+      "prompt": "Empty Oxford-style stone courtyard, wide eye-level architectural photograph. Pale Gothic college facades surround a broad flagstone court in soft daylight.",
+      "known_fraction": 0.9073944091796875,
+      "map_coverage": 0.0,
+      "grounding": [],
+      "diffusion": true,
+      "inpaint_preserved_fraction": 0.8940226236979166,
+      "ground_only": false,
+      "sky_preserved_pixels": 0,
+      "gap_pixels_before": 22310,
+      "calibration": {
+        "reference": "overlap",
+        "fit_rays": 11194,
+        "heldout_rays": 2813,
+        "source_depth_quantiles_m": [
+          4.450858163833618,
+          6.37077260017395,
+          7.070699024200439
+        ],
+        "reference_depth_quantiles_m": [
+          6.922573614120483,
+          9.14459753036499,
+          10.378031349182129
+        ],
+        "scale": 1.2918684161320972,
+        "shift": 0.9968437460567712,
+        "heldout_absrel": 0.018557192757725716,
+        "overlap_depth_interval": [
+          1.6383637756109235,
+          8.997110387682914
+        ],
+        "status": "aligned"
+      },
+      "added": 0,
+      "held_proxy_rays": 0,
+      "held_extrapolated_rays": 0,
+      "occluding_centers_held": 2443,
+      "status": "prior_visibility_held",
+      "repaired_geometry_pixels": 0,
+      "repaired_sky_pixels": 0,
+      "gap_pixels_remaining": 22310,
+      "sky_segmented_pixels": 0,
+      "sky_new_inpaint_pixels": 0,
+      "sky_finite_depth_held_pixels": 0,
+      "seed": 465,
+      "gaussians": 69682,
+      "seconds": 15.929499614983797
+    }
+  ],
+  "ground_registration": {
+    "model": "SegFormer",
+    "weights_sha256": "6ae39addd01de6b1b8bde2cf677d43a5cd733424b8d186de3f95d1c51fee23f9",
+    "holdout_median_absrel_max": 0.12,
+    "holdout_p75_absrel_max": 0.22
+  },
+  "sky_policy": {
+    "semantic_probability_minimum": 0.5,
+    "mode": "directional_background"
+  },
+  "repair_holes": true,
+  "gsplat_version": "1.5.3",
+  "diffusion_calls": 5,
+  "revisit": {
+    "protected_rays": 558993,
+    "mean_rgb_drift": 0.0018276380142197013,
+    "mean_depth_drift_m": 0.003848553402349353,
+    "new_occlusion_rays": 342,
+    "new_occlusion_fraction": 0.0006118144592150528,
+    "known_before": 0.9477284749348959,
+    "known_after": 0.9436492919921875
+  },
+  "inspection": {},
+  "world_sha256": "7a419594258ae27c50138fb76fa7d3ed14352916b98c8519ebbfb2c2cfed15c4",
+  "vram": {
+    "gpu": "GRID A100D-20C",
+    "visible_devices": 1,
+    "nvidia_smi_start": "GRID A100D-20C, 20480, 415, 550.90.07",
+    "device_total_bytes": 21470511104,
+    "budget_bytes": 21470511104,
+    "allocator_limit_bytes": 18871287808,
+    "device_used_at_start_bytes": 2062352384,
+    "device_used_peak_bytes": 8184463360,
+    "sample_count": 1249,
+    "sample_interval_s": 0.075,
+    "torch_version": "2.6.0+cu124",
+    "cuda_version": "12.4",
+    "stages": {
+      "View00.center_prior_render": {
+        "sampled_device_peak_bytes": 2194669568,
+        "allocated_peak_bytes": 37959168,
+        "reserved_peak_bytes": 52428800,
+        "seconds": 0.6042992789298296
+      },
+      "View00.center_sdxl": {
+        "sampled_device_peak_bytes": 8175747072,
+        "allocated_peak_bytes": 5616702464,
+        "reserved_peak_bytes": 6012534784,
+        "seconds": 14.78927799500525
+      },
+      "View00.center_da3": {
+        "sampled_device_peak_bytes": 4529127424,
+        "allocated_peak_bytes": 2127265792,
+        "reserved_peak_bytes": 2357198848,
+        "seconds": 5.670138006098568
+      },
+      "View00.center_fusion": {
+        "sampled_device_peak_bytes": 2194997248,
+        "allocated_peak_bytes": 8520192,
+        "reserved_peak_bytes": 23068672,
+        "seconds": 0.07846259325742722
+      },
+      "View00.center_updated_render": {
+        "sampled_device_peak_bytes": 2245328896,
+        "allocated_peak_bytes": 47074304,
+        "reserved_peak_bytes": 73400320,
+        "seconds": 0.11988949496299028
+      },
+      "View04.center_prior_render": {
+        "sampled_device_peak_bytes": 2245328896,
+        "allocated_peak_bytes": 45068288,
+        "reserved_peak_bytes": 73400320,
+        "seconds": 0.11541152000427246
+      },
+      "View04.center_sdxl": {
+        "sampled_device_peak_bytes": 8184463360,
+        "allocated_peak_bytes": 5616702464,
+        "reserved_peak_bytes": 6012534784,
+        "seconds": 11.00524758733809
+      },
+      "View04.center_da3": {
+        "sampled_device_peak_bytes": 4529127424,
+        "allocated_peak_bytes": 2127265792,
+        "reserved_peak_bytes": 2357198848,
+        "seconds": 1.5133648747578263
+      },
+      "View04.center_fusion": {
+        "sampled_device_peak_bytes": 2245328896,
+        "allocated_peak_bytes": 47474176,
+        "reserved_peak_bytes": 73400320,
+        "seconds": 0.7460781559348106
+      },
+      "View04.center_updated_render": {
+        "sampled_device_peak_bytes": 2245328896,
+        "allocated_peak_bytes": 45068288,
+        "reserved_peak_bytes": 73400320,
+        "seconds": 0.11559562664479017
+      },
+      "View07.center_prior_render": {
+        "sampled_device_peak_bytes": 2245328896,
+        "allocated_peak_bytes": 43548672,
+        "reserved_peak_bytes": 73400320,
+        "seconds": 0.10507341288030148
+      },
+      "View07.center_sdxl": {
+        "sampled_device_peak_bytes": 8184463360,
+        "allocated_peak_bytes": 5616702464,
+        "reserved_peak_bytes": 6012534784,
+        "seconds": 10.574555225670338
+      },
+      "View07.center_da3": {
+        "sampled_device_peak_bytes": 4529127424,
+        "allocated_peak_bytes": 2127265792,
+        "reserved_peak_bytes": 2357198848,
+        "seconds": 1.5035131452605128
+      },
+      "View07.center_fusion": {
+        "sampled_device_peak_bytes": 2245328896,
+        "allocated_peak_bytes": 47509504,
+        "reserved_peak_bytes": 73400320,
+        "seconds": 0.6773612136021256
+      },
+      "View07.center_updated_render": {
+        "sampled_device_peak_bytes": 2245328896,
+        "allocated_peak_bytes": 42985472,
+        "reserved_peak_bytes": 73400320,
+        "seconds": 0.11270239669829607
+      },
+      "View10.center_prior_render": {
+        "sampled_device_peak_bytes": 2245328896,
+        "allocated_peak_bytes": 41572352,
+        "reserved_peak_bytes": 73400320,
+        "seconds": 0.1102296281605959
+      },
+      "View10.center_sdxl": {
+        "sampled_device_peak_bytes": 8184463360,
+        "allocated_peak_bytes": 5616702464,
+        "reserved_peak_bytes": 6012534784,
+        "seconds": 11.084594076499343
+      },
+      "View10.center_da3": {
+        "sampled_device_peak_bytes": 4529127424,
+        "allocated_peak_bytes": 2127265792,
+        "reserved_peak_bytes": 2357198848,
+        "seconds": 1.732146323658526
+      },
+      "View10.center_fusion": {
+        "sampled_device_peak_bytes": 2245328896,
+        "allocated_peak_bytes": 47619584,
+        "reserved_peak_bytes": 73400320,
+        "seconds": 0.7632959699258208
+      },
+      "View10.center_updated_render": {
+        "sampled_device_peak_bytes": 2245328896,
+        "allocated_peak_bytes": 41572352,
+        "reserved_peak_bytes": 73400320,
+        "seconds": 0.10999082308262587
+      },
+      "View14.center_prior_render": {
+        "sampled_device_peak_bytes": 2245328896,
+        "allocated_peak_bytes": 40333824,
+        "reserved_peak_bytes": 73400320,
+        "seconds": 0.108334481716156
+      },
+      "View14.center_sdxl": {
+        "sampled_device_peak_bytes": 8184463360,
+        "allocated_peak_bytes": 5616702464,
+        "reserved_peak_bytes": 6012534784,
+        "seconds": 10.659857058897614
+      },
+      "View14.center_da3": {
+        "sampled_device_peak_bytes": 4529127424,
+        "allocated_peak_bytes": 2127265792,
+        "reserved_peak_bytes": 2357198848,
+        "seconds": 1.5221981471404433
+      },
+      "View14.center_fusion": {
+        "sampled_device_peak_bytes": 2245328896,
+        "allocated_peak_bytes": 47603200,
+        "reserved_peak_bytes": 73400320,
+        "seconds": 0.7728794692084193
+      },
+      "View14.center_updated_render": {
+        "sampled_device_peak_bytes": 2245328896,
+        "allocated_peak_bytes": 40333824,
+        "reserved_peak_bytes": 73400320,
+        "seconds": 0.1137707307934761
+      },
+      "final_renders": {
+        "sampled_device_peak_bytes": 2245328896,
+        "allocated_peak_bytes": 47509504,
+        "reserved_peak_bytes": 73400320,
+        "seconds": 0.9999846303835511
+      }
+    },
+    "measurement_error": null
+  },
+  "seconds": 91.83004183135927
+}

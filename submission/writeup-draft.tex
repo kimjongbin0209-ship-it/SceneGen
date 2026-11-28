@@ -1,178 +1,273 @@
-\documentclass[10pt,a4paper]{article}
-\usepackage[a4paper,left=22mm,right=22mm,top=19mm,bottom=19mm,headheight=14pt]{geometry}
+\documentclass[a4paper]{article}
+\PassOptionsToPackage{numbers,sort&compress}{natbib}
+\usepackage[preprint]{neurips_2026}
+\geometry{a4paper}
 \usepackage[T1]{fontenc}
-\usepackage{lmodern,microtype,graphicx,booktabs,xcolor,fancyhdr,hyperref}
-\definecolor{ink}{HTML}{252B2B}
-\definecolor{muted}{HTML}{5C6460}
-\definecolor{stone}{HTML}{785F44}
-\definecolor{link}{HTML}{235853}
-\hypersetup{colorlinks=true,urlcolor=link,linkcolor=link,
-  pdftitle={A Quiet Quadrangle},pdfsubject={KAIST CreativeGen write-up draft}}
-\setlength{\parindent}{0pt}
-\setlength{\parskip}{6pt}
-\setlength{\tabcolsep}{5pt}
-\renewcommand{\arraystretch}{1.20}
-\pagestyle{fancy}
-\fancyhf{}
-\fancyhead[L]{\small\sffamily\color{muted}AIC313 / CS378 CreativeGen}
-\fancyhead[R]{\small\sffamily\color{muted}Write-up draft}
-\fancyfoot[L]{\small\sffamily\color{muted}A Quiet Quadrangle}
-\fancyfoot[R]{\small\sffamily\color{muted}\thepage}
-\renewcommand{\headrulewidth}{0.25pt}
-\renewcommand{\footrulewidth}{0pt}
+\usepackage{amsmath,booktabs,float,graphicx,microtype,tikz,xcolor}
+\usetikzlibrary{arrows.meta,positioning}
+\usepackage[hidelinks]{hyperref}
+\makeatletter
+\renewcommand{\@noticestring}{KAIST AIC313 / CS378 CreativeGen write-up draft.}
+\makeatother
+\hypersetup{
+  pdftitle={Persistent Text-to-3D Scene Generation via Visibility-Gated Gaussian Fusion},
+  pdfsubject={KAIST CreativeGen write-up draft}
+}
 
-\newcommand{\sectionhead}[1]{\par\vspace{6pt}{\large\sffamily\bfseries\color{ink}#1}\par\nobreak\vspace{-2pt}}
-\newcommand{\figuretext}[1]{{\small\color{muted}#1\par}}
-\newcommand{\code}[1]{\texttt{#1}}
+\title{Persistent Text-to-3D Scene Generation via Visibility-Gated Gaussian Fusion}
+\author{[Teammate names and student IDs] \\
+  KAIST AIC313 / CS378 CreativeGen, Team [ID]}
+
+\newcommand{\panel}[3]{%
+  \begin{minipage}[t]{#1}
+    \includegraphics[width=\linewidth]{figures/#2.png}\par
+    \vspace{2pt}{\small #3}
+  \end{minipage}%
+}
 
 \begin{document}
-\color{ink}
-\vspace*{2mm}
-{\fontsize{32}{36}\selectfont\bfseries A Quiet Quadrangle\par}
-\vspace{2pt}
-{\large\sffamily\color{stone}Prompt-to-3D generation of an Oxford-inspired courtyard\par}
-\vspace{2mm}
-{\small\sffamily Team ID \textit{[enter ID]}\quad\textbullet\quad
-  Teammates \textit{[enter all names and student IDs]}\par}
-\vspace{4mm}
+\maketitle
+\begin{abstract}
+We build a persistent 3D courtyard from text prompts and seeds using SDXL Base, monocular depth,
+and Gaussian splatting. At each new camera, the current world supplies the image and visibility
+mask for inpainting. We align the candidate depth to existing surfaces and fuse it only when
+earlier renders remain consistent. On a fixed 45-view sweep of an Oxford-inspired courtyard,
+hole repair and material refinement improve mean surface coverage from 93.3\% to 95.2\%.
+A detailed prompt produces a more distinct basin and warmer lighting, with 91.1\% mean
+coverage and visible gaps at the closest camera. The recorded generation and repair stages
+peak at 7.62~GiB on one 20~GB KCLOUD vGPU.
+\end{abstract}
 
-\includegraphics[width=\linewidth]{figures/View00.center.png}
-\figuretext{\textbf{Figure 1.} Reference-camera render from the final 3D Gaussian world.
-  The warm light crosses the stone facade and outlines the central basin.}
+\section{Introduction and visual direction}
+We designed an empty Oxford-inspired courtyard for a slow camera approach. Gothic arches,
+leaded windows, oak doors, and worn flagstones establish the setting. The basin gives the
+camera a foreground landmark, while low afternoon light separates the warm limestone from
+the shaded paving. We study how prompt wording, hole repair, and a material refinement pass
+change the appearance and surface support across the same camera sweep.
 
-\sectionhead{Visual concept}
-We built a quiet college courtyard around a dry stone basin. Gothic arches, leaded
-windows, oak doors, and gray flagstones give the courtyard a recognizable character.
-Low afternoon light separates the warm limestone from the shaded paving. We kept the
-courtyard empty so that moving the camera changes how the viewer reads the stonework
-and the basin, without introducing moving subjects.
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.93\linewidth]{figures/View00.center.png}
+  \caption{The selected detailed courtyard, rendered at \texttt{View00.center} from 72,218
+  stored Gaussians. Late-afternoon light crosses the facade and outlines the central basin.}
+  \label{fig:hero}
+\end{figure}
 
-The creative iteration was in the text prompt. We kept the base seed and camera path,
-then specified weathered stone, carved shields, and light arriving at a shallow angle.
-The detailed run gave the basin and masonry more distinctive edges and textures.
-Figure 1 shows the 3D render that came out of that run. The PNG is laid out at its
-original aspect ratio.
+\clearpage
+\section{Model and geometry workflow}
+\begin{figure}[H]
+  \centering
+  \begin{tikzpicture}[
+      node distance=5.0mm and 5.0mm,
+      stage/.style={draw=black!60, fill=black!3, rounded corners=2pt,
+        minimum height=12mm, text width=27mm, align=center, inner sep=2pt, font=\small},
+      state/.style={stage, fill=teal!8},
+      flow/.style={-{Stealth[length=2mm]}, semithick},
+      ]
+    \node[stage] (inputs) {\textbf{Inputs}\\Prompt, seed, pose};
+    \node[stage, right=of inputs] (sdxl) {\textbf{SDXL Base}\\Masked RGB synthesis};
+    \node[stage, right=of sdxl] (perception) {\textbf{DA3 + SegFormer}\\Depth and labels};
+    \node[stage, right=of perception] (fusion) {\textbf{3D update}\\Align, lift, validate};
+    \node[state, below=of fusion] (world) {\textbf{World state}\\Gaussians and sky};
+    \node[stage, below=of perception] (render) {\textbf{gsplat}\\Render next pose};
+    \node[stage, below=of sdxl] (guide) {\textbf{Image and mask}\\Preserve visible rays};
+    \draw[flow] (inputs) -- (sdxl);
+    \draw[flow] (sdxl) -- (perception);
+    \draw[flow] (perception) -- (fusion);
+    \draw[flow] (fusion) -- (world);
+    \draw[flow] (world) -- (render);
+    \draw[flow] (render) -- (guide);
+    \draw[flow] (guide) -- (sdxl);
+  \end{tikzpicture}
+  \caption{Generation and fusion loop. The first camera starts with an empty world and a
+  fully editable frame. Later cameras render the current state to condition SDXL. The world
+  is saved after an accepted update.}
+  \label{fig:workflow}
+\end{figure}
 
-\sectionhead{From a prompt to a saved scene}
-SDXL Base generates the first RGB observation from text and noise. A metric depth
-estimate lifts visible pixels into a Gaussian world. At each subsequent camera,
-the existing scene supplies an RGB guide and an edit mask. The pipeline fills the
-unobserved region, fits its estimated depth to the overlapping surfaces, and checks
-the result against earlier views before updating the saved world. The same world
-can then be rendered along the route.
+\paragraph{Camera plan.}
+The procedural sweep defines 15 positions at a height of 1.65~m, with 0.25~m forward steps
+and a sinusoidal lateral displacement of up to 0.5~m. Each position is rendered at
+yaw offsets \(0^\circ\) and \(\pm9^\circ\).
 
-\newpage
-\sectionhead{Generation and fusion}
-\textbf{First observation.} We used the four-channel SDXL Base model in Diffusers at
-\(1024\times576\), 26 denoising steps, and CFG 6.5. DA3 Metric Large predicts
-optical-axis depth after focal-length scaling. The known pinhole camera lifts
-reliable RGB-D pixels into the shared 3D coordinate system.
+\paragraph{Image generation.}
+We use the official four-channel SDXL Base checkpoint through Diffusers \citep{sdxl,software}.
+The first camera generates a full RGB image. For later cameras, gsplat \citep{gaussians}
+rasterizes the current world into RGB, depth, and visibility. SDXL fills the editable
+region and the code restores protected RGB pixels from the guide after decoding.
 
-\textbf{New observations.} A small procedural sweep supplies 15 camera positions.
-At selected positions the renderer reprojects stored Gaussians and keeps the supported
-pixels during masked denoising. We fit a scale and offset on overlapping depth rays and
-check the fit on held-out rays. Before accepting added Gaussians, the pipeline rerenders
-prior views to check RGB, depth, and new occlusions. SegFormer labels the ground and sky.
-Observed sky is stored as a directional background and excluded from finite-depth
-fusion.
+\paragraph{Depth, semantics, and alignment.}
+DA3 Metric Large \citep{da3} estimates camera-axis depth using focal-length scaling.
+SegFormer \citep{segformer} labels sky and ground. The pipeline excludes sky rays from
+finite-depth fusion and can reproject observed sky as a directional background.
+For overlapping surfaces it fits a scale and offset,
+\(\hat z = a z_{\text{DA3}} + b\), then validates median absolute relative error on
+held-out overlap rays. Using intrinsics \(K\) and world-to-camera pose \((R,t)\), it lifts
+pixel \(u=(x,y,1)^\top\) to \(R^\top(\hat z K^{-1}u-t)\).
 
-\textbf{Hole repair.} The second pass can edit rays with neither observed sky nor a
-visible Gaussian surface. At \code{View04.center}, the accepted proposal added 1,140
-Gaussians. Visible surface support was added for 7,385 of the 11,622 previously empty
-rays at that camera.
+\paragraph{Visibility-gated fusion.}
+The implementation proposes Gaussians from supported pixels on a three-pixel sampling grid.
+It removes candidates that would occlude protected geometry and rerenders earlier
+keyframes before committing the update. The limits on protected pixels are 0.025 normalized
+mean RGB drift, 25~mm mean depth drift, and 0.5\% newly occluded rays. Failed proposals
+leave the saved world available for the next camera.
 
-\vspace{2mm}
-\begin{minipage}[t]{0.485\linewidth}
-  \includegraphics[width=\linewidth]{figures/View04.center.png}
-  \figuretext{\textbf{Figure 2.} \code{View04.center} after hole repair. Visible surface
-    coverage is 99.28\%.}
-\end{minipage}\hfill
-\begin{minipage}[t]{0.485\linewidth}
-  \includegraphics[width=\linewidth]{figures/View14.center.png}
-  \figuretext{\textbf{Figure 3.} The closer \code{View14.center} exposes missing
-    geometry around the basin. Coverage is 70.6\%.}
-\end{minipage}
+\paragraph{Hole repair.}
+A second pass starts from the saved world. The gap mask marks rays with neither visible
+geometry nor observed sky. A \(9\times9\) dilation gives SDXL room to blend across the
+boundary. Geometry additions remain restricted to the original gaps. In the accepted detailed
+repair, the depth fit used 10,369 overlap rays with \(a=1.1025\) and \(b=0.152\)~m.
+Median relative error on 2,609 held-out overlap rays was 0.83\%.
 
-\sectionhead{Selection and measured results}
-The reported scene used 11 SDXL calls. The initial pass fused three of six candidates.
-Hole repair fused one of five. The detailed prompt was selected for its materials and
-lighting after an earlier prompt and material study with 13 logged calls. We show the
-reference view, the accepted repair view, and the least-covered view from the final
-45-camera render. The source logs list all seeds and selection outcomes.
+\begin{figure}[H]
+  \centering
+  \panel{0.49\linewidth}{reference}{(a) SDXL reference RGB, seed 378}\hfill
+  \panel{0.49\linewidth}{reference-depth}{(b) DA3 depth, dark near and light far}
+  \caption{First observation for the detailed prompt. The DA3 color scale spans the
+  5th to 95th depth percentiles (2.43 to 10.97~m). This depth initializes the shared scene.}
+  \label{fig:reference}
+\end{figure}
 
-\begin{center}
+\clearpage
+\section{Experiments}
+Both prompts use seed 378, \(1024\times576\) frames, and 26 steps with CFG 6.5 for
+initialization and hole repair. We report the mean fraction of pixels with a visible
+Gaussian surface across 45 renders. Directional sky is excluded from surface coverage.
+
+\paragraph{Simple prompt and repair.}
+The first prompt asked for pale Gothic facades around a broad flagstone court in soft
+light. Two of six RGB observations fused. In the repair pass, one of five candidates
+fused. At \texttt{View07.center}, the accepted update added support to 21,979 of
+23,088 gap pixels. It added 2,474 Gaussians. We generated two extra material proposals
+at 28 steps and CFG 7.0. The code transferred color from the seed-444 proposal to the
+accepted repair Gaussians and checked the earlier renders again. Figure~\ref{fig:paired}
+shows the change at the same camera.
+
+\begin{figure}[H]
+  \centering
+  \panel{0.47\linewidth}{simple-before}{(a) Initial world. Coverage 96.1\%.}\hfill
+  \panel{0.47\linewidth}{simple-after}{(b) Repair and material pass. Coverage 99.8\%.}
+  \caption{Paired renders at \texttt{View07.center} with the simpler prompt. The repair
+  fills gaps in the foreground paving and right-hand cloister. Residual streaks are visible
+  along the floor.}
+  \label{fig:paired}
+\end{figure}
+
+\paragraph{Detailed prompt and repair.}
+We used the same sweep and seeds, adding weathered stone, an octagonal basin, and raking
+afternoon light. The repair prompt asked the model to continue stone joints and match the
+existing lighting. Initial fusion accepted three of six candidates. Repair accepted one
+of five at \texttt{View04.center}, adding 1,140 Gaussians and filling 7,385 of 11,622 gap
+pixels.
+
+\begin{table}[H]
+  \centering
+  \caption{Saved-world results over the same 45 render cameras. The first two rows
+  compare the same simple-prompt scene before and after repair and material refinement.}
+  \label{tab:coverage}
+  \begin{tabular}{@{}lrrr@{}}
+    \toprule
+    World & Fused views & Gaussians & Mean coverage \\
+    \midrule
+    Simple prompt, initial & 2 & 67,208 & 93.3\% \\
+    Simple prompt, repaired & 3 & 69,682 & 95.2\% \\
+    Detailed prompt, repaired & 4 & 72,218 & 91.1\% \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{figure}[H]
+  \centering
+  \panel{0.47\linewidth}{View04.center}{(a) Repair camera. Coverage 99.28\%.}\hfill
+  \panel{0.47\linewidth}{View14.center}{(b) Closest camera. Coverage 70.6\%.}
+  \caption{Final detailed-prompt renders. The basin provides more visual interest, and
+  the close approach exposes unsupported surfaces around it. The 91.1\% mean includes
+  these lower-coverage views.}
+  \label{fig:detailed}
+\end{figure}
+
+\clearpage
+\section{Repair diagnostics and reproducibility}
+\begin{figure}[H]
+  \centering
+  \panel{0.32\linewidth}{repair-guide}{(a) Prior-world RGB guide}\hfill
+  \panel{0.32\linewidth}{repair-mask}{(b) Editable pixels in white}\hfill
+  \panel{0.32\linewidth}{repair-candidate}{(c) SDXL proposal, seed 435}
+  \caption{The detailed repair at \texttt{View04.center}. The masked proposal supplies RGB
+  and estimated depth for the visibility checks, after which the world is rendered again
+  in Figure~\ref{fig:detailed}a.}
+  \label{fig:repair}
+\end{figure}
+
+\paragraph{Selection and seeds.}
+The two prompt variants used 24 diffusion calls across all logged stages. We selected the
+detailed version for the basin, carved stone details, and directional light. We retained the
+paired simple-prompt renders to show the repair effect and report the least-covered detailed
+view in Figure~\ref{fig:detailed}b.
+
+\begin{table}[H]
+  \centering
+  \small
+  \begin{tabular}{@{}lll@{}}
+    \toprule
+    Pass & Seeds in route order & Fused seeds (simple / detailed) \\
+    \midrule
+    Initial & 378, 384, 393, 402, 411, 420 & 378, 411 / 378, 384, 420 \\
+    Hole repair & 423, 435, 444, 453, 465 & 444 / 435 \\
+    Material (simple) & 444, 453 & RGB from 444 \\
+    \bottomrule
+  \end{tabular}
+  \caption{Both variants used the initial and repair schedules. The material pass
+  contributed color to the simple variant's accepted repair.}
+\end{table}
+
+\paragraph{Reproduction.}
+The archived runs used one GRID A100D-20C vGPU, PyTorch 2.6.0+cu124, and gsplat 1.5.3.
+Peak device usage was 7.62~GiB for the recorded synthesis stages and 2.05~GiB for rendering.
+Install the environment from the
+\href{https://github.com/kimjongbin0209-ship-it/worldgen-cs378-creativegen/tree/submission/final/submission}{submission README},
+then run the following from the submission directory.
+\begin{quote}\small\ttfamily
+python models.py models --download\\
+CUDA\_VISIBLE\_DEVICES=0 ./reproduce.sh models replay-detailed\\
+CUDA\_VISIBLE\_DEVICES=0 ./reproduce.sh models replay-simple simple\\
+python export\_figures.py replay-detailed replay-simple figures
+\end{quote}
+The plans, candidate decisions, seed lists, model hashes, and before/after render
+statistics are included under \texttt{inputs/} and \texttt{evidence/}.
+
+\paragraph{Inputs and AI-tool disclosure.}
+Inference used the supplied prompts and seed, programmatic cameras, and masks computed
+from the generated world. The pipeline used the official SDXL Base weights, without
+adapters, team training data, or external reference images or assets. We used an LLM
+to brainstorm the English prompts and Codex to assist with implementation and drafting.
+The figures show pipeline outputs and diagnostic views.
+
+\setlength{\bibsep}{1pt}
+\begin{thebibliography}{9}
 \small
-\begin{tabular}{@{}lll@{}}
-\toprule
-Pass & Candidate seeds & Fused seeds \\
-\midrule
-Initial & 378, 384, 393, 402, 411, 420 & 378, 384, 420 \\
-Hole repair & 423, 435, 444, 453, 465 & 435 \\
-\bottomrule
-\end{tabular}
-\end{center}
-
-The saved world contains 72,218 Gaussians. Across the 45 renders, 91.1\% of rays
-on average hit a visible Gaussian surface. The worst view is the close basin view in
-Figure 3, where occlusion changes expose gaps. Coverage counts visible surfaces.
-The closer images also reveal streaking at the basin boundary.
-
-\newpage
-\sectionhead{Reproduction on KCLOUD}
-The original generation, repair, and rendering records each show one 20~GB
-GRID A100D-20C vGPU. The measured peak device memory was 7.62~GiB in generation
-and repair, and 2.05~GiB during the 45-camera render. PyTorch reported
-\code{2.6.0+cu124}, and the renderer used gsplat 1.5.3.
-
-\begin{enumerate}
-\setlength\itemsep{4pt}
-\item Open the \href{https://github.com/kimjongbin0209-ship-it/worldgen-cs378-creativegen/tree/submission/final/submission}{submission source folder}.
-Use the Linux Python and CUDA environment in its README.
-\item Run \verb|python models.py models --download| to fetch the pinned official
-      SDXL, DA3 Metric, and SegFormer artifacts and check the weight hashes.
-\item Run \verb|CUDA_VISIBLE_DEVICES=0 ./reproduce.sh models replay| to generate
-      the initial world, repair it, and render the final world from 45 cameras.
-\item Find Figures 1--3 in \code{replay/rendered/} under the names
-      \code{View00.center.png}, \code{View04.center.png}, and \code{View14.center.png}.
-      The original configuration and measured output are documented in
-      \code{evidence/}.
-\end{enumerate}
-
-\sectionhead{Inputs and AI-tool disclosure}
-The inference inputs are the supplied positive and negative text prompts, seed 378,
-and camera parameters produced by the deterministic sweep code. Both input plans
-have empty scene maps. The repair mask is calculated from the scene generated during
-the first pass. The run uses the official SDXL Base weights with zero adapters, and
-uses DA3 Metric and SegFormer for perception. We used zero team training datasets,
-external visual references, or downloaded 3D assets. We used an LLM to brainstorm
-the English prompts and Codex to assist with implementation and documentation.
-The displayed frames are direct pipeline renders laid out in the report.
-
-\sectionhead{References and resources}
-{\small
-\textbf{SDXL.} Podell et al.,
-\href{https://arxiv.org/abs/2307.01952}{SDXL: Improving Latent Diffusion Models for High-Resolution Image Synthesis}.
-\href{https://huggingface.co/stabilityai/stable-diffusion-xl-base-1.0}{Official Base 1.0 weights and license}.\par
-\textbf{Depth Anything 3.} Lin et al.,
-\href{https://arxiv.org/abs/2511.10647}{Depth Anything 3: Recovering the Visual Space from Any Views}.
-\href{https://huggingface.co/depth-anything/DA3METRIC-LARGE}{Metric Large weights} and
-\href{https://github.com/ByteDance-Seed/Depth-Anything-3/tree/3d835ec1a5802d64a8b8b15f817a1ab54809bfe4}{DA3 code}.\par
-\textbf{SegFormer.} Xie et al.,
-\href{https://arxiv.org/abs/2105.15203}{SegFormer: Simple and Efficient Design for Semantic Segmentation with Transformers}.
-\href{https://huggingface.co/nvidia/segformer-b0-finetuned-ade-512-512}{NVIDIA B0 ADE20K checkpoint}.\par
-\textbf{3D Gaussian Splatting.} Kerbl et al.,
-\href{https://repo-sam.inria.fr/fungraph/3d-gaussian-splatting/}{3D Gaussian Splatting for Real-Time Radiance Field Rendering}.
-\href{https://docs.gsplat.studio/versions/1.5.3/apis/rasterization.html}{gsplat 1.5.3 rasterization}.\par
-\textbf{Implementation.}
-\href{https://github.com/huggingface/diffusers/tree/v0.35.2}{Diffusers},
+\bibitem{sdxl} Podell et al. SDXL: Improving Latent Diffusion Models for High-Resolution
+Image Synthesis. ICLR, 2024. \href{https://arxiv.org/abs/2307.01952}{Paper}.
+\href{https://huggingface.co/stabilityai/stable-diffusion-xl-base-1.0}{Base weights and license}.
+\bibitem{da3} Lin et al. Depth Anything 3: Recovering the Visual Space from Any Views.
+2025. \href{https://arxiv.org/abs/2511.10647}{Paper}.
+\href{https://huggingface.co/depth-anything/DA3METRIC-LARGE}{Metric Large weights}.
+\href{https://github.com/ByteDance-Seed/Depth-Anything-3}{Code}.
+\bibitem{segformer} Xie et al. SegFormer: Simple and Efficient Design for Semantic
+Segmentation with Transformers. NeurIPS, 2021.
+\href{https://arxiv.org/abs/2105.15203}{Paper}.
+\href{https://huggingface.co/nvidia/segformer-b0-finetuned-ade-512-512}{B0 ADE20K weights}.
+\bibitem{gaussians} Kerbl et al. 3D Gaussian Splatting for Real-Time Radiance Field Rendering.
+SIGGRAPH, 2023. \href{https://repo-sam.inria.fr/fungraph/3d-gaussian-splatting/}{Paper}.
+\href{https://docs.gsplat.studio/versions/1.5.3/apis/rasterization.html}{gsplat 1.5.3}.
+\bibitem{software} \href{https://github.com/huggingface/diffusers/tree/v0.35.2}{Diffusers},
 \href{https://github.com/huggingface/transformers/tree/v4.55.4}{Transformers},
 \href{https://github.com/huggingface/accelerate/tree/v1.10.1}{Accelerate},
-\href{https://pytorch.org/}{PyTorch},
-\href{https://numpy.org/}{NumPy},
-\href{https://opencv.org/}{OpenCV}, and
-\href{https://python-pillow.org/}{Pillow}.\par
-\textbf{Course.} KAIST AIC313/CS378,
-\href{https://generative-models.kaist.ac.kr/creativegen/}{CreativeGen Challenge requirements}.
-}
+\href{https://pytorch.org/}{PyTorch}, \href{https://numpy.org/}{NumPy},
+\href{https://opencv.org/}{OpenCV}, and \href{https://python-pillow.org/}{Pillow}.
+\bibitem{format} \href{https://neurips.cc/Conferences/2026/CallForPapers}{NeurIPS 2026
+LaTeX style} and
+\href{https://generative-models.kaist.ac.kr/creativegen/}{KAIST CreativeGen guidelines}.
+\end{thebibliography}
 
 \end{document}
