@@ -47,73 +47,72 @@ change the appearance and surface support across the same camera sweep.
 
 \begin{figure}[H]
   \centering
-  \begingroup
-  \setlength{\fboxsep}{6pt}
-  \colorbox{black!5}{%
-    \parbox{\dimexpr\linewidth-2\fboxsep\relax}{\small\raggedright
-      \textbf{Reference prompt (seed 378)}\par
-      \emph{``Wide oblique photograph of an empty Oxford college quadrangle. A dry octagonal stone
+  \begin{tikzpicture}[
+      stage/.style={draw=black!45, rounded corners=2pt, text width=0.283\linewidth,
+        align=center, inner sep=4pt, outer sep=0pt, font=\small},
+      forward/.style={-{Stealth[length=2mm]},semithick},
+      feedback/.style={-{Stealth[length=2mm]},semithick,teal!65!black},
+      result/.style={font=\scriptsize},
+      ]
+    \node[stage,fill=blue!5] (sdxl) {%
+      \textbf{SDXL Base}\\[-1pt]
+      {\footnotesize Generate or inpaint RGB}\\[3pt]
+      \includegraphics[width=\linewidth]{figures/reference.png}\\[2pt]
+      {\footnotesize Reference RGB}};
+    \node[stage,fill=violet!5,right=0.044\linewidth of sdxl] (depth) {%
+      \textbf{DA3 + SegFormer}\\[-1pt]
+      {\footnotesize Estimate depth, mask sky}\\[3pt]
+      \includegraphics[width=\linewidth]{figures/reference-depth.png}\\[2pt]
+      {\footnotesize DA3 depth map}};
+    \node[stage,fill=teal!7,right=0.044\linewidth of depth] (fusion) {%
+      \textbf{3DGS fusion}\\[-1pt]
+      {\footnotesize Lift RGB-D using the pose}\\[3pt]
+      \includegraphics[width=\linewidth]{figures/View00.center.png}\\[2pt]
+      {\footnotesize Final gsplat render}};
+    \node[anchor=south west, fill=black!5, inner sep=5pt, outer sep=0pt, align=left,
+          text width=\dimexpr0.999\linewidth-10pt\relax, font=\small]
+      (prompt) at ([yshift=12pt]sdxl.north west) {%
+        \textbf{Text prompt and seed 378}\\
+        \emph{``Wide oblique photograph of an empty Oxford college quadrangle. A dry octagonal stone
 well on worn gray flagstones. Weathered honey limestone, deep Gothic cloisters, leaded
-windows, carved shields and ironbound oak doors. Blue sky, raking late-afternoon
-light, crisp masonry and long soft shadows.''}\par\smallskip
-      \textbf{Hole-repair prompt}\par
-      \emph{``Empty Oxford Gothic quadrangle. Continue the same weathered honey-colored limestone
-or gray flagstone paving, matching the masonry joints and the warm raking afternoon
-light of the existing image. Detailed stone texture and clean dry paving.''}}}
-  \endgroup
-  \par\vspace{5pt}
-  \begin{minipage}[c]{0.46\linewidth}
-    \includegraphics[width=\linewidth]{figures/reference.png}\par
-    {\small (a) SDXL reference RGB}
-  \end{minipage}\hfill
-  \(\rightarrow\)\hfill
-  \begin{minipage}[c]{0.46\linewidth}
-    \includegraphics[width=\linewidth]{figures/View00.center.png}\par
-    {\small (b) Final 3D Gaussian render}
-  \end{minipage}
-  \caption{Prompt to scene. The reference prompt generates (a). Depth and subsequent
-  masked completions build and repair the world, which is rendered at the same camera in (b).
-  The full inference plans, including negative prompts, are in \texttt{inputs/}.}
+windows, carved shields and ironbound oak doors. Blue sky, raking late-afternoon light,
+crisp masonry and long soft shadows.''}};
+    \node[draw=teal!55!black,fill=teal!5,rounded corners=2pt,below=12pt of depth,
+          align=center,inner sep=3pt,outer sep=0pt,font=\footnotesize] (revisit)
+      {\textbf{Render the saved world at the next camera}\\
+       Reuse visible RGB and compute an edit mask};
+    \draw[forward] (sdxl.north |- prompt.south) -- (sdxl.north);
+    \draw[forward] (sdxl.east) -- node[result,above=1pt,inner sep=0pt] {RGB} (depth.west);
+    \draw[forward] (depth.east) -- node[result,above=1pt,inner sep=0pt] {Depth} (fusion.west);
+    \draw[feedback] (fusion.south) |- (revisit.east);
+    \draw[feedback] (revisit.west) -| (sdxl.south);
+  \end{tikzpicture}
+  \caption{The image and depth are the first observation at \texttt{View00.center}.
+  Fusion aligns and back-projects RGB-D, then checks earlier views before accepting
+  the update. The right panel renders the final repaired world at the same camera.}
   \label{fig:hero}
 \end{figure}
 
 \clearpage
 \section{Related Work}
-Text2Room \citep{text2room} aligns diffusion-generated RGB-D views into a textured mesh.
-LucidDreamer \citep{luciddreamer} inpaints projected views and aligns them in a point cloud
-that initializes Gaussian splats. We maintain a Gaussian world during acquisition and
-rerender earlier keyframes to decide whether to fuse each proposed update.
+\paragraph{Diffusion-based scene expansion.}
+Text2Room \citep{text2room} generates novel-view observations by inpainting uncovered
+pixels and estimating monocular depth. It aligns the new observations with the existing
+geometry before extending a textured mesh. WonderJourney \citep{wonderjourney} uses rendered
+partial views, text-guided outpainting, and depth refinement to build connected point-cloud
+scenes across a longer trajectory. Both approaches use structure from earlier views to
+guide the synthesis of newly visible content.
+
+\paragraph{Gaussian scene representations.}
+3D Gaussian Splatting \citep{gaussians} models a scene as oriented Gaussians and renders
+new viewpoints by splatting them into the image plane. LucidDreamer \citep{luciddreamer}
+uses projected point clouds to guide diffusion inpainting, aligns the resulting depth
+observations, and then optimizes Gaussian splats initialized from the accumulated points.
+In our pipeline the Gaussians are the scene state throughout acquisition. Their renders
+supply RGB guides and masks for later frames. Each proposed fusion is evaluated by
+rerendering protected views and checking RGB drift, depth drift, and new occlusions.
 
 \section{Method}
-\begin{figure}[H]
-  \centering
-  \begin{tikzpicture}[
-      node distance=5.0mm and 5.0mm,
-      stage/.style={draw=black!60, fill=black!3, rounded corners=2pt,
-        minimum height=12mm, text width=27mm, align=center, inner sep=2pt, font=\small},
-      state/.style={stage, fill=teal!8},
-      flow/.style={-{Stealth[length=2mm]}, semithick},
-      ]
-    \node[stage] (inputs) {\textbf{Inputs}\\Prompt, seed, pose};
-    \node[stage, right=of inputs] (sdxl) {\textbf{SDXL Base}\\Masked RGB synthesis};
-    \node[stage, right=of sdxl] (perception) {\textbf{DA3 + SegFormer}\\Depth and labels};
-    \node[stage, right=of perception] (fusion) {\textbf{3D update}\\Align, lift, validate};
-    \node[state, below=of fusion] (world) {\textbf{World state}\\Gaussians and sky};
-    \node[stage, below=of perception] (render) {\textbf{gsplat}\\Render next pose};
-    \node[stage, below=of sdxl] (guide) {\textbf{Image and mask}\\Preserve visible rays};
-    \draw[flow] (inputs) -- (sdxl);
-    \draw[flow] (sdxl) -- (perception);
-    \draw[flow] (perception) -- (fusion);
-    \draw[flow] (fusion) -- (world);
-    \draw[flow] (world) -- (render);
-    \draw[flow] (render) -- (guide);
-    \draw[flow] (guide) -- (sdxl);
-  \end{tikzpicture}
-  \caption{Generation and fusion loop. SDXL starts with a fully editable first frame.
-  Each accepted update provides the saved world for the next camera.}
-  \label{fig:workflow}
-\end{figure}
-
 \paragraph{Camera plan.}
 The procedural sweep defines 15 positions at a height of 1.65~m, with 0.25~m forward steps
 and a sinusoidal lateral displacement of up to 0.5~m. Each position is rendered at
@@ -126,6 +125,8 @@ then the code restores protected pixels from the guide.
 
 \paragraph{Depth, semantics, and alignment.}
 DA3 Metric Large \citep{da3} estimates camera-axis depth using focal-length scaling.
+Figure~\ref{fig:hero} displays the initialization depth with a color scale from 2.43~m
+to 10.97~m, its 5th and 95th percentiles.
 SegFormer \citep{segformer} labels sky and ground. The pipeline excludes sky rays from
 finite-depth fusion and can reproject observed sky as a directional background.
 For overlapping surfaces it fits a scale and offset,
@@ -147,17 +148,13 @@ boundary. Geometry additions remain restricted to the original gaps. In the acce
 repair, the depth fit used 10,369 overlap rays with \(a=1.1025\) and \(b=0.152\)~m.
 Median relative error on 2,609 held-out overlap rays was 0.83\%.
 
-\begin{figure}[H]
-  \centering
-  \begin{minipage}[c]{0.47\linewidth}
-    \includegraphics[width=\linewidth]{figures/reference-depth.png}
-  \end{minipage}\hfill
-  \begin{minipage}[c]{0.49\linewidth}
-    \caption{DA3 depth for Figure~\ref{fig:hero}a. The color scale marks 2.43~m
-    (dark) to 10.97~m (light), the 5th and 95th percentiles. This depth initializes the shared scene.}
-    \label{fig:reference}
-  \end{minipage}
-\end{figure}
+\begin{quote}
+  \small
+  \textbf{Prompt for the later hole-repair pass}\par
+  \emph{``Empty Oxford Gothic quadrangle. Continue the same weathered honey-colored limestone or
+gray flagstone paving, matching the masonry joints and the warm raking afternoon light of
+the existing image. Detailed stone texture and clean dry paving.''}
+\end{quote}
 
 \clearpage
 \section{Experiments}
@@ -269,11 +266,13 @@ The pipeline uses the supplied prompts and seed, code-generated cameras and mask
 official SDXL Base weights. It uses zero adapters, team training datasets, or external
 visual inputs. We used an LLM to brainstorm prompts and Codex for implementation and drafting.
 
-\setlength{\bibsep}{1pt}
+\setlength{\bibsep}{0pt}
 \begin{thebibliography}{9}
 \small
 \bibitem{text2room} H{\"o}llein et al. Text2Room: Extracting Textured 3D Meshes from 2D
 Text-to-Image Models. ICCV, 2023. \href{https://arxiv.org/abs/2303.11989}{Paper}.
+\bibitem{wonderjourney} Yu et al. WonderJourney: Going from Anywhere to Everywhere. CVPR,
+2024. \href{https://arxiv.org/abs/2312.03884}{Paper}.
 \bibitem{luciddreamer} Chung et al. LucidDreamer: Domain-Free Generation of 3D Gaussian
 Splatting Scenes. IEEE TVCG, 2025. \href{https://doi.org/10.1109/TVCG.2025.3611489}{Paper}.
 \bibitem{sdxl} Podell et al. SDXL: Improving Latent Diffusion Models for High-Resolution
