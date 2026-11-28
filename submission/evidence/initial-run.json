@@ -1,0 +1,901 @@
+{
+  "status": "completed",
+  "variant": "baseline",
+  "map_sha256": "063042e64257dc8f96759714db843385eac014adf12d7543675dae66d230640c",
+  "input_sha256": "b716e56b58e0247548a5f78b86e09b3a9a3bfe4cad465636ad97124c5c6a2622",
+  "size_px": [
+    1024,
+    576
+  ],
+  "seed": 378,
+  "steps": 26,
+  "cfg": 6.5,
+  "group_offload": false,
+  "grounding_strength": 1.0,
+  "offload_type": "model",
+  "depth_device": "cuda",
+  "vae_tiling": false,
+  "state_sha256": null,
+  "camera_positions": {
+    "View00": {
+      "label": "\uc2dc\uc810 1",
+      "position_m": [
+        0.0,
+        1.65,
+        0.0
+      ],
+      "angles": [
+        {
+          "id": "center",
+          "yaw_offset_deg": 0.0,
+          "pitch_offset_deg": 0.0,
+          "view_id": "View00.center",
+          "yaw_deg": 0.0,
+          "pitch_deg": 0.0
+        }
+      ]
+    },
+    "View02": {
+      "label": "\uc2dc\uc810 3",
+      "position_m": [
+        0.5,
+        1.65,
+        0.3909157412340149
+      ],
+      "angles": [
+        {
+          "id": "center",
+          "yaw_offset_deg": 0.0,
+          "pitch_offset_deg": 0.0,
+          "view_id": "View02.center",
+          "yaw_deg": 0.0,
+          "pitch_deg": 0.0
+        }
+      ]
+    },
+    "View05": {
+      "label": "\uc2dc\uc810 6",
+      "position_m": [
+        1.25,
+        1.65,
+        0.39091574123401496
+      ],
+      "angles": [
+        {
+          "id": "center",
+          "yaw_offset_deg": 0.0,
+          "pitch_offset_deg": 0.0,
+          "view_id": "View05.center",
+          "yaw_deg": 0.0,
+          "pitch_deg": 0.0
+        }
+      ]
+    },
+    "View08": {
+      "label": "\uc2dc\uc810 9",
+      "position_m": [
+        2.0,
+        1.65,
+        -0.216941869558779
+      ],
+      "angles": [
+        {
+          "id": "center",
+          "yaw_offset_deg": 0.0,
+          "pitch_offset_deg": 0.0,
+          "view_id": "View08.center",
+          "yaw_deg": 0.0,
+          "pitch_deg": 0.0
+        }
+      ]
+    },
+    "View11": {
+      "label": "\uc2dc\uc810 12",
+      "position_m": [
+        2.75,
+        1.65,
+        -0.4874639560909119
+      ],
+      "angles": [
+        {
+          "id": "center",
+          "yaw_offset_deg": 0.0,
+          "pitch_offset_deg": 0.0,
+          "view_id": "View11.center",
+          "yaw_deg": 0.0,
+          "pitch_deg": 0.0
+        }
+      ]
+    },
+    "View14": {
+      "label": "\uc2dc\uc810 15",
+      "position_m": [
+        3.5,
+        1.65,
+        -1.2246467991473532e-16
+      ],
+      "angles": [
+        {
+          "id": "center",
+          "yaw_offset_deg": 0.0,
+          "pitch_offset_deg": 0.0,
+          "view_id": "View14.center",
+          "yaw_deg": 0.0,
+          "pitch_deg": 0.0
+        }
+      ]
+    }
+  },
+  "adapters": {},
+  "sdxl": "/root/cs378-map-guided.p4RRHT/model-cache/SDXL",
+  "sdxl_unet_sha256": "83e012a805b84c7ca28e5646747c90a243c65c8ba4f070e2d7ddc9d74661e139",
+  "da3_metric": "/root/cs378-map-guided.p4RRHT/model-cache/DA3METRIC-LARGE",
+  "da3_weights_sha256": "bbea5b0b3ee389849cffa7ddae89de064a90abd2b055fc5aa99aac68db324776",
+  "views": [
+    {
+      "id": "View00.center",
+      "camera": {
+        "size_px": [
+          1024,
+          576
+        ],
+        "intrinsic": [
+          [
+            610.1778394082355,
+            0.0,
+            511.5
+          ],
+          [
+            0.0,
+            610.1778394082355,
+            287.5
+          ],
+          [
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "world_to_camera": [
+          [
+            -0.0,
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            -1.0,
+            0.0,
+            1.65
+          ],
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        ]
+      },
+      "prompt": "Wide oblique photograph of an empty Oxford college quadrangle. A dry octagonal stone well on worn gray flagstones. Weathered honey limestone, deep Gothic cloisters, leaded windows, carved shields and ironbound oak doors. Blue sky, raking late-afternoon light, crisp masonry and long soft shadows.",
+      "known_fraction": 0.0,
+      "map_coverage": 0.0,
+      "grounding": [],
+      "diffusion": true,
+      "inpaint_preserved_fraction": 0.0,
+      "ground_only": false,
+      "sky_preserved_pixels": 0,
+      "calibration": {
+        "reference": "map",
+        "fit_rays": 0,
+        "heldout_rays": 0,
+        "status": "da3_metric_gauge",
+        "scale": 1.0,
+        "shift": 0.0
+      },
+      "added": 65472,
+      "held_proxy_rays": 0,
+      "occluding_centers_held": 0,
+      "status": "accepted",
+      "revisit_guard": [],
+      "sky_segmented_pixels": 0,
+      "sky_new_inpaint_pixels": 0,
+      "sky_finite_depth_held_pixels": 0,
+      "seed": 378,
+      "gaussians": 65472,
+      "seconds": 24.404569568112493
+    },
+    {
+      "id": "View02.center",
+      "camera": {
+        "size_px": [
+          1024,
+          576
+        ],
+        "intrinsic": [
+          [
+            610.1778394082355,
+            0.0,
+            511.5
+          ],
+          [
+            0.0,
+            610.1778394082355,
+            287.5
+          ],
+          [
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "world_to_camera": [
+          [
+            -0.0,
+            0.0,
+            1.0,
+            -0.3909157412340149
+          ],
+          [
+            0.0,
+            -1.0,
+            0.0,
+            1.65
+          ],
+          [
+            1.0,
+            0.0,
+            0.0,
+            -0.5
+          ]
+        ]
+      },
+      "prompt": "Wide oblique photograph of an empty Oxford college quadrangle. A dry octagonal stone well on worn gray flagstones. Weathered honey limestone, deep Gothic cloisters, leaded windows, carved shields and ironbound oak doors. Blue sky, raking late-afternoon light, crisp masonry and long soft shadows.",
+      "known_fraction": 0.9443817138671875,
+      "map_coverage": 0.0,
+      "grounding": [],
+      "diffusion": true,
+      "inpaint_preserved_fraction": 0.7624376085069444,
+      "ground_only": false,
+      "sky_preserved_pixels": 0,
+      "calibration": {
+        "reference": "overlap",
+        "fit_rays": 9958,
+        "heldout_rays": 2479,
+        "source_depth_quantiles_m": [
+          2.4645851373672487,
+          10.578512191772461,
+          11.305222606658935
+        ],
+        "reference_depth_quantiles_m": [
+          2.3882800340652466,
+          9.706926345825195,
+          10.397734260559082
+        ],
+        "scale": 0.9066521841988762,
+        "shift": 0.1475821030584129,
+        "heldout_absrel": 0.009025400504469872,
+        "overlap_depth_interval": [
+          -2.376542171835899,
+          15.991052272915839
+        ],
+        "status": "aligned"
+      },
+      "added": 2887,
+      "held_proxy_rays": 0,
+      "held_extrapolated_rays": 0,
+      "occluding_centers_held": 675,
+      "status": "accepted",
+      "revisit_guard": [
+        {
+          "protected_rays": 576264,
+          "mean_rgb_drift": 0.0037272637709975243,
+          "mean_depth_drift_m": 0.015818141400814056,
+          "new_occlusion_rays": 1524,
+          "new_occlusion_fraction": 0.0026446212152763317
+        }
+      ],
+      "sky_segmented_pixels": 0,
+      "sky_new_inpaint_pixels": 0,
+      "sky_finite_depth_held_pixels": 0,
+      "seed": 384,
+      "gaussians": 68359,
+      "seconds": 17.829053129069507
+    },
+    {
+      "id": "View05.center",
+      "camera": {
+        "size_px": [
+          1024,
+          576
+        ],
+        "intrinsic": [
+          [
+            610.1778394082355,
+            0.0,
+            511.5
+          ],
+          [
+            0.0,
+            610.1778394082355,
+            287.5
+          ],
+          [
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "world_to_camera": [
+          [
+            -0.0,
+            0.0,
+            1.0,
+            -0.39091574123401496
+          ],
+          [
+            0.0,
+            -1.0,
+            0.0,
+            1.65
+          ],
+          [
+            1.0,
+            0.0,
+            0.0,
+            -1.25
+          ]
+        ]
+      },
+      "prompt": "Wide oblique photograph of an empty Oxford college quadrangle. A dry octagonal stone well on worn gray flagstones. Weathered honey limestone, deep Gothic cloisters, leaded windows, carved shields and ironbound oak doors. Blue sky, raking late-afternoon light, crisp masonry and long soft shadows.",
+      "known_fraction": 0.8696797688802084,
+      "map_coverage": 0.0,
+      "grounding": [],
+      "diffusion": true,
+      "inpaint_preserved_fraction": 0.6909908718532987,
+      "ground_only": false,
+      "sky_preserved_pixels": 0,
+      "calibration": {
+        "reference": "overlap",
+        "fit_rays": 8984,
+        "heldout_rays": 2245,
+        "source_depth_quantiles_m": [
+          1.2118844509124755,
+          9.239735126495361,
+          9.497587776184082
+        ],
+        "reference_depth_quantiles_m": [
+          1.6943594336509704,
+          9.40148401260376,
+          9.689964771270752
+        ],
+        "scale": 0.9651742968195722,
+        "shift": 0.46596959047455094,
+        "heldout_absrel": 0.010775805450975895,
+        "overlap_depth_interval": [
+          -3.044479386508465,
+          13.752469290792943
+        ],
+        "status": "aligned"
+      },
+      "added": 0,
+      "held_proxy_rays": 0,
+      "held_extrapolated_rays": 0,
+      "occluding_centers_held": 8518,
+      "status": "prior_visibility_held",
+      "sky_segmented_pixels": 0,
+      "sky_new_inpaint_pixels": 0,
+      "sky_finite_depth_held_pixels": 0,
+      "seed": 393,
+      "gaussians": 68359,
+      "seconds": 15.974878866225481
+    },
+    {
+      "id": "View08.center",
+      "camera": {
+        "size_px": [
+          1024,
+          576
+        ],
+        "intrinsic": [
+          [
+            610.1778394082355,
+            0.0,
+            511.5
+          ],
+          [
+            0.0,
+            610.1778394082355,
+            287.5
+          ],
+          [
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "world_to_camera": [
+          [
+            -0.0,
+            0.0,
+            1.0,
+            0.216941869558779
+          ],
+          [
+            0.0,
+            -1.0,
+            0.0,
+            1.65
+          ],
+          [
+            1.0,
+            0.0,
+            0.0,
+            -2.0
+          ]
+        ]
+      },
+      "prompt": "Wide oblique photograph of an empty Oxford college quadrangle. A dry octagonal stone well on worn gray flagstones. Weathered honey limestone, deep Gothic cloisters, leaded windows, carved shields and ironbound oak doors. Blue sky, raking late-afternoon light, crisp masonry and long soft shadows.",
+      "known_fraction": 0.6755523681640625,
+      "map_coverage": 0.0,
+      "grounding": [],
+      "diffusion": true,
+      "inpaint_preserved_fraction": 0.4737887912326389,
+      "ground_only": false,
+      "sky_preserved_pixels": 0,
+      "calibration": {
+        "reference": "overlap",
+        "fit_rays": 6223,
+        "heldout_rays": 1550,
+        "source_depth_quantiles_m": [
+          13.150978660583496,
+          14.872369766235352,
+          15.327981948852539
+        ],
+        "reference_depth_quantiles_m": [
+          7.75665168762207,
+          8.73089599609375,
+          9.000255012512207
+        ],
+        "scale": 0.505003649803583,
+        "shift": 1.214147858892314,
+        "heldout_absrel": 0.010475974529981613,
+        "overlap_depth_interval": [
+          10.045339608192444,
+          17.305059361457822
+        ],
+        "status": "aligned"
+      },
+      "added": 0,
+      "held_proxy_rays": 0,
+      "held_extrapolated_rays": 94227,
+      "occluding_centers_held": 10746,
+      "status": "prior_visibility_held",
+      "sky_segmented_pixels": 0,
+      "sky_new_inpaint_pixels": 0,
+      "sky_finite_depth_held_pixels": 0,
+      "seed": 402,
+      "gaussians": 68359,
+      "seconds": 15.725639283657074
+    },
+    {
+      "id": "View11.center",
+      "camera": {
+        "size_px": [
+          1024,
+          576
+        ],
+        "intrinsic": [
+          [
+            610.1778394082355,
+            0.0,
+            511.5
+          ],
+          [
+            0.0,
+            610.1778394082355,
+            287.5
+          ],
+          [
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "world_to_camera": [
+          [
+            -0.0,
+            0.0,
+            1.0,
+            0.4874639560909119
+          ],
+          [
+            0.0,
+            -1.0,
+            0.0,
+            1.65
+          ],
+          [
+            1.0,
+            0.0,
+            0.0,
+            -2.75
+          ]
+        ]
+      },
+      "prompt": "Wide oblique photograph of an empty Oxford college quadrangle. A dry octagonal stone well on worn gray flagstones. Weathered honey limestone, deep Gothic cloisters, leaded windows, carved shields and ironbound oak doors. Blue sky, raking late-afternoon light, crisp masonry and long soft shadows.",
+      "known_fraction": 0.5427686903211806,
+      "map_coverage": 0.0,
+      "grounding": [],
+      "diffusion": true,
+      "inpaint_preserved_fraction": 0.4225107828776042,
+      "ground_only": false,
+      "sky_preserved_pixels": 0,
+      "calibration": {
+        "reference": "overlap",
+        "fit_rays": 5538,
+        "heldout_rays": 1381,
+        "source_depth_quantiles_m": [
+          8.184220695495606,
+          8.957292556762695,
+          9.16659917831421
+        ],
+        "reference_depth_quantiles_m": [
+          7.371636581420899,
+          7.976443529129028,
+          8.261408138275147
+        ],
+        "scale": 0.8964635706150154,
+        "shift": 0.0,
+        "heldout_absrel": 0.01035428699105978,
+        "overlap_depth_interval": [
+          6.5479920506477365,
+          10.126084959506986
+        ],
+        "status": "aligned"
+      },
+      "added": 0,
+      "held_proxy_rays": 0,
+      "held_extrapolated_rays": 220579,
+      "occluding_centers_held": 5480,
+      "status": "prior_visibility_held",
+      "sky_segmented_pixels": 0,
+      "sky_new_inpaint_pixels": 0,
+      "sky_finite_depth_held_pixels": 0,
+      "seed": 411,
+      "gaussians": 68359,
+      "seconds": 16.663880784995854
+    },
+    {
+      "id": "View14.center",
+      "camera": {
+        "size_px": [
+          1024,
+          576
+        ],
+        "intrinsic": [
+          [
+            610.1778394082355,
+            0.0,
+            511.5
+          ],
+          [
+            0.0,
+            610.1778394082355,
+            287.5
+          ],
+          [
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "world_to_camera": [
+          [
+            -0.0,
+            0.0,
+            1.0,
+            1.2246467991473532e-16
+          ],
+          [
+            0.0,
+            -1.0,
+            0.0,
+            1.65
+          ],
+          [
+            1.0,
+            0.0,
+            0.0,
+            -3.5
+          ]
+        ]
+      },
+      "prompt": "Wide oblique photograph of an empty Oxford college quadrangle. A dry octagonal stone well on worn gray flagstones. Weathered honey limestone, deep Gothic cloisters, leaded windows, carved shields and ironbound oak doors. Blue sky, raking late-afternoon light, crisp masonry and long soft shadows.",
+      "known_fraction": 0.3607720269097222,
+      "map_coverage": 0.0,
+      "grounding": [],
+      "diffusion": true,
+      "inpaint_preserved_fraction": 0.2662438286675347,
+      "ground_only": false,
+      "sky_preserved_pixels": 0,
+      "calibration": {
+        "reference": "overlap",
+        "fit_rays": 3465,
+        "heldout_rays": 870,
+        "source_depth_quantiles_m": [
+          9.665211486816407,
+          9.775407791137695,
+          10.032601928710937
+        ],
+        "reference_depth_quantiles_m": [
+          7.0880838394165036,
+          7.266232490539551,
+          7.528204822540284
+        ],
+        "scale": 0.7423100946321997,
+        "shift": 0.0,
+        "heldout_absrel": 0.013047868385910988,
+        "overlap_depth_interval": [
+          8.803875732421876,
+          10.470250701904298
+        ],
+        "status": "aligned"
+      },
+      "added": 2719,
+      "held_proxy_rays": 0,
+      "held_extrapolated_rays": 325650,
+      "occluding_centers_held": 2986,
+      "status": "accepted",
+      "revisit_guard": [
+        {
+          "protected_rays": 576264,
+          "mean_rgb_drift": 0.0042673093266785145,
+          "mean_depth_drift_m": 0.024621237069368362,
+          "new_occlusion_rays": 1616,
+          "new_occlusion_fraction": 0.0028042702650174227
+        },
+        {
+          "protected_rays": 549158,
+          "mean_rgb_drift": 0.00043693013140000403,
+          "mean_depth_drift_m": 0.007129938807338476,
+          "new_occlusion_rays": 36,
+          "new_occlusion_fraction": 6.555490405311404e-05
+        }
+      ],
+      "sky_segmented_pixels": 0,
+      "sky_new_inpaint_pixels": 0,
+      "sky_finite_depth_held_pixels": 0,
+      "seed": 420,
+      "gaussians": 71078,
+      "seconds": 18.10434267949313
+    }
+  ],
+  "ground_registration": {
+    "model": "SegFormer",
+    "weights_sha256": "6ae39addd01de6b1b8bde2cf677d43a5cd733424b8d186de3f95d1c51fee23f9",
+    "holdout_median_absrel_max": 0.12,
+    "holdout_p75_absrel_max": 0.22
+  },
+  "sky_policy": {
+    "semantic_probability_minimum": 0.5,
+    "mode": "directional_background"
+  },
+  "gsplat_version": "1.5.3",
+  "diffusion_calls": 6,
+  "revisit": {
+    "protected_rays": 576264,
+    "mean_rgb_drift": 0.0042673093266785145,
+    "mean_depth_drift_m": 0.024621237069368362,
+    "new_occlusion_rays": 1616,
+    "new_occlusion_fraction": 0.0028042702650174227,
+    "known_before": 0.9770100911458334,
+    "known_after": 0.9477623833550347
+  },
+  "inspection": {},
+  "world_sha256": "8714d01da689536a0b6fa45d64aadcaf97a1ff5fd012f3d5f39fb2bb44db4a38",
+  "vram": {
+    "gpu": "GRID A100D-20C",
+    "visible_devices": 1,
+    "nvidia_smi_start": "GRID A100D-20C, 20480, 415, 550.90.07",
+    "device_total_bytes": 21470511104,
+    "budget_bytes": 21470511104,
+    "allocator_limit_bytes": 18871287808,
+    "device_used_at_start_bytes": 2062352384,
+    "device_used_peak_bytes": 8184463360,
+    "sample_count": 1491,
+    "sample_interval_s": 0.075,
+    "torch_version": "2.6.0+cu124",
+    "cuda_version": "12.4",
+    "stages": {
+      "View00.center_prior_render": {
+        "sampled_device_peak_bytes": 2062352384,
+        "allocated_peak_bytes": 0,
+        "reserved_peak_bytes": 0,
+        "seconds": 0.0034736143425107002
+      },
+      "View00.center_sdxl": {
+        "sampled_device_peak_bytes": 8175747072,
+        "allocated_peak_bytes": 5616702464,
+        "reserved_peak_bytes": 6012534784,
+        "seconds": 15.102102199569345
+      },
+      "View00.center_da3": {
+        "sampled_device_peak_bytes": 4529127424,
+        "allocated_peak_bytes": 2127265792,
+        "reserved_peak_bytes": 2357198848,
+        "seconds": 4.834919716231525
+      },
+      "View00.center_fusion": {
+        "sampled_device_peak_bytes": 2245328896,
+        "allocated_peak_bytes": 46751232,
+        "reserved_peak_bytes": 73400320,
+        "seconds": 1.1063898354768753
+      },
+      "View00.center_updated_render": {
+        "sampled_device_peak_bytes": 2245328896,
+        "allocated_peak_bytes": 46751232,
+        "reserved_peak_bytes": 73400320,
+        "seconds": 0.11480898037552834
+      },
+      "View02.center_prior_render": {
+        "sampled_device_peak_bytes": 2245328896,
+        "allocated_peak_bytes": 45355520,
+        "reserved_peak_bytes": 73400320,
+        "seconds": 0.11255988664925098
+      },
+      "View02.center_sdxl": {
+        "sampled_device_peak_bytes": 8184463360,
+        "allocated_peak_bytes": 5616702464,
+        "reserved_peak_bytes": 6012534784,
+        "seconds": 10.845638298429549
+      },
+      "View02.center_da3": {
+        "sampled_device_peak_bytes": 4529127424,
+        "allocated_peak_bytes": 2127265792,
+        "reserved_peak_bytes": 2357198848,
+        "seconds": 1.5065462458878756
+      },
+      "View02.center_fusion": {
+        "sampled_device_peak_bytes": 2245328896,
+        "allocated_peak_bytes": 47278592,
+        "reserved_peak_bytes": 73400320,
+        "seconds": 0.5610934281721711
+      },
+      "View02.center_updated_render": {
+        "sampled_device_peak_bytes": 2245328896,
+        "allocated_peak_bytes": 45874176,
+        "reserved_peak_bytes": 73400320,
+        "seconds": 0.11722660809755325
+      },
+      "View05.center_prior_render": {
+        "sampled_device_peak_bytes": 2245328896,
+        "allocated_peak_bytes": 43479552,
+        "reserved_peak_bytes": 73400320,
+        "seconds": 0.11312707234174013
+      },
+      "View05.center_sdxl": {
+        "sampled_device_peak_bytes": 8184463360,
+        "allocated_peak_bytes": 5616702464,
+        "reserved_peak_bytes": 6012534784,
+        "seconds": 10.873518873006105
+      },
+      "View05.center_da3": {
+        "sampled_device_peak_bytes": 4529127424,
+        "allocated_peak_bytes": 2127265792,
+        "reserved_peak_bytes": 2357198848,
+        "seconds": 1.5054957969114184
+      },
+      "View05.center_fusion": {
+        "sampled_device_peak_bytes": 2247426048,
+        "allocated_peak_bytes": 48687616,
+        "reserved_peak_bytes": 75497472,
+        "seconds": 0.7755333567038178
+      },
+      "View05.center_updated_render": {
+        "sampled_device_peak_bytes": 2247426048,
+        "allocated_peak_bytes": 43479552,
+        "reserved_peak_bytes": 75497472,
+        "seconds": 0.10965165309607983
+      },
+      "View08.center_prior_render": {
+        "sampled_device_peak_bytes": 2247426048,
+        "allocated_peak_bytes": 40489472,
+        "reserved_peak_bytes": 75497472,
+        "seconds": 0.10641626827418804
+      },
+      "View08.center_sdxl": {
+        "sampled_device_peak_bytes": 8184463360,
+        "allocated_peak_bytes": 5616702464,
+        "reserved_peak_bytes": 6012534784,
+        "seconds": 10.734133426100016
+      },
+      "View08.center_da3": {
+        "sampled_device_peak_bytes": 4529127424,
+        "allocated_peak_bytes": 2127265792,
+        "reserved_peak_bytes": 2357198848,
+        "seconds": 1.4950685212388635
+      },
+      "View08.center_fusion": {
+        "sampled_device_peak_bytes": 2247426048,
+        "allocated_peak_bytes": 48848384,
+        "reserved_peak_bytes": 75497472,
+        "seconds": 0.7731207394972444
+      },
+      "View08.center_updated_render": {
+        "sampled_device_peak_bytes": 2247426048,
+        "allocated_peak_bytes": 40489472,
+        "reserved_peak_bytes": 75497472,
+        "seconds": 0.10591262299567461
+      },
+      "View11.center_prior_render": {
+        "sampled_device_peak_bytes": 2247426048,
+        "allocated_peak_bytes": 38994432,
+        "reserved_peak_bytes": 75497472,
+        "seconds": 0.10181032121181488
+      },
+      "View11.center_sdxl": {
+        "sampled_device_peak_bytes": 8184463360,
+        "allocated_peak_bytes": 5616702464,
+        "reserved_peak_bytes": 6012534784,
+        "seconds": 10.64400228857994
+      },
+      "View11.center_da3": {
+        "sampled_device_peak_bytes": 4529127424,
+        "allocated_peak_bytes": 2127265792,
+        "reserved_peak_bytes": 2357198848,
+        "seconds": 1.796343743801117
+      },
+      "View11.center_fusion": {
+        "sampled_device_peak_bytes": 2245328896,
+        "allocated_peak_bytes": 48055808,
+        "reserved_peak_bytes": 73400320,
+        "seconds": 0.9484191229566932
+      },
+      "View11.center_updated_render": {
+        "sampled_device_peak_bytes": 2245328896,
+        "allocated_peak_bytes": 38994432,
+        "reserved_peak_bytes": 73400320,
+        "seconds": 0.13554386049509048
+      },
+      "View14.center_prior_render": {
+        "sampled_device_peak_bytes": 2245328896,
+        "allocated_peak_bytes": 37736448,
+        "reserved_peak_bytes": 73400320,
+        "seconds": 0.10515655390918255
+      },
+      "View14.center_sdxl": {
+        "sampled_device_peak_bytes": 8184463360,
+        "allocated_peak_bytes": 5616702464,
+        "reserved_peak_bytes": 6012534784,
+        "seconds": 11.006534976884723
+      },
+      "View14.center_da3": {
+        "sampled_device_peak_bytes": 4529127424,
+        "allocated_peak_bytes": 2127265792,
+        "reserved_peak_bytes": 2357198848,
+        "seconds": 1.4994657393544912
+      },
+      "View14.center_fusion": {
+        "sampled_device_peak_bytes": 2247426048,
+        "allocated_peak_bytes": 47739904,
+        "reserved_peak_bytes": 75497472,
+        "seconds": 0.695603190921247
+      },
+      "View14.center_updated_render": {
+        "sampled_device_peak_bytes": 2247426048,
+        "allocated_peak_bytes": 38323200,
+        "reserved_peak_bytes": 75497472,
+        "seconds": 0.10455172136425972
+      },
+      "final_renders": {
+        "sampled_device_peak_bytes": 2247426048,
+        "allocated_peak_bytes": 47739904,
+        "reserved_peak_bytes": 75497472,
+        "seconds": 0.9881899673491716
+      }
+    },
+    "measurement_error": null
+  },
+  "seconds": 109.77430307399482
+}
