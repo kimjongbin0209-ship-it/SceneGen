@@ -117,6 +117,38 @@ README의 명령을 KCLOUD에서 처음부터 다시 실행했다(`runs/meadow_p
 
 **결론.** 파노라마의 효과가 없었던 이유는 두 가지다. 이음선의 절반만 정거장 단계에서 생기고, 그 절반에서도 이음선을 만드는 것은 plate의 정렬이 아니라 정거장마다 SDXL로 다시 그리는 단계다. 시차 보정만으로는 나아지지 않는다. 공유 배경이 효과를 내려면 키프레임 단계까지 포함하고, 한 번 만든 RGB-D를 다시 그리지 않고 렌더만 해야 한다. 정거장마다 깊이를 다시 추정하는 것의 몫은 따로 재지 않았다. 장면 하나, 시드 하나의 결과다. [정거장별 수치: 기준선](evidence/seam-by-station-meadow-base.json) · [깊이 맞춤](evidence/seam-by-station-meadow-edge-dpoisson.json) · [파노라마 v1](evidence/seam-by-station-meadow-edge-dp-pano.json) · [파노라마 v3](evidence/seam-by-station-meadow-edge-dp-pano3.json)
 
+## 2층 공유 배경 (`--shared-background`, 2026-11-28)
+
+위 분해의 결론대로, 배경을 한 번만 만들고 이후 단계에서는 렌더만 한다. 앵커를 융합한 직후, 키프레임보다 먼저 다음을 월드에 넣는다(`reconstruction/meadow_background.py`, `meadow_world --shared-background`). 이후 키프레임·가림 해제·정거장·틈 보정은 남은 구멍만 채운다.
+
+1. **소를 지운 앵커.** Front 깊이에서 주변보다 확실히 앞에 있는 가까운 덩어리 두 개를 고르고, 볼록 껍질로 채워 6 px(아래쪽은 발굽까지 18 px) 넓힌다. SDXL Base로 그 자리의 목초지를 한 번 그린다. 시드 3개 중 접합 점수가 가장 낮은 것을 고르고, 포아송으로 앵커에 붙인다. [마스크 안을 다시 그린 앵커](evidence/shared-background-clean-front.jpg)
+2. **파노라마.** 소를 지운 앵커를 원통에 펴고 좌우를 ±80°까지 바깥 그리기했다. v3 방식이고, 위아래 빈틈의 접합도 24 px 다시 그리게 했다. [파노라마](evidence/shared-background-panorama.jpg)
+3. **두 층.** 앞층은 앵커의 소이고, 뒤층은 소 뒤의 땅(DA2를 앵커 깊이에 맞추고 주변 땅에 seat)과 Front 광학 중심에서 회전만 한 ±20°·±40° 조각이다. 회전만 하므로 파노라마를 시차 없이 정확히 가져온다.
+
+**고친 실패 네 가지.** 처음 구현에서 다음이 나왔다. 각 실행은 기존 앵커를 재사용한 전체 파이프라인 한 번이다.
+
+- 소 마스크가 윤곽의 고리로만 잡혔다. `foreground`의 41 px 창보다 소가 커서 몸통 안쪽은 앞에 있지 않다고 판정된다. 볼록 껍질로 채워 해결했다.
+- 앵커 사각형 테두리가 이음선으로 나왔다. 파노라마가 앵커 안쪽 띠를 다시 그리고 거기서 포아송으로 이었는데, 월드에는 원래 앵커가 테두리까지 남아 있었기 때문이다. 다시 그린 픽셀(`pano != warped`)의 앵커 가우시안을 파노라마로 교체해서, 이음선을 파노라마 안의 포아송 경계로 옮겼다.
+- 소 둘레에 고리 이음선이 생겼다. 마스크 안이지만 소가 아닌 앵커 땅도 소를 지운 앵커로 교체해, 전환이 포아송 경계에서 일어나게 했다.
+- 교체한 띠 가장자리에 틈이 생겼다. 반투명 픽셀이 "지지됨"으로 판정되어 아무 층도 채우지 않았기 때문이다. 교체 영역 둘레 4 px를 앵커와 겹치게 하고, 그 근처의 반투명 픽셀도 채운다.
+
+| 조건 (모두 `--edge-aware --depth-poisson`) | 융합 직후 | 가림 해제 보정 후 | 보이는 이음선 | 경계 그래디언트 비 | 고립 가우시안 (A / B) |
+|---|---:|---:|---:|---:|---:|
+| 기준선 (옵션 없음) | 92.20 / 88.08% | 94.84 / 92.11% | 2,995 | 0.902 | 3,787 / 3,107 |
+| 정거장별 참고 이미지 | 94.24 / 90.04% | 96.91 / 94.26% | 2,967 | 0.891 | 2,962 / 3,105 |
+| 공유 배경, 첫 구현 | 99.11 / 98.52% | 99.93 / 99.71% | 5,008 | 1.511 | 657 / 619 |
+| + 띠 교체 | 98.86 / 97.96% | 99.77 / 99.30% | 3,701 | 1.037 | 615 / 670 |
+| + 마스크 안 땅 교체 | 98.81 / 97.90% | 99.62 / 99.01% | 3,765 | 0.974 | 354 / 475 |
+| **+ 틈 제거 (현재 코드)** | **99.06 / 98.19%** | **99.67 / 99.17%** | 5,182 | 0.965 | **248 / 379** |
+
+모든 조건에서 최종 지지율은 99.99%이고, 기존 73프레임 보호 위반은 0이다. 현재 코드에서 키프레임이 더한 가우시안은 757개다(이전 1.7만 개). 회전만 하는 Pan 정거장 4개는 새로 더한 것이 없다.
+
+- **지지율과 먼지는 크게 좋아졌다.** 융합 직후 지지율이 +4.8 pp(최저 프레임 +8.2 pp) 올랐다. 소 주변 고립 가우시안은 92%(A)와 88%(B) 줄었다.
+- **이음선 지표는 나빠졌다.** 보이는 이음선 픽셀은 2,967에서 5,182로, 경계 그래디언트 비는 0.891에서 0.965로 올랐다. `anchor | keyframes`(1,078)는 사라졌다. 대신 `anchor | shared` 2,807, `shared | shared` 1,575가 생겼다. 틈을 막으려고 층을 겹치게 한 단계에서 3,765에서 5,182로 늘었다. 겹친 곳에서는 출처 라벨이 번갈아 나와 경계 길이가 길어진다. 이 지표는 경계 길이로 정규화하지 않는다는 것이 우리의 추정이지만, 따로 검증하지는 않았다.
+- **눈으로 보면 판단이 반대다.** 같은 프레임에서 기준선, 정거장별 참고 이미지, 마스크 안 땅 교체(sb3), 현재 코드(sb)를 비교했다. 소 뒤의 갈색 먼지 띠, 프레임 102·123의 소 B 뒤 삼각형 패치, 왼쪽 언덕의 세로 이음선이 사라지고 풍경이 하나로 이어진다. sb3에서 잔디를 가로지르던 긴 틈도 현재 코드에서는 사라졌다. [프레임 15·45·61](evidence/shared-background-15-45-61.jpg) · [프레임 102·123](evidence/shared-background-102-123.jpg)
+- **남은 결함.** 오른쪽 하늘의 짧은 흰 틈, 파노라마가 그린 왼쪽 위의 어두운 구름 띠, 오른쪽 언덕 아래의 검은 선, 소 B 발치의 노란 빛 얼룩(소를 지운 앵커가 그린 햇빛 자국), 소 A 왼쪽 윤곽의 갈색 번짐(앵커 윤곽 픽셀)이 있다. Front 시점에서는 다시 그린 띠(앵커 면적의 약 25%)가 원래 앵커 대신 파노라마로 보인다.
+- 장면 하나, 시드 하나의 결과다. 이음선 지표와 육안 판단이 엇갈리므로, 다음에는 경계 길이를 정규화한 지표나 사람 평가가 필요하다. [단계별 근거](evidence/shared-background-record.json) · [이음선·먼지](evidence/meadow-edge-dp-sb-seams.json) · [출처별 분해](evidence/seam-by-station-meadow-edge-dp-sb.json)
+
 ## 재현
 
 ~~~sh
@@ -125,6 +157,7 @@ scripts/meadow_pipeline.sh runs/meadow-base                    # 기준선
 EA=--edge-aware scripts/meadow_pipeline.sh runs/meadow-edge   # 옵션
 EA=--edge-aware BLEND=--depth-poisson FROM=runs/meadow-edge scripts/meadow_pipeline.sh runs/meadow-edge-dpoisson
 EA=--edge-aware BLEND="--depth-poisson --panorama" FROM=runs/meadow-edge scripts/meadow_pipeline.sh runs/meadow-edge-dp-pano
+EA=--edge-aware BLEND=--depth-poisson SB=--shared-background ANCHORS=runs/meadow-edge scripts/meadow_pipeline.sh runs/meadow-edge-dp-sb
 python -m reconstruction.meadow_dust --world OUT/expanded/explore/world.npz --path OUT/expanded/explore/world.json \
   --anchor-rgbd BASE/world/Front-rgbd.npz --boxes-from BASE/expanded/explore/world.npz --frames 41 102 123 --seam-every 6 --output DUST
 python -m reconstruction.meadow_seam_by_station --run OUT --output SEAMS/OUT.json          # 파노라마가 있으면 plate 정렬도 잰다

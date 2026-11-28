@@ -44,6 +44,9 @@ EDGE_WINDOW = 5
 EDGE_JUMP = 0.10
 FOREGROUND_RATIO = 0.8
 FOREGROUND_WINDOW = 41
+# Opt-in (--shared-background): one animal-free RGB-D panorama is lifted right after the anchor and
+# every later stage only fills what it leaves missing (reconstruction/meadow_background.py).
+SHARED_BACKGROUND = False
 
 
 def snap_edges(depth, window=EDGE_WINDOW, jump=EDGE_JUMP):
@@ -274,6 +277,7 @@ def build(args):
         "diffusers": version("diffusers"),
         "strength": STRENGTH,
         "stride": STRIDE,
+        **({"shared_background": "meadow_background"} if SHARED_BACKGROUND else {}),
     }
     manifest = out / "generation.json"
     if manifest.exists() and json.loads(manifest.read_text()) != json.loads(
@@ -300,6 +304,14 @@ def build(args):
                 with meter.measure("reference_" + name):
                     if i:
                         guide, counts = transport(renderer, cloud, cam, src)
+                        if SHARED_BACKGROUND:
+                            # The background layer is surface no keyframe saw natively; take its
+                            # render where it is opaque so SDXL paints only what is still missing.
+                            seen = screen(renderer, cloud, cam)
+                            stable = cv2.resize(seen.alpha, sdxl.SIZE) >= 0.97
+                            fallback = stable & ~guide.supported
+                            guide.rgb[fallback] = cv2.resize(seen.rgb, sdxl.SIZE)[fallback]
+                            guide.supported[fallback] = True
                         depth = screen(renderer, cloud, cam).depth if EDGE_AWARE else None
                         rgb, calls = complete(pipe, emb, guide, args.seed + 100 * i, depth)
                         original = int(guide.supported.sum())
@@ -366,6 +378,12 @@ def build(args):
                     src.append((cam, rgb, z))
                     rgbs.append(small)
                     print(name, original, len(accepted), flush=True)
+                if i == 0 and SHARED_BACKGROUND:
+                    from . import meadow_background
+
+                    with meter.measure("shared_background"):
+                        cloud, _, rgbs[0] = meadow_background.build(pipe, depth_model, renderer, cloud, rgb, z,
+                                                                    out / "background", args.seed, surface)
             del pipe, emb, depth_model
             gc.collect()
             torch.cuda.empty_cache()
@@ -392,8 +410,11 @@ if __name__ == "__main__":
         parser.add_argument("--" + k, type=Path, required=True)
     parser.add_argument("--seed", type=int, required=True)
     parser.add_argument("--edge-aware", action="store_true", help="Snap silhouette depths, no foreground colour in fills")
+    parser.add_argument("--shared-background", action="store_true",
+                        help="Lift one animal-free RGB-D panorama after the anchor; later stages fill only the rest")
     args = parser.parse_args()
     EDGE_AWARE = args.edge_aware
+    SHARED_BACKGROUND = args.shared_background
     args.output.mkdir(parents=True, exist_ok=True)
     with (args.output / "build.lock").open("a") as lock:
         fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)

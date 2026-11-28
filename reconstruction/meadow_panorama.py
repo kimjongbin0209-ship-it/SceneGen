@@ -59,12 +59,14 @@ def join_score(rgb, generated):
     return score["ratio"] if score else float("inf")
 
 
-def outpaint(pipe, embeddings, pano, known, seed, strength=1.0, band=96, candidates=4):
+def outpaint(pipe, embeddings, pano, known, seed, strength=1.0, band=96, candidates=4, vband=0):
     """Fill the cylinder left and right of the anchor with SDXL inpainting.
 
     The edit is widened by `band` px into the anchor so SDXL redraws the join itself; the result
     is Poisson-blended onto the untouched anchor, and among `candidates` seeds the one with the
     least visible join is kept (inference-time search, as in CreativeGen's seam search).
+    With `vband` the top/bottom gaps of the cylinder warp also widen, by that many px vertically
+    (a full `band` there redraws the anchor's own sky and ground).
     """
     import cv2
     import torch
@@ -86,6 +88,8 @@ def outpaint(pipe, embeddings, pano, known, seed, strength=1.0, band=96, candida
         # Widen only sideways: the small top/bottom gaps of the cylinder warp must not release
         # the anchor's own sky and ground.
         edit = cv2.dilate(hole.astype("u1"), np.ones((1, 2 * band + 1), "u1")) > 0
+        if vband:
+            edit |= cv2.dilate(hole.astype("u1"), np.ones((2 * vband + 1, 1), "u1")) > 0
 
         class View:
             rgb, supported = part, have

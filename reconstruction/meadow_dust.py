@@ -22,7 +22,8 @@ FRAME = (960, 540)
 STAGES = (
     ("anchor", lambda s: s == 0, (235, 235, 235)),
     ("keyframes", lambda s: (s >= 1) & (s < 20), (250, 200, 30)),
-    ("stations", lambda s: (s >= 20) & (s < 80), (40, 110, 250)),
+    ("stations", lambda s: (s >= 20) & (s < 40), (40, 110, 250)),
+    ("shared", lambda s: (s >= 40) & (s < 80), (200, 80, 220)),  # --shared-background layers
     ("gaps", lambda s: (s >= 80) & (s < 200), (40, 200, 80)),
     ("background", lambda s: s >= 200, (230, 40, 40)),
 )

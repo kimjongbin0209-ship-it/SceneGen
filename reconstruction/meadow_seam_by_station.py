@@ -27,8 +27,10 @@ def category(source, pan):
         return "anchor"
     if source < STATION0:
         return "keyframes"
-    if source < 80:
+    if source < 40:
         return "station-pan" if source - STATION0 < pan else "station-moved"
+    if source < 80:
+        return "shared"  # --shared-background layers
     if source < 200:
         return "gaps"
     return "background"
@@ -61,7 +63,7 @@ def attribute(world, trip, frames, keep_rgb=False):
 
 # Overlay colour of a visible seam by the stages it separates.
 GROUP_COLOURS = {"anchor | keyframes": (255, 40, 40), "station": (60, 140, 255),
-                 "background/gaps": (255, 220, 0), "other": (255, 255, 255)}
+                 "background/gaps": (255, 220, 0), "shared": (200, 80, 220), "other": (255, 255, 255)}
 
 
 def group(lo, hi, pan):
@@ -72,6 +74,8 @@ def group(lo, hi, pan):
         return "station"
     if cats & {"background", "gaps"}:
         return "background/gaps"
+    if "shared" in cats:
+        return "shared"
     return "other"
 
 
@@ -150,7 +154,7 @@ def plate_alignment(world, views, pano_path, far=25.0):
     for k, (name, pose) in enumerate(views):
         cam = camera_at(*pose, size=GRID).resized(*sdxl.SIZE)
         rot = camera_at(0.0, 0.0, pose[2], size=GRID).resized(*sdxl.SIZE)
-        before = world.take(world.sources < STATION0 + k)
+        before = world.take((world.sources < STATION0 + k) | ((world.sources >= 40) & (world.sources < 80)))
         obs = screen(renderer, before, cam)
         plate, covered = meadow_panorama.plate(pano, anchor, cam)
         z = np.nan_to_num(obs.depth)
