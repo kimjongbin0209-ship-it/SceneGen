@@ -94,6 +94,34 @@ PYTHONPATH=src python export_multiview.py --input inputs/meadow-multiview.json \
 python export_splats.py "$run/world.npz" "$run/shared-depth.ply" --include-background
 ```
 
+## Hillside and tree color matching on KCLOUD
+
+The baseline is the shared-depth pasture from `797ed23`. We replay its two SDXL captures with the archived seeds, then reproject their colors onto the same co-visible 3D surface. On the overlapping pixels we fit CIELAB luminance gains and offsets, align chroma, and interpolate the remaining offsets among nearby samples of similar depth. These matched colors guide SDXL inpainting in a 9,577-pixel mask along the hillside and tree joins. The final projection changes the RGB values of 5,552 visible Gaussians while keeping the saved depth, positions, covariance, and opacity fixed. [Prompts and settings](inputs/meadow-color-match.json) · [Color workflow](figures/meadow-color-match-workflow.jpg)
+
+| Matched measurement | Before | After |
+| --- | ---: | ---: |
+| Mean absolute luminance difference, L* | 8.40 | 5.84 |
+| Mean CIELAB color difference, ΔE76 | 11.91 | 8.67 |
+| Mean 8-bit channel jump across the rendered join | 5.82 | 5.40 |
+
+The first two rows use 451 co-visible samples withheld from the color fit. The last row averages the five fixed camera inspections used to select the repaint. We tested two SDXL inpaints and five repaint-and-blend settings. The selected strength is 0.50 with left and right blend weights of 0.22 and 0.90. Some oblique views retain a visible color break. All inference and rendering ran on one KCLOUD GRID A100D-20C. The paired video has the depth-aligned baseline on the left and the fixed-geometry color pass on the right, both at 145 poses and 12 fps. [Paired video](assets/meadow-color-match-pair.mp4) · [Matched stills](figures/meadow-color-match-compare.jpg) · [Run record](evidence/explore/color-match.json)
+
+The local replay is `replay/meadow/color-match-viewer.html`. Its scene switch compares both sets of colors with the same camera. The updated world is available for export and regeneration. [Gaussian world](assets/meadow-color-match-world.npz)
+
+```sh
+run="$(mktemp -d)"
+CUDA_VISIBLE_DEVICES=0 PYTHONPATH=src python meadow_color_match.py \
+  --input inputs/meadow-color-match.json --base assets/meadow-shared-depth-world.npz \
+  --source assets/meadow-multiview-world.npz --source-config inputs/meadow-shared-depth.json \
+  --subject-config inputs/meadow-multiview.json --route evidence/explore/world.json \
+  --anchor-image figures/anchor.png --sdxl models/SDXL --output "$run"
+
+PYTHONPATH=src python export_multiview.py --input inputs/meadow-multiview.json \
+  --base assets/meadow-shared-depth-world.npz --world "$run/world.npz" \
+  --route evidence/explore/world.json --output "$run/color-match-viewer.html"
+python export_splats.py "$run/world.npz" "$run/color-match.ply" --include-background
+```
+
 ## Inputs and results
 
 [anchor-config.json](inputs/anchor-config.json) contains the anchor prompt, negative prompt, and regional attention settings. [expansion.json](inputs/expansion.json) records the procedural cameras, landscape prompts, and selected seed. The pipeline starts from text and seeds, and generates its RGB-D references and edit masks. We used an LLM for text prompt brainstorming and Codex for implementation and drafting.

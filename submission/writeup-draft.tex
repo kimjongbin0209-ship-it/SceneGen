@@ -249,19 +249,19 @@ in the 97 matched CUDA frames rises from 82.71\% to 87.67\%,
 while the mean share below \(\alpha=0.35\) falls from 0.132\% to 0.090\%.
 The widest side views still expose the edge of the scene.
 
-\paragraph{Pasture background registration.}
-Two overlapping SDXL views of the pasture use a shared DA2 depth calibration
-and an adaptation of LucidDreamer's ray residual interpolation \citep{luciddreamer}.
-We fuse terrain with corroborating depth and inpaint the residual hillside strip in
-the shared view. On 1,510 held-out background correspondences,
-median 3D separation falls from 1.17~m to 0.22~m. At five matched
-inspection poses, the mean of the median rim-depth jumps falls from
-0.88\% to 0.70\%. Some oblique color discontinuities remain.
+\paragraph{Pasture background checks.}
+Shared DA2 calibration and LucidDreamer ray residuals \citep{luciddreamer}
+align two overlapping SDXL views. On 1,510 held-out correspondences, median
+separation falls from 1.17~m to 0.22~m. Relative rim-depth jumps across five
+matched views fall from 0.88\% to 0.70\%. With the geometry fixed, we match
+CIELAB colors in the overlap and inpaint the hillside and tree rim. On
+451 held-out samples, mean \(\Delta E_{76}\) falls from 11.91 to 8.67.
+In the five inspection views, mean RGB jumps fall from 5.82 to 5.40,
+with residual color breaks at some angles.
 
 \paragraph{Reproduction.}
-The README records five sequential and two six-view paired trials per
-scene, and the matched 145-frame background experiment. It provides
-prompts, seeds, checkpoints, and KCLOUD and SuperSplat instructions \citep{supersplat}.
+The README gives the prompts, seeds, models, and KCLOUD and SuperSplat commands
+for the paired-view experiments and the 145-frame pasture replay \citep{supersplat}.
 
 \paragraph{Inputs and disclosure.}
 SDXL Base and non-generative DA2 supply the pretrained weights. RGB-D guides,
