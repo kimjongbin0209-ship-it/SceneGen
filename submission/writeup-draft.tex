@@ -28,11 +28,11 @@ earlier RGB-D observations, inpaints missing content with SDXL Base, and back-pr
 aligned monocular depth into Gaussians. We test additions on the original route and
 represent the last uncovered regions in a separate background layer. Across 138
 interpolated poses, mean surface support increases from 76.49\% for the small
-scene to 94.84\% after geometric expansion and repair. The final layered render
+scene to 94.84\% after geometric expansion and repair. The original layered expansion
 reaches 99.99\% alpha support. Recorded peak device use is 13.52~GiB on one
-20~GB KCLOUD vGPU. Paired views corroborate new 3D samples. We also test
-rear-surface reconstruction for the cows and how seam width and Gaussian
-sampling density affect continuity in the pasture and a watercolor village.
+20~GB KCLOUD vGPU. Paired views corroborate new 3D samples. We test seam
+width and Gaussian sampling density, then calibrate the reconstructed coat
+and grass as separate surfaces in the pasture.
 \end{abstract}
 
 \section{Visual direction}
@@ -213,7 +213,7 @@ used the trimmed wide-right variant as the input for the movement test.
 
 
 \clearpage
-\section{Rear surfaces, seam width, and sampling density}
+\section{Rear surfaces and seam refinement}
 
 \paragraph{Rear-surface reconstruction.}
 In the paired-view baseline, samples must agree in RGB and depth in a second
@@ -223,17 +223,25 @@ the saved 3D points determines the missing-region mask in six cameras per
 animal. SDXL Base inpaints each view, and DA2 depth is registered along shared
 camera rays following LucidDreamer \citep{luciddreamer}. Corroborated rear
 proposals add 3,692 splats. The nearly profile proposals fail the agreement
-check. A larger cut using paired route-side cameras exposes new holes and is
-held. The original tour still shows blurred hindquarters, and the true rear
-cameras show deformed surfaces and incomplete terrain.
+check. A larger cut exposes new holes and is held.
+
+\paragraph{Separate grass and coat.}
+We preserve all 9,087 splats from the 0.30~m seam patch. In the new local
+repair, we fit sloped ground from observed grass, inpaint ground separately,
+and register the new depth to the grass rays. A 6.4~cm world-space grid
+defines the footprint density along the surface. We inpaint the cow against
+the completed ground and register its depth to a fitted torso and visible
+coat. Color and depth agreement in a second view gates each new coat sample.
+The repair adds 15,084 grass and 40,746 coat splats. On the two rear
+cameras, low opacity within the fitted ground patch drops from 0.60\%
+and 0.40\% to 0.00\%. The complete rear frames still show distorted
+cow silhouettes and missing background.
 
 \begin{figure}[H]
 \centering
-\includegraphics[width=\linewidth]{figures/meadow-repair.png}\\[3pt]
-\includegraphics[width=\linewidth]{figures/village-repair.png}
-\caption{Matched poses on the pasture (top) and village (bottom) routes.
-The upper row of each grid shows the paired-view baseline. The lower row
-shows the selected high-density seam replacement.}
+\includegraphics[width=\linewidth]{figures/meadow-layer-passes.jpg}
+\caption{Matching side and rear pasture cameras. The rows show the narrow-seam
+input, completed grass with retained coat, and the combined reconstruction.}
 \label{fig:repair}
 \end{figure}
 

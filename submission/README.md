@@ -1,22 +1,42 @@
 # Visibility-Checked Text-to-3D Scene Expansion
 
-The submission shows a static Alpine pasture with two grazing cows and a timber cabin, alongside a watercolor village. The latest comparison tests rear-surface repair in the pasture and two seam widths and two splat densities in both scenes. The 12-second pasture route starts behind the original view, passes both sides, and returns to its starting pose.
+The submission shows a static Alpine pasture with two grazing cows and a timber cabin, alongside a watercolor village. The latest pasture comparison restores grass and coat in two separately calibrated layers. The 12-second pasture route starts behind the original view, passes both sides, and returns to its starting pose.
 
-- Pasture · [Walkthrough](assets/meadow-repair-tour.mp4) · [Gaussian world](assets/meadow-repair-world.npz) · [Camera comparison](figures/meadow-repair.png)
+- Pasture · [Walkthrough](assets/meadow-layered-tour.mp4) · [Gaussian world](assets/meadow-layered-world.npz) · [Fixed-camera comparison](figures/meadow-layered.png)
 - Village · [Walkthrough](assets/village-repair-tour.mp4) · [Gaussian world](assets/village-repair-world.npz) · [Camera comparison](figures/village-repair.png)
 - [Report draft](writeup-draft.pdf)
 
 ## Open the scene
 
-Open `replay/meadow/repair-viewer.html` or `replay/village/repair-viewer.html` in a WebGL 2 browser. Drag to look, use WASD to move, or play the recorded route. **보강 전** and **보강 후** switch between the two worlds at the current pose. Use **지도 지점 이동** for the exact inspection cameras.
+Open `replay/meadow/layered-viewer.html` or `replay/village/repair-viewer.html` in a WebGL 2 browser. Drag to look, use WASD to move, or play the recorded route. **보강 전** and **보강 후** switch between the two worlds at the current pose. **지도 지점 이동** includes both exact rear inspection cameras in the pasture.
 
 Export the saved worlds as PLYs with NumPy and SciPy installed, then import them into SuperSplat. The self-contained viewer preserves each saved world's primary and background ordering. [SuperSplat Editor](https://superspl.at/editor) · [Import guide](https://developer.playcanvas.com/user-manual/supersplat/editor/import-export/)
 
 ```sh
-for scene in meadow village; do
-  python export_splats.py "assets/$scene-repair-world.npz" \
-    "replay/$scene/repair.ply" --include-background
-done
+python export_splats.py assets/meadow-layered-world.npz replay/meadow/layered.ply --include-background
+python export_splats.py assets/village-repair-world.npz replay/village/repair.ply --include-background
+```
+
+## Separate grass and coat completion on KCLOUD
+
+This experiment starts with the archived 0.30 m narrow-seam pasture and protects all 9,087 seam splats. We remove unstable elevated points near the animals and fit the local grass surface from source splats around their silhouettes. SDXL Base inpaints six grass views, using only the ground texture as context within each edit. We fit DA2 depth to observed grass rays and bound the height error near the shared sloped ground. Where the observed overlap is insufficient, the fitted surface supplies the depth directly. We fuse the colored ground samples on a 6.4 cm world-space grid, with covariances aligned to the plane tangents. The initial image-lattice draft produced view-dependent stripes, which led to the world-space sampling change.
+
+The coat pass uses six separate masked views per animal and the repaired ground as background context. The local torso reference and retained cow splats set the depth gauge. We lift coat pixels only when they agree in RGB and depth across nearby views, then combine both layers under the existing 3D depth sort. The same six inspection cameras include the two true rear views. [Ground-only and combined renders](figures/meadow-layer-passes.jpg) · [Prompts and camera poses](inputs/meadow-layered.json) · [CUDA record](evidence/explore/layered.json)
+
+The repair removes 5,203 local splats and adds 15,084 grass and 40,746 coat splats. At the Holstein and Jersey rear cameras, the share below alpha 0.35 within the fitted ground patch changes from 0.60% and 0.40%, respectively, to 0.00% at both cameras. Over the entire rear frames, low-alpha areas remain at 55.44% and 51.42%. The true rear silhouettes remain distorted. The original 145-frame route rises from 99.78% to 99.83% mean supported pixels. The grid result fits in 11.55 GiB on a single KCLOUD GRID A100D-20C. [Previous and repaired scenes at identical cameras](figures/meadow-layered.png)
+
+Run on one KCLOUD vGPU using the pinned SDXL Base and Depth Anything V2 Metric Outdoor Small checkpoints and the CUDA environment below.
+
+```sh
+export CUDA_VISIBLE_DEVICES=0 PYTHONPATH=src
+mkdir -p replay
+python layered_meadow.py --input inputs/meadow-layered.json --base assets/meadow-repair-world.npz \
+  --anchor-image figures/anchor.png --sdxl models/SDXL --depth models/DA2-small \
+  --route evidence/explore/world.json --output replay/meadow-layered \
+  --world replay/meadow-layered/world.npz
+python export_multiview.py --input inputs/meadow-layered.json \
+  --base assets/meadow-repair-world.npz --world assets/meadow-layered-world.npz \
+  --route evidence/explore/world.json --output replay/meadow/layered-viewer.html
 ```
 
 ## Rear-surface and seam experiments on KCLOUD

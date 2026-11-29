@@ -1,0 +1,2067 @@
+{
+  "device": "cuda",
+  "memory": {
+    "gpu": "GRID A100D-20C",
+    "visible_devices": 1,
+    "nvidia_smi_start": "GRID A100D-20C, 20480, 415, 550.90.07",
+    "device_total_bytes": 21470511104,
+    "budget_bytes": 20000000000,
+    "allocator_limit_bytes": 17400776704,
+    "device_used_at_start_bytes": 2062352384,
+    "device_used_peak_bytes": 12405702656,
+    "sample_count": 1413,
+    "sample_interval_s": 0.075,
+    "torch_version": "2.6.0+cu124",
+    "cuda_version": "12.4",
+    "stages": {
+      "separate_measured_surfaces": {
+        "sampled_device_peak_bytes": 2209349632,
+        "allocated_peak_bytes": 50980352,
+        "reserved_peak_bytes": 67108864,
+        "seconds": 2.268360367976129
+      },
+      "paint_grass_and_register_to_ground": {
+        "sampled_device_peak_bytes": 12403605504,
+        "allocated_peak_bytes": 8604029440,
+        "reserved_peak_bytes": 10238296064,
+        "seconds": 15.879840468987823
+      },
+      "paint_coat_and_register_to_cow": {
+        "sampled_device_peak_bytes": 12405702656,
+        "allocated_peak_bytes": 8604504576,
+        "reserved_peak_bytes": 10240393216,
+        "seconds": 39.2805201979354
+      },
+      "fixed_views_and_tour": {
+        "sampled_device_peak_bytes": 2280652800,
+        "allocated_peak_bytes": 98410496,
+        "reserved_peak_bytes": 115343360,
+        "seconds": 49.11932547111064
+      }
+    },
+    "measurement_error": null
+  },
+  "method_sha256": "29c6b37010743a6969d8bd174fa1820eb45a3c15ebf2aaffb7ada732d68befcc",
+  "base_sha256": "65c91000698ae5ea4509fea6c606fe28c13645f079851d42f6066ebf7c571170",
+  "world_sha256": "2e1edd9cc34c07e710993b2ac8b6d24a62e4e632b9478e7cad3719e188c596f6",
+  "config_sha256": "6542657c017a3880c80d573ea0c53361fb2f8ed21df9d33af7b286ad96dc4005",
+  "route_sha256": "177f5c8f90c2952d85825920570a702d0a6b1904684c7717cdfabf0d9d1b4cfb",
+  "seam_half_width_m": 0.3,
+  "seam_unchanged_splats": 9087,
+  "cut": {
+    "removed": 5203,
+    "removed_original": 1359,
+    "protected_seam": 9087,
+    "kept_measured_body": 12761
+  },
+  "ground_fit": {
+    "origin_xz_m": [
+      10.337713547412537,
+      -1.686264057677569
+    ],
+    "height_and_slopes": [
+      -1.4816169912755004,
+      0.03655575730397971,
+      0.017656375668677202
+    ],
+    "fit_splats": 32371,
+    "inliers": 31301,
+    "median_residual_m": 0.030983999915051186
+  },
+  "ground_acquisition": [
+    {
+      "id": "left-a",
+      "pose": [
+        -0.2,
+        -3.46,
+        15.15
+      ],
+      "seed": 371180,
+      "status": "inpainted",
+      "mask_px": 28750,
+      "candidate_px": 28750,
+      "depth": {
+        "status": "aligned",
+        "scale": 0.8863402341773267,
+        "shift_m": 1.2189905735436355,
+        "train_px": 10072,
+        "heldout_px": 9867,
+        "heldout_median_absrel": 0.01703667640686035,
+        "reference": "observed grass and fitted ground"
+      },
+      "added": 6372
+    },
+    {
+      "id": "right-a",
+      "pose": [
+        -0.2,
+        3.46,
+        -15.15
+      ],
+      "seed": 371181,
+      "status": "inpainted",
+      "mask_px": 23430,
+      "candidate_px": 23430,
+      "depth": {
+        "status": "aligned",
+        "scale": 1.4771418606539217,
+        "shift_m": -1.8796111089730578,
+        "train_px": 9291,
+        "heldout_px": 9188,
+        "heldout_median_absrel": 0.025339722633361816,
+        "reference": "observed grass and fitted ground"
+      },
+      "added": 3614
+    },
+    {
+      "id": "back-field",
+      "pose": [
+        -3.01,
+        0.12,
+        -0.4
+      ],
+      "seed": 371182,
+      "status": "inpainted",
+      "mask_px": 22115,
+      "candidate_px": 22115,
+      "depth": {
+        "status": "aligned",
+        "scale": 1.1172573370661643,
+        "shift_m": 0.3278492197168948,
+        "train_px": 5320,
+        "heldout_px": 5444,
+        "heldout_median_absrel": 0.02470308542251587,
+        "reference": "observed grass and fitted ground"
+      },
+      "added": 2377
+    },
+    {
+      "id": "behind-holstein",
+      "pose": [
+        16.16,
+        -7.34,
+        153.8
+      ],
+      "seed": 371183,
+      "status": "inpainted",
+      "mask_px": 29362,
+      "candidate_px": 29362,
+      "depth": {
+        "status": "aligned",
+        "scale": 2.3362748806548908,
+        "shift_m": -3.8570162366946277,
+        "train_px": 6099,
+        "heldout_px": 5930,
+        "heldout_median_absrel": 0.04481509327888489,
+        "reference": "observed grass and fitted ground"
+      },
+      "added": 3648
+    },
+    {
+      "id": "behind-jersey",
+      "pose": [
+        13.27,
+        7.11,
+        -116.2
+      ],
+      "seed": 371184,
+      "status": "inpainted",
+      "mask_px": 36726,
+      "candidate_px": 36726,
+      "depth": {
+        "status": "aligned",
+        "scale": 2.988438039279449,
+        "shift_m": -8.781641099376222,
+        "train_px": 5730,
+        "heldout_px": 5875,
+        "heldout_median_absrel": 0.05322849750518799,
+        "reference": "observed grass and fitted ground"
+      },
+      "added": 3678
+    },
+    {
+      "id": "advance",
+      "pose": [
+        0.65,
+        -0.1,
+        0.15
+      ],
+      "seed": 371185,
+      "status": "inpainted",
+      "mask_px": 19237,
+      "candidate_px": 19237,
+      "depth": {
+        "status": "aligned",
+        "scale": 1.0760804741181071,
+        "shift_m": 0.36145811668149846,
+        "train_px": 11484,
+        "heldout_px": 11467,
+        "heldout_median_absrel": 0.020818710327148438,
+        "reference": "observed grass and fitted ground"
+      },
+      "added": 1154
+    }
+  ],
+  "ground_observations": 20843,
+  "ground_added": 15084,
+  "ground_spacing_m": 0.064,
+  "coat_added": 40746,
+  "coat_acquisition": [
+    {
+      "name": "holstein",
+      "added": 21425,
+      "acquisition": [
+        {
+          "id": "left-a",
+          "pose": [
+            -0.2,
+            -3.46,
+            15.15
+          ],
+          "seed": 371216,
+          "status": "inpainted",
+          "mask_px": 39809,
+          "candidate_px": 32593,
+          "depth": {
+            "status": "aligned",
+            "scale": 2.3587417853041615,
+            "shift_m": 0.0,
+            "train_px": 3096,
+            "heldout_px": 3115,
+            "heldout_median_absrel": 0.044625818729400635,
+            "reference": "measured coat and fitted torso"
+          },
+          "prompts": {
+            "size_px": [
+              768,
+              432
+            ],
+            "steps": 28,
+            "guidance": 6.3,
+            "repair_prompt": "Photograph of the same grazing black and white Holstein with a warm chestnut flank from a side view. Complete the existing rounded hindquarters and tail root in the mask. Match afternoon rim light, short coat texture and pasture. Keep the long body on one animal. A natural continuous hind leg meets the hoof near the ground. Keep the visible cow shape and pose.",
+            "repair_prompt_2": "Realistic bovine anatomy, solid curved rump and flank joining the visible body. Natural coat pattern, grazing head stays low and out of the rear view, subtle backlit fur.",
+            "negative_prompt": "second cow, duplicate anatomy, face on rump, extra head, extra leg, floating tail, grass on body, hole, streak, collage, blur, text",
+            "negative_prompt_2": "horns on hindquarters, standing head, transparent animal, joined animals, ghost limbs, overpainted outline, plastic, watermark"
+          },
+          "added": 1795
+        },
+        {
+          "id": "left-b",
+          "pose": [
+            0.18,
+            -3.75,
+            17.0
+          ],
+          "seed": 371217,
+          "status": "inpainted",
+          "mask_px": 42836,
+          "candidate_px": 34590,
+          "depth": {
+            "status": "aligned",
+            "scale": 2.2690124826591207,
+            "shift_m": 0.0,
+            "train_px": 3487,
+            "heldout_px": 3734,
+            "heldout_median_absrel": 0.04426229000091553,
+            "reference": "measured coat and fitted torso"
+          },
+          "prompts": {
+            "size_px": [
+              768,
+              432
+            ],
+            "steps": 28,
+            "guidance": 6.3,
+            "repair_prompt": "Photograph of the same grazing black and white Holstein with a warm chestnut flank from a side view. Complete the existing rounded hindquarters and tail root in the mask. Match afternoon rim light, short coat texture and pasture. Keep the long body on one animal. A natural continuous hind leg meets the hoof near the ground. Keep the visible cow shape and pose.",
+            "repair_prompt_2": "Realistic bovine anatomy, solid curved rump and flank joining the visible body. Natural coat pattern, grazing head stays low and out of the rear view, subtle backlit fur.",
+            "negative_prompt": "second cow, duplicate anatomy, face on rump, extra head, extra leg, floating tail, grass on body, hole, streak, collage, blur, text",
+            "negative_prompt_2": "horns on hindquarters, standing head, transparent animal, joined animals, ghost limbs, overpainted outline, plastic, watermark"
+          },
+          "added": 5
+        },
+        {
+          "id": "right-a",
+          "pose": [
+            -0.2,
+            3.46,
+            -15.15
+          ],
+          "seed": 371218,
+          "status": "inpainted",
+          "mask_px": 30369,
+          "candidate_px": 23264,
+          "depth": {
+            "status": "aligned",
+            "scale": 2.6827661673892207,
+            "shift_m": 0.0,
+            "train_px": 331,
+            "heldout_px": 269,
+            "heldout_median_absrel": 0.02119201421737671,
+            "reference": "measured coat and fitted torso"
+          },
+          "prompts": {
+            "size_px": [
+              768,
+              432
+            ],
+            "steps": 28,
+            "guidance": 6.3,
+            "repair_prompt": "Photograph of the same grazing black and white Holstein with a warm chestnut flank from a side view. Complete the existing rounded hindquarters and tail root in the mask. Match afternoon rim light, short coat texture and pasture. Keep the long body on one animal. A natural continuous hind leg meets the hoof near the ground. Keep the visible cow shape and pose.",
+            "repair_prompt_2": "Realistic bovine anatomy, solid curved rump and flank joining the visible body. Natural coat pattern, grazing head stays low and out of the rear view, subtle backlit fur.",
+            "negative_prompt": "second cow, duplicate anatomy, face on rump, extra head, extra leg, floating tail, grass on body, hole, streak, collage, blur, text",
+            "negative_prompt_2": "horns on hindquarters, standing head, transparent animal, joined animals, ghost limbs, overpainted outline, plastic, watermark"
+          },
+          "added": 1063
+        },
+        {
+          "id": "right-b",
+          "pose": [
+            0.18,
+            3.75,
+            -17.0
+          ],
+          "seed": 371219,
+          "status": "inpainted",
+          "mask_px": 31871,
+          "candidate_px": 26339,
+          "depth": {
+            "status": "aligned",
+            "scale": 2.7847677703852507,
+            "shift_m": 0.0,
+            "train_px": 290,
+            "heldout_px": 168,
+            "heldout_median_absrel": 0.007598936557769775,
+            "reference": "measured coat and fitted torso"
+          },
+          "prompts": {
+            "size_px": [
+              768,
+              432
+            ],
+            "steps": 28,
+            "guidance": 6.3,
+            "repair_prompt": "Photograph of the same grazing black and white Holstein with a warm chestnut flank from a side view. Complete the existing rounded hindquarters and tail root in the mask. Match afternoon rim light, short coat texture and pasture. Keep the long body on one animal. A natural continuous hind leg meets the hoof near the ground. Keep the visible cow shape and pose.",
+            "repair_prompt_2": "Realistic bovine anatomy, solid curved rump and flank joining the visible body. Natural coat pattern, grazing head stays low and out of the rear view, subtle backlit fur.",
+            "negative_prompt": "second cow, duplicate anatomy, face on rump, extra head, extra leg, floating tail, grass on body, hole, streak, collage, blur, text",
+            "negative_prompt_2": "horns on hindquarters, standing head, transparent animal, joined animals, ghost limbs, overpainted outline, plastic, watermark"
+          },
+          "added": 0
+        },
+        {
+          "id": "rear-a",
+          "offset_m": [
+            6.25,
+            -0.62
+          ],
+          "seed": 371220,
+          "status": "inpainted",
+          "mask_px": 38197,
+          "candidate_px": 30922,
+          "depth": {
+            "status": "aligned",
+            "scale": 0.9669008272834226,
+            "shift_m": 0.0,
+            "train_px": 1027,
+            "heldout_px": 1085,
+            "heldout_median_absrel": 0.04178130626678467,
+            "reference": "measured coat and fitted torso"
+          },
+          "prompts": {
+            "size_px": [
+              768,
+              432
+            ],
+            "steps": 28,
+            "guidance": 6.3,
+            "repair_prompt": "Photograph of the same grazing black and white Holstein with a warm chestnut flank from a rear three-quarter view. Complete the existing rounded hindquarters and tail root in the mask. Match afternoon rim light, short coat texture and pasture. Keep the long body on one animal. A natural continuous hind leg meets the hoof near the ground. Keep the visible cow shape and pose.",
+            "repair_prompt_2": "Realistic bovine anatomy, solid curved rump and flank joining the visible body. Natural coat pattern, grazing head stays low and out of the rear view, subtle backlit fur.",
+            "negative_prompt": "second cow, duplicate anatomy, face on rump, extra head, extra leg, floating tail, grass on body, hole, streak, collage, blur, text",
+            "negative_prompt_2": "horns on hindquarters, standing head, transparent animal, joined animals, ghost limbs, overpainted outline, plastic, watermark"
+          },
+          "added": 18454
+        },
+        {
+          "id": "rear-b",
+          "offset_m": [
+            6.31,
+            0.62
+          ],
+          "seed": 371221,
+          "status": "inpainted",
+          "mask_px": 37424,
+          "candidate_px": 29754,
+          "depth": {
+            "status": "aligned",
+            "scale": 0.6928787144753392,
+            "shift_m": 0.0,
+            "train_px": 1459,
+            "heldout_px": 1136,
+            "heldout_median_absrel": 0.06284883618354797,
+            "reference": "measured coat and fitted torso"
+          },
+          "prompts": {
+            "size_px": [
+              768,
+              432
+            ],
+            "steps": 28,
+            "guidance": 6.3,
+            "repair_prompt": "Photograph of the same grazing black and white Holstein with a warm chestnut flank from a rear three-quarter view. Complete the existing rounded hindquarters and tail root in the mask. Match afternoon rim light, short coat texture and pasture. Keep the long body on one animal. A natural continuous hind leg meets the hoof near the ground. Keep the visible cow shape and pose.",
+            "repair_prompt_2": "Realistic bovine anatomy, solid curved rump and flank joining the visible body. Natural coat pattern, grazing head stays low and out of the rear view, subtle backlit fur.",
+            "negative_prompt": "second cow, duplicate anatomy, face on rump, extra head, extra leg, floating tail, grass on body, hole, streak, collage, blur, text",
+            "negative_prompt_2": "horns on hindquarters, standing head, transparent animal, joined animals, ghost limbs, overpainted outline, plastic, watermark"
+          },
+          "added": 108
+        }
+      ]
+    },
+    {
+      "name": "brown",
+      "added": 19321,
+      "acquisition": [
+        {
+          "id": "left-a",
+          "pose": [
+            -0.2,
+            -3.46,
+            15.15
+          ],
+          "seed": 371246,
+          "status": "inpainted",
+          "mask_px": 19193,
+          "candidate_px": 16049,
+          "depth": {
+            "status": "aligned",
+            "scale": 2.006155361328891,
+            "shift_m": 0.0,
+            "train_px": 3083,
+            "heldout_px": 3053,
+            "heldout_median_absrel": 0.031204700469970703,
+            "reference": "measured coat and fitted torso"
+          },
+          "prompts": {
+            "size_px": [
+              768,
+              432
+            ],
+            "steps": 28,
+            "guidance": 6.3,
+            "repair_prompt": "Photograph of the same grazing deep chestnut Jersey cow from a side view. Complete the existing rounded hindquarters and tail root in the mask. Match afternoon rim light, short coat texture and pasture. Keep the long body on one animal. A natural continuous hind leg meets the hoof near the ground. Keep the visible cow shape and pose.",
+            "repair_prompt_2": "Realistic bovine anatomy, solid curved rump and flank joining the visible body. Natural coat pattern, grazing head stays low and out of the rear view, subtle backlit fur.",
+            "negative_prompt": "second cow, duplicate anatomy, face on rump, extra head, extra leg, floating tail, grass on body, hole, streak, collage, blur, text",
+            "negative_prompt_2": "horns on hindquarters, standing head, transparent animal, joined animals, ghost limbs, overpainted outline, plastic, watermark"
+          },
+          "added": 3282
+        },
+        {
+          "id": "left-b",
+          "pose": [
+            0.18,
+            -3.75,
+            17.0
+          ],
+          "seed": 371247,
+          "status": "inpainted",
+          "mask_px": 20645,
+          "candidate_px": 17421,
+          "depth": {
+            "status": "aligned",
+            "scale": 2.0483170750826485,
+            "shift_m": 0.0,
+            "train_px": 2863,
+            "heldout_px": 2753,
+            "heldout_median_absrel": 0.024137377738952637,
+            "reference": "measured coat and fitted torso"
+          },
+          "prompts": {
+            "size_px": [
+              768,
+              432
+            ],
+            "steps": 28,
+            "guidance": 6.3,
+            "repair_prompt": "Photograph of the same grazing deep chestnut Jersey cow from a side view. Complete the existing rounded hindquarters and tail root in the mask. Match afternoon rim light, short coat texture and pasture. Keep the long body on one animal. A natural continuous hind leg meets the hoof near the ground. Keep the visible cow shape and pose.",
+            "repair_prompt_2": "Realistic bovine anatomy, solid curved rump and flank joining the visible body. Natural coat pattern, grazing head stays low and out of the rear view, subtle backlit fur.",
+            "negative_prompt": "second cow, duplicate anatomy, face on rump, extra head, extra leg, floating tail, grass on body, hole, streak, collage, blur, text",
+            "negative_prompt_2": "horns on hindquarters, standing head, transparent animal, joined animals, ghost limbs, overpainted outline, plastic, watermark"
+          },
+          "added": 2
+        },
+        {
+          "id": "right-a",
+          "pose": [
+            -0.2,
+            3.46,
+            -15.15
+          ],
+          "seed": 371248,
+          "status": "inpainted",
+          "mask_px": 28578,
+          "candidate_px": 22309,
+          "depth": {
+            "status": "aligned",
+            "scale": 2.625744576333179,
+            "shift_m": 0.0,
+            "train_px": 5124,
+            "heldout_px": 5092,
+            "heldout_median_absrel": 0.03106600046157837,
+            "reference": "measured coat and fitted torso"
+          },
+          "prompts": {
+            "size_px": [
+              768,
+              432
+            ],
+            "steps": 28,
+            "guidance": 6.3,
+            "repair_prompt": "Photograph of the same grazing deep chestnut Jersey cow from a side view. Complete the existing rounded hindquarters and tail root in the mask. Match afternoon rim light, short coat texture and pasture. Keep the long body on one animal. A natural continuous hind leg meets the hoof near the ground. Keep the visible cow shape and pose.",
+            "repair_prompt_2": "Realistic bovine anatomy, solid curved rump and flank joining the visible body. Natural coat pattern, grazing head stays low and out of the rear view, subtle backlit fur.",
+            "negative_prompt": "second cow, duplicate anatomy, face on rump, extra head, extra leg, floating tail, grass on body, hole, streak, collage, blur, text",
+            "negative_prompt_2": "horns on hindquarters, standing head, transparent animal, joined animals, ghost limbs, overpainted outline, plastic, watermark"
+          },
+          "added": 3868
+        },
+        {
+          "id": "right-b",
+          "pose": [
+            0.18,
+            3.75,
+            -17.0
+          ],
+          "seed": 371249,
+          "status": "inpainted",
+          "mask_px": 29285,
+          "candidate_px": 23985,
+          "depth": {
+            "status": "aligned",
+            "scale": 2.554517870732684,
+            "shift_m": 0.0,
+            "train_px": 5261,
+            "heldout_px": 5337,
+            "heldout_median_absrel": 0.027039945125579834,
+            "reference": "measured coat and fitted torso"
+          },
+          "prompts": {
+            "size_px": [
+              768,
+              432
+            ],
+            "steps": 28,
+            "guidance": 6.3,
+            "repair_prompt": "Photograph of the same grazing deep chestnut Jersey cow from a side view. Complete the existing rounded hindquarters and tail root in the mask. Match afternoon rim light, short coat texture and pasture. Keep the long body on one animal. A natural continuous hind leg meets the hoof near the ground. Keep the visible cow shape and pose.",
+            "repair_prompt_2": "Realistic bovine anatomy, solid curved rump and flank joining the visible body. Natural coat pattern, grazing head stays low and out of the rear view, subtle backlit fur.",
+            "negative_prompt": "second cow, duplicate anatomy, face on rump, extra head, extra leg, floating tail, grass on body, hole, streak, collage, blur, text",
+            "negative_prompt_2": "horns on hindquarters, standing head, transparent animal, joined animals, ghost limbs, overpainted outline, plastic, watermark"
+          },
+          "added": 1
+        },
+        {
+          "id": "rear-a",
+          "offset_m": [
+            6.25,
+            -0.62
+          ],
+          "seed": 371250,
+          "status": "inpainted",
+          "mask_px": 26754,
+          "candidate_px": 19645,
+          "depth": {
+            "status": "aligned",
+            "scale": 0.7562048073368711,
+            "shift_m": 0.0,
+            "train_px": 1172,
+            "heldout_px": 1454,
+            "heldout_median_absrel": 0.02512151002883911,
+            "reference": "measured coat and fitted torso"
+          },
+          "prompts": {
+            "size_px": [
+              768,
+              432
+            ],
+            "steps": 28,
+            "guidance": 6.3,
+            "repair_prompt": "Photograph of the same grazing deep chestnut Jersey cow from a rear three-quarter view. Complete the existing rounded hindquarters and tail root in the mask. Match afternoon rim light, short coat texture and pasture. Keep the long body on one animal. A natural continuous hind leg meets the hoof near the ground. Keep the visible cow shape and pose.",
+            "repair_prompt_2": "Realistic bovine anatomy, solid curved rump and flank joining the visible body. Natural coat pattern, grazing head stays low and out of the rear view, subtle backlit fur.",
+            "negative_prompt": "second cow, duplicate anatomy, face on rump, extra head, extra leg, floating tail, grass on body, hole, streak, collage, blur, text",
+            "negative_prompt_2": "horns on hindquarters, standing head, transparent animal, joined animals, ghost limbs, overpainted outline, plastic, watermark"
+          },
+          "added": 12119
+        },
+        {
+          "id": "rear-b",
+          "offset_m": [
+            6.31,
+            0.62
+          ],
+          "seed": 371251,
+          "status": "inpainted",
+          "mask_px": 28180,
+          "candidate_px": 19357,
+          "depth": {
+            "status": "aligned",
+            "scale": 1.1016984157125929,
+            "shift_m": 0.0,
+            "train_px": 1197,
+            "heldout_px": 1135,
+            "heldout_median_absrel": 0.025912344455718994,
+            "reference": "measured coat and fitted torso"
+          },
+          "prompts": {
+            "size_px": [
+              768,
+              432
+            ],
+            "steps": 28,
+            "guidance": 6.3,
+            "repair_prompt": "Photograph of the same grazing deep chestnut Jersey cow from a rear three-quarter view. Complete the existing rounded hindquarters and tail root in the mask. Match afternoon rim light, short coat texture and pasture. Keep the long body on one animal. A natural continuous hind leg meets the hoof near the ground. Keep the visible cow shape and pose.",
+            "repair_prompt_2": "Realistic bovine anatomy, solid curved rump and flank joining the visible body. Natural coat pattern, grazing head stays low and out of the rear view, subtle backlit fur.",
+            "negative_prompt": "second cow, duplicate anatomy, face on rump, extra head, extra leg, floating tail, grass on body, hole, streak, collage, blur, text",
+            "negative_prompt_2": "horns on hindquarters, standing head, transparent animal, joined animals, ghost limbs, overpainted outline, plastic, watermark"
+          },
+          "added": 49
+        }
+      ]
+    }
+  ],
+  "frames": [
+    {
+      "frame": 0,
+      "alpha_before": 0.9994888117283951,
+      "alpha_after": 0.999801311728395,
+      "low_before": 7.908950617283951e-05,
+      "low_after": 7.71604938271605e-06,
+      "nearer_on_supported": 0.0015980391210784835
+    },
+    {
+      "frame": 1,
+      "alpha_before": 0.9995119598765432,
+      "alpha_after": 0.9998186728395062,
+      "low_before": 7.716049382716049e-05,
+      "low_after": 1.1574074074074073e-05,
+      "nearer_on_supported": 0.0016095818368146492
+    },
+    {
+      "frame": 2,
+      "alpha_before": 0.9994251543209877,
+      "alpha_after": 0.9997087191358025,
+      "low_before": 9.645061728395061e-05,
+      "low_after": 3.279320987654321e-05,
+      "nearer_on_supported": 0.0016135818815600016
+    },
+    {
+      "frame": 3,
+      "alpha_before": 0.9993499228395062,
+      "alpha_after": 0.9996199845679012,
+      "low_before": 0.0002025462962962963,
+      "low_after": 0.00015432098765432098,
+      "nearer_on_supported": 0.0016754719020659649
+    },
+    {
+      "frame": 4,
+      "alpha_before": 0.9992457561728395,
+      "alpha_after": 0.9995196759259259,
+      "low_before": 0.0003125,
+      "low_after": 0.00028356481481481483,
+      "nearer_on_supported": 0.0017393520189803652
+    },
+    {
+      "frame": 5,
+      "alpha_before": 0.9991608796296296,
+      "alpha_after": 0.999429012345679,
+      "low_before": 0.00043402777777777775,
+      "low_after": 0.0004070216049382716,
+      "nearer_on_supported": 0.0018418232892183834
+    },
+    {
+      "frame": 6,
+      "alpha_before": 0.9990933641975308,
+      "alpha_after": 0.999320987654321,
+      "low_before": 0.0005227623456790124,
+      "low_after": 0.0004938271604938272,
+      "nearer_on_supported": 0.0020041318324870157
+    },
+    {
+      "frame": 7,
+      "alpha_before": 0.9990374228395061,
+      "alpha_after": 0.9992245370370371,
+      "low_before": 0.0005073302469135802,
+      "low_after": 0.0004918981481481481,
+      "nearer_on_supported": 0.002044792344482826
+    },
+    {
+      "frame": 8,
+      "alpha_before": 0.9990470679012345,
+      "alpha_after": 0.9991898148148148,
+      "low_before": 0.00044560185185185187,
+      "low_after": 0.00044560185185185187,
+      "nearer_on_supported": 0.0020930439114433892
+    },
+    {
+      "frame": 9,
+      "alpha_before": 0.9991570216049382,
+      "alpha_after": 0.9992959104938272,
+      "low_before": 0.00038001543209876545,
+      "low_after": 0.0003568672839506173,
+      "nearer_on_supported": 0.0022356809270160224
+    },
+    {
+      "frame": 10,
+      "alpha_before": 0.9993016975308642,
+      "alpha_after": 0.9994328703703703,
+      "low_before": 0.0002623456790123457,
+      "low_after": 0.00023919753086419754,
+      "nearer_on_supported": 0.0023241538265532644
+    },
+    {
+      "frame": 11,
+      "alpha_before": 0.9994984567901235,
+      "alpha_after": 0.9996257716049383,
+      "low_before": 0.00011188271604938272,
+      "low_after": 7.523148148148149e-05,
+      "nearer_on_supported": 0.0024819546840622224
+    },
+    {
+      "frame": 12,
+      "alpha_before": 0.9995659722222222,
+      "alpha_after": 0.999729938271605,
+      "low_before": 6.944444444444444e-05,
+      "low_after": 3.472222222222222e-05,
+      "nearer_on_supported": 0.0026670526366574998
+    },
+    {
+      "frame": 13,
+      "alpha_before": 0.9992881944444445,
+      "alpha_after": 0.9994907407407407,
+      "low_before": 0.00017939814814814815,
+      "low_after": 0.00013695987654320987,
+      "nearer_on_supported": 0.002795199515086935
+    },
+    {
+      "frame": 14,
+      "alpha_before": 0.9990412808641975,
+      "alpha_after": 0.9992650462962963,
+      "low_before": 0.0002874228395061728,
+      "low_after": 0.00025270061728395064,
+      "nearer_on_supported": 0.002990907563771594
+    },
+    {
+      "frame": 15,
+      "alpha_before": 0.9989236111111112,
+      "alpha_after": 0.9991743827160494,
+      "low_before": 0.00034915123456790125,
+      "low_after": 0.000310570987654321,
+      "nearer_on_supported": 0.0030955387936861052
+    },
+    {
+      "frame": 16,
+      "alpha_before": 0.998852237654321,
+      "alpha_after": 0.9991454475308642,
+      "low_before": 0.00034915123456790125,
+      "low_after": 0.00033179012345679014,
+      "nearer_on_supported": 0.003200046349494501
+    },
+    {
+      "frame": 17,
+      "alpha_before": 0.9987249228395062,
+      "alpha_after": 0.9990316358024691,
+      "low_before": 0.00032021604938271603,
+      "low_after": 0.0002970679012345679,
+      "nearer_on_supported": 0.003268055912341933
+    },
+    {
+      "frame": 18,
+      "alpha_before": 0.9986149691358025,
+      "alpha_after": 0.9989621913580247,
+      "low_before": 0.00025270061728395064,
+      "low_after": 0.00024305555555555555,
+      "nearer_on_supported": 0.0032954593746740276
+    },
+    {
+      "frame": 19,
+      "alpha_before": 0.998491512345679,
+      "alpha_after": 0.9987596450617284,
+      "low_before": 0.00023341049382716048,
+      "low_after": 0.0002199074074074074,
+      "nearer_on_supported": 0.0034175782140497433
+    },
+    {
+      "frame": 20,
+      "alpha_before": 0.9984760802469136,
+      "alpha_after": 0.9987538580246914,
+      "low_before": 0.00021026234567901234,
+      "low_after": 0.00022955246913580247,
+      "nearer_on_supported": 0.0034775216862116265
+    },
+    {
+      "frame": 21,
+      "alpha_before": 0.9986168981481481,
+      "alpha_after": 0.9988831018518518,
+      "low_before": 0.0002160493827160494,
+      "low_after": 0.00019483024691358024,
+      "nearer_on_supported": 0.0035427085687573284
+    },
+    {
+      "frame": 22,
+      "alpha_before": 0.9987287808641976,
+      "alpha_after": 0.9990104166666667,
+      "low_before": 0.00017746913580246913,
+      "low_after": 0.0001408179012345679,
+      "nearer_on_supported": 0.003644679482598442
+    },
+    {
+      "frame": 23,
+      "alpha_before": 0.9987847222222223,
+      "alpha_after": 0.9990489969135803,
+      "low_before": 0.00015239197530864197,
+      "low_after": 0.00011381172839506173,
+      "nearer_on_supported": 0.003694690692778647
+    },
+    {
+      "frame": 24,
+      "alpha_before": 0.9987692901234568,
+      "alpha_after": 0.9990219907407407,
+      "low_before": 0.00014467592592592592,
+      "low_after": 0.0001080246913580247,
+      "nearer_on_supported": 0.0036754338866119953
+    },
+    {
+      "frame": 25,
+      "alpha_before": 0.9987635030864197,
+      "alpha_after": 0.9990297067901235,
+      "low_before": 0.00015046296296296297,
+      "low_after": 0.00011381172839506173,
+      "nearer_on_supported": 0.003702494790047107
+    },
+    {
+      "frame": 26,
+      "alpha_before": 0.998744212962963,
+      "alpha_after": 0.9989988425925926,
+      "low_before": 0.00014853395061728396,
+      "low_after": 0.00011188271604938272,
+      "nearer_on_supported": 0.003764372311679984
+    },
+    {
+      "frame": 27,
+      "alpha_before": 0.9986516203703704,
+      "alpha_after": 0.9989351851851852,
+      "low_before": 0.00015817901234567902,
+      "low_after": 0.00012152777777777777,
+      "nearer_on_supported": 0.0038110801408535043
+    },
+    {
+      "frame": 28,
+      "alpha_before": 0.9986111111111111,
+      "alpha_after": 0.998912037037037,
+      "low_before": 0.00017939814814814815,
+      "low_after": 0.0001388888888888889,
+      "nearer_on_supported": 0.003938726626487405
+    },
+    {
+      "frame": 29,
+      "alpha_before": 0.9985320216049383,
+      "alpha_after": 0.9988233024691358,
+      "low_before": 0.00020061728395061727,
+      "low_after": 0.00015817901234567902,
+      "nearer_on_supported": 0.004027903616226753
+    },
+    {
+      "frame": 30,
+      "alpha_before": 0.998443287037037,
+      "alpha_after": 0.9987654320987654,
+      "low_before": 0.0002623456790123457,
+      "low_after": 0.0002199074074074074,
+      "nearer_on_supported": 0.00408622218615785
+    },
+    {
+      "frame": 31,
+      "alpha_before": 0.9983564814814815,
+      "alpha_after": 0.9986940586419754,
+      "low_before": 0.0002816358024691358,
+      "low_after": 0.00023726851851851852,
+      "nearer_on_supported": 0.004148407490706176
+    },
+    {
+      "frame": 32,
+      "alpha_before": 0.998221450617284,
+      "alpha_after": 0.998539737654321,
+      "low_before": 0.00033757716049382714,
+      "low_after": 0.0002662037037037037,
+      "nearer_on_supported": 0.004384727466674912
+    },
+    {
+      "frame": 33,
+      "alpha_before": 0.998125,
+      "alpha_after": 0.9984760802469136,
+      "low_before": 0.0003452932098765432,
+      "low_after": 0.0002642746913580247,
+      "nearer_on_supported": 0.004462456612320941
+    },
+    {
+      "frame": 34,
+      "alpha_before": 0.9980748456790124,
+      "alpha_after": 0.9984683641975308,
+      "low_before": 0.0003260030864197531,
+      "low_after": 0.0002565586419753086,
+      "nearer_on_supported": 0.0045496538474918925
+    },
+    {
+      "frame": 35,
+      "alpha_before": 0.9979359567901235,
+      "alpha_after": 0.9984008487654321,
+      "low_before": 0.00032407407407407406,
+      "low_after": 0.0002488425925925926,
+      "nearer_on_supported": 0.004635339145226451
+    },
+    {
+      "frame": 36,
+      "alpha_before": 0.9978356481481482,
+      "alpha_after": 0.998335262345679,
+      "low_before": 0.00034722222222222224,
+      "low_after": 0.00026813271604938274,
+      "nearer_on_supported": 0.004738264530871214
+    },
+    {
+      "frame": 37,
+      "alpha_before": 0.9976736111111111,
+      "alpha_after": 0.998269675925926,
+      "low_before": 0.0003433641975308642,
+      "low_after": 0.00027391975308641974,
+      "nearer_on_supported": 0.0048395766385534245
+    },
+    {
+      "frame": 38,
+      "alpha_before": 0.9974884259259259,
+      "alpha_after": 0.9981539351851851,
+      "low_before": 0.0003742283950617284,
+      "low_after": 0.0002662037037037037,
+      "nearer_on_supported": 0.0049855153181795325
+    },
+    {
+      "frame": 39,
+      "alpha_before": 0.9974247685185185,
+      "alpha_after": 0.9980979938271605,
+      "low_before": 0.00038194444444444446,
+      "low_after": 0.0002816358024691358,
+      "nearer_on_supported": 0.005014843394931005
+    },
+    {
+      "frame": 40,
+      "alpha_before": 0.9973707561728395,
+      "alpha_after": 0.9980015432098766,
+      "low_before": 0.0003896604938271605,
+      "low_after": 0.00027391975308641974,
+      "nearer_on_supported": 0.005121490338215641
+    },
+    {
+      "frame": 41,
+      "alpha_before": 0.9973244598765432,
+      "alpha_after": 0.9979166666666667,
+      "low_before": 0.00036844135802469133,
+      "low_after": 0.00026813271604938274,
+      "nearer_on_supported": 0.005172016951217861
+    },
+    {
+      "frame": 42,
+      "alpha_before": 0.997349537037037,
+      "alpha_after": 0.9979108796296297,
+      "low_before": 0.0003742283950617284,
+      "low_after": 0.0002700617283950617,
+      "nearer_on_supported": 0.005173821045750117
+    },
+    {
+      "frame": 43,
+      "alpha_before": 0.9972569444444445,
+      "alpha_after": 0.9976890432098765,
+      "low_before": 0.00036265432098765433,
+      "low_after": 0.0002874228395061728,
+      "nearer_on_supported": 0.005317440974277435
+    },
+    {
+      "frame": 44,
+      "alpha_before": 0.9971122685185185,
+      "alpha_after": 0.9975501543209877,
+      "low_before": 0.0003780864197530864,
+      "low_after": 0.0003414351851851852,
+      "nearer_on_supported": 0.00535690448691534
+    },
+    {
+      "frame": 45,
+      "alpha_before": 0.9971084104938271,
+      "alpha_after": 0.9975192901234567,
+      "low_before": 0.0003838734567901235,
+      "low_after": 0.0003935185185185185,
+      "nearer_on_supported": 0.0054227018326526745
+    },
+    {
+      "frame": 46,
+      "alpha_before": 0.9970698302469135,
+      "alpha_after": 0.9975019290123457,
+      "low_before": 0.00039544753086419754,
+      "low_after": 0.00041859567901234566,
+      "nearer_on_supported": 0.005506102952130181
+    },
+    {
+      "frame": 47,
+      "alpha_before": 0.9970331790123457,
+      "alpha_after": 0.9974826388888889,
+      "low_before": 0.00040316358024691356,
+      "low_after": 0.00043016975308641977,
+      "nearer_on_supported": 0.005494696843644919
+    },
+    {
+      "frame": 48,
+      "alpha_before": 0.997037037037037,
+      "alpha_after": 0.9974633487654321,
+      "low_before": 0.0003993055555555556,
+      "low_after": 0.0004475308641975309,
+      "nearer_on_supported": 0.005537239970282318
+    },
+    {
+      "frame": 49,
+      "alpha_before": 0.9970814043209877,
+      "alpha_after": 0.9975270061728395,
+      "low_before": 0.00038773148148148147,
+      "low_after": 0.0004243827160493827,
+      "nearer_on_supported": 0.00555247084952804
+    },
+    {
+      "frame": 50,
+      "alpha_before": 0.997241512345679,
+      "alpha_after": 0.9977179783950617,
+      "low_before": 0.00035493827160493826,
+      "low_after": 0.000310570987654321,
+      "nearer_on_supported": 0.005474205466468074
+    },
+    {
+      "frame": 51,
+      "alpha_before": 0.9974710648148148,
+      "alpha_after": 0.9980806327160494,
+      "low_before": 0.00029899691358024693,
+      "low_after": 0.00014467592592592592,
+      "nearer_on_supported": 0.0053975234437398595
+    },
+    {
+      "frame": 52,
+      "alpha_before": 0.9976658950617284,
+      "alpha_after": 0.9984452160493827,
+      "low_before": 0.00028549382716049385,
+      "low_after": 0.00013503086419753085,
+      "nearer_on_supported": 0.00524372087627371
+    },
+    {
+      "frame": 53,
+      "alpha_before": 0.9978260030864198,
+      "alpha_after": 0.9986265432098765,
+      "low_before": 0.0002469135802469136,
+      "low_after": 0.00010609567901234568,
+      "nearer_on_supported": 0.005148151942977886
+    },
+    {
+      "frame": 54,
+      "alpha_before": 0.997866512345679,
+      "alpha_after": 0.9986323302469136,
+      "low_before": 0.00019675925925925926,
+      "low_after": 6.558641975308642e-05,
+      "nearer_on_supported": 0.004946896735705421
+    },
+    {
+      "frame": 55,
+      "alpha_before": 0.997860725308642,
+      "alpha_after": 0.9985976080246913,
+      "low_before": 0.00016975308641975308,
+      "low_after": 6.944444444444444e-05,
+      "nearer_on_supported": 0.004701415644192534
+    },
+    {
+      "frame": 56,
+      "alpha_before": 0.9978530092592592,
+      "alpha_after": 0.9984085648148148,
+      "low_before": 0.0001388888888888889,
+      "low_after": 0.00011574074074074075,
+      "nearer_on_supported": 0.004405678085859494
+    },
+    {
+      "frame": 57,
+      "alpha_before": 0.9977083333333333,
+      "alpha_after": 0.998275462962963,
+      "low_before": 0.00016589506172839507,
+      "low_after": 0.00012152777777777777,
+      "nearer_on_supported": 0.003953891247689536
+    },
+    {
+      "frame": 58,
+      "alpha_before": 0.9978510802469136,
+      "alpha_after": 0.9983719135802469,
+      "low_before": 0.00013310185185185186,
+      "low_after": 9.066358024691358e-05,
+      "nearer_on_supported": 0.003669150141314476
+    },
+    {
+      "frame": 59,
+      "alpha_before": 0.9980420524691358,
+      "alpha_after": 0.9984394290123457,
+      "low_before": 0.00014274691358024693,
+      "low_after": 8.101851851851852e-05,
+      "nearer_on_supported": 0.0033553350019811167
+    },
+    {
+      "frame": 60,
+      "alpha_before": 0.9981057098765432,
+      "alpha_after": 0.9983063271604938,
+      "low_before": 0.00012152777777777777,
+      "low_after": 9.837962962962963e-05,
+      "nearer_on_supported": 0.003018835834856924
+    },
+    {
+      "frame": 61,
+      "alpha_before": 0.9979070216049383,
+      "alpha_after": 0.9980401234567902,
+      "low_before": 8.294753086419753e-05,
+      "low_after": 0.0001080246913580247,
+      "nearer_on_supported": 0.002661821134125243
+    },
+    {
+      "frame": 62,
+      "alpha_before": 0.9978433641975308,
+      "alpha_after": 0.9979899691358025,
+      "low_before": 4.6296296296296294e-05,
+      "low_after": 9.259259259259259e-05,
+      "nearer_on_supported": 0.0022154260152102722
+    },
+    {
+      "frame": 63,
+      "alpha_before": 0.9977758487654321,
+      "alpha_after": 0.997866512345679,
+      "low_before": 9.837962962962963e-05,
+      "low_after": 0.00014274691358024693,
+      "nearer_on_supported": 0.0019429788862961022
+    },
+    {
+      "frame": 64,
+      "alpha_before": 0.9975212191358025,
+      "alpha_after": 0.9976041666666666,
+      "low_before": 0.00027391975308641974,
+      "low_after": 0.0003260030864197531,
+      "nearer_on_supported": 0.0017732999429527282
+    },
+    {
+      "frame": 65,
+      "alpha_before": 0.9973591820987654,
+      "alpha_after": 0.9974074074074074,
+      "low_before": 0.0003433641975308642,
+      "low_after": 0.00040316358024691356,
+      "nearer_on_supported": 0.0016014513636513092
+    },
+    {
+      "frame": 66,
+      "alpha_before": 0.9975366512345679,
+      "alpha_after": 0.9976832561728395,
+      "low_before": 0.00030671296296296295,
+      "low_after": 0.00029899691358024693,
+      "nearer_on_supported": 0.0014483981567248025
+    },
+    {
+      "frame": 67,
+      "alpha_before": 0.9976755401234568,
+      "alpha_after": 0.9979494598765432,
+      "low_before": 0.00028549382716049385,
+      "low_after": 0.00022569444444444443,
+      "nearer_on_supported": 0.0013611887199218864
+    },
+    {
+      "frame": 68,
+      "alpha_before": 0.9977604166666667,
+      "alpha_after": 0.9981385030864197,
+      "low_before": 0.0002816358024691358,
+      "low_after": 0.00016396604938271605,
+      "nearer_on_supported": 0.0013030726608009064
+    },
+    {
+      "frame": 69,
+      "alpha_before": 0.9977218364197531,
+      "alpha_after": 0.9982542438271605,
+      "low_before": 0.00032214506172839505,
+      "low_after": 0.0001890432098765432,
+      "nearer_on_supported": 0.0012431871218961407
+    },
+    {
+      "frame": 70,
+      "alpha_before": 0.997619598765432,
+      "alpha_after": 0.9982966820987654,
+      "low_before": 0.00035493827160493826,
+      "low_after": 0.00018518518518518518,
+      "nearer_on_supported": 0.0012626506769586555
+    },
+    {
+      "frame": 71,
+      "alpha_before": 0.9974710648148148,
+      "alpha_after": 0.9982079475308642,
+      "low_before": 0.0003742283950617284,
+      "low_after": 0.00018518518518518518,
+      "nearer_on_supported": 0.0011758130611944945
+    },
+    {
+      "frame": 72,
+      "alpha_before": 0.9974749228395061,
+      "alpha_after": 0.9982445987654321,
+      "low_before": 0.0003896604938271605,
+      "low_after": 0.00019097222222222223,
+      "nearer_on_supported": 0.0011758085133951278
+    },
+    {
+      "frame": 73,
+      "alpha_before": 0.9974421296296296,
+      "alpha_after": 0.998233024691358,
+      "low_before": 0.0004166666666666667,
+      "low_after": 0.00018518518518518518,
+      "nearer_on_supported": 0.0011661773749985496
+    },
+    {
+      "frame": 74,
+      "alpha_before": 0.9973167438271605,
+      "alpha_after": 0.9981520061728395,
+      "low_before": 0.00044560185185185187,
+      "low_after": 0.00019868827160493828,
+      "nearer_on_supported": 0.0011605213835735935
+    },
+    {
+      "frame": 75,
+      "alpha_before": 0.9973186728395061,
+      "alpha_after": 0.9981886574074074,
+      "low_before": 0.0004880401234567901,
+      "low_after": 0.00019675925925925926,
+      "nearer_on_supported": 0.0010928221891259356
+    },
+    {
+      "frame": 76,
+      "alpha_before": 0.9971624228395062,
+      "alpha_after": 0.9981481481481481,
+      "low_before": 0.000462962962962963,
+      "low_after": 0.00016010802469135801,
+      "nearer_on_supported": 0.000967250821679573
+    },
+    {
+      "frame": 77,
+      "alpha_before": 0.9969868827160494,
+      "alpha_after": 0.9980478395061728,
+      "low_before": 0.0005574845679012345,
+      "low_after": 0.00019097222222222223,
+      "nearer_on_supported": 0.0009558120726417175
+    },
+    {
+      "frame": 78,
+      "alpha_before": 0.9967476851851852,
+      "alpha_after": 0.9978915895061728,
+      "low_before": 0.0006944444444444445,
+      "low_after": 0.00030864197530864197,
+      "nearer_on_supported": 0.0009095940887996068
+    },
+    {
+      "frame": 79,
+      "alpha_before": 0.996664737654321,
+      "alpha_after": 0.9979089506172839,
+      "low_before": 0.0006693672839506173,
+      "low_after": 0.0002816358024691358,
+      "nearer_on_supported": 0.0009309599338844255
+    },
+    {
+      "frame": 80,
+      "alpha_before": 0.9966685956790123,
+      "alpha_after": 0.9979552469135803,
+      "low_before": 0.0006114969135802469,
+      "low_after": 0.00027391975308641974,
+      "nearer_on_supported": 0.0011128895839341323
+    },
+    {
+      "frame": 81,
+      "alpha_before": 0.9967554012345679,
+      "alpha_after": 0.99796875,
+      "low_before": 0.0005111882716049383,
+      "low_after": 0.00022376543209876544,
+      "nearer_on_supported": 0.0013256747394129874
+    },
+    {
+      "frame": 82,
+      "alpha_before": 0.9968537808641975,
+      "alpha_after": 0.9980748456790124,
+      "low_before": 0.00040123456790123454,
+      "low_after": 0.00017554012345679014,
+      "nearer_on_supported": 0.0015925877906762982
+    },
+    {
+      "frame": 83,
+      "alpha_before": 0.9969868827160494,
+      "alpha_after": 0.9981500771604939,
+      "low_before": 0.0003298611111111111,
+      "low_after": 0.00013503086419753085,
+      "nearer_on_supported": 0.0017607064496031638
+    },
+    {
+      "frame": 84,
+      "alpha_before": 0.9970833333333333,
+      "alpha_after": 0.9981732253086419,
+      "low_before": 0.00033371913580246916,
+      "low_after": 0.0001273148148148148,
+      "nearer_on_supported": 0.0019075699184349414
+    },
+    {
+      "frame": 85,
+      "alpha_before": 0.9968692129629629,
+      "alpha_after": 0.9979456018518519,
+      "low_before": 0.0003414351851851852,
+      "low_after": 0.00015625,
+      "nearer_on_supported": 0.002014408535983606
+    },
+    {
+      "frame": 86,
+      "alpha_before": 0.9966685956790123,
+      "alpha_after": 0.9977256944444445,
+      "low_before": 0.0003452932098765432,
+      "low_after": 0.00018325617283950618,
+      "nearer_on_supported": 0.002115457939547838
+    },
+    {
+      "frame": 87,
+      "alpha_before": 0.9963560956790124,
+      "alpha_after": 0.99734375,
+      "low_before": 0.0003260030864197531,
+      "low_after": 0.00015432098765432098,
+      "nearer_on_supported": 0.002059975489389384
+    },
+    {
+      "frame": 88,
+      "alpha_before": 0.995931712962963,
+      "alpha_after": 0.9969926697530864,
+      "low_before": 0.00033950617283950616,
+      "low_after": 0.00021219135802469136,
+      "nearer_on_supported": 0.0021867512701170466
+    },
+    {
+      "frame": 89,
+      "alpha_before": 0.9958024691358025,
+      "alpha_after": 0.9968016975308642,
+      "low_before": 0.00035493827160493826,
+      "low_after": 0.0002565586419753086,
+      "nearer_on_supported": 0.0023478180014877264
+    },
+    {
+      "frame": 90,
+      "alpha_before": 0.9957368827160494,
+      "alpha_after": 0.9966396604938271,
+      "low_before": 0.00036458333333333335,
+      "low_after": 0.0003298611111111111,
+      "nearer_on_supported": 0.002555260659834557
+    },
+    {
+      "frame": 91,
+      "alpha_before": 0.9957291666666667,
+      "alpha_after": 0.9965432098765432,
+      "low_before": 0.00039737654320987656,
+      "low_after": 0.00039544753086419754,
+      "nearer_on_supported": 0.0027800056568756224
+    },
+    {
+      "frame": 92,
+      "alpha_before": 0.995673225308642,
+      "alpha_after": 0.9964351851851851,
+      "low_before": 0.0003915895061728395,
+      "low_after": 0.00030671296296296295,
+      "nearer_on_supported": 0.002921591686250501
+    },
+    {
+      "frame": 93,
+      "alpha_before": 0.9955536265432099,
+      "alpha_after": 0.9964274691358025,
+      "low_before": 0.0004378858024691358,
+      "low_after": 0.00026813271604938274,
+      "nearer_on_supported": 0.00301494879818638
+    },
+    {
+      "frame": 94,
+      "alpha_before": 0.99546875,
+      "alpha_after": 0.9963560956790124,
+      "low_before": 0.0004378858024691358,
+      "low_after": 0.00025848765432098764,
+      "nearer_on_supported": 0.0031275978537005063
+    },
+    {
+      "frame": 95,
+      "alpha_before": 0.9954224537037037,
+      "alpha_after": 0.996298225308642,
+      "low_before": 0.00043402777777777775,
+      "low_after": 0.00024305555555555555,
+      "nearer_on_supported": 0.0031258054326614693
+    },
+    {
+      "frame": 96,
+      "alpha_before": 0.9954340277777778,
+      "alpha_after": 0.9963117283950618,
+      "low_before": 0.000464891975308642,
+      "low_after": 0.00025848765432098764,
+      "nearer_on_supported": 0.003207159232064616
+    },
+    {
+      "frame": 97,
+      "alpha_before": 0.9954108796296296,
+      "alpha_after": 0.9962673611111111,
+      "low_before": 0.000462962962962963,
+      "low_after": 0.00026813271604938274,
+      "nearer_on_supported": 0.0032014200972441042
+    },
+    {
+      "frame": 98,
+      "alpha_before": 0.9953240740740741,
+      "alpha_after": 0.9961574074074074,
+      "low_before": 0.00045138888888888887,
+      "low_after": 0.00023919753086419754,
+      "nearer_on_supported": 0.003110609795804456
+    },
+    {
+      "frame": 99,
+      "alpha_before": 0.9953279320987655,
+      "alpha_after": 0.9961111111111111,
+      "low_before": 0.0004224537037037037,
+      "low_after": 0.0002314814814814815,
+      "nearer_on_supported": 0.0030815267317598812
+    },
+    {
+      "frame": 100,
+      "alpha_before": 0.9952854938271605,
+      "alpha_after": 0.9960570987654321,
+      "low_before": 0.0003896604938271605,
+      "low_after": 0.00019483024691358024,
+      "nearer_on_supported": 0.0030525858794160743
+    },
+    {
+      "frame": 101,
+      "alpha_before": 0.9955034722222222,
+      "alpha_after": 0.9962152777777777,
+      "low_before": 0.0003452932098765432,
+      "low_after": 0.00016782407407407406,
+      "nearer_on_supported": 0.0029821593624108403
+    },
+    {
+      "frame": 102,
+      "alpha_before": 0.9955343364197531,
+      "alpha_after": 0.9962287808641975,
+      "low_before": 0.000310570987654321,
+      "low_after": 0.00013695987654320987,
+      "nearer_on_supported": 0.0028696823197729058
+    },
+    {
+      "frame": 103,
+      "alpha_before": 0.9954378858024692,
+      "alpha_after": 0.9960320216049383,
+      "low_before": 0.0003260030864197531,
+      "low_after": 0.0001716820987654321,
+      "nearer_on_supported": 0.002757564893854099
+    },
+    {
+      "frame": 104,
+      "alpha_before": 0.9955054012345679,
+      "alpha_after": 0.9960667438271605,
+      "low_before": 0.00033179012345679014,
+      "low_after": 0.00016782407407407406,
+      "nearer_on_supported": 0.0027011839479140426
+    },
+    {
+      "frame": 105,
+      "alpha_before": 0.995679012345679,
+      "alpha_after": 0.9962384259259259,
+      "low_before": 0.00028935185185185184,
+      "low_after": 0.00016203703703703703,
+      "nearer_on_supported": 0.0027045877247365156
+    },
+    {
+      "frame": 106,
+      "alpha_before": 0.9961361882716049,
+      "alpha_after": 0.9966377314814815,
+      "low_before": 0.0002642746913580247,
+      "low_after": 0.0001273148148148148,
+      "nearer_on_supported": 0.0026239501778670287
+    },
+    {
+      "frame": 107,
+      "alpha_before": 0.9966589506172839,
+      "alpha_after": 0.997133487654321,
+      "low_before": 0.00022762345679012345,
+      "low_after": 8.101851851851852e-05,
+      "nearer_on_supported": 0.0026070900462192357
+    },
+    {
+      "frame": 108,
+      "alpha_before": 0.9971643518518518,
+      "alpha_after": 0.9976003086419754,
+      "low_before": 0.00021026234567901234,
+      "low_after": 7.523148148148149e-05,
+      "nearer_on_supported": 0.002599965179037781
+    },
+    {
+      "frame": 109,
+      "alpha_before": 0.9974421296296296,
+      "alpha_after": 0.9979012345679013,
+      "low_before": 0.0002160493827160494,
+      "low_after": 9.645061728395061e-05,
+      "nearer_on_supported": 0.0026050429919121827
+    },
+    {
+      "frame": 110,
+      "alpha_before": 0.9977256944444445,
+      "alpha_after": 0.9981076388888889,
+      "low_before": 0.00019868827160493828,
+      "low_after": 9.45216049382716e-05,
+      "nearer_on_supported": 0.0025269662291360945
+    },
+    {
+      "frame": 111,
+      "alpha_before": 0.9978858024691358,
+      "alpha_after": 0.9982542438271605,
+      "low_before": 0.00016975308641975308,
+      "low_after": 7.330246913580247e-05,
+      "nearer_on_supported": 0.002484032599786586
+    },
+    {
+      "frame": 112,
+      "alpha_before": 0.9979648919753087,
+      "alpha_after": 0.9983333333333333,
+      "low_before": 0.00015046296296296297,
+      "low_after": 6.751543209876543e-05,
+      "nearer_on_supported": 0.002433579139645691
+    },
+    {
+      "frame": 113,
+      "alpha_before": 0.9981153549382716,
+      "alpha_after": 0.9984394290123457,
+      "low_before": 0.00013117283950617284,
+      "low_after": 6.36574074074074e-05,
+      "nearer_on_supported": 0.0024100204281603255
+    },
+    {
+      "frame": 114,
+      "alpha_before": 0.9982523148148148,
+      "alpha_after": 0.9985667438271605,
+      "low_before": 0.00011574074074074075,
+      "low_after": 5.401234567901235e-05,
+      "nearer_on_supported": 0.002278287284490255
+    },
+    {
+      "frame": 115,
+      "alpha_before": 0.9983063271604938,
+      "alpha_after": 0.9986033950617283,
+      "low_before": 0.00012152777777777777,
+      "low_after": 7.330246913580247e-05,
+      "nearer_on_supported": 0.002175752914851929
+    },
+    {
+      "frame": 116,
+      "alpha_before": 0.9984259259259259,
+      "alpha_after": 0.9987268518518518,
+      "low_before": 0.00010223765432098765,
+      "low_after": 6.36574074074074e-05,
+      "nearer_on_supported": 0.0021078704133048933
+    },
+    {
+      "frame": 117,
+      "alpha_before": 0.9984702932098766,
+      "alpha_after": 0.9987596450617284,
+      "low_before": 8.873456790123456e-05,
+      "low_after": 5.9799382716049385e-05,
+      "nearer_on_supported": 0.002038225912709836
+    },
+    {
+      "frame": 118,
+      "alpha_before": 0.9985050154320988,
+      "alpha_after": 0.9987827932098765,
+      "low_before": 9.645061728395061e-05,
+      "low_after": 5.9799382716049385e-05,
+      "nearer_on_supported": 0.001997585124366095
+    },
+    {
+      "frame": 119,
+      "alpha_before": 0.9985570987654321,
+      "alpha_after": 0.9988175154320987,
+      "low_before": 8.873456790123456e-05,
+      "low_after": 6.944444444444444e-05,
+      "nearer_on_supported": 0.001964640337524051
+    },
+    {
+      "frame": 120,
+      "alpha_before": 0.9985744598765433,
+      "alpha_after": 0.9988464506172839,
+      "low_before": 8.294753086419753e-05,
+      "low_after": 6.17283950617284e-05,
+      "nearer_on_supported": 0.001939493220466676
+    },
+    {
+      "frame": 121,
+      "alpha_before": 0.9985783179012345,
+      "alpha_after": 0.9988348765432099,
+      "low_before": 8.294753086419753e-05,
+      "low_after": 6.751543209876543e-05,
+      "nearer_on_supported": 0.0019298269337387451
+    },
+    {
+      "frame": 122,
+      "alpha_before": 0.9985860339506173,
+      "alpha_after": 0.9988464506172839,
+      "low_before": 8.294753086419753e-05,
+      "low_after": 8.101851851851852e-05,
+      "nearer_on_supported": 0.0019085628405905728
+    },
+    {
+      "frame": 123,
+      "alpha_before": 0.9985706018518519,
+      "alpha_after": 0.9988445216049383,
+      "low_before": 7.137345679012346e-05,
+      "low_after": 0.0001080246913580247,
+      "nearer_on_supported": 0.0018622297690178283
+    },
+    {
+      "frame": 124,
+      "alpha_before": 0.9986207561728395,
+      "alpha_after": 0.9988927469135802,
+      "low_before": 7.330246913580247e-05,
+      "low_after": 0.0001099537037037037,
+      "nearer_on_supported": 0.0018621362411505066
+    },
+    {
+      "frame": 125,
+      "alpha_before": 0.9986111111111111,
+      "alpha_after": 0.99890625,
+      "low_before": 9.259259259259259e-05,
+      "low_after": 0.0001099537037037037,
+      "nearer_on_supported": 0.0018331787977128727
+    },
+    {
+      "frame": 126,
+      "alpha_before": 0.9985320216049383,
+      "alpha_after": 0.9988541666666667,
+      "low_before": 0.00011959876543209877,
+      "low_after": 0.00013117283950617284,
+      "nearer_on_supported": 0.0017444589762363346
+    },
+    {
+      "frame": 127,
+      "alpha_before": 0.9984664351851852,
+      "alpha_after": 0.9989101080246914,
+      "low_before": 0.00014660493827160494,
+      "low_after": 0.00013695987654320987,
+      "nearer_on_supported": 0.0016441108567343825
+    },
+    {
+      "frame": 128,
+      "alpha_before": 0.9985590277777778,
+      "alpha_after": 0.9990625,
+      "low_before": 0.0002044753086419753,
+      "low_after": 0.00017746913580246913,
+      "nearer_on_supported": 0.0016014588923468037
+    },
+    {
+      "frame": 129,
+      "alpha_before": 0.9986053240740741,
+      "alpha_after": 0.999104938271605,
+      "low_before": 0.00023726851851851852,
+      "low_after": 0.00019483024691358024,
+      "nearer_on_supported": 0.0015859309955821874
+    },
+    {
+      "frame": 130,
+      "alpha_before": 0.9986593364197531,
+      "alpha_after": 0.9992245370370371,
+      "low_before": 0.00024305555555555555,
+      "low_after": 0.00015625,
+      "nearer_on_supported": 0.0016148192503452738
+    },
+    {
+      "frame": 131,
+      "alpha_before": 0.9987287808641976,
+      "alpha_after": 0.999320987654321,
+      "low_before": 0.0002662037037037037,
+      "low_after": 0.0001253858024691358,
+      "nearer_on_supported": 0.0016359531116909806
+    },
+    {
+      "frame": 132,
+      "alpha_before": 0.9988715277777778,
+      "alpha_after": 0.9994965277777778,
+      "low_before": 0.0002044753086419753,
+      "low_after": 3.8580246913580246e-05,
+      "nearer_on_supported": 0.0015546092716510723
+    },
+    {
+      "frame": 133,
+      "alpha_before": 0.998900462962963,
+      "alpha_after": 0.9995505401234568,
+      "low_before": 0.0002044753086419753,
+      "low_after": 5.015432098765432e-05,
+      "nearer_on_supported": 0.0016086360388544503
+    },
+    {
+      "frame": 134,
+      "alpha_before": 0.9986091820987655,
+      "alpha_after": 0.9992515432098765,
+      "low_before": 0.0003761574074074074,
+      "low_after": 0.00023919753086419754,
+      "nearer_on_supported": 0.0015762663735635403
+    },
+    {
+      "frame": 135,
+      "alpha_before": 0.998497299382716,
+      "alpha_after": 0.999158950617284,
+      "low_before": 0.00046682098765432096,
+      "low_after": 0.00033757716049382714,
+      "nearer_on_supported": 0.0014740514778187129
+    },
+    {
+      "frame": 136,
+      "alpha_before": 0.9984683641975308,
+      "alpha_after": 0.9990663580246913,
+      "low_before": 0.0005111882716049383,
+      "low_after": 0.0004050925925925926,
+      "nearer_on_supported": 0.0014142030811080243
+    },
+    {
+      "frame": 137,
+      "alpha_before": 0.9984567901234568,
+      "alpha_after": 0.9989776234567901,
+      "low_before": 0.0005960648148148148,
+      "low_after": 0.00048225308641975306,
+      "nearer_on_supported": 0.001437403400309119
+    },
+    {
+      "frame": 138,
+      "alpha_before": 0.9984702932098766,
+      "alpha_after": 0.9989351851851852,
+      "low_before": 0.0006057098765432098,
+      "low_after": 0.0005189043209876544,
+      "nearer_on_supported": 0.0014180642842929094
+    },
+    {
+      "frame": 139,
+      "alpha_before": 0.9985706018518519,
+      "alpha_after": 0.9989853395061729,
+      "low_before": 0.0005304783950617284,
+      "low_after": 0.00045138888888888887,
+      "nearer_on_supported": 0.0014758750451552083
+    },
+    {
+      "frame": 140,
+      "alpha_before": 0.9987191358024692,
+      "alpha_after": 0.9990760030864198,
+      "low_before": 0.00041087962962962964,
+      "low_after": 0.00033371913580246916,
+      "nearer_on_supported": 0.0015046278412163727
+    },
+    {
+      "frame": 141,
+      "alpha_before": 0.9990393518518519,
+      "alpha_after": 0.9993962191358025,
+      "low_before": 0.00022569444444444443,
+      "low_after": 0.00015432098765432098,
+      "nearer_on_supported": 0.0015446937837660408
+    },
+    {
+      "frame": 142,
+      "alpha_before": 0.9992534722222223,
+      "alpha_after": 0.9996045524691358,
+      "low_before": 0.00010030864197530864,
+      "low_after": 4.050925925925926e-05,
+      "nearer_on_supported": 0.0015791109489530185
+    },
+    {
+      "frame": 143,
+      "alpha_before": 0.9994810956790123,
+      "alpha_after": 0.9998128858024692,
+      "low_before": 8.487654320987654e-05,
+      "low_after": 1.1574074074074073e-05,
+      "nearer_on_supported": 0.001571031264294165
+    },
+    {
+      "frame": 144,
+      "alpha_before": 0.9994888117283951,
+      "alpha_after": 0.999801311728395,
+      "low_before": 7.908950617283951e-05,
+      "low_after": 7.71604938271605e-06,
+      "nearer_on_supported": 0.0015980391210784835
+    }
+  ],
+  "heldout": [
+    {
+      "label": "Original center",
+      "pose": [
+        0,
+        0,
+        0
+      ],
+      "alpha_before": 0.9988802083333334,
+      "alpha_after": 0.9994140625,
+      "low_before": 0.0002517361111111111,
+      "low_after": 9.98263888888889e-05,
+      "nearer_on_supported": 0.001299197886522234
+    },
+    {
+      "label": "Left oblique",
+      "pose": [
+        0,
+        -3.6,
+        16.066
+      ],
+      "alpha_before": 0.9985112847222222,
+      "alpha_after": 0.9987065972222222,
+      "low_before": 0.0001779513888888889,
+      "low_after": 0.0001953125,
+      "nearer_on_supported": 0.006063714644631548
+    },
+    {
+      "label": "Right oblique",
+      "pose": [
+        0,
+        3.6,
+        -16.066
+      ],
+      "alpha_before": 0.9980078125,
+      "alpha_after": 0.9984939236111111,
+      "low_before": 0.00014756944444444445,
+      "low_after": 8.680555555555556e-06,
+      "nearer_on_supported": 0.0034139192227571422
+    },
+    {
+      "label": "Rear center",
+      "pose": [
+        -3.2,
+        0,
+        0
+      ],
+      "alpha_before": 0.9997612847222223,
+      "alpha_after": 0.9999175347222222,
+      "low_before": 2.604166666666667e-05,
+      "low_after": 0.0,
+      "nearer_on_supported": 0.0018667650697866244
+    },
+    {
+      "label": "Holstein rear",
+      "pose": [
+        16.25184926993764,
+        -7.73858155773712,
+        151.37148638158067
+      ],
+      "alpha_before": 0.3788671875,
+      "alpha_after": 0.37982204861111113,
+      "low_before": 0.5508333333333333,
+      "low_after": 0.5544487847222223,
+      "nearer_on_supported": 0.11589969183535531
+    },
+    {
+      "label": "Jersey rear",
+      "pose": [
+        13.559022605168433,
+        7.0117644976554185,
+        -118.7076419402759
+      ],
+      "alpha_before": 0.4749001736111111,
+      "alpha_after": 0.4770876736111111,
+      "low_before": 0.5139973958333334,
+      "low_after": 0.5141710069444444,
+      "nearer_on_supported": 0.0686456400742115
+    }
+  ],
+  "grass_only_local": [
+    {
+      "label": "Original center",
+      "pose": [
+        0,
+        0,
+        0
+      ],
+      "alpha_before": 0.9988802083333334,
+      "alpha_after": 0.9990581597222222,
+      "low_before": 0.0002517361111111111,
+      "low_after": 0.0002300347222222222,
+      "nearer_on_supported": 0.0008342675391714681,
+      "ground_roi_pixels": 53417,
+      "ground_roi_low_before": 0.0004492951682048786,
+      "ground_roi_low_after": 0.0
+    },
+    {
+      "label": "Left oblique",
+      "pose": [
+        0,
+        -3.6,
+        16.066
+      ],
+      "alpha_before": 0.9985112847222222,
+      "alpha_after": 0.9987065972222222,
+      "low_before": 0.0001779513888888889,
+      "low_after": 0.0001953125,
+      "nearer_on_supported": 0.004955293688085996,
+      "ground_roi_pixels": 55127,
+      "ground_roi_low_before": 0.00030837883432800625,
+      "ground_roi_low_after": 0.0
+    },
+    {
+      "label": "Right oblique",
+      "pose": [
+        0,
+        3.6,
+        -16.066
+      ],
+      "alpha_before": 0.9980078125,
+      "alpha_after": 0.9984939236111111,
+      "low_before": 0.00014756944444444445,
+      "low_after": 8.680555555555556e-06,
+      "nearer_on_supported": 0.003087748596379071,
+      "ground_roi_pixels": 48946,
+      "ground_roi_low_before": 0.0006946430760429861,
+      "ground_roi_low_after": 0.0
+    },
+    {
+      "label": "Rear center",
+      "pose": [
+        -3.2,
+        0,
+        0
+      ],
+      "alpha_before": 0.9997612847222223,
+      "alpha_after": 0.9999175347222222,
+      "low_before": 2.604166666666667e-05,
+      "low_after": 0.0,
+      "nearer_on_supported": 0.0013458073758926827,
+      "ground_roi_pixels": 32495,
+      "ground_roi_low_before": 0.00018464379135251578,
+      "ground_roi_low_after": 0.0
+    },
+    {
+      "label": "Holstein rear",
+      "pose": [
+        16.25184926993764,
+        -7.73858155773712,
+        151.37148638158067
+      ],
+      "alpha_before": 0.3788671875,
+      "alpha_after": 0.37938802083333334,
+      "low_before": 0.5508333333333333,
+      "low_after": 0.5546744791666667,
+      "nearer_on_supported": 0.05925009451146166,
+      "ground_roi_pixels": 42851,
+      "ground_roi_low_before": 0.005997526312104735,
+      "ground_roi_low_after": 0.0
+    },
+    {
+      "label": "Jersey rear",
+      "pose": [
+        13.559022605168433,
+        7.0117644976554185,
+        -118.7076419402759
+      ],
+      "alpha_before": 0.4749001736111111,
+      "alpha_after": 0.47668836805555553,
+      "low_before": 0.5139973958333334,
+      "low_after": 0.5145399305555556,
+      "nearer_on_supported": 0.049909977425811346,
+      "ground_roi_pixels": 45925,
+      "ground_roi_low_before": 0.003962983124659771,
+      "ground_roi_low_after": 0.0
+    }
+  ],
+  "final_local": [
+    {
+      "label": "Original center",
+      "pose": [
+        0,
+        0,
+        0
+      ],
+      "alpha_before": 0.9988802083333334,
+      "alpha_after": 0.9994140625,
+      "low_before": 0.0002517361111111111,
+      "low_after": 9.98263888888889e-05,
+      "nearer_on_supported": 0.001299197886522234,
+      "ground_roi_pixels": 53417,
+      "ground_roi_low_before": 0.0004492951682048786,
+      "ground_roi_low_after": 0.0
+    },
+    {
+      "label": "Left oblique",
+      "pose": [
+        0,
+        -3.6,
+        16.066
+      ],
+      "alpha_before": 0.9985112847222222,
+      "alpha_after": 0.9987065972222222,
+      "low_before": 0.0001779513888888889,
+      "low_after": 0.0001953125,
+      "nearer_on_supported": 0.006063714644631548,
+      "ground_roi_pixels": 55127,
+      "ground_roi_low_before": 0.00030837883432800625,
+      "ground_roi_low_after": 0.0
+    },
+    {
+      "label": "Right oblique",
+      "pose": [
+        0,
+        3.6,
+        -16.066
+      ],
+      "alpha_before": 0.9980078125,
+      "alpha_after": 0.9984939236111111,
+      "low_before": 0.00014756944444444445,
+      "low_after": 8.680555555555556e-06,
+      "nearer_on_supported": 0.0034139192227571422,
+      "ground_roi_pixels": 48946,
+      "ground_roi_low_before": 0.0006946430760429861,
+      "ground_roi_low_after": 0.0
+    },
+    {
+      "label": "Rear center",
+      "pose": [
+        -3.2,
+        0,
+        0
+      ],
+      "alpha_before": 0.9997612847222223,
+      "alpha_after": 0.9999175347222222,
+      "low_before": 2.604166666666667e-05,
+      "low_after": 0.0,
+      "nearer_on_supported": 0.0018667650697866244,
+      "ground_roi_pixels": 32495,
+      "ground_roi_low_before": 0.00018464379135251578,
+      "ground_roi_low_after": 0.0
+    },
+    {
+      "label": "Holstein rear",
+      "pose": [
+        16.25184926993764,
+        -7.73858155773712,
+        151.37148638158067
+      ],
+      "alpha_before": 0.3788671875,
+      "alpha_after": 0.37982204861111113,
+      "low_before": 0.5508333333333333,
+      "low_after": 0.5544487847222223,
+      "nearer_on_supported": 0.11589969183535531,
+      "ground_roi_pixels": 42851,
+      "ground_roi_low_before": 0.005997526312104735,
+      "ground_roi_low_after": 0.0
+    },
+    {
+      "label": "Jersey rear",
+      "pose": [
+        13.559022605168433,
+        7.0117644976554185,
+        -118.7076419402759
+      ],
+      "alpha_before": 0.4749001736111111,
+      "alpha_after": 0.4770876736111111,
+      "low_before": 0.5139973958333334,
+      "low_after": 0.5141710069444444,
+      "nearer_on_supported": 0.0686456400742115,
+      "ground_roi_pixels": 45925,
+      "ground_roi_low_before": 0.003962983124659771,
+      "ground_roi_low_after": 0.0
+    }
+  ],
+  "before_count": 501906,
+  "world_count": 552533
+}

@@ -1,0 +1,264 @@
+{
+  "scene": "Alpine pasture",
+  "base_sha256": "65c91000698ae5ea4509fea6c606fe28c13645f079851d42f6066ebf7c571170",
+  "seam_half_width_m": 0.3,
+  "seam_source": 1901,
+  "subjects": [
+    {
+      "id": "holstein",
+      "bounds_px": [
+        112,
+        198,
+        144,
+        197
+      ],
+      "seed_px": [
+        136,
+        240,
+        47,
+        56
+      ],
+      "head_px": [
+        194,
+        362
+      ],
+      "tail_px": [
+        173,
+        222
+      ],
+      "torso_px": [
+        119,
+        213,
+        99,
+        102
+      ],
+      "ground_px": [
+        106,
+        386,
+        140,
+        16
+      ],
+      "min_radii_m": [
+        1.55,
+        0.68,
+        0.66
+      ]
+    },
+    {
+      "id": "brown",
+      "bounds_px": [
+        296,
+        216,
+        224,
+        165
+      ],
+      "seed_px": [
+        383,
+        258,
+        85,
+        49
+      ],
+      "head_px": [
+        333,
+        343
+      ],
+      "tail_px": [
+        484,
+        246
+      ],
+      "torso_px": [
+        373,
+        237,
+        134,
+        86
+      ],
+      "ground_px": [
+        297,
+        366,
+        222,
+        15
+      ],
+      "min_radii_m": [
+        1.28,
+        0.61,
+        0.62
+      ]
+    }
+  ],
+  "inspection": [
+    {
+      "label": "Original center",
+      "pose": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "label": "Left oblique",
+      "pose": [
+        0,
+        -3.6,
+        16.066
+      ]
+    },
+    {
+      "label": "Right oblique",
+      "pose": [
+        0,
+        3.6,
+        -16.066
+      ]
+    },
+    {
+      "label": "Rear center",
+      "pose": [
+        -3.2,
+        0,
+        0
+      ]
+    },
+    {
+      "label": "Holstein rear",
+      "pose": [
+        16.25184926993764,
+        -7.73858155773712,
+        151.37148638158067
+      ]
+    },
+    {
+      "label": "Jersey rear",
+      "pose": [
+        13.559022605168433,
+        7.0117644976554185,
+        -118.7076419402759
+      ]
+    }
+  ],
+  "frame_px": [
+    960,
+    540
+  ],
+  "grass_px": [
+    768,
+    432
+  ],
+  "coat_px": [
+    768,
+    432
+  ],
+  "grass_seed": 371180,
+  "coat_seed": 371216,
+  "grass_views": [
+    {
+      "id": "left-a",
+      "pose": [
+        -0.2,
+        -3.46,
+        15.15
+      ]
+    },
+    {
+      "id": "right-a",
+      "pose": [
+        -0.2,
+        3.46,
+        -15.15
+      ]
+    },
+    {
+      "id": "back-field",
+      "pose": [
+        -3.01,
+        0.12,
+        -0.4
+      ]
+    },
+    {
+      "id": "behind-holstein",
+      "pose": [
+        16.16,
+        -7.34,
+        153.8
+      ]
+    },
+    {
+      "id": "behind-jersey",
+      "pose": [
+        13.27,
+        7.11,
+        -116.2
+      ]
+    },
+    {
+      "id": "advance",
+      "pose": [
+        0.65,
+        -0.1,
+        0.15
+      ]
+    }
+  ],
+  "coat_views": [
+    {
+      "id": "left-a",
+      "pose": [
+        -0.2,
+        -3.46,
+        15.15
+      ]
+    },
+    {
+      "id": "left-b",
+      "pose": [
+        0.18,
+        -3.75,
+        17.0
+      ]
+    },
+    {
+      "id": "right-a",
+      "pose": [
+        -0.2,
+        3.46,
+        -15.15
+      ]
+    },
+    {
+      "id": "right-b",
+      "pose": [
+        0.18,
+        3.75,
+        -17.0
+      ]
+    },
+    {
+      "id": "rear-a",
+      "offset_m": [
+        6.25,
+        -0.62
+      ]
+    },
+    {
+      "id": "rear-b",
+      "offset_m": [
+        6.31,
+        0.62
+      ]
+    }
+  ],
+  "ground_settings": {
+    "size_px": [
+      768,
+      432
+    ],
+    "steps": 26,
+    "guidance": 5.5,
+    "strength": 0.69,
+    "repair_prompt": "Continuous golden green Alpine pasture grass, match the neighboring short grass, fine seed heads, slope, and diagonal late afternoon shadows. Low textured blades, coherent photographic perspective, soft sunshine.",
+    "repair_prompt_2": "Photorealistic continuous pasture ground close to the camera, same natural ochre and green tones, fine grass detail and matching variation in daylight.",
+    "negative_prompt": "cow, animal, leg, fur, tail, fence, post, building, rock, path, cliff, grass suspended in air, abrupt edge, streak, collage, repeating tiles, letters, watermark",
+    "negative_prompt_2": "extra object, cow shape, skin texture, floating fragments, split image, harsh color seam, gray holes, artificial turf, text"
+  },
+  "grass_spacing_m": 0.064
+}
