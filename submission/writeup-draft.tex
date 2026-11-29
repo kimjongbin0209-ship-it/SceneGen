@@ -30,8 +30,8 @@ represent the last uncovered regions in a separate background layer. Across 138
 interpolated poses, mean surface support increases from 76.49\% for the small
 scene to 94.84\% after geometric expansion and repair. The final layered render
 reaches 99.99\% alpha support. Recorded peak device use is 13.52~GiB on one
-20~GB KCLOUD vGPU. A separate watercolor village tests boundary-ray
-alignment and local regeneration along camera turns and translations.
+20~GB KCLOUD vGPU. A separate watercolor village uses boundary-ray alignment and joint
+panorama regeneration to improve continuity during camera movement.
 \end{abstract}
 
 \section{Visual direction}
@@ -212,60 +212,56 @@ used the trimmed wide-right variant as the input for the movement test.
 
 
 \clearpage
-\section{Village refinement and reproduction}
+\section{Village continuity and reproduction}
 
-\paragraph{Movement baseline.}
-Masked SDXL inpainting extends the village through \(15^\circ\) turns and
-translations of 2~m forward and 1.25~m back. A color check identifies a flat
-right strip. Replacing it reduces the matte-like area from 20.48\% to 0.43\%.
-Across 97 matched poses, the area with \(\alpha<0.35\) falls from 5.31\% to 0.15\% on average.
-The second pass still leaves abrupt depth changes along the synthesized rim.
+\paragraph{Movement and ray alignment.}
+Inpainting extends the village through \(15^\circ\) turns, a 2~m advance,
+and a 1.25~m retreat. Across 97 poses, the mean area with \(\alpha<0.35\)
+falls from 5.31\% to 0.15\%. Following LucidDreamer \citep{luciddreamer},
+we fit the monocular depth to the projected surface and interpolate signed
+residuals along camera rays. Repainting a narrow strip with
+\(\varepsilon=0.28\)~m reduces the typical depth jump but leaves a visible
+rim where independently generated brushwork meets.
 
-\paragraph{Ray alignment and local regeneration.}
-Following LucidDreamer \citep{luciddreamer}, we match the projected primary
-depth and the new monocular depth at the same pixels in one wider camera. A
-robust scale and shift establishes a common depth gauge. We interpolate the
-remaining signed residuals from nearby pixels with similar depths and move
-Gaussians along the corresponding camera rays. We erase the primary-to-extension
-join in a band of half-width \(f\varepsilon/z\), with focal length \(f\),
-reference depth \(z\), and \(\varepsilon=0.28\)~m. Depth-matched
-colors initialize the masked SDXL pass. DA2 estimates depth from the resulting
-RGB and the same alignment positions the replacement splats. Two further
-masked passes fill residual weak-opacity regions at the translation extremes.
+\paragraph{Joint panorama regeneration.}
+We anchor the central village and blend reflected RGB context from both
+sides of the rim in a \(1152\times648\) view. Masked SDXL Base regenerates the
+surroundings jointly. Two further masks extend the upper sky and lower meadow.
+DA2 estimates depth from the resulting image. We blend registered and observed
+inverse depth in the overlap and project the image into a single depth-sorted
+Gaussian scene. The experiment retains 26,553 original central splats and adds
+a masked pass for the advancing camera.
 
 \begin{figure}[H]
 \centering
-\includegraphics[width=\linewidth]{figures/village-seams.png}
-\caption{Same-camera comparisons for the village refinement. Each camera
-combines rotation and translation and was held out from patch generation.}
-\label{fig:village-seams}
+\includegraphics[width=\linewidth]{figures/village-panorama.png}
+\caption{Same-camera comparison with the ray-aligned strip baseline. Joint
+regeneration connects the village to the meadow and foliage around the former rim.}
+\label{fig:village-panorama}
 \end{figure}
 
-\paragraph{Continuity checks.}
-Median relative depth error on 17,387 held-out boundary pixels drops
-from 18.67\% to 1.37\% after ray alignment. On fixed pixel pairs across
-the former rim, median relative depth jumps fall from 42.9\% to 1.8\%
-on the left, 37.9\% to 1.3\% on the right, and 36.4\% to 0.9\%
-on retreat. Mean low-opacity area across the route reaches 0.04\%.
-These are checks against reconstructed geometry. Geometric accuracy in
-previously unseen areas remains uncertain.
+\paragraph{Checks.}
+At the held-out retreat pose, the share of pixels with \(\alpha<0.8\) in the
+same rim band changes from 3.70\% to 0.98\%. Across the 97-pose route, mean
+low-opacity area changes from 0.039\% to 0.047\%. Ray correction changes
+median relative depth error on held-out overlap pixels from 18.88\% to
+2.33\%. Inferred sky and terrain depth set the parallax of newly revealed areas.
 
 \paragraph{Reproduction.}
-Set up the environment in \texttt{README.md}. Run the meadow workflow on one
-GRID A100D-20C using the bundled prompts and seeds.
+Use the repositories, weights, and commands in \texttt{README.md}.
 \begin{quote}\small\ttfamily
 python models.py models --download --with-village\\
 ./reproduce.sh models replay/meadow-generated
 \end{quote}
-The measured peaks were 13.52~GiB for expansion and 3.12~GiB for the tour.
-The README also gives commands for the three village stages. We ran their
-SDXL inference on Metal and their depth estimation and rendering on CPU.
-The bundled worlds can be exported for SuperSplat \citep{supersplat} and
-replayed at matched poses.
+The meadow's measured peak was 13.52~GiB on one GRID A100D-20C.
+The final village run uses \texttt{village\_panorama.py} with SDXL and DA2 on
+one KCLOUD GRID A100D-20C. PyTorch allocated up to 9.50~GiB. The
+README records the selected inputs, seeds, and PLY export for SuperSplat
+\citep{supersplat}.
 
 \paragraph{Inputs and disclosure.}
-SDXL Base and non-generative DA2 are the only pretrained weights. RGB-D guides,
-masks, and geometry come from the pipeline. We used an LLM to brainstorm
+SDXL Base and non-generative DA2 supply the pretrained weights. RGB-D guides,
+masks and geometry come from the pipeline. We used an LLM to brainstorm text
 prompts and Codex for implementation and drafting.
 
 \clearpage

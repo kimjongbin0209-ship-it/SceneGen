@@ -1,0 +1,110 @@
+{
+  "title": "Watercolor village | continuous panorama",
+  "size_px": [
+    1152,
+    648
+  ],
+  "reference_size_px": [
+    608,
+    342
+  ],
+  "overlap_px": 34,
+  "steps": 27,
+  "guidance": 5.8,
+  "repair_prompt": "Full-bleed watercolor scenery, one rural hillside village. Continue the yellow meadow and curved dirt footpath in the foreground, textured green foliage and sloping hills. Soft blue afternoon sky above the hills. Match the pencil lines and varied hand-painted brushwork across the image.",
+  "repair_prompt_2": "Continuous watercolor and gouache animation background with translucent fine-grain paper texture. Natural clusters of cypresses and green shrubs, low grassy banks, tiny warm red roofs. Continue each visible landform and light direction through the neighboring scene.",
+  "negative_prompt": "border, rectangular frame, vertical bar, stripe, line around image, collage, split screen, divided scene, vignette, empty space, blur, bright halo, blue stripe, water in foreground, text, watermark, 3d render",
+  "negative_prompt_2": "picture frame, straight edge, clipping, frame within frame, canvas margins, fence lines, blank fill, smeared grass, distorted houses, warped trees, extra roof, tile seams, harsh shading, glossy plastic",
+  "selected_seed": 32655,
+  "candidates": [
+    {
+      "seed": 32655,
+      "strength": 0.67,
+      "exterior_px": 51,
+      "edit_scope": "surroundings",
+      "soften_fringe": true
+    }
+  ],
+  "inspection": [
+    {
+      "id": "left-oblique",
+      "label": "Left turn, -12 degrees",
+      "pose": [
+        0.12,
+        -0.15,
+        -12
+      ]
+    },
+    {
+      "id": "right-oblique",
+      "label": "Right turn, +12 degrees",
+      "pose": [
+        0.12,
+        0.15,
+        12
+      ]
+    },
+    {
+      "id": "retreat",
+      "label": "Retreat, +3 degrees",
+      "pose": [
+        -1.22,
+        0.04,
+        3
+      ]
+    },
+    {
+      "id": "advance",
+      "label": "Advance, -3 degrees",
+      "pose": [
+        1.75,
+        -0.06,
+        -3
+      ]
+    }
+  ],
+  "vertical_repairs": [
+    {
+      "side": "sky",
+      "seed": 32659,
+      "crop_height_px": 352,
+      "inset_px": 32,
+      "strength": 0.44,
+      "repair_prompt": "Open clear pale blue-gray sky with thin soft dispersed cream cloud wisps. Delicate watercolor paper grain and transparent blue washes. Quiet airy afternoon light above the same small painted village.",
+      "repair_prompt_2": "Wide open sky with fine watercolor grain. Thin cream cloud edges and transparent cool blue washes. Soft afternoon light consistent with the original mountain landscape.",
+      "negative_prompt": "sun disc, sunset amber, olive sky, green sky, branches, floating leaves, floating tree, clouds dark, rainbow, stripe, framing, panel, house, text, heavy texture",
+      "negative_prompt_2": "trees in the sky, floating objects, rigid band, rain streaks, heavy clouds, decorative frame, artificial gradient, text, blur",
+      "feather_px": 31.0
+    },
+    {
+      "side": "ground",
+      "seed": 32660,
+      "crop_height_px": 360,
+      "inset_px": 6,
+      "strength": 0.55,
+      "repair_prompt": "Sunlit golden grass and fine strokes of soft green meadow at the foot of a painted village. Continue the gently sloping grassy bank and existing narrow curved path. Visible watercolor grain and scattered small grass tufts.",
+      "repair_prompt_2": "Fine watercolor meadow texture, sweeping golden grasses, low leafy banks, warm matte brown earth, soft highlights and pencil details. The path curves gently into the scene.",
+      "negative_prompt": "horizontal stripe, cliff cut, rectangular band, hard edge, mirror reflection, water, duplicate houses, fence, empty strip, text, watermark, photo",
+      "negative_prompt_2": "glowing rim, glossy surface, flat band, tiled grass, long vertical streaks, collage, pasted image, blur, letters",
+      "feather_px": 38.0
+    }
+  ],
+  "motion_repair": {
+    "size_px": [
+      768,
+      432
+    ],
+    "strength": 0.55,
+    "views": [
+      {
+        "id": "forward",
+        "pose": [
+          2,
+          0,
+          0
+        ],
+        "seed": 32658
+      }
+    ]
+  }
+}

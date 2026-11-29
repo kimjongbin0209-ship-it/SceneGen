@@ -104,14 +104,14 @@ def neighbors(known, target, z_known, z_target, values, radius):
     return result, confidence
 
 
-def ray_depth(raw, front, seam_distance):
+def ray_depth(raw, front, seam_distance, *, max_global_error=.18):
     """Calibrate depth, then interpolate same-ray boundary residuals as in LucidDreamer."""
     reliable = (front.alpha >= .82) & interior(front.depth) & interior(raw)
     near = reliable & (seam_distance <= 112)
     calibrated, fit = fit_depth(raw, front.depth, near)
-    if fit.get("selected_audit", 1.) > .18:
+    if fit.get("selected_audit", 1.) > max_global_error:
         calibrated, fit = fit_depth(raw, front.depth, reliable)
-    if fit.get("selected_audit", 1.) > .18:
+    if fit.get("selected_audit", 1.) > max_global_error:
         raise ValueError(f"Insufficient depth matches: {fit}")
 
     y, x = np.indices(raw.shape)
@@ -130,8 +130,10 @@ def ray_depth(raw, front, seam_distance):
         name: float(np.median(np.abs(depth[audit] / front.depth[audit] - 1)))
         for name, depth in (("raw", raw), ("global", calibrated), ("ray", aligned))
     }
+    ray_p90 = float(np.quantile(np.abs(aligned[audit] / front.depth[audit] - 1), .9))
     return aligned, {"fit": fit, "boundary_matches": int(train.sum()),
-                     "heldout_pixels": int(audit.sum()), "heldout_median_absrel": error}
+                     "heldout_pixels": int(audit.sum()), "heldout_median_absrel": error,
+                     "heldout_ray_p90_absrel": ray_p90}
 
 
 def guide_image(view, camera, band, depth):

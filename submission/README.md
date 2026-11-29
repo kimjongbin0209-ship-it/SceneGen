@@ -106,7 +106,7 @@ On 17,387 boundary pixels in disjoint image tiles, median relative depth error a
 
 Across the full 97-pose route, mean low-opacity area changed from 0.15% to 0.04%. The main advance and retreat cameras changed from 0.42% to 0.42% and from 1.06% to 0.04%, respectively. The metrics measure continuity against the reconstructed scene. Inferred surfaces beyond the original view still have uncertain depth. [Experiment record](evidence/village/refinement.json) · [Matched renders](figures/village-seams.png)
 
-Open `replay/village/viewer.html` and use the two scene buttons to compare the old and refined worlds at the same camera pose. The WebGL viewer uses the recorded layer order. In standard PLY viewers, the imported Gaussians are composited in the viewer's normal depth order. The commands below reproduce the refinement and export the finished PLY from the stored checkpoint. The refinement was run on one Apple M4 Pro with SDXL on Metal and DA2 on the CPU. The CLI also supports the CUDA environment above with `--device cuda`.
+The saved intermediate ray-aligned scene is the baseline for the final comparison. The commands below reproduce this intermediate refinement. The next section reproduces the current replay and PLY. The refinement was run on one Apple M4 Pro with SDXL on Metal and DA2 on the CPU. The CLI also supports the CUDA environment above with `--device cuda`.
 
 ```sh
 refine_scratch="$(mktemp -d)"
@@ -114,10 +114,34 @@ PYTHONPATH=src PYTORCH_ENABLE_MPS_FALLBACK=1 python village_refine.py \
   --input inputs/village-refine.json --route inputs/village-route.json \
   --base assets/village-movement-base.npz --sdxl models/SDXL --depth models/DA2-small \
   --device mps --output "$refine_scratch/run"
-python export_splats.py assets/village-world.npz replay/village/village.ply --include-background
 ```
 
 The refinement run writes its HTML viewer, MP4, matched views, and metrics to the specified output directory.
+
+## Continuous village panorama on KCLOUD
+
+The narrow repair aligned depth but left visible changes in brushwork and several rim traces. We retain the center of the anchor and regenerate its surroundings jointly in one padded (1152 × 648) view. We reflect reliable RGB inward from the anchor and the existing exterior to initialize a wide overlap with continuous color. SDXL repaints the shared surroundings, then targeted upper and lower masks continue the sky and meadow. DA2 estimates depth on that full image. We fit the common depth gauge and interpolate same-ray overlap residuals before lifting the result. The Gaussian scene uses a single depth-sorted set with 26,553 original center splats and 176,243 splats overall. An additional advance-view pass targets residual occlusion holes.
+
+The final model inference ran on one KCLOUD GRID A100D-20C with PyTorch 2.6.0+cu124, CUDA 12.4, and Diffusers 0.36.0. PyTorch's peak allocation was 9.50 GiB and its peak reservation was 12.16 GiB. We evaluated five KCLOUD candidates with seeds 32651–32655 across different overlap widths and repaint regions. Seed 32655 provided the most coherent left and right surrounds while preserving the center composition. Seeds 32659, 32660, and 32658 are the selected run's sky, ground, and advance passes. [Prompts and seeds](inputs/village-panorama.json) · [KCLOUD record](evidence/village/panorama.json)
+
+Mean low-opacity area over the same 97 frames changes from 0.039% to 0.047%. The share with alpha at least 0.8 changes from 95.85% to 93.94%. In a fixed 10 px band around the projected old rim at the held-out retreat pose, the area with alpha below 0.8 changes from 3.70% to 0.98%. Median relative depth error on the held-out overlap goes from 18.88% after the global fit to 2.33% after local ray correction. The paired renders show the texture changes where the new surroundings meet the retained village. [Before and after](figures/village-panorama.png)
+
+Open `replay/village/viewer.html` and use **이전 버전** and **연속 재생성** to compare the two scenes at the same pose. Use the four inspection buttons or move and look freely. The command below exports the stored final Gaussian scene for SuperSplat.
+
+```sh
+python export_splats.py assets/village-world.npz replay/village/village.ply
+```
+
+With the above KCLOUD environment and the official model directories available, run the selected experiment from the submission directory.
+
+```sh
+panorama_scratch="$(mktemp -d)"
+CUDA_VISIBLE_DEVICES=0 PYTHONPATH=src python village_panorama.py \
+  --input inputs/village-panorama.json --route inputs/village-route.json \
+  --base assets/village-ray-base.npz --anchor-world assets/village-movement-base.npz \
+  --anchor-image figures/village-anchor.png --sdxl models/SDXL --depth models/DA2-small \
+  --device cuda --output "$panorama_scratch/run"
+```
 
 ## Resources
 
