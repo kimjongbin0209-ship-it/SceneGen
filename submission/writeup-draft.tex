@@ -28,11 +28,11 @@ earlier RGB-D observations, inpaints missing content with SDXL Base, and back-pr
 aligned monocular depth into Gaussians. We test additions on the original route and
 represent the last uncovered regions in a separate background layer. Across 138
 interpolated poses, mean surface support increases from 76.49\% for the small
-scene to 94.84\% after geometric expansion and repair. The original layered expansion
+scene to 94.84\% after geometric expansion and repair. The final layered render
 reaches 99.99\% alpha support. Recorded peak device use is 13.52~GiB on one
-20~GB KCLOUD vGPU. Paired views corroborate new 3D samples. We test seam
-width and Gaussian sampling density, then calibrate the reconstructed coat
-and grass as separate surfaces in the pasture.
+20~GB KCLOUD vGPU. A second pass uses paired views to corroborate new 3D
+samples in the pasture and a watercolor village. This reduces detached cow
+silhouette fragments and improves visible support in the village.
 \end{abstract}
 
 \section{Visual direction}
@@ -213,58 +213,50 @@ used the trimmed wide-right variant as the input for the movement test.
 
 
 \clearpage
-\section{Rear surfaces and seam refinement}
+\section{Multi-view geometry refinement}
 
-\paragraph{Rear-surface reconstruction.}
-In the paired-view baseline, samples must agree in RGB and depth in a second
-camera. To refine the cattle, we segment the generated anchor and remove
-2,502 points between reliable foreground and terrain depths. A torso fit from
-the saved 3D points determines the missing-region mask in six cameras per
-animal. SDXL Base inpaints each view, and DA2 depth is registered along shared
-camera rays following LucidDreamer \citep{luciddreamer}. Corroborated rear
-proposals add 3,692 splats. The nearly profile proposals fail the agreement
-check. A larger cut exposes new holes and is held.
-
-\paragraph{Separate grass and coat.}
-We preserve all 9,087 splats from the 0.30~m seam patch. In the new local
-repair, we fit sloped ground from observed grass, inpaint ground separately,
-and register the new depth to the grass rays. A 6.4~cm world-space grid
-defines the footprint density along the surface. We inpaint the cow against
-the completed ground and register its depth to a fitted torso and visible
-coat. Color and depth agreement in a second view gates each new coat sample.
-The repair adds 15,084 grass and 40,746 coat splats. On the two rear
-cameras, low opacity within the fitted ground patch drops from 0.60\%
-and 0.40\% to 0.00\%. The complete rear frames still show distorted
-cow silhouettes and missing background.
+\paragraph{Paired acquisition.}
+Our baselines build on the village's ray-aligned seam repair
+(\(\varepsilon=0.28\)~m), joint panorama regeneration, and the
+pasture's appearance-only panorama pass. We render whole views from
+six translated and rotated poses per scene, mask coherent low-support regions,
+and inpaint with SDXL Base. Following LucidDreamer \citep{luciddreamer}, we fit
+DA2 depth to the saved projection and interpolate residuals along camera rays.
+Each candidate splat must agree in depth and RGB with an independent nearby
+view before we fuse it into the shared cloud. Terrain patches must also
+connect to a supported boundary and respect the existing foreground.
+In the pasture, anchor masks localize silhouette depth corrections and
+help remove auxiliary samples unsupported by the anchor.
 
 \begin{figure}[H]
 \centering
-\includegraphics[width=\linewidth]{figures/meadow-layer-passes.jpg}
-\caption{Matching side and rear pasture cameras. The rows show the narrow-seam
-input, completed grass with retained coat, and the combined reconstruction.}
-\label{fig:repair}
+\includegraphics[width=\linewidth]{figures/meadow-multiview.png}\\[3pt]
+\includegraphics[width=\linewidth]{figures/village-multiview.png}
+\caption{Matched poses in the pasture (top) and village (bottom).
+Within each grid, the upper row is the input and the lower row is the
+multi-view result. These comparisons include off-axis inspection poses
+outside the inpainting cameras.}
+\label{fig:multiview}
 \end{figure}
 
-\paragraph{Width and density.}
-In a padded view, we project a metric half-width along the existing join,
-repaint using context from both sides, and replace visible splats where the
-aligned depth supports a connected surface. Sampling each RGB-D patch at
-strides~2 and~1 separates density from the painted content. At half-width
-0.30~m, the pasture adds 2,268 or 9,087 splats. At 0.95~m it adds 3,343 or
-13,408. Dense narrow replacement gives the smallest mean rim color jump
-(6.18 to 5.59 levels on the 8-bit scale). Full-route support changes from
-99.97\% to 99.78\%. In the village, dense replacement at 0.48~m reduces
-the weak-alpha area around the rim from 7.36\% to 1.97\%, averaged over four
-inspection cameras. The resulting pasture and village contain 501,906 and
-222,938 splats.
+\paragraph{Checks.}
+On the pasture, we move 504 splats along anchor rays, remove 1,413
+auxiliary samples, and add 161 corroborated splats. At the two oblique
+poses, the number of detached pixels in isolated cow-silhouette renders
+(\(\alpha>0.55\)) falls from 717 to 164. The full-scene rear contours
+remain incomplete. In the village, we add 8,160 splats. Average support
+in the 97 matched CUDA frames rises from 82.71\% to 87.67\%,
+while the mean share below \(\alpha=0.35\) falls from 0.132\% to 0.090\%.
+The widest side views still expose the edge of the scene.
 
 \paragraph{Reproduction.}
 Run the commands in \texttt{README.md} with the supplied baseline worlds
-and pinned checkpoints. The records give all tested widths, acquisition
-poses and seeds, and matched renders. All new inference and 3D rendering
-ran on one KCLOUD GRID A100D-20C. The cow pass peaked at 11.55~GiB. The
-deliverables include export instructions for the browser and SuperSplat
-\citep{supersplat}.
+and pinned checkpoints. Per scene, we tested five sequential proposals and
+two runs of six paired proposals. We selected the setup with boundary
+attachment and fewer detached additions. Both selected runs took place on
+one KCLOUD GRID A100D-20C. The peak recorded device use was 11.55~GiB.
+The folder gives the full prompts, poses, seeds, CUDA records, and export
+commands for the browser and SuperSplat \citep{supersplat}.
 
 \paragraph{Inputs and disclosure.}
 SDXL Base and non-generative DA2 supply the pretrained weights. RGB-D guides,

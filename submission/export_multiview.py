@@ -27,19 +27,13 @@ def export(config, route, base, world, output):
     title = "알프스 목초지" if meadow else "수채화 마을"
     labels = (["정면", "왼쪽 사선", "오른쪽 사선", "뒤로 이동"] if meadow
               else ["왼쪽 사선", "오른쪽 사선", "앞으로 이동", "뒤로 이동"])
-    route_inspections = config["inspect"] if "inspect" in config else config["inspection"][:len(labels)]
-    route_stations = [(label, row["pose"]) for label, row in zip(labels, route_inspections, strict=True)]
-    extra_labels = {"Holstein rear": "홀스타인 뒤", "Jersey rear": "저지 뒤"}
-    extra_stations = [
-        (extra_labels.get(row["label"], row["label"]), row["pose"])
-        for row in config.get("inspection", ())[len(labels):]
-    ]
-    stations = route_stations + extra_stations
+    inspections = list(zip(labels, config["inspect"], strict=True))
+    stations = [(label, row["pose"]) for label, row in inspections]
     poses = np.asarray(path)[:, 1:]
     # Treat a 25-degree yaw change as one meter when finding the nearest tour stop.
     seconds = [
         path[np.linalg.norm((poses - pose) * [1, 1, .04], axis=1).argmin()][0]
-        for _, pose in route_stations
+        for _, pose in stations
     ]
     coordinates = np.concatenate((poses[:, :2], np.array([pose[:2] for _, pose in stations])))
     bounds = np.r_[coordinates.min(axis=0) - .5, coordinates.max(axis=0) + .5].tolist()
