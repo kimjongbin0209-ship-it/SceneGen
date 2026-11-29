@@ -25,13 +25,13 @@ BENCH = ROOT / "hypersim"
 
 
 class MetricDepth:
-    def __init__(self, domain, device, folder=None):
+    def __init__(self, domain, device, folder=None, *, size="Large"):
         import torch
         from transformers import AutoImageProcessor, AutoModelForDepthEstimation
 
         self.device = device
-        self.name = "Depth-Anything-V2-Metric-" + domain + "-Large-hf"
-        folder = folder or PUBLIC / ("DA2-Metric-" + domain + "-Large")
+        self.name = f"Depth-Anything-V2-Metric-{domain}-{size}-hf"
+        folder = folder or PUBLIC / f"DA2-Metric-{domain}-{size}"
         self.processor = AutoImageProcessor.from_pretrained(
             folder, local_files_only=True, use_fast=False
         )

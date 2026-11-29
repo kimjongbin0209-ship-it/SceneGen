@@ -7,14 +7,18 @@ from pathlib import Path
 
 
 def sha256(path):
+    digest = hashlib.sha256()
     with path.open("rb") as stream:
-        return hashlib.file_digest(stream, "sha256").hexdigest()
+        for block in iter(lambda: stream.read(2 ** 20), b""):
+            digest.update(block)
+    return digest.hexdigest()
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("directory", type=Path)
     parser.add_argument("--download", action="store_true")
+    parser.add_argument("--with-village", action="store_true", help="Also include the depth checkpoint for the village pilot")
     args = parser.parse_args()
 
     evidence = Path(__file__).with_name("evidence")
@@ -33,6 +37,11 @@ def main():
          {"model.safetensors": generation["depth_weights"],
           "preprocessor_config.json": "533b16a60445d7cab5086d39b45f92be45624b977972c62d5984d93e98366063"}),
     )
+    if args.with_village:
+        checkpoints += (("DA2-small", "depth-anything/Depth-Anything-V2-Metric-Outdoor-Small-hf",
+                         "fd2c22027eaf20374204f14099b8341e1925ad39", ["config.json"],
+                         {"model.safetensors": "ad065c77a7421ca55159a1f0db9433397a607690f2d76bb8a6fc54b1be7a3124",
+                          "preprocessor_config.json": "533b16a60445d7cab5086d39b45f92be45624b977972c62d5984d93e98366063"}),)
     for folder, repo, revision, configs, expected in checkpoints:
         path = args.directory / folder
         if args.download:

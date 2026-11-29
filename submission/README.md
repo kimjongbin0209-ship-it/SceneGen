@@ -1,10 +1,11 @@
-# Extending a Pastoral Scene with Visibility-Checked Gaussian Fusion
+# Visibility-Checked Text-to-3D Scene Expansion
 
 The submission shows a static Alpine pasture with two grazing cows and a timber cabin. Its 12-second camera route starts behind the original view, passes the scene from both sides, and returns to its starting pose.
 
 - [Walkthrough MP4](assets/meadow-tour.mp4)
 - [Saved layered Gaussian world](assets/meadow-world.npz)
 - [Report draft](writeup-draft.pdf)
+- [Stylized village walkthrough](assets/village-tour.mp4) · [Village Gaussian world](assets/village-world.npz)
 
 ## Open the scene
 
@@ -51,9 +52,30 @@ Use a fresh output directory. The script generates the selected anchor batch, th
 
 The A4 report uses the official NeurIPS 2026 preprint style. Place the unmodified `neurips_2026.sty` next to the source and run `latexmk -pdf writeup-draft.tex`. Fill the team information and name the final file `Team_{TEAM ID}_writeup.pdf`. [NeurIPS style](https://neurips.cc/Conferences/2026/CallForPapers) · [CreativeGen submission rules](https://generative-models.kaist.ac.kr/creativegen/#what-to-submit)
 
+## Stylized village pilot
+
+The full positive and negative prompts for both SDXL text encoders are in [village.json](inputs/village.json). The output is an original hand-painted animation-style village. A single 1024 × 576 anchor uses seed 27641, 28 steps, and CFG 6.5. The visibility check compares the anchor-only and expanded scene along the same 72-frame route.
+The two coarse wide proposals were held. Trimming the already generated wide-right proposal
+removed 1,443 conflicting splats and raised route support from 82.03% to 89.71% with zero
+remaining violations in the protected view. The native-resolution run selected the nearer
+right pose and reached 89.45%. Both tested left proposals exceeded the held-out depth limit.
+The displayed variant uses the trimmed wide-right proposal.
+
+The local experiment used Apple M4 Pro with PyTorch 2.9.1, Diffusers 0.36.0, Transformers 4.57.3, and Accelerate 1.13.0. SDXL runs on Metal, and the smaller DA2 Outdoor checkpoint and Gaussian renderer run on the CPU. The meadow's KCLOUD memory measurement applies to the meadow pipeline. The pilot CLI also accepts a CUDA device. Install the listed runtime libraries and FFmpeg, and use the same model weights to re-create the pilot. The checkpoint helper can also download the village model using `python models.py models --download --with-village`.
+
+```sh
+PYTHONPATH=src PYTORCH_ENABLE_MPS_FALLBACK=1 python village.py \
+  --input inputs/village.json --sdxl models/SDXL --depth models/DA2-small \
+  --device mps --ranking coarse-trim --output replay/village-generated
+python export_figures.py replay/meadow-generated figures --village replay/village-generated
+python export_splats.py replay/village-generated/world.npz replay/village-generated/village.ply
+```
+
+Use `--ranking coarse` for the initial wide-view trials or `--ranking native` to test resolution-matched ranking with selective footprint removal. Use separate output paths. The stored [pilot records](evidence/village/) capture the candidates, thresholds, and per-frame support. Open the local `replay/village/viewer.html`, or import `replay/village/village.ply` into SuperSplat.
+
 ## Resources
 
 - [SDXL Base 1.0 weights and license](https://huggingface.co/stabilityai/stable-diffusion-xl-base-1.0) · [SDXL paper](https://arxiv.org/abs/2307.01952)
-- [Depth Anything V2 Metric Outdoor Large checkpoint and license](https://huggingface.co/depth-anything/Depth-Anything-V2-Metric-Outdoor-Large-hf) · [Depth Anything V2 paper](https://arxiv.org/abs/2406.09414)
+- [Depth Anything V2 Metric Outdoor Large checkpoint and license](https://huggingface.co/depth-anything/Depth-Anything-V2-Metric-Outdoor-Large-hf) · [Depth Anything V2 paper](https://arxiv.org/abs/2406.09414) · [Metric Outdoor Small checkpoint](https://huggingface.co/depth-anything/Depth-Anything-V2-Metric-Outdoor-Small-hf)
 - [3D Gaussian Splatting paper](https://repo-sam.inria.fr/fungraph/3d-gaussian-splatting/) · [gsplat 1.5.3](https://docs.gsplat.studio/versions/1.5.3/)
 - [PyTorch](https://pytorch.org/) · [Diffusers 0.35.2](https://github.com/huggingface/diffusers/tree/v0.35.2) · [Transformers 4.55.4](https://github.com/huggingface/transformers/tree/v4.55.4) · [Accelerate](https://github.com/huggingface/accelerate) · [NumPy](https://numpy.org/) · [SciPy](https://scipy.org/) · [OpenCV](https://opencv.org/) · [Pillow](https://python-pillow.org/) · [FFmpeg](https://ffmpeg.org/)

@@ -53,10 +53,19 @@ def export(root, figures, video):
                 raise OSError(f"Could not encode {video}")
 
 
+def export_village(root, figures):
+    depth_preview(root / "depth.npz", figures / "village-depth.png")
+    for name in ("anchor.png", "center-after.png"):
+        copyfile(root / name, figures / f"village-{name}")
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("root", type=Path)
     parser.add_argument("figures", type=Path)
     parser.add_argument("--video", type=Path)
+    parser.add_argument("--village", type=Path, help="Also export the panels from a village pilot run")
     args = parser.parse_args()
     export(args.root, args.figures, args.video)
+    if args.village:
+        export_village(args.village, args.figures)

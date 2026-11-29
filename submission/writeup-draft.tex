@@ -9,9 +9,9 @@
 \makeatletter
 \renewcommand{\@noticestring}{KAIST AIC313 / CS378 CreativeGen write-up draft.}
 \makeatother
-\hypersetup{pdftitle={Extending a Pastoral Scene with Visibility-Checked Gaussian Fusion},
+\hypersetup{pdftitle={Visibility-Checked Text-to-3D Scene Expansion},
   pdfsubject={KAIST CreativeGen write-up draft}}
-\title{Extending a Pastoral Scene with Visibility-Checked Gaussian Fusion}
+\title{Visibility-Checked Text-to-3D Scene Expansion}
 \author{[Teammate names and student IDs] \\
   KAIST AIC313 / CS378 CreativeGen, Team [ID]}
 \newcommand{\panel}[3]{%
@@ -30,7 +30,8 @@ represent the last uncovered regions in a separate background layer. Across 138
 interpolated poses, mean surface support increases from 76.49\% for the small
 scene to 94.84\% after geometric expansion and repair. The final layered render
 reaches 99.99\% alpha support. Recorded peak device use is 13.52~GiB on one
-20~GB KCLOUD vGPU.
+20~GB KCLOUD vGPU. A stylized village pilot tests selective removal of splats
+that disturb protected views.
 \end{abstract}
 
 \section{Visual direction}
@@ -130,6 +131,26 @@ established surfaces. The final scene renders a separate set of splats from resi
 RGB-D rays beneath the primary surface at every pose. For premultiplied colors,
 \(C=C_p+(1-\alpha_p)C_b\).
 
+
+\paragraph{Selecting and repairing a camera.}
+In the village pilot we score candidate poses by uncovered pixels from the current
+scene. A resolution-matched pass evaluates support at the inpainting resolution
+and favors poses with at least 65\% overlap, using the strongest overlap if
+all poses fall below this bound. Candidates still pass the depth
+audit. For a candidate that changes the protected renders, we trace violated
+pixels back to the projected footprints of new splats, remove those splats, and
+render again before committing the update.
+
+\begin{figure}[H]
+\centering
+\panel{.31\linewidth}{village-anchor.png}{SDXL anchor}\hfill
+\panel{.31\linewidth}{village-depth.png}{DA2 depth}\hfill
+\panel{.31\linewidth}{village-center-after.png}{3DGS render}
+\caption{The village pilot tests the same text-to-depth workflow on a
+hand-painted scene. The prompts for both SDXL text encoders are in the inputs.}
+\label{fig:village}
+\end{figure}
+
 \clearpage
 \section{Experiments}
 \paragraph{Samples and selection.}
@@ -175,6 +196,21 @@ the rear pose (Figure~\ref{fig:back}), supported rays increase from 378,443 to
 518,400. The original 73 checked poses show zero lost supported rays, zero
 foreground-depth violations, and zero opaque pixels above the RGB threshold.
 
+
+\paragraph{Stylized village pilot.}
+A second prompt depicts a hand-painted valley with cedar cottages and warm ochre
+roofs. We used anchor seed 27641 and DA2 Metric Outdoor Small. The coarse pass
+held its left candidate (seed 28641) for 14.09\% depth error and its right
+candidate (28642) for 1,999 changed pixels in the protected view. Using the same
+right proposal, trimming 1,443 splat footprints reduced that count to zero and
+increased target-view support from 72.43\% to 95.16\%. The right-only repair raised
+mean support on the 72-frame tour from 82.03\% to 89.71\%. A native-resolution
+selection accepted the nearer right proposal (seed 28643) and reached
+89.45\%. Its nearer left proposal (28641) exceeded the depth limit. We
+selected the trimmed wide-right variant for its higher measured support.
+
+
+
 \clearpage
 \section{Discussion and reproduction}
 \paragraph{Scope and limitations.}
@@ -195,7 +231,10 @@ python export\_figures.py replay/meadow-generated figures
 \end{quote}
 The script generates the small world from the prompt and runs all expansion
 stages. The bundled Gaussian world can also be viewed directly.
-The PLY exporter converts its primary Gaussians for SuperSplat \citep{supersplat}.
+The PLY exporter converts the primary Gaussians for SuperSplat \citep{supersplat}.
+The village pilot used Metal for SDXL and the CPU for depth and rasterization.
+The bundled README gives the command for \texttt{village.py} and its recorded
+software versions.
 
 \paragraph{Inputs and disclosure.}
 We use the official SDXL Base and non-generative DA2 checkpoints. The scene
@@ -216,7 +255,8 @@ Splatting Scenes. IEEE TVCG, 2025. \href{https://doi.org/10.1109/TVCG.2025.36114
 \href{https://huggingface.co/stabilityai/stable-diffusion-xl-base-1.0}{Base weights and license}.
 \bibitem{da2} Yang et al. Depth Anything V2. NeurIPS, 2024.
 \href{https://arxiv.org/abs/2406.09414}{Paper}.
-\href{https://huggingface.co/depth-anything/Depth-Anything-V2-Metric-Outdoor-Large-hf}{Metric Outdoor Large weights}.
+\href{https://huggingface.co/depth-anything/Depth-Anything-V2-Metric-Outdoor-Large-hf}{Outdoor Large} and
+\href{https://huggingface.co/depth-anything/Depth-Anything-V2-Metric-Outdoor-Small-hf}{Outdoor Small weights}.
 \bibitem{gaussians} Kerbl et al. 3D Gaussian Splatting for Real-Time Radiance Field Rendering.
 SIGGRAPH, 2023. \href{https://repo-sam.inria.fr/fungraph/3d-gaussian-splatting/}{Paper}.
 \href{https://docs.gsplat.studio/versions/1.5.3/}{gsplat 1.5.3}.
