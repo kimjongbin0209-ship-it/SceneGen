@@ -59,7 +59,7 @@ The two coarse wide proposals were held. Trimming the already generated wide-rig
 removed 1,443 conflicting splats and raised route support from 82.03% to 89.71% with zero
 remaining violations in the protected view. The native-resolution run selected the nearer
 right pose and reached 89.45%. Both tested left proposals exceeded the held-out depth limit.
-The displayed variant uses the trimmed wide-right proposal.
+The trimmed wide-right proposal provides the input for the movement experiment below.
 
 The local experiment used Apple M4 Pro with PyTorch 2.9.1, Diffusers 0.36.0, Transformers 4.57.3, and Accelerate 1.13.0. SDXL runs on Metal, and the smaller DA2 Outdoor checkpoint and Gaussian renderer run on the CPU. The meadow's KCLOUD memory measurement applies to the meadow pipeline. The pilot CLI also accepts a CUDA device. Install the listed runtime libraries and FFmpeg, and use the same model weights to re-create the pilot. The checkpoint helper can also download the village model using `python models.py models --download --with-village`.
 
@@ -71,7 +71,26 @@ python export_figures.py replay/meadow-generated figures --village replay/villag
 python export_splats.py replay/village-generated/world.npz replay/village-generated/village.ply
 ```
 
-Use `--ranking coarse` for the initial wide-view trials or `--ranking native` to test resolution-matched ranking with selective footprint removal. Use separate output paths. The stored [pilot records](evidence/village/) capture the candidates, thresholds, and per-frame support. Open the local `replay/village/viewer.html`, or import `replay/village/village.ply` into SuperSplat.
+Use `--ranking coarse` for the initial wide-view trials or `--ranking native` to test resolution-matched ranking with selective footprint removal. Use separate output paths. The stored [pilot records](evidence/village/) capture the candidates, thresholds, and per-frame support.
+
+## Inpainting along village camera movement
+
+The [route input](inputs/village-route.json) specifies turns of 15° in each direction, a 2 m advance, and a 1.25 m retreat. We render each target pose using the current Gaussian scene and inpaint connected weak-opacity areas. A narrow overlap ring permits blending, and RGB outside the edit remains fixed. A candidate joins the primary cloud only after depth alignment and protection checks. For residual holes, the second pass reflects observed edge texture to initialize SDXL inpainting, then renders the resulting lower-confidence splats beneath the primary scene.
+
+Across 97 matched frames, mean low-opacity area (alpha below 0.35) fell from 5.31% to 0.15%. Mean support (alpha at least 0.8) rose from 89.72% to 95.48%. A color check identified a flat, matte-like right strip in the provisional result. Re-inpainting that strip reduced the matte-like area from 20.48% to 0.43% at that camera. The original anchor Gaussians were retained. The protection test uses the trusted part of the input, and the run record also reports changes against the complete original view. Residual gaps and stylized boundaries remain at the edges.
+
+The [saved input world](assets/village-base.npz) comes from the trimmed wide-right pilot. The [movement record](evidence/village/movement.json) stores the generation schedules, camera poses, seeds, depth outcomes, and matched render measurements. The [before-and-after figure](figures/village-movement.png) uses the same four camera poses in both rows.
+
+```sh
+route_scratch="$(mktemp -d)"
+PYTHONPATH=src PYTORCH_ENABLE_MPS_FALLBACK=1 python village_route.py \
+  --input inputs/village.json --route inputs/village-route.json \
+  --base assets/village-base.npz --sdxl models/SDXL --depth models/DA2-small \
+  --device mps --output "$route_scratch/run"
+python export_splats.py "$route_scratch/run/world.npz" "$route_scratch/village.ply" --include-background
+```
+
+Open `replay/village/viewer.html` to turn or move freely within the demonstrated route and switch between the starting and extended worlds at the same camera pose. The WebGL viewer uses the recorded layer order. In standard PLY viewers, the imported Gaussians are composited in the viewer's normal depth order.
 
 ## Resources
 

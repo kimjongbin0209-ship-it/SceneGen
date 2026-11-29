@@ -1,0 +1,199 @@
+{
+  "size_px": [
+    768,
+    432
+  ],
+  "steps": 26,
+  "guidance": 6.5,
+  "strength": 0.86,
+  "fps": 12,
+  "baseline_protected": [
+    [
+      0,
+      0,
+      0
+    ],
+    [
+      0.14,
+      -0.34,
+      -10
+    ],
+    [
+      0.14,
+      0.34,
+      10
+    ]
+  ],
+  "acquisition": [
+    {
+      "id": "left-overlap",
+      "pose": [
+        0,
+        0,
+        -9
+      ],
+      "seed": 29641
+    },
+    {
+      "id": "left",
+      "pose": [
+        0,
+        0,
+        -15
+      ],
+      "seed": 29642
+    },
+    {
+      "id": "right",
+      "pose": [
+        0,
+        0,
+        15
+      ],
+      "seed": 29643
+    },
+    {
+      "id": "forward",
+      "pose": [
+        2,
+        0,
+        0
+      ],
+      "seed": 29644
+    },
+    {
+      "id": "back",
+      "pose": [
+        -1.25,
+        0,
+        0
+      ],
+      "seed": 29645
+    }
+  ],
+  "route": [
+    {
+      "time": 0,
+      "pose": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "time": 1,
+      "id": "left",
+      "pose": [
+        0,
+        0,
+        -15
+      ]
+    },
+    {
+      "time": 2,
+      "pose": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "time": 3,
+      "id": "right",
+      "pose": [
+        0,
+        0,
+        15
+      ]
+    },
+    {
+      "time": 4,
+      "pose": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "time": 5,
+      "id": "forward",
+      "pose": [
+        2,
+        0,
+        0
+      ]
+    },
+    {
+      "time": 6,
+      "pose": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "time": 7,
+      "id": "back",
+      "pose": [
+        -1.25,
+        0,
+        0
+      ]
+    },
+    {
+      "time": 8,
+      "pose": [
+        0,
+        0,
+        0
+      ]
+    }
+  ],
+  "background": {
+    "strength": 0.62,
+    "repair_prompt": "A continuous full-bleed hand-painted countryside of cedar cottages, leafy trees, distant green hills, wildflowers and the warm ochre lane. Continue the same watercolor and gouache landscape through the newly exposed edges. Preserve the original viewpoint, sunlight direction and fine pencil contours.",
+    "repair_prompt_2": "Seamless panoramic Japanese animated village background. Layered olive foliage, sunlit moss, mellow terracotta, slopes softened by summer haze, fine watercolor grain, visible brushwork. Continue natural scenery to every edge of the image.",
+    "negative_prompt": "frame, border, panel, stripes, blank margins, white strip, rigid vertical edge, collage, text, watermark, characters, photograph, fisheye, distorted buildings, duplicated roofs, harsh CGI, clipped colors",
+    "negative_prompt_2": "decorative frame, border, vignette, blank canvas, empty band, gutter, seam, flat rectangle, split screen, lettering, oversaturated, plastic render, glowing edge, extreme perspective, blur",
+    "views": [
+      {
+        "id": "left",
+        "pose": [
+          0,
+          0,
+          -15
+        ],
+        "seed": 30641
+      },
+      {
+        "id": "back",
+        "pose": [
+          -1.25,
+          0,
+          0
+        ],
+        "seed": 30642
+      },
+      {
+        "id": "forward",
+        "pose": [
+          2,
+          0,
+          0
+        ],
+        "seed": 30643
+      }
+    ]
+  },
+  "refresh_right": {
+    "id": "right",
+    "pose": [
+      0,
+      0,
+      15
+    ],
+    "seed": 30644,
+    "repair_prompt": "Continue the borderless watercolor hillside village to the right, with sunlit leafy trees, hedgerows, grass and low stone terraces joining the existing painted green slopes. Extend the original foliage shapes through the edge with delicate pencil and soft gouache texture.",
+    "repair_prompt_2": "Full-bleed pastoral animation background. Staggered shrubs, olive and golden summer trees, warm masonry and natural grass. Continue the landscape out of frame with soft watercolor paper grain and matching late afternoon light."
+  }
+}

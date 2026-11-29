@@ -207,12 +207,36 @@ increased target-view support from 72.43\% to 95.16\%. The right-only repair rai
 mean support on the 72-frame tour from 82.03\% to 89.71\%. A native-resolution
 selection accepted the nearer right proposal (seed 28643) and reached
 89.45\%. Its nearer left proposal (28641) exceeded the depth limit. We
-selected the trimmed wide-right variant for its higher measured support.
+used the trimmed wide-right variant as the input for the movement test.
 
 
 
 \clearpage
-\section{Discussion and reproduction}
+\section{Movement test and reproduction}
+
+\paragraph{Inpainting along camera movement.}
+From the trimmed village, we inpainted weakly covered areas exposed by
+\(15^\circ\) turns, a 2~m advance, and a 1.25~m retreat. Depth-aligned
+samples first extend the primary cloud. The remaining holes use a reflected
+edge initialization and inpainted background splats. A matte-color check
+flagged a flat strip at the right image edge. Replacing provisional splats there reduced
+the measured matte area from 20.48\% to 0.43\%. Across 97 matched poses,
+mean low-opacity area fell from 5.31\% to 0.15\%.
+
+\begin{center}
+\small
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Target camera, \(\alpha<0.35\) & Before (\%) & After (\%) \\
+\midrule
+Left turn & 24.64 & \(<0.01\) \\
+Right turn & 6.80 & 0.01 \\
+Advance & 0.57 & 0.42 \\
+Retreat & 13.50 & 1.06 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
 \paragraph{Scope and limitations.}
 Coverage measures rendered opacity. Animal silhouettes can break at oblique
 views, and grass seams remain at the limits of the path. The background layer
@@ -233,8 +257,8 @@ The script generates the small world from the prompt and runs all expansion
 stages. The bundled Gaussian world can also be viewed directly.
 The PLY exporter converts the primary Gaussians for SuperSplat \citep{supersplat}.
 The village pilot used Metal for SDXL and the CPU for depth and rasterization.
-The bundled README gives the command for \texttt{village.py} and its recorded
-software versions.
+The bundled README gives commands for the pilot (\texttt{village.py}) and
+the movement test (\texttt{village\_route.py}), including their camera inputs.
 
 \paragraph{Inputs and disclosure.}
 We use the official SDXL Base and non-generative DA2 checkpoints. The scene

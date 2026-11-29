@@ -46,13 +46,13 @@ def load_pipeline(model, device):
     return pipe
 
 
-def sample(pipe, cfg, seed, *, repair=None):
+def sample(pipe, cfg, seed, *, repair=None, strength=0.74):
     width, height = cfg["size_px"]
     repair_args = {}
     if repair is not None:
         guide, edit = repair
         repair_args = {"image": Image.fromarray(guide), "mask_image": Image.fromarray(edit.astype("u1") * 255),
-                       "strength": 0.74}
+                       "strength": strength}
     first, second = ("prompt", "prompt_2") if repair is None else ("repair_prompt", "repair_prompt_2")
     prompts = {"prompt": cfg[first], "prompt_2": cfg[second], "negative_prompt": cfg["negative_prompt"],
                "negative_prompt_2": cfg["negative_prompt_2"]}
