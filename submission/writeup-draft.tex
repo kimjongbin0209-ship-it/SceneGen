@@ -30,8 +30,9 @@ represent the last uncovered regions in a separate background layer. Across 138
 interpolated poses, mean surface support increases from 76.49\% for the small
 scene to 94.84\% after geometric expansion and repair. The final layered render
 reaches 99.99\% alpha support. Recorded peak device use is 13.52~GiB on one
-20~GB KCLOUD vGPU. A separate watercolor village uses boundary-ray alignment and joint
-panorama regeneration to improve continuity during camera movement.
+20~GB KCLOUD vGPU. A second pass uses paired views to corroborate new 3D
+samples in the pasture and a watercolor village. This reduces detached cow
+silhouette fragments and improves visible support in the village.
 \end{abstract}
 
 \section{Visual direction}
@@ -212,58 +213,50 @@ used the trimmed wide-right variant as the input for the movement test.
 
 
 \clearpage
-\section{Village continuity and reproduction}
+\section{Multi-view geometry refinement}
 
-\paragraph{Movement and ray alignment.}
-Inpainting extends the village through \(15^\circ\) turns, a 2~m advance,
-and a 1.25~m retreat. Across 97 poses, the mean area with \(\alpha<0.35\)
-falls from 5.31\% to 0.15\%. Following LucidDreamer \citep{luciddreamer},
-we fit the monocular depth to the projected surface and interpolate signed
-residuals along camera rays. Repainting a narrow strip with
-\(\varepsilon=0.28\)~m reduces the typical depth jump but leaves a visible
-rim where independently generated brushwork meets.
-
-\paragraph{Joint panorama regeneration.}
-We anchor the central village and blend reflected RGB context from both
-sides of the rim in a \(1152\times648\) view. Masked SDXL Base regenerates the
-surroundings jointly. Two further masks extend the upper sky and lower meadow.
-DA2 estimates depth from the resulting image. We blend registered and observed
-inverse depth in the overlap and project the image into a single depth-sorted
-Gaussian scene. The experiment retains 26,553 original central splats and adds
-a masked pass for the advancing camera.
+\paragraph{Paired acquisition.}
+Our baselines build on the village's ray-aligned seam repair
+(\(\varepsilon=0.28\)~m), joint panorama regeneration, and the
+pasture's appearance-only panorama pass. We render whole views from
+six translated and rotated poses per scene, mask coherent low-support regions,
+and inpaint with SDXL Base. Following LucidDreamer \citep{luciddreamer}, we fit
+DA2 depth to the saved projection and interpolate residuals along camera rays.
+Each candidate splat must agree in depth and RGB with an independent nearby
+view before we fuse it into the shared cloud. Terrain patches must also
+connect to a supported boundary and respect the existing foreground.
+In the pasture, anchor masks localize silhouette depth corrections and
+help remove auxiliary samples unsupported by the anchor.
 
 \begin{figure}[H]
 \centering
-\includegraphics[width=\linewidth]{figures/village-panorama.png}
-\caption{Same-camera comparison with the ray-aligned strip baseline. Joint
-regeneration connects the village to the meadow and foliage around the former rim.}
-\label{fig:village-panorama}
+\includegraphics[width=\linewidth]{figures/meadow-multiview.png}\\[3pt]
+\includegraphics[width=\linewidth]{figures/village-multiview.png}
+\caption{Matched poses in the pasture (top) and village (bottom).
+Within each grid, the upper row is the input and the lower row is the
+multi-view result. These comparisons include off-axis inspection poses
+outside the inpainting cameras.}
+\label{fig:multiview}
 \end{figure}
 
 \paragraph{Checks.}
-At the held-out retreat pose, the share of pixels with \(\alpha<0.8\) in the
-same rim band changes from 3.70\% to 0.98\%. Across the 97-pose route, mean
-low-opacity area changes from 0.039\% to 0.047\%. Ray correction changes
-median relative depth error on held-out overlap pixels from 18.88\% to
-2.33\%. Inferred sky and terrain depth set the parallax of newly revealed areas.
+On the pasture, we move 504 splats along anchor rays, remove 1,413
+auxiliary samples, and add 161 corroborated splats. At the two oblique
+poses, the number of detached pixels in isolated cow-silhouette renders
+(\(\alpha>0.55\)) falls from 717 to 164. The full-scene rear contours
+remain incomplete. In the village, we add 8,160 splats. Average support
+in the 97 matched CUDA frames rises from 82.71\% to 87.67\%,
+while the mean share below \(\alpha=0.35\) falls from 0.132\% to 0.090\%.
+The widest side views still expose the edge of the scene.
 
 \paragraph{Reproduction.}
-Use the repositories, weights, and commands in \texttt{README.md}.
-\begin{quote}\small\ttfamily
-python models.py models --download --with-village\\
-./reproduce.sh models replay/meadow-generated
-\end{quote}
-The meadow's original expansion peak was 13.52~GiB on one GRID A100D-20C.
-A separate CUDA meadow replay uses the shared panorama to retexture 22,296
-matched splats. Across the original 145 poses, both meadow clips have
-99.99\% mean support. The rear rim color
-difference changes from 5.31 to 5.18 on the 8-bit scale and rises in the
-three checked oblique poses. The README links the matched renders and
-\texttt{meadow\_panorama.py}.
-The final village run uses \texttt{village\_panorama.py} with SDXL and DA2 on
-one KCLOUD GRID A100D-20C. PyTorch allocated up to 9.50~GiB. The
-README records the selected inputs, seeds, and PLY export for SuperSplat
-\citep{supersplat}.
+Run the commands in \texttt{README.md} with the supplied baseline worlds
+and pinned checkpoints. Per scene, we tested five sequential proposals and
+two runs of six paired proposals. We selected the setup with boundary
+attachment and fewer detached additions. Both selected runs took place on
+one KCLOUD GRID A100D-20C. The peak recorded device use was 11.55~GiB.
+The folder gives the full prompts, poses, seeds, CUDA records, and export
+commands for the browser and SuperSplat \citep{supersplat}.
 
 \paragraph{Inputs and disclosure.}
 SDXL Base and non-generative DA2 supply the pretrained weights. RGB-D guides,

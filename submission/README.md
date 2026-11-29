@@ -1,20 +1,65 @@
 # Visibility-Checked Text-to-3D Scene Expansion
 
-The submission shows a static Alpine pasture with two grazing cows and a timber cabin. Its 12-second camera route starts behind the original view, passes the scene from both sides, and returns to its starting pose.
+The submission shows a static Alpine pasture with two grazing cows and a timber cabin, alongside a watercolor village. Both scenes use a shared multi-view RGB-D refinement pass. The 12-second pasture route starts behind the original view, passes both sides, and returns to its starting pose.
 
-- [Walkthrough MP4](assets/meadow-tour.mp4) · [KCLOUD panorama comparison MP4](assets/meadow-panorama-tour.mp4)
-- [Saved layered Gaussian world](assets/meadow-world.npz)
+- Pasture · [Walkthrough](assets/meadow-multiview-tour.mp4) · [Gaussian world](assets/meadow-multiview-world.npz) · [Camera comparison](figures/meadow-multiview.png)
+- Village · [Walkthrough](assets/village-multiview-tour.mp4) · [Gaussian world](assets/village-multiview-world.npz) · [Camera comparison](figures/village-multiview.png)
 - [Report draft](writeup-draft.pdf)
-- [Stylized village walkthrough](assets/village-tour.mp4) · [Village Gaussian world](assets/village-world.npz)
 
 ## Open the scene
 
-Open `replay/meadow/viewer.html` in a WebGL-capable browser when the local replay is available. Drag to look, use WASD to move, or play the recorded route. The reproduction script writes the same type of viewer under `expanded/explore/viewer.html`.
+Open `replay/meadow/multiview-viewer.html` or `replay/village/multiview-viewer.html` in a WebGL 2 browser. Drag to look, use WASD to move, or play the recorded route. **보강 전** and **보강 후** switch between the two worlds at the current pose. Use **지도 지점 이동** for the exact inspection cameras.
 
-Import `replay/meadow/meadow.ply` into the [SuperSplat Editor](https://superspl.at/editor). Export it from the saved scene with NumPy and SciPy installed. The PLY contains the primary Gaussians. The browser viewer and MP4 show the render with the separate background layer included. [SuperSplat import guide](https://developer.playcanvas.com/user-manual/supersplat/editor/import-export/)
+Export the saved worlds as PLYs with NumPy and SciPy installed, then import them into SuperSplat. The self-contained viewer preserves each saved world's primary and background ordering. [SuperSplat Editor](https://superspl.at/editor) · [Import guide](https://developer.playcanvas.com/user-manual/supersplat/editor/import-export/)
 
 ```sh
-python export_splats.py assets/meadow-world.npz replay/meadow/meadow.ply
+for scene in meadow village; do
+  python export_splats.py "assets/$scene-multiview-world.npz" \
+    "replay/$scene/multiview.ply" --include-background
+done
+```
+
+## Shared multi-view geometry on KCLOUD
+
+We render the saved world at six translated and rotated cameras per scene. A full-frame mask identifies connected low-opacity regions. The pasture adds masks near the cow silhouettes from the generated anchor. SDXL Base fills each edit with the visible neighborhood as context. DA2 Metric Outdoor Small estimates depth, and a robust scale and shift plus local ray correction align the new estimates with the saved scene. A sample must match RGB and depth in a second camera before entering the shared 3D cloud. Terrain proposals also require a connected edge that agrees with the prior in color and depth. The pasture moves 504 anchor splats along their original rays and removes 1,413 uncorroborated auxiliary samples around the animal contours. [Pasture prompts and poses](inputs/meadow-multiview.json) · [Village prompts and poses](inputs/village-multiview.json) · [LucidDreamer ray alignment](https://arxiv.org/html/2311.13384#S3.SS1)
+
+We tested five sequential proposals per scene (351141–351145 and 351251–351255), and two sets of six paired proposals (351161–351166 and 351261–351266 in both runs). We selected the paired pass with the connected boundary check. The sequential pass produced detached fragments, while the intermediate paired pass retained scattered village edge samples and more auxiliary pasture splats. Both selected runs executed all SDXL and DA2 inference and 3D render comparisons on one KCLOUD GRID A100D-20C with gsplat 1.5.3. Peak sampled device use was 11.55 GiB.
+
+| Matched CUDA measurement | Before | After |
+| --- | ---: | ---: |
+| Pasture disconnected silhouette pixels at left oblique view | 465 | 86 |
+| Pasture disconnected silhouette pixels at right oblique view | 252 | 78 |
+| Pasture mean support across 145 frames | 99.99% | 99.97% |
+| Village mean support across 97 frames | 82.71% | 87.67% |
+| Village mean area with alpha below 0.35 | 0.132% | 0.090% |
+
+The pasture count measures pixels with alpha above 0.55 outside the largest component in each isolated cow-silhouette render. The shared cloud gained 161 corroborated cow splats. Both rear-position proposals were held because they lacked cross-view agreement. The full render still shows smeared hindquarters in the widest oblique views. The village gained 8,160 splats, with exposed margins at the widest inspection poses. The route support uses the same CUDA renderer for both worlds, counting pixels with alpha at least 0.8 and depth above 0.1 m. [Pasture CUDA record](evidence/explore/multiview.json) · [Village CUDA record](evidence/village/multiview.json)
+
+Use the KCLOUD CUDA environment below. Install the exact inference libraries for this experiment after the base requirements and fetch or verify the pinned checkpoints. Use fresh output directories.
+
+```sh
+python -m pip install diffusers==0.36.0 transformers==4.57.3 huggingface-hub==0.36.0
+python models.py models --download --with-village
+export CUDA_VISIBLE_DEVICES=0 PYTHONPATH=src
+
+python complete_multiview.py --input inputs/meadow-multiview.json \
+  --base assets/meadow-panorama-world.npz --route evidence/explore/world.json \
+  --anchor-image figures/anchor.png --sdxl models/SDXL --depth models/DA2-small \
+  --output replay/meadow-generated-multiview
+python complete_multiview.py --input inputs/village-multiview.json \
+  --base assets/village-world.npz --route inputs/village-route.json \
+  --sdxl models/SDXL --depth models/DA2-small --output replay/village-generated-multiview
+```
+
+The exact starting worlds are shipped alongside the outputs. The earlier experiments below include the commands that generate those inputs from text. Each new run writes the world, MP4, comparison PNG, and a JSON record. Run these commands to reconstruct both interactive comparisons directly from the submitted worlds.
+
+```sh
+PYTHONPATH=src python export_multiview.py --input inputs/meadow-multiview.json \
+  --base assets/meadow-panorama-world.npz --world assets/meadow-multiview-world.npz \
+  --route evidence/explore/world.json --output replay/meadow/multiview-viewer.html
+PYTHONPATH=src python export_multiview.py --input inputs/village-multiview.json \
+  --base assets/village-world.npz --world assets/village-multiview-world.npz \
+  --route inputs/village-route.json --output replay/village/multiview-viewer.html
 ```
 
 ## Inputs and results
@@ -77,12 +122,12 @@ remaining violations in the protected view. The native-resolution run selected t
 right pose and reached 89.45%. Both tested left proposals exceeded the held-out depth limit.
 The trimmed wide-right proposal provides the input for the movement experiment below.
 
-The local experiment used Apple M4 Pro with PyTorch 2.9.1, Diffusers 0.36.0, Transformers 4.57.3, and Accelerate 1.13.0. SDXL runs on Metal, and the smaller DA2 Outdoor checkpoint and Gaussian renderer run on the CPU. The meadow's KCLOUD memory measurement applies to the meadow pipeline. The pilot CLI also accepts a CUDA device. Install the listed runtime libraries and FFmpeg, and use the same model weights to re-create the pilot. The checkpoint helper can also download the village model using `python models.py models --download --with-village`.
+The archived pilot used an Apple M4 Pro with PyTorch 2.9.1, Diffusers 0.36.0, Transformers 4.57.3, and Accelerate 1.13.0. The following commands replay it on KCLOUD. Install the listed runtime libraries and FFmpeg. The checkpoint helper downloads the village depth model with `python models.py models --download --with-village`.
 
 ```sh
-PYTHONPATH=src PYTORCH_ENABLE_MPS_FALLBACK=1 python village.py \
+CUDA_VISIBLE_DEVICES=0 PYTHONPATH=src python village.py \
   --input inputs/village.json --sdxl models/SDXL --depth models/DA2-small \
-  --device mps --ranking coarse-trim --output replay/village-generated
+  --device cuda --ranking coarse-trim --output replay/village-generated
 python export_figures.py replay/meadow-generated figures --village replay/village-generated
 python export_splats.py replay/village-generated/world.npz replay/village-generated/village.ply
 ```
@@ -99,10 +144,10 @@ The [saved input world](assets/village-base.npz) comes from the trimmed wide-rig
 
 ```sh
 route_scratch="$(mktemp -d)"
-PYTHONPATH=src PYTORCH_ENABLE_MPS_FALLBACK=1 python village_route.py \
+CUDA_VISIBLE_DEVICES=0 PYTHONPATH=src python village_route.py \
   --input inputs/village.json --route inputs/village-route.json \
   --base assets/village-base.npz --sdxl models/SDXL --depth models/DA2-small \
-  --device mps --output "$route_scratch/run"
+  --device cuda --output "$route_scratch/run"
 python export_splats.py "$route_scratch/run/world.npz" "$route_scratch/village.ply" --include-background
 ```
 
@@ -126,10 +171,10 @@ The saved intermediate ray-aligned scene is the baseline for the final compariso
 
 ```sh
 refine_scratch="$(mktemp -d)"
-PYTHONPATH=src PYTORCH_ENABLE_MPS_FALLBACK=1 python village_refine.py \
+CUDA_VISIBLE_DEVICES=0 PYTHONPATH=src python village_refine.py \
   --input inputs/village-refine.json --route inputs/village-route.json \
   --base assets/village-movement-base.npz --sdxl models/SDXL --depth models/DA2-small \
-  --device mps --output "$refine_scratch/run"
+  --device cuda --output "$refine_scratch/run"
 ```
 
 The refinement run writes its HTML viewer, MP4, matched views, and metrics to the specified output directory.

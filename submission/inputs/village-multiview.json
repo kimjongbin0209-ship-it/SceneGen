@@ -1,0 +1,125 @@
+{
+  "scene": "Watercolor village",
+  "size_px": [
+    768,
+    432
+  ],
+  "frame_px": [
+    768,
+    432
+  ],
+  "steps": 27,
+  "guidance": 5.5,
+  "strength": 0.68,
+  "repair_prompt": "Continue the same hand painted animated countryside village. Reveal the partly hidden side walls, treetops, low grassy banks, and curved path as the camera moves. Follow the same terrain, foliage, terracotta roofs, paper texture, and gentle afternoon light.",
+  "repair_prompt_2": "One continuous illustrated hillside landscape. Watercolor washes, soft gouache leaves and fine pencil details. Match the nearby scenery and extend the depth of the village through newly visible openings.",
+  "negative_prompt": "frame, stripe, panel, collage, pale matte, duplicate house, rigid border, distorted buildings, floating branches, text, watermark, glossy plastic, fisheye, blur",
+  "negative_prompt_2": "empty margin, duplicate object, warped foliage, false shadow, blank strip, overexposure, canvas border, abrupt edge, split view, words, glossy CGI",
+  "protect": [
+    [
+      0,
+      0,
+      0
+    ],
+    [
+      0.14,
+      -0.34,
+      -10
+    ],
+    [
+      0.14,
+      0.34,
+      10
+    ]
+  ],
+  "acquisition": [
+    {
+      "id": "left-a",
+      "pose": [
+        -0.55,
+        -1.05,
+        -20
+      ],
+      "seed": 351261
+    },
+    {
+      "id": "left-b",
+      "pose": [
+        -0.2,
+        -0.73,
+        -18
+      ],
+      "seed": 351262
+    },
+    {
+      "id": "right-a",
+      "pose": [
+        -0.55,
+        1.05,
+        20
+      ],
+      "seed": 351263
+    },
+    {
+      "id": "right-b",
+      "pose": [
+        -0.2,
+        0.73,
+        18
+      ],
+      "seed": 351264
+    },
+    {
+      "id": "advance-a",
+      "pose": [
+        2.07,
+        -0.33,
+        -6
+      ],
+      "seed": 351265
+    },
+    {
+      "id": "advance-b",
+      "pose": [
+        1.78,
+        -0.04,
+        -2
+      ],
+      "seed": 351266
+    }
+  ],
+  "inspect": [
+    {
+      "label": "Left parallax",
+      "pose": [
+        -0.38,
+        -0.88,
+        -19
+      ]
+    },
+    {
+      "label": "Right parallax",
+      "pose": [
+        -0.38,
+        0.88,
+        19
+      ]
+    },
+    {
+      "label": "Advance",
+      "pose": [
+        2,
+        0,
+        0
+      ]
+    },
+    {
+      "label": "Retreat",
+      "pose": [
+        -1.25,
+        0,
+        0
+      ]
+    }
+  ]
+}
