@@ -2,7 +2,7 @@
 
 The submission shows a static Alpine pasture with two grazing cows and a timber cabin. Its 12-second camera route starts behind the original view, passes the scene from both sides, and returns to its starting pose.
 
-- [Walkthrough MP4](assets/meadow-tour.mp4)
+- [Walkthrough MP4](assets/meadow-tour.mp4) · [KCLOUD panorama comparison MP4](assets/meadow-panorama-tour.mp4)
 - [Saved layered Gaussian world](assets/meadow-world.npz)
 - [Report draft](writeup-draft.pdf)
 - [Stylized village walkthrough](assets/village-tour.mp4) · [Village Gaussian world](assets/village-world.npz)
@@ -51,6 +51,22 @@ python export_figures.py replay/meadow-generated figures --video replay/meadow-g
 Use a fresh output directory. The script generates the selected anchor batch, the small world, and the three expansion stages. Earlier anchor candidates can be generated with the same CLI using `--seeds 241107 241108 241109`. The report and local verification use archived KCLOUD outputs. The packaged code comes from the project's meadow release. Intermediate run records preserve the hashes of the source revisions used for those stages.
 
 The A4 report uses the official NeurIPS 2026 preprint style. Place the unmodified `neurips_2026.sty` next to the source and run `latexmk -pdf writeup-draft.tex`. Fill the team information and name the final file `Team_{TEAM ID}_writeup.pdf`. [NeurIPS style](https://neurips.cc/Conferences/2026/CallForPapers) · [CreativeGen submission rules](https://generative-models.kaist.ac.kr/creativegen/#what-to-submit)
+
+## Meadow panorama comparison on KCLOUD
+
+We applied the village's shared-view inpainting and ray registration to the pasture's lateral joins. The rear camera provides one padded panorama with fixed context on both sides. SDXL Base repaints the overlap and DA2 calibrates its depth against the saved primary scene. The selected run projects the RGB correction onto 22,296 visible Gaussians using their depth agreement. Geometry replacement in the first proposal produced a thin gap in the rear view. The comparison run retains the positions, opacities, and layer order of all 499,305 splats.
+
+The clip uses the original 145-frame track at 960 × 540 and 12 fps. SDXL and DA2 inference and both matched renders ran on one KCLOUD GRID A100D-20C with gsplat 1.5.3. The sampled device memory peak was 14.25 GiB. On held-out overlap pixels, the median relative depth error changes from 15.46% after the global fit to 1.68% after local ray correction. The mean 8-bit channel difference across the rear rim changes from 5.31 to 5.18. It increases at the three checked oblique poses. Both replays have 99.99% mean support. Cow silhouettes still break at oblique views. [Camera comparison](figures/meadow-panorama.png) · [Server record](evidence/explore/panorama.json)
+
+The comparison viewer is `replay/meadow/panorama-viewer.html` when the local replay is available. Use **이전 버전** and **파노라마 정합** at the same camera pose. The following command generates the comparison from the bundled depth-layered baseline.
+
+```sh
+panorama_scratch="$(mktemp -d)"
+CUDA_VISIBLE_DEVICES=0 PYTHONPATH=src python meadow_panorama.py \
+  --input inputs/meadow-panorama.json --base assets/meadow-world.npz \
+  --route evidence/explore/world.json --sdxl models/SDXL --depth models/DA2-small \
+  --output "$panorama_scratch/run"
+```
 
 ## Stylized village pilot
 

@@ -253,7 +253,13 @@ Use the repositories, weights, and commands in \texttt{README.md}.
 python models.py models --download --with-village\\
 ./reproduce.sh models replay/meadow-generated
 \end{quote}
-The meadow's measured peak was 13.52~GiB on one GRID A100D-20C.
+The meadow's original expansion peak was 13.52~GiB on one GRID A100D-20C.
+A separate CUDA meadow replay uses the shared panorama to retexture 22,296
+matched splats. Across the original 145 poses, both meadow clips have
+99.99\% mean support. The rear rim color
+difference changes from 5.31 to 5.18 on the 8-bit scale and rises in the
+three checked oblique poses. The README links the matched renders and
+\texttt{meadow\_panorama.py}.
 The final village run uses \texttt{village\_panorama.py} with SDXL and DA2 on
 one KCLOUD GRID A100D-20C. PyTorch allocated up to 9.50~GiB. The
 README records the selected inputs, seeds, and PLY export for SuperSplat
