@@ -1,22 +1,45 @@
 # Visibility-Checked Text-to-3D Scene Expansion
 
-The submission shows a static Alpine pasture with two grazing cows and a timber cabin, alongside a watercolor village. Both scenes use a shared multi-view RGB-D refinement pass. The 12-second pasture route starts behind the original view, passes both sides, and returns to its starting pose.
+The submission shows a static Alpine pasture with two grazing cows and a timber cabin, alongside a watercolor village. The latest pasture experiment reprojects background RGB and depth before inpainting the hillside and grass join. The 12-second pasture route starts behind the original view, passes both sides, and returns to its starting pose.
 
-- Pasture · [Walkthrough](assets/meadow-multiview-tour.mp4) · [Gaussian world](assets/meadow-multiview-world.npz) · [Camera comparison](figures/meadow-multiview.png)
+- Pasture · [Walkthrough](assets/meadow-reproject-tour.mp4) · [Synchronized comparison video](assets/meadow-reproject-pair.mp4) · [Camera comparison](figures/meadow-reproject.png) · [Gaussian world](assets/meadow-reproject-world.npz)
 - Village · [Walkthrough](assets/village-multiview-tour.mp4) · [Gaussian world](assets/village-multiview-world.npz) · [Camera comparison](figures/village-multiview.png)
 - [Report draft](writeup-draft.pdf)
 
 ## Open the scene
 
-Open `replay/meadow/multiview-viewer.html` or `replay/village/multiview-viewer.html` in a WebGL 2 browser. Drag to look, use WASD to move, or play the recorded route. **보강 전** and **보강 후** switch between the two worlds at the current pose. Use **지도 지점 이동** for the exact inspection cameras.
+Open `replay/meadow/reproject-viewer.html` or `replay/village/multiview-viewer.html` in a WebGL 2 browser. Drag to look, use WASD to move, or play the recorded route. **보강 전** and **보강 후** switch between the two worlds at the current pose. Use **지도 지점 이동** for the exact inspection cameras.
 
 Export the saved worlds as PLYs with NumPy and SciPy installed, then import them into SuperSplat. The self-contained viewer preserves each saved world's primary and background ordering. [SuperSplat Editor](https://superspl.at/editor) · [Import guide](https://developer.playcanvas.com/user-manual/supersplat/editor/import-export/)
 
 ```sh
-for scene in meadow village; do
-  python export_splats.py "assets/$scene-multiview-world.npz" \
-    "replay/$scene/multiview.ply" --include-background
-done
+python export_splats.py assets/meadow-reproject-world.npz replay/meadow/reproject.ply --include-background
+python export_splats.py assets/village-multiview-world.npz replay/village/multiview.ply --include-background
+```
+
+## Reproject the pasture background before inpainting
+
+We separate the reliable terrain from the hole-filling layer and mask the foreground. We render terrain RGB and depth at left and right route frames 48 and 96, back-project the reliable pixels, and z-buffer them into a padded rear-centered camera. The edit follows the existing pasture contour within a 0.42 m projected half-width. Reprojected pixels must agree with the local terrain depth. We freeze those pixels and the reliable pixels already in the target. SDXL Base fills the remaining gaps, and DA2 Outdoor Small aligns the generated depth to the terrain that borders the mask. This order follows the geometric idea of refining the mask by visibility in neighboring views. [Depth-guided cross-view masks](https://openaccess.thecvf.com/content/CVPR2025/html/Huang_3D_Gaussian_Inpainting_with_Depth-Guided_Cross-View_Consistency_CVPR_2025_paper.html)
+
+Of 16,766 pixels in the candidate region, reprojection supplies 10,777 and the original target provides 2,379. SDXL edits the remaining 3,610 pixels. The depth check accepts 2,441 of the inpainted pixels. We recolor 8,494 matched surface splats and add 678 where the isolated terrain has a gap. The existing splat positions and the separate fallback background are preserved. [Camera and seed settings](inputs/meadow-reproject.json) · [CUDA record](evidence/explore/reproject.json)
+
+Across the five inspection cameras with measured boundary pairs, mean RGB jump falls from 7.24 to 6.08 on an 8-bit scale. The mean of the per-view median relative depth jumps falls from 4.62% to 0.86%. The two sides of the matched video follow the same original 145 poses. Mean surface support remains 99.97% at that precision. The result improves the selected terrain band. The cow silhouette artifacts remain visible in oblique views. Both inference and rendering ran on one KCLOUD GRID A100D-20C with a sampled peak of 14.25 GiB. [Mask and reprojection](figures/meadow-reproject-mask.jpg) · [Matched poses](figures/meadow-reproject.png)
+
+Use the CUDA environment and pinned models below. The output path needs a new directory.
+
+```sh
+export CUDA_VISIBLE_DEVICES=0 PYTHONPATH=src
+mkdir -p replay
+python meadow_reproject.py --input inputs/meadow-reproject.json --subjects inputs/meadow-multiview.json \
+  --base assets/meadow-multiview-world.npz --route evidence/explore/world.json \
+  --anchor-image figures/anchor.png --sdxl models/SDXL --depth models/DA2-small \
+  --output replay/meadow-reprojected --world replay/meadow-reprojected/world.npz
+ffmpeg -i assets/meadow-multiview-tour.mp4 -i replay/meadow-reprojected/tour.mp4 \
+  -filter_complex '[0:v][1:v]hstack=inputs=2[v]' -map '[v]' -an -c:v libx264 \
+  -crf 18 -pix_fmt yuv420p -movflags +faststart replay/meadow-reprojected/side-by-side.mp4
+python export_multiview.py --input inputs/meadow-multiview.json \
+  --base assets/meadow-multiview-world.npz --world assets/meadow-reproject-world.npz \
+  --route evidence/explore/world.json --output replay/meadow/reproject-viewer.html
 ```
 
 ## Shared multi-view geometry on KCLOUD

@@ -30,9 +30,9 @@ represent the last uncovered regions in a separate background layer. Across 138
 interpolated poses, mean surface support increases from 76.49\% for the small
 scene to 94.84\% after geometric expansion and repair. The final layered render
 reaches 99.99\% alpha support. Recorded peak device use is 13.52~GiB on one
-20~GB KCLOUD vGPU. A second pass uses paired views to corroborate new 3D
-samples in the pasture and a watercolor village. This reduces detached cow
-silhouette fragments and improves visible support in the village.
+20~GB KCLOUD vGPU. Paired views corroborate new 3D samples in the pasture
+and a watercolor village. At the pasture's vegetation join, reprojecting
+existing background before inpainting reduces color and depth jumps.
 \end{abstract}
 
 \section{Visual direction}
@@ -216,26 +216,31 @@ used the trimmed wide-right variant as the input for the movement test.
 \section{Multi-view geometry refinement}
 
 \paragraph{Paired acquisition.}
-Our baselines build on the village's ray-aligned seam repair
-(\(\varepsilon=0.28\)~m), joint panorama regeneration, and the
-pasture's appearance-only panorama pass. We render whole views from
-six translated and rotated poses per scene, mask coherent low-support regions,
-and inpaint with SDXL Base. Following LucidDreamer \citep{luciddreamer}, we fit
-DA2 depth to the saved projection and interpolate residuals along camera rays.
-Each candidate splat must agree in depth and RGB with an independent nearby
-view before we fuse it into the shared cloud. Terrain patches must also
-connect to a supported boundary and respect the existing foreground.
-In the pasture, anchor masks localize silhouette depth corrections and
-help remove auxiliary samples unsupported by the anchor.
+We render six translated and rotated poses per scene, mask coherent
+low-support regions, and inpaint with SDXL Base. Following LucidDreamer
+\citep{luciddreamer}, we fit DA2 depth to the saved projection and interpolate
+residuals along camera rays. Nearby views must agree in RGB and depth before
+we fuse a candidate. In the pasture, anchor masks localize silhouette depth
+corrections and help remove unsupported auxiliary samples.
+
+\paragraph{Reprojection before synthesis.}
+At the hillside and grass join, we isolate terrain RGB and depth from the
+two oblique pasture cameras. We reproject the pixels into a padded working
+view and check their depths against the local terrain, following the
+visibility-based mask strategy of Huang et al.\ \citep{depthinp}.
+Reprojection supplies 10,777 of 16,766 candidate pixels. The target itself
+supplies 2,379. SDXL edits the remaining 3,610 pixels with the accepted
+projection fixed. The depth check accepts 2,441 pixels. The average RGB
+jump across paired boundary samples drops from 7.24 to 6.08 across five
+route poses, and the mean of their median relative depth jumps drops from
+4.62\% to 0.86\%. The cow silhouettes still show oblique-view artifacts.
 
 \begin{figure}[H]
 \centering
-\includegraphics[width=\linewidth]{figures/meadow-multiview.png}\\[3pt]
+\includegraphics[width=\linewidth]{figures/meadow-reproject.png}\\[3pt]
 \includegraphics[width=\linewidth]{figures/village-multiview.png}
-\caption{Matched poses in the pasture (top) and village (bottom).
-Within each grid, the upper row is the input and the lower row is the
-multi-view result. These comparisons include off-axis inspection poses
-outside the inpainting cameras.}
+\caption{Matched poses before and after reprojection-first terrain repair
+in the pasture (top) and paired geometry acquisition in the village (bottom).}
 \label{fig:multiview}
 \end{figure}
 
@@ -254,7 +259,7 @@ Run the commands in \texttt{README.md} with the supplied baseline worlds
 and pinned checkpoints. Per scene, we tested five sequential proposals and
 two runs of six paired proposals. We selected the setup with boundary
 attachment and fewer detached additions. Both selected runs took place on
-one KCLOUD GRID A100D-20C. The peak recorded device use was 11.55~GiB.
+one KCLOUD GRID A100D-20C. The reprojection experiment peaked at 14.25~GiB.
 The folder gives the full prompts, poses, seeds, CUDA records, and export
 commands for the browser and SuperSplat \citep{supersplat}.
 
@@ -274,6 +279,9 @@ CVPR, 2024. \href{https://arxiv.org/abs/2312.03884}{Paper}.
 \bibitem{luciddreamer} Chung et al. LucidDreamer: Domain-Free Generation of 3D Gaussian
 Splatting Scenes. IEEE TVCG, 2025. \href{https://doi.org/10.1109/TVCG.2025.3611489}{Paper}.
 \href{https://github.com/luciddreamer-cvlab/LucidDreamer/blob/main/luciddreamer.py}{Alignment reference}.
+\bibitem{depthinp} Huang et al. 3D Gaussian Inpainting with Depth-Guided Cross-View
+Consistency. CVPR, 2025.
+\href{https://openaccess.thecvf.com/content/CVPR2025/html/Huang_3D_Gaussian_Inpainting_with_Depth-Guided_Cross-View_Consistency_CVPR_2025_paper.html}{Paper}.
 \bibitem{sdxl} Podell et al. SDXL. ICLR, 2024. \href{https://arxiv.org/abs/2307.01952}{Paper}.
 \href{https://huggingface.co/stabilityai/stable-diffusion-xl-base-1.0}{Base weights and license}.
 \bibitem{da2} Yang et al. Depth Anything V2. NeurIPS, 2024.
