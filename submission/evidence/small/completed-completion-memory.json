@@ -1,0 +1,35 @@
+{
+  "gpu": "GRID A100D-20C",
+  "visible_devices": 1,
+  "nvidia_smi_start": "GRID A100D-20C, 20480, 1479, 550.90.07",
+  "device_total_bytes": 21470511104,
+  "budget_bytes": 20000000000,
+  "allocator_limit_bytes": 16285091840,
+  "device_used_at_start_bytes": 3178037248,
+  "device_used_peak_bytes": 3337617408,
+  "sample_count": 605,
+  "sample_interval_s": 0.075,
+  "torch_version": "2.6.0+cu124",
+  "cuda_version": "12.4",
+  "stages": {
+    "background_layers": {
+      "sampled_device_peak_bytes": 3337617408,
+      "allocated_peak_bytes": 70943232,
+      "reserved_peak_bytes": 79691776,
+      "seconds": 5.773720919154584
+    },
+    "check_walk": {
+      "sampled_device_peak_bytes": 3337617408,
+      "allocated_peak_bytes": 62955008,
+      "reserved_peak_bytes": 79691776,
+      "seconds": 24.589432656764984
+    },
+    "final_render": {
+      "sampled_device_peak_bytes": 3337617408,
+      "allocated_peak_bytes": 61836288,
+      "reserved_peak_bytes": 79691776,
+      "seconds": 15.112633504904807
+    }
+  },
+  "measurement_error": null
+}

@@ -9,294 +9,222 @@
 \makeatletter
 \renewcommand{\@noticestring}{KAIST AIC313 / CS378 CreativeGen write-up draft.}
 \makeatother
-\hypersetup{
-  pdftitle={Persistent Text-to-3D Scene Generation via Visibility-Gated Gaussian Fusion},
-  pdfsubject={KAIST CreativeGen write-up draft}
-}
-
-\title{Persistent Text-to-3D Scene Generation via Visibility-Gated Gaussian Fusion}
+\hypersetup{pdftitle={Extending a Pastoral Scene with Visibility-Checked Gaussian Fusion},
+  pdfsubject={KAIST CreativeGen write-up draft}}
+\title{Extending a Pastoral Scene with Visibility-Checked Gaussian Fusion}
 \author{[Teammate names and student IDs] \\
   KAIST AIC313 / CS378 CreativeGen, Team [ID]}
-
 \newcommand{\panel}[3]{%
-  \begin{minipage}[t]{#1}
-    \includegraphics[width=\linewidth]{figures/#2.png}\par
+  \begin{minipage}[t]{#1}\centering
+    \includegraphics[width=\linewidth]{figures/#2}\par
     \vspace{2pt}{\small #3}
   \end{minipage}%
 }
-
 \begin{document}
 \maketitle
 \begin{abstract}
-We build a persistent 3D courtyard from text prompts and seeds using SDXL Base, monocular depth,
-and Gaussian splatting. At each new camera, the current world supplies the image and visibility
-mask for inpainting. We align the candidate depth to existing surfaces and fuse it only when
-earlier renders remain consistent. On a fixed 45-view sweep of an Oxford-inspired courtyard,
-hole repair and material refinement improve mean surface coverage from 93.3\% to 95.2\%.
-A detailed prompt produces a more distinct basin and warmer lighting, with 91.1\% mean
-coverage and visible gaps at the closest camera. The recorded generation and repair stages
-peak at 7.62~GiB on one 20~GB KCLOUD vGPU.
+We generate an explorable 3D pasture from text and a seed. Each new camera reprojects
+earlier RGB-D observations, inpaints missing content with SDXL Base, and back-projects
+aligned monocular depth into Gaussians. We test additions on the original route and
+represent the last uncovered regions in a separate background layer. Across 138
+interpolated poses, mean surface support increases from 76.49\% for the small
+scene to 94.84\% after geometric expansion and repair. The final layered render
+reaches 99.99\% alpha support. Recorded peak device use is 13.52~GiB on one
+20~GB KCLOUD vGPU.
 \end{abstract}
 
-\section{Introduction and visual direction}
-We designed an empty Oxford-inspired courtyard for a slow camera approach. Gothic arches,
-leaded windows, oak doors, and worn flagstones establish the setting. The basin gives the
-camera a foreground landmark, while low afternoon light separates the warm limestone from
-the shaded paving. We study how prompt wording, hole repair, and a material refinement pass
-change the appearance and surface support across the same camera sweep.
-
+\section{Visual direction}
+Two grazing cows establish the foreground of an eye-level view. A timber cabin
+anchors the far side of the field, and diagonal afternoon light separates the
+golden grass from the wooded ridge. The tour begins behind the original camera,
+passes the animals on both sides, and returns to the opening composition.
+The animals and cabin are stationary, giving the viewer time to notice parallax
+between the grass, the cattle, and the hillside.
 \begin{figure}[H]
-  \centering
-  \begin{tikzpicture}[
-      stage/.style={draw=black!45, rounded corners=2pt, text width=0.283\linewidth,
-        align=center, inner sep=4pt, outer sep=0pt, font=\small},
-      forward/.style={-{Stealth[length=2mm]},semithick},
-      feedback/.style={-{Stealth[length=2mm]},semithick,teal!65!black},
-      result/.style={font=\scriptsize},
-      ]
-    \node[stage,fill=blue!5] (sdxl) {%
-      \textbf{SDXL Base}\\[-1pt]
-      {\footnotesize Generate or inpaint RGB}\\[3pt]
-      \includegraphics[width=\linewidth]{figures/reference.png}\\[2pt]
-      {\footnotesize Reference RGB}};
-    \node[stage,fill=violet!5,right=0.044\linewidth of sdxl] (depth) {%
-      \textbf{DA3 + SegFormer}\\[-1pt]
-      {\footnotesize Estimate depth, mask sky}\\[3pt]
-      \includegraphics[width=\linewidth]{figures/reference-depth.png}\\[2pt]
-      {\footnotesize DA3 depth map}};
-    \node[stage,fill=teal!7,right=0.044\linewidth of depth] (fusion) {%
-      \textbf{3DGS fusion}\\[-1pt]
-      {\footnotesize Lift RGB-D using the pose}\\[3pt]
-      \includegraphics[width=\linewidth]{figures/View00.center.png}\\[2pt]
-      {\footnotesize Final gsplat render}};
-    \node[anchor=south west, fill=black!5, inner sep=5pt, outer sep=0pt, align=left,
-          text width=\dimexpr0.999\linewidth-10pt\relax, font=\small]
-      (prompt) at ([yshift=12pt]sdxl.north west) {%
-        \textbf{Text prompt and seed 378}\\
-        \emph{``Wide oblique photograph of an empty Oxford college quadrangle. A dry octagonal stone
-well on worn gray flagstones. Weathered honey limestone, deep Gothic cloisters, leaded
-windows, carved shields and ironbound oak doors. Blue sky, raking late-afternoon light,
-crisp masonry and long soft shadows.''}};
-    \node[draw=teal!55!black,fill=teal!5,rounded corners=2pt,below=12pt of depth,
-          align=center,inner sep=3pt,outer sep=0pt,font=\footnotesize] (revisit)
-      {\textbf{Render the saved world at the next camera}\\
-       Reuse visible RGB and compute an edit mask};
-    \draw[forward] (sdxl.north |- prompt.south) -- (sdxl.north);
-    \draw[forward] (sdxl.east) -- node[result,above=1pt,inner sep=0pt] {RGB} (depth.west);
-    \draw[forward] (depth.east) -- node[result,above=1pt,inner sep=0pt] {Depth} (fusion.west);
-    \draw[feedback] (fusion.south) |- (revisit.east);
-    \draw[feedback] (revisit.west) -| (sdxl.south);
-  \end{tikzpicture}
-  \caption{The image and depth are the first observation at \texttt{View00.center}.
-  Fusion aligns and back-projects RGB-D, then checks earlier views before accepting
-  the update. The right panel renders the final repaired world at the same camera.}
-  \label{fig:hero}
+\centering
+\begin{tikzpicture}[
+  stage/.style={draw=black!40,rounded corners=2pt,text width=.281\linewidth,
+    align=center,inner sep=4pt,outer sep=0pt,font=\small},
+  link/.style={-{Stealth[length=2mm]},semithick},
+  loop/.style={-{Stealth[length=2mm]},semithick,teal!65!black}]
+\node[stage,fill=yellow!7] (rgb) {
+  \textbf{SDXL Base}\\[-2pt] {\footnotesize Regional attention bias}\\[3pt]
+  \includegraphics[width=\linewidth]{figures/anchor.png}\\[2pt]
+  {\footnotesize Generated RGB}};
+\node[stage,fill=violet!6,right=.047\linewidth of rgb] (depth) {
+  \textbf{Depth Anything V2}\\[-2pt] {\footnotesize Metric depth and alignment}\\[3pt]
+  \includegraphics[width=\linewidth]{figures/depth.png}\\[2pt]
+  {\footnotesize Anchor depth}};
+\node[stage,fill=teal!8,right=.047\linewidth of depth] (splat) {
+  \textbf{Gaussian fusion}\\[-2pt] {\footnotesize Back-project and test}\\[3pt]
+  \includegraphics[width=\linewidth]{figures/center-render.png}\\[2pt]
+  {\footnotesize Expanded 3DGS render}};
+\node[anchor=south west,fill=black!5,inner sep=5pt,outer sep=0pt,align=left,
+  text width=\dimexpr.999\linewidth-10pt\relax,font=\small] (prompt)
+  at ([yshift=12pt]rgb.north west) {
+  \textbf{Text prompt and seed 241113}\\
+  \emph{Pastoral landscape photograph of two cows grazing in a peaceful meadow. On the
+  left a black and white Holstein, head down eating grass. In the middle a reddish brown
+  Jersey cow grazing head down, both full bodies visible and spaced apart. On the right
+  a single little timber cabin. Rolling green hills, soft late afternoon sunshine, eye level.}};
+\node[draw=teal!55!black,fill=teal!5,rounded corners=2pt,below=11pt of depth,
+  align=center,inner sep=3pt,outer sep=0pt,font=\footnotesize] (reuse)
+  {\textbf{Render the scene at the next camera}\\
+   Reproject earlier RGB-D and inpaint the gaps};
+\draw[link] (rgb.north |- prompt.south) -- (rgb.north);
+\draw[link] (rgb.east) -- (depth.west);
+\draw[link] (depth.east) -- (splat.west);
+\draw[loop] (splat.south) |- (reuse.east);
+\draw[loop] (reuse.west) -| (rgb.south);
+\end{tikzpicture}
+\caption{The RGB and depth panels come from the selected anchor. The last panel
+renders the expanded scene from the original camera. The feedback path reuses prior
+observations to generate a new view.}
+\label{fig:workflow}
 \end{figure}
 
 \clearpage
 \section{Related Work}
-\paragraph{Diffusion-based scene expansion.}
-Text2Room \citep{text2room} generates novel-view observations by inpainting uncovered
-pixels and estimating monocular depth. It aligns the new observations with the existing
-geometry before extending a textured mesh. WonderJourney \citep{wonderjourney} uses rendered
-partial views, text-guided outpainting, and depth refinement to build connected point-cloud
-scenes across a longer trajectory. Both approaches use structure from earlier views to
-guide the synthesis of newly visible content.
+\paragraph{Expanding a scene through generated views.}
+Text2Room \citep{text2room} inpaints partial renders and lifts estimated depth into a
+textured mesh. WonderJourney \citep{wonderjourney} grows scenes across a camera
+trajectory by conditioning image generation on previously rendered views. Both
+constrain synthesis using earlier views. Outdoors, the ground and sky can occupy
+large regions while the recognizable subjects cover a smaller part of the image.
 
-\paragraph{Gaussian scene representations.}
-3D Gaussian Splatting \citep{gaussians} models a scene as oriented Gaussians and renders
-new viewpoints by splatting them into the image plane. LucidDreamer \citep{luciddreamer}
-uses projected point clouds to guide diffusion inpainting, aligns the resulting depth
-observations, and then optimizes Gaussian splats initialized from the accumulated points.
-In our pipeline the Gaussians are the scene state throughout acquisition. Their renders
-supply RGB guides and masks for later frames. Each proposed fusion is evaluated by
-rerendering protected views and checking RGB drift, depth drift, and new occlusions.
+\paragraph{Gaussian representations and consistency.}
+3D Gaussian Splatting \citep{gaussians} represents scenes with oriented Gaussian
+primitives. LucidDreamer \citep{luciddreamer} constructs a point cloud through
+inpainting and alignment, then optimizes Gaussian splats. We use the Gaussian scene
+during acquisition. Our consistency check tests proposed updates along the original
+route, and a background layer addresses residual gaps after the primary geometry
+is fixed.
 
 \section{Method}
-\paragraph{Camera plan.}
-The procedural sweep defines 15 positions at a height of 1.65~m, with 0.25~m forward steps
-and a sinusoidal lateral displacement of up to 0.5~m. Each position is rendered at
-yaw offsets \(0^\circ\) and \(\pm9^\circ\).
+\paragraph{Small scene.}
+SDXL Base \citep{sdxl} generates a \(1536\times864\) RGB anchor. Early cross-attention
+uses broad left, center, and right bands for \emph{Holstein}, \emph{Jersey}, and
+\emph{timber cabin}. Three adjacent cameras add RGB-D observations by reprojecting
+prior color, masking supported pixels, and inpainting the rest. Depth Anything V2
+Metric Outdoor Large \citep{da2} estimates camera depth. We fuse the four views
+with fixed Gaussian positions and optimize colors against the observed images.
+A disocclusion pass adds 437 Gaussians.
 
-\paragraph{Image generation.}
-Four-channel SDXL Base \citep{sdxl,software} generates the first RGB image. At later cameras,
-gsplat \citep{gaussians} renders RGB, depth, and visibility. SDXL fills the editable region,
-then the code restores protected pixels from the guide.
+\paragraph{Expansion across the field.}
+The lateral camera spread grows from 1.2 to 7.2~m. Four pans up to \(40^\circ\),
+two rear poses, and twelve side poses add 18 observations. At each pose the rendered
+world and up to six RGB-D keyframes define the guide and preservation mask. Three
+text-generated landscape guides supply texture at the outer edges. A narrow strip
+reflected from the previously visible grass and ridge guides the boundary before
+inpainting. The depth estimator processes the new RGB. The pipeline compares
+scale-only and affine fits \(\hat d = a d+b\) using separate fit, selection, and
+audit rays, and back-projects the aligned depth to initialize new centers.
 
-\paragraph{Depth, semantics, and alignment.}
-DA3 Metric Large \citep{da3} estimates camera-axis depth using focal-length scaling.
-Figure~\ref{fig:hero} displays the initialization depth with a color scale from 2.43~m
-to 10.97~m, its 5th and 95th percentiles.
-SegFormer \citep{segformer} labels sky and ground. The pipeline excludes sky rays from
-finite-depth fusion and can reproject observed sky as a directional background.
-For overlapping surfaces it fits a scale and offset,
-\(\hat z = a z_{\text{DA3}} + b\), then validates median absolute relative error on
-held-out overlap rays. Using intrinsics \(K\) and world-to-camera pose \((R,t)\), it lifts
-pixel \(u=(x,y,1)^\top\) to \(R^\top(\hat z K^{-1}u-t)\).
-
-\paragraph{Visibility-gated fusion.}
-The implementation proposes Gaussians from supported pixels on a three-pixel sampling grid.
-It removes candidates that would occlude protected geometry and rerenders earlier
-keyframes before committing the update. The limits on protected pixels are 0.025 normalized
-mean RGB drift, 25~mm mean depth drift, and 0.5\% newly occluded rays. Failed proposals
-leave the saved world available for the next camera.
-
-\paragraph{Hole repair.}
-A second pass starts from the saved world. The gap mask marks rays with neither visible
-geometry nor observed sky. A \(9\times9\) dilation gives SDXL room to blend across the
-boundary. Geometry additions remain restricted to the original gaps. In the accepted detailed
-repair, the depth fit used 10,369 overlap rays with \(a=1.1025\) and \(b=0.152\)~m.
-Median relative error on 2,609 held-out overlap rays was 0.83\%.
-
-\begin{quote}
-  \small
-  \textbf{Prompt for the later hole-repair pass}\par
-  \emph{``Empty Oxford Gothic quadrangle. Continue the same weathered honey-colored limestone or
-gray flagstone paving, matching the masonry joints and the warm raking afternoon light of
-the existing image. Detailed stone texture and clean dry paving.''}
-\end{quote}
+\paragraph{Replay checks and layered completion.}
+We render the 73 original poses before committing the scene. A check flags lost
+pixel support, depth intrusion over \(\max(0.05\ \mathrm{m},0.025d)\), or more
+than eight levels of mean RGB drift on originally opaque pixels (\(\alpha>0.97\)).
+The export filters contributing splats and checks the route again. The geometry
+repair searches residual gaps for depths supported by nearby observations and behind
+established surfaces. The final scene renders a separate set of splats from residual
+RGB-D rays beneath the primary surface at every pose. For premultiplied colors,
+\(C=C_p+(1-\alpha_p)C_b\).
 
 \clearpage
 \section{Experiments}
-Both prompts use seed 378, \(1024\times576\) frames, and 26 steps with CFG 6.5 for
-initialization and hole repair. We report the mean fraction of pixels with a visible
-Gaussian surface across 45 renders. Directional sky is excluded from surface coverage.
-
-\paragraph{Simple prompt and repair.}
-The first prompt asked for pale Gothic facades around a broad flagstone court in soft
-light. Two of six RGB observations fused. In the repair pass, one of five candidates
-fused. At \texttt{View07.center}, the accepted update added support to 21,979 of
-23,088 gap pixels. It added 2,474 Gaussians. We generated two extra material proposals
-at 28 steps and CFG 7.0. The code transferred color from the seed-444 proposal to the
-accepted repair Gaussians and checked the earlier renders again. Figure~\ref{fig:paired}
-shows the change at the same camera.
-
+\paragraph{Samples and selection.}
+Seven candidate anchors used seeds 241107--241113, 30 steps, CFG 6.0, and regional
+attention during the first 12 steps. Seed 241113 shows two distinct grazing animals
+and the cabin walls and roof. A second KCLOUD run reproduced the selected PNG
+hash. Three small-scene inpaints use seeds 241213, 241313, and 241413. The
+expansion uses 18 RGB proposals at 242113--242130 and three landscape guides at
+243113--243115. The files in \texttt{inputs/} and \texttt{evidence/} contain
+the full prompts and per-pose decisions.
 \begin{figure}[H]
-  \centering
-  \panel{0.47\linewidth}{simple-before}{(a) Initial world. Coverage 96.1\%.}\hfill
-  \panel{0.47\linewidth}{simple-after}{(b) Repair and material pass. Coverage 99.8\%.}
-  \caption{Paired renders at \texttt{View07.center} with the simpler prompt. The repair
-  fills gaps in the foreground paving and right-hand cloister. Residual streaks are visible
-  along the floor.}
-  \label{fig:paired}
+\centering
+\panel{.48\linewidth}{back-before.png}{(a) Small meadow, 73.00\% support.}\hfill
+\panel{.48\linewidth}{back-after.png}{(b) Expanded scene, 100.00\% support.}
+\caption{Paired renders at the same rear camera, 3.2~m behind the starting
+position. The expansion fills exposed grass at the sides and foreground.}
+\label{fig:back}
 \end{figure}
-
-\paragraph{Detailed prompt and repair.}
-We used the same sweep and seeds, adding weathered stone, an octagonal basin, and raking
-afternoon light. The repair prompt asked the model to continue stone joints and match the
-existing lighting. Initial fusion accepted three of six candidates. Repair accepted one
-of five at \texttt{View04.center}, adding 1,140 Gaussians and filling 7,385 of 11,622 gap
-pixels.
-
+\paragraph{Evaluation on the extended path.}
+The 12-second tour covers 145 sampled poses at \(960\times540\). We measure
+the fraction of rays with \(\alpha\geq0.8\) on the 138 poses that differ from
+all generation poses.
 \begin{table}[H]
-  \centering
-  \caption{Saved-world results over the same 45 render cameras. The first two rows
-  compare the same simple-prompt scene before and after repair and material refinement.}
-  \label{tab:coverage}
-  \begin{tabular}{@{}lrrr@{}}
-    \toprule
-    World & Fused views & Gaussians & Mean coverage \\
-    \midrule
-    Simple prompt, initial & 2 & 67,208 & 93.3\% \\
-    Simple prompt, repaired & 3 & 69,682 & 95.2\% \\
-    Detailed prompt, repaired & 4 & 72,218 & 91.1\% \\
-    \bottomrule
-  \end{tabular}
+\centering
+\caption{Screen support across the same 138 interpolation frames.}
+\label{tab:support}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Stage & Gaussians & Mean (\%) & Min. (\%) \\
+\midrule
+Small scene & 202,703 & 76.49 & 62.27 \\
+18-view expansion & 442,211 & 92.20 & 88.08 \\
+Primary with geometry repair & 455,790 & 94.84 & 92.11 \\
+Primary and background layers & 499,305 & 99.99 & 99.92 \\
+\bottomrule
+\end{tabular}
 \end{table}
-
-\begin{figure}[H]
-  \centering
-  \panel{0.47\linewidth}{View04.center}{(a) Repair camera. Coverage 99.28\%.}\hfill
-  \panel{0.47\linewidth}{View14.center}{(b) Closest camera. Coverage 70.6\%.}
-  \caption{Final detailed-prompt renders. The basin provides more visual interest, and
-  the close approach exposes unsupported surfaces around it. The 91.1\% mean includes
-  these lower-coverage views.}
-  \label{fig:detailed}
-\end{figure}
+\paragraph{Effect of each stage.}
+Adding new views contributes 15.71 percentage points in mean support.
+The geometry repair improves it by another 2.64 points with 13,579 committed
+splats. The 43,515 background splats add 5.15 points of visible support. At
+the rear pose (Figure~\ref{fig:back}), supported rays increase from 378,443 to
+518,400. The original 73 checked poses show zero lost supported rays, zero
+foreground-depth violations, and zero opaque pixels above the RGB threshold.
 
 \clearpage
-\section{Repair diagnostics and reproducibility}
-\begin{figure}[H]
-  \centering
-  \panel{0.32\linewidth}{repair-guide}{(a) Prior-world RGB guide}\hfill
-  \panel{0.32\linewidth}{repair-mask}{(b) Editable pixels in white}\hfill
-  \panel{0.32\linewidth}{repair-candidate}{(c) SDXL proposal, seed 435}
-  \caption{The detailed repair at \texttt{View04.center}. The masked proposal supplies RGB
-  and estimated depth for the visibility checks, after which the world is rendered again
-  in Figure~\ref{fig:detailed}a.}
-  \label{fig:repair}
-\end{figure}
-
-\paragraph{Selection and seeds.}
-The two variants used 24 logged diffusion calls. We selected the detailed scene for its
-basin, masonry, and directional light.
-
-\begin{table}[H]
-  \centering
-  \small
-  \begin{tabular}{@{}lll@{}}
-    \toprule
-    Pass & Seeds in route order & Fused seeds (simple / detailed) \\
-    \midrule
-    Initial & 378, 384, 393, 402, 411, 420 & 378, 411 / 378, 384, 420 \\
-    Hole repair & 423, 435, 444, 453, 465 & 444 / 435 \\
-    Material (simple) & 444, 453 & RGB from 444 \\
-    \bottomrule
-  \end{tabular}
-  \caption{Both variants used the initial and repair schedules. The material pass
-  contributed color to the simple variant's accepted repair.}
-\end{table}
+\section{Discussion and reproduction}
+\paragraph{Scope and limitations.}
+Coverage measures rendered opacity. Animal silhouettes can break at oblique
+views, and grass seams remain at the limits of the path. The background layer
+extends visible coverage and the primary layer retains the checked geometry.
+Surface accuracy behind the cows remains unmeasured.
 
 \paragraph{Reproduction.}
-The archived runs used one GRID A100D-20C, PyTorch 2.6.0+cu124, and gsplat 1.5.3.
-Peak device usage was 7.62~GiB for synthesis and 2.05~GiB for rendering.
-After setup in the
-\href{https://github.com/kimjongbin0209-ship-it/worldgen-cs378-creativegen/tree/submission/final/submission}{README},
-run these commands in the submission directory.
+Use the environment setup in the bundled \texttt{README.md}. The archived
+runs used one GRID A100D-20C with PyTorch 2.6.0+cu124 and gsplat 1.5.3.
+Peak usage was 13.52~GiB during expansion and 3.12~GiB for the final tour.
+Run from the submission directory.
 \begin{quote}\small\ttfamily
 python models.py models --download\\
-CUDA\_VISIBLE\_DEVICES=0 ./reproduce.sh models replay-detailed\\
-CUDA\_VISIBLE\_DEVICES=0 ./reproduce.sh models replay-simple simple\\
-python export\_figures.py replay-detailed replay-simple figures
+CUDA\_VISIBLE\_DEVICES=0 ./reproduce.sh models replay/meadow-generated\\
+python export\_figures.py replay/meadow-generated figures
 \end{quote}
-Inputs, seed lists, model hashes, and run logs are in \texttt{inputs/} and \texttt{evidence/}.
+The script generates the small world from the prompt and runs all expansion
+stages. The bundled Gaussian world can also be viewed directly.
+The PLY exporter converts its primary Gaussians for SuperSplat \citep{supersplat}.
 
-\paragraph{Inputs and AI-tool disclosure.}
-The pipeline uses the supplied prompts and seed, code-generated cameras and masks, and the
-official SDXL Base weights. It uses zero adapters, team training datasets, or external
-visual inputs. We used an LLM to brainstorm prompts and Codex for implementation and drafting.
+\paragraph{Inputs and disclosure.}
+We use the official SDXL Base and non-generative DA2 checkpoints. The scene
+uses text prompts, seeds, and procedural cameras. RGB-D guides, masks,
+and geometry come from the pipeline. We used an LLM to brainstorm text
+prompts and Codex for implementation and drafting.
 
 \setlength{\bibsep}{0pt}
 \begin{thebibliography}{9}
 \small
 \bibitem{text2room} H{\"o}llein et al. Text2Room: Extracting Textured 3D Meshes from 2D
 Text-to-Image Models. ICCV, 2023. \href{https://arxiv.org/abs/2303.11989}{Paper}.
-\bibitem{wonderjourney} Yu et al. WonderJourney: Going from Anywhere to Everywhere. CVPR,
-2024. \href{https://arxiv.org/abs/2312.03884}{Paper}.
+\bibitem{wonderjourney} Yu et al. WonderJourney: Going from Anywhere to Everywhere.
+CVPR, 2024. \href{https://arxiv.org/abs/2312.03884}{Paper}.
 \bibitem{luciddreamer} Chung et al. LucidDreamer: Domain-Free Generation of 3D Gaussian
 Splatting Scenes. IEEE TVCG, 2025. \href{https://doi.org/10.1109/TVCG.2025.3611489}{Paper}.
-\bibitem{sdxl} Podell et al. SDXL: Improving Latent Diffusion Models for High-Resolution
-Image Synthesis. ICLR, 2024. \href{https://arxiv.org/abs/2307.01952}{Paper}.
+\bibitem{sdxl} Podell et al. SDXL. ICLR, 2024. \href{https://arxiv.org/abs/2307.01952}{Paper}.
 \href{https://huggingface.co/stabilityai/stable-diffusion-xl-base-1.0}{Base weights and license}.
-\bibitem{da3} Lin et al. Depth Anything 3: Recovering the Visual Space from Any Views.
-2025. \href{https://arxiv.org/abs/2511.10647}{Paper}.
-\href{https://huggingface.co/depth-anything/DA3METRIC-LARGE}{Metric Large weights}.
-\href{https://github.com/ByteDance-Seed/Depth-Anything-3}{Code}.
-\bibitem{segformer} Xie et al. SegFormer: Simple and Efficient Design for Semantic
-Segmentation with Transformers. NeurIPS, 2021.
-\href{https://arxiv.org/abs/2105.15203}{Paper}.
-\href{https://huggingface.co/nvidia/segformer-b0-finetuned-ade-512-512}{B0 ADE20K weights}.
+\bibitem{da2} Yang et al. Depth Anything V2. NeurIPS, 2024.
+\href{https://arxiv.org/abs/2406.09414}{Paper}.
+\href{https://huggingface.co/depth-anything/Depth-Anything-V2-Metric-Outdoor-Large-hf}{Metric Outdoor Large weights}.
 \bibitem{gaussians} Kerbl et al. 3D Gaussian Splatting for Real-Time Radiance Field Rendering.
 SIGGRAPH, 2023. \href{https://repo-sam.inria.fr/fungraph/3d-gaussian-splatting/}{Paper}.
-\href{https://docs.gsplat.studio/versions/1.5.3/apis/rasterization.html}{gsplat 1.5.3}.
+\href{https://docs.gsplat.studio/versions/1.5.3/}{gsplat 1.5.3}.
+\bibitem{supersplat} PlayCanvas. \href{https://developer.playcanvas.com/user-manual/supersplat/editor/import-export/}{SuperSplat Editor import and export}.
 \bibitem{software} \href{https://github.com/huggingface/diffusers/tree/v0.35.2}{Diffusers},
 \href{https://github.com/huggingface/transformers/tree/v4.55.4}{Transformers},
-\href{https://github.com/huggingface/accelerate/tree/v1.10.1}{Accelerate},
-\href{https://pytorch.org/}{PyTorch}, \href{https://numpy.org/}{NumPy},
-\href{https://opencv.org/}{OpenCV}, and \href{https://python-pillow.org/}{Pillow}.
-\bibitem{format} \href{https://neurips.cc/Conferences/2026/CallForPapers}{NeurIPS 2026
-LaTeX style} and
-\href{https://generative-models.kaist.ac.kr/creativegen/}{KAIST CreativeGen guidelines}.
+\href{https://pytorch.org/}{PyTorch}, and additional tools in the bundled README.
+\bibitem{format} \href{https://neurips.cc/Conferences/2026/CallForPapers}{NeurIPS 2026 style} and
+\href{https://generative-models.kaist.ac.kr/creativegen/}{CreativeGen guidelines}.
 \end{thebibliography}
-
 \end{document}

@@ -219,8 +219,8 @@ def inpaint(args):
     estimate_and_lock(args.inputs, raw, args.da3, device, output)
 
 
-def project_sky(camera, observations):
-    """Sample sky RGB by world ray direction, independent of camera translation."""
+def sky_layer(camera, observations):
+    """Mix sky-labeled directional observations; no finite depth is assigned to the sky."""
     rays = camera.rays().reshape(-1, 3)
     rgba = np.zeros((camera.height, camera.width, 4), np.uint8)
     for cam, image, sky in observations:
@@ -232,12 +232,6 @@ def project_sky(camera, observations):
         use = (inside & (projected[:, 2] > 0) & sky[y, x]).reshape(rgba.shape[:2])
         rgba[use, :3] = image[y, x].reshape(*rgba.shape[:2], 3)[use]
         rgba[use, 3] = 255
-    return rgba
-
-
-def sky_layer(camera, observations):
-    """Encode sky-labeled directional observations for the browser renderer."""
-    rgba = project_sky(camera, observations)
     ok, encoded = cv2.imencode(".png", cv2.cvtColor(rgba, cv2.COLOR_RGBA2BGRA))
     if not ok:
         raise OSError("Could not encode directional sky")

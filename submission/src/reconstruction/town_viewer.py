@@ -21,10 +21,7 @@ MAP_KEYS = ("ground_bounds_m", "sidewalks_m", "buildings", "path", "inspection_s
 
 
 def encode_world(path):
-    return encode_cloud(*load_world(path))
-
-
-def encode_cloud(cloud, sky):
+    cloud, sky = load_world(path)
     # Four RGBA32F texels per Gaussian. Keep the stored centers, covariances,
     # colors and opacities at their original precision.
     packed = np.zeros((len(cloud), 16), dtype="<f4")

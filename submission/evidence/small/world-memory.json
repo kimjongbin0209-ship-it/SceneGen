@@ -1,0 +1,107 @@
+{
+  "gpu": "GRID A100D-20C",
+  "visible_devices": 1,
+  "nvidia_smi_start": "GRID A100D-20C, 20480, 1479, 550.90.07",
+  "device_total_bytes": 21470511104,
+  "budget_bytes": 20000000000,
+  "allocator_limit_bytes": 16285091840,
+  "device_used_at_start_bytes": 3178037248,
+  "device_used_peak_bytes": 11071913984,
+  "sample_count": 809,
+  "sample_interval_s": 0.075,
+  "torch_version": "2.6.0+cu124",
+  "cuda_version": "12.4",
+  "stages": {
+    "load": {
+      "sampled_device_peak_bytes": 6363807744,
+      "allocated_peak_bytes": 3002382336,
+      "reserved_peak_bytes": 3089104896,
+      "seconds": 8.698397099971771
+    },
+    "reference_Front": {
+      "sampled_device_peak_bytes": 6160384000,
+      "allocated_peak_bytes": 2742074880,
+      "reserved_peak_bytes": 2885681152,
+      "seconds": 0.7532559232786298
+    },
+    "depth_Front": {
+      "sampled_device_peak_bytes": 7699693568,
+      "allocated_peak_bytes": 3613500416,
+      "reserved_peak_bytes": 4420796416,
+      "seconds": 0.46987143624573946
+    },
+    "fuse_Front": {
+      "sampled_device_peak_bytes": 7699693568,
+      "allocated_peak_bytes": 2742074880,
+      "reserved_peak_bytes": 4420796416,
+      "seconds": 0.707822217606008
+    },
+    "reference_Left": {
+      "sampled_device_peak_bytes": 11071913984,
+      "allocated_peak_bytes": 7198622720,
+      "reserved_peak_bytes": 7790919680,
+      "seconds": 13.487626359798014
+    },
+    "depth_Left": {
+      "sampled_device_peak_bytes": 6208618496,
+      "allocated_peak_bytes": 2224249856,
+      "reserved_peak_bytes": 2927624192,
+      "seconds": 0.41201525554060936
+    },
+    "fuse_Left": {
+      "sampled_device_peak_bytes": 6208618496,
+      "allocated_peak_bytes": 1352824320,
+      "reserved_peak_bytes": 2927624192,
+      "seconds": 0.8215781897306442
+    },
+    "reference_Right": {
+      "sampled_device_peak_bytes": 11023679488,
+      "allocated_peak_bytes": 7181485056,
+      "reserved_peak_bytes": 7742685184,
+      "seconds": 8.754600709304214
+    },
+    "depth_Right": {
+      "sampled_device_peak_bytes": 6202327040,
+      "allocated_peak_bytes": 2224249856,
+      "reserved_peak_bytes": 2921332736,
+      "seconds": 0.37699496280401945
+    },
+    "fuse_Right": {
+      "sampled_device_peak_bytes": 6202327040,
+      "allocated_peak_bytes": 1352824320,
+      "reserved_peak_bytes": 2921332736,
+      "seconds": 0.6303418399766088
+    },
+    "reference_Near": {
+      "sampled_device_peak_bytes": 11023679488,
+      "allocated_peak_bytes": 7181485056,
+      "reserved_peak_bytes": 7742685184,
+      "seconds": 8.868148555979133
+    },
+    "depth_Near": {
+      "sampled_device_peak_bytes": 6202327040,
+      "allocated_peak_bytes": 2224249856,
+      "reserved_peak_bytes": 2921332736,
+      "seconds": 0.4265231713652611
+    },
+    "fuse_Near": {
+      "sampled_device_peak_bytes": 6202327040,
+      "allocated_peak_bytes": 1352824320,
+      "reserved_peak_bytes": 2921332736,
+      "seconds": 0.6152465250343084
+    },
+    "fixed_xyz_optimization": {
+      "sampled_device_peak_bytes": 3417309184,
+      "allocated_peak_bytes": 119828480,
+      "reserved_peak_bytes": 136314880,
+      "seconds": 0.36985399574041367
+    },
+    "walk": {
+      "sampled_device_peak_bytes": 3417309184,
+      "allocated_peak_bytes": 70164992,
+      "reserved_peak_bytes": 136314880,
+      "seconds": 14.489511179737747
+    }
+  },
+  "measurement_error": null
+}

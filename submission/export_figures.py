@@ -1,62 +1,62 @@
-"""Export write-up figures from the detailed and simple Oxford replays."""
+"""Export the report panels and MP4 from a reproduced or archived meadow run."""
 
-from argparse import ArgumentParser
+import argparse
 from pathlib import Path
 from shutil import copyfile
+from subprocess import Popen
 
 import cv2
 import numpy as np
+from PIL import Image
 
 
-def depth_preview(depth):
+def depth_preview(source, output):
+    with np.load(source, allow_pickle=False) as data:
+        depth = data["raw"]
     valid = np.isfinite(depth) & (depth > 0)
     near, far = np.percentile(depth[valid], (5, 95))
     tone = np.zeros(depth.shape, dtype=np.uint8)
-    tone[valid] = np.rint(np.clip((depth[valid] - near) / max(far - near, 1e-6), 0, 1) * 255)
-    rgb = cv2.applyColorMap(tone, cv2.COLORMAP_VIRIDIS)
-    rgb[~valid] = 0
-    return rgb
+    tone[valid] = np.rint(255 * (1 - ((depth[valid] - near) / max(far - near, 1e-6)).clip(0, 1)))
+    color = cv2.applyColorMap(tone, cv2.COLORMAP_VIRIDIS)
+    color[~valid] = 0
+    if not cv2.imwrite(str(output), color):
+        raise OSError(output)
+    print(f"Depth panel range: {near:.2f} to {far:.2f} m")
 
 
-def write_png(path, pixels):
-    if not cv2.imwrite(str(path), pixels):
-        raise OSError(f"Could not write {path}")
-
-
-def main():
-    parser = ArgumentParser(description=__doc__)
-    parser.add_argument("detailed", type=Path)
-    parser.add_argument("simple", type=Path)
-    parser.add_argument("output", type=Path)
-    args = parser.parse_args()
-
-    reference = args.detailed / "initial/views/View00.center"
-    repair = args.detailed / "repaired/views/View04.center"
-    copies = {
-        reference / "generated.png": "reference.png",
-        repair / "generated.png": "repair-candidate.png",
-        args.simple / "before-rendered/View07.center.png": "simple-before.png",
-        args.simple / "rendered/View07.center.png": "simple-after.png",
-    }
-    for view in ("View00.center.png", "View04.center.png", "View14.center.png"):
-        copies[args.detailed / "rendered" / view] = view
-
-    args.output.mkdir(parents=True, exist_ok=True)
-    for source, name in copies.items():
-        copyfile(source, args.output / name)
-    with np.load(reference / "da3.npz", allow_pickle=False) as depth:
-        write_png(args.output / "reference-depth.png", depth_preview(depth["depth"]))
-    with np.load(repair / "condition.npz", allow_pickle=False) as condition:
-        edit = ~condition["preserve"]
-
-    guide = cv2.imread(str(repair / "generated.png"), cv2.IMREAD_COLOR)
-    if guide is None or guide.shape[:2] != edit.shape:
-        raise ValueError("The repair candidate RGB must match the saved edit mask.")
-    # SDXL's saved RGB keeps the guide pixels verbatim outside the editable region.
-    guide[edit] = 0
-    write_png(args.output / "repair-guide.png", guide)
-    write_png(args.output / "repair-mask.png", edit.astype(np.uint8) * 255)
+def export(root, figures, video):
+    figures.mkdir(parents=True, exist_ok=True)
+    explore = root / "expanded/explore"
+    copyfile(root / "world/Front.png", figures / "anchor.png")
+    depth_preview(root / "world/Front-rgbd.npz", figures / "depth.png")
+    for name in ("back-before.png", "back-after.png", "tour.jpg"):
+        copyfile(explore / name, figures / name)
+    with Image.open(explore / "walk.webp") as clip:
+        clip.seek(72)
+        clip.convert("RGB").save(figures / "center-render.png")
+        if video is None:
+            return
+        video.parent.mkdir(parents=True, exist_ok=True)
+        w, h = clip.size
+        command = [
+            "ffmpeg", "-hide_banner", "-loglevel", "error", "-y", "-f", "rawvideo",
+            "-pixel_format", "rgb24", "-video_size", f"{w}x{h}", "-framerate", "12",
+            "-i", "pipe:0", "-an", "-c:v", "libx264", "-crf", "18",
+            "-pix_fmt", "yuv420p", "-movflags", "+faststart", str(video),
+        ]
+        with Popen(command, stdin=-1) as encoder:
+            for frame in range(clip.n_frames):
+                clip.seek(frame)
+                encoder.stdin.write(clip.convert("RGB").tobytes())
+            encoder.stdin.close()
+            if encoder.wait() != 0:
+                raise OSError(f"Could not encode {video}")
 
 
 if __name__ == "__main__":
-    main()
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("root", type=Path)
+    parser.add_argument("figures", type=Path)
+    parser.add_argument("--video", type=Path)
+    args = parser.parse_args()
+    export(args.root, args.figures, args.video)
