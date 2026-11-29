@@ -30,8 +30,8 @@ represent the last uncovered regions in a separate background layer. Across 138
 interpolated poses, mean surface support increases from 76.49\% for the small
 scene to 94.84\% after geometric expansion and repair. The final layered render
 reaches 99.99\% alpha support. Recorded peak device use is 13.52~GiB on one
-20~GB KCLOUD vGPU. A stylized village pilot tests selective removal of splats
-that disturb protected views.
+20~GB KCLOUD vGPU. A separate watercolor village tests boundary-ray
+alignment and local regeneration along camera turns and translations.
 \end{abstract}
 
 \section{Visual direction}
@@ -212,60 +212,63 @@ used the trimmed wide-right variant as the input for the movement test.
 
 
 \clearpage
-\section{Movement test and reproduction}
+\section{Village refinement and reproduction}
 
-\paragraph{Inpainting along camera movement.}
-From the trimmed village, we inpainted weakly covered areas exposed by
-\(15^\circ\) turns, a 2~m advance, and a 1.25~m retreat. Depth-aligned
-samples first extend the primary cloud. The remaining holes use a reflected
-edge initialization and inpainted background splats. A matte-color check
-flagged a flat strip at the right image edge. Replacing provisional splats there reduced
-the measured matte area from 20.48\% to 0.43\%. Across 97 matched poses,
-mean low-opacity area fell from 5.31\% to 0.15\%.
+\paragraph{Movement baseline.}
+Masked SDXL inpainting extends the village through \(15^\circ\) turns and
+translations of 2~m forward and 1.25~m back. A color check identifies a flat
+right strip. Replacing it reduces the matte-like area from 20.48\% to 0.43\%.
+Across 97 matched poses, the area with \(\alpha<0.35\) falls from 5.31\% to 0.15\% on average.
+The second pass still leaves abrupt depth changes along the synthesized rim.
 
-\begin{center}
-\small
-\begin{tabular}{@{}lrr@{}}
-\toprule
-Target camera, \(\alpha<0.35\) & Before (\%) & After (\%) \\
-\midrule
-Left turn & 24.64 & \(<0.01\) \\
-Right turn & 6.80 & 0.01 \\
-Advance & 0.57 & 0.42 \\
-Retreat & 13.50 & 1.06 \\
-\bottomrule
-\end{tabular}
-\end{center}
+\paragraph{Ray alignment and local regeneration.}
+Following LucidDreamer \citep{luciddreamer}, we match the projected primary
+depth and the new monocular depth at the same pixels in one wider camera. A
+robust scale and shift establishes a common depth gauge. We interpolate the
+remaining signed residuals from nearby pixels with similar depths and move
+Gaussians along the corresponding camera rays. We erase the primary-to-extension
+join in a band of half-width \(f\varepsilon/z\), with focal length \(f\),
+reference depth \(z\), and \(\varepsilon=0.28\)~m. Depth-matched
+colors initialize the masked SDXL pass. DA2 estimates depth from the resulting
+RGB and the same alignment positions the replacement splats. Two further
+masked passes fill residual weak-opacity regions at the translation extremes.
 
-\paragraph{Scope and limitations.}
-Coverage measures rendered opacity. Animal silhouettes can break at oblique
-views, and grass seams remain at the limits of the path. The background layer
-extends visible coverage and the primary layer retains the checked geometry.
-Surface accuracy behind the cows remains unmeasured.
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{figures/village-seams.png}
+\caption{Same-camera comparisons for the village refinement. Each camera
+combines rotation and translation and was held out from patch generation.}
+\label{fig:village-seams}
+\end{figure}
+
+\paragraph{Continuity checks.}
+Median relative depth error on 17,387 held-out boundary pixels drops
+from 18.67\% to 1.37\% after ray alignment. On fixed pixel pairs across
+the former rim, median relative depth jumps fall from 42.9\% to 1.8\%
+on the left, 37.9\% to 1.3\% on the right, and 36.4\% to 0.9\%
+on retreat. Mean low-opacity area across the route reaches 0.04\%.
+These are checks against reconstructed geometry. Geometric accuracy in
+previously unseen areas remains uncertain.
 
 \paragraph{Reproduction.}
-Use the environment setup in the bundled \texttt{README.md}. The archived
-runs used one GRID A100D-20C with PyTorch 2.6.0+cu124 and gsplat 1.5.3.
-Peak usage was 13.52~GiB during expansion and 3.12~GiB for the final tour.
-Run from the submission directory.
+Set up the environment in \texttt{README.md}. Run the meadow workflow on one
+GRID A100D-20C using the bundled prompts and seeds.
 \begin{quote}\small\ttfamily
-python models.py models --download\\
-CUDA\_VISIBLE\_DEVICES=0 ./reproduce.sh models replay/meadow-generated\\
-python export\_figures.py replay/meadow-generated figures
+python models.py models --download --with-village\\
+./reproduce.sh models replay/meadow-generated
 \end{quote}
-The script generates the small world from the prompt and runs all expansion
-stages. The bundled Gaussian world can also be viewed directly.
-The PLY exporter converts the primary Gaussians for SuperSplat \citep{supersplat}.
-The village pilot used Metal for SDXL and the CPU for depth and rasterization.
-The bundled README gives commands for the pilot (\texttt{village.py}) and
-the movement test (\texttt{village\_route.py}), including their camera inputs.
+The measured peaks were 13.52~GiB for expansion and 3.12~GiB for the tour.
+The README also gives commands for the three village stages. We ran their
+SDXL inference on Metal and their depth estimation and rendering on CPU.
+The bundled worlds can be exported for SuperSplat \citep{supersplat} and
+replayed at matched poses.
 
 \paragraph{Inputs and disclosure.}
-We use the official SDXL Base and non-generative DA2 checkpoints. The scene
-uses text prompts, seeds, and procedural cameras. RGB-D guides, masks,
-and geometry come from the pipeline. We used an LLM to brainstorm text
+SDXL Base and non-generative DA2 are the only pretrained weights. RGB-D guides,
+masks, and geometry come from the pipeline. We used an LLM to brainstorm
 prompts and Codex for implementation and drafting.
 
+\clearpage
 \setlength{\bibsep}{0pt}
 \begin{thebibliography}{9}
 \small
@@ -275,6 +278,7 @@ Text-to-Image Models. ICCV, 2023. \href{https://arxiv.org/abs/2303.11989}{Paper}
 CVPR, 2024. \href{https://arxiv.org/abs/2312.03884}{Paper}.
 \bibitem{luciddreamer} Chung et al. LucidDreamer: Domain-Free Generation of 3D Gaussian
 Splatting Scenes. IEEE TVCG, 2025. \href{https://doi.org/10.1109/TVCG.2025.3611489}{Paper}.
+\href{https://github.com/luciddreamer-cvlab/LucidDreamer/blob/main/luciddreamer.py}{Alignment reference}.
 \bibitem{sdxl} Podell et al. SDXL. ICLR, 2024. \href{https://arxiv.org/abs/2307.01952}{Paper}.
 \href{https://huggingface.co/stabilityai/stable-diffusion-xl-base-1.0}{Base weights and license}.
 \bibitem{da2} Yang et al. Depth Anything V2. NeurIPS, 2024.

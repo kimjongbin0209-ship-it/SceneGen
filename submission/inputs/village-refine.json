@@ -1,0 +1,85 @@
+{
+  "title": "Watercolor village | seam refinement",
+  "size_px": [
+    1088,
+    608
+  ],
+  "reference_size_px": [
+    608,
+    342
+  ],
+  "epsilon_m": 0.28,
+  "seed": 31641,
+  "steps": 26,
+  "guidance": 5.5,
+  "strength": 0.58,
+  "repair_prompt": "Continuous hand-painted countryside illustration. Join the existing grass, layered hills, sunlit branches and village textures across the masked area. Match neighboring shapes, watercolor grain, soft shadows and pencil contours.",
+  "repair_prompt_2": "Soft gouache and transparent watercolor on textured paper. Continue adjacent moss, hay, clay and leaves through the edit with subdued warm sunlight and the same aerial perspective.",
+  "negative_prompt": "hard rectangular edge, split panels, frame, collage, light stripe, dark stripe, text, watermark, duplicated roof, warped branch, blurred texture, photographic lighting, oversaturated CGI",
+  "negative_prompt_2": "border, banding, vignette, abrupt color change, halo, blank strip, gutter, graphics, smooth plastic, visible seam, distorted building, glossy surface, blur",
+  "inspection": [
+    {
+      "id": "left-near",
+      "label": "Left turn, -12 degrees",
+      "pose": [
+        0.12,
+        -0.15,
+        -12
+      ]
+    },
+    {
+      "id": "right-near",
+      "label": "Right turn, +12 degrees",
+      "pose": [
+        0.12,
+        0.15,
+        12
+      ]
+    },
+    {
+      "id": "back-oblique",
+      "label": "Retreat, +3 degrees",
+      "pose": [
+        -1.1,
+        0.05,
+        3
+      ]
+    },
+    {
+      "id": "advance-oblique",
+      "label": "Advance, -3 degrees",
+      "pose": [
+        1.75,
+        -0.06,
+        -3
+      ]
+    }
+  ],
+  "motion_repair": {
+    "size_px": [
+      768,
+      432
+    ],
+    "strength": 0.56,
+    "views": [
+      {
+        "id": "back",
+        "pose": [
+          -1.25,
+          0,
+          0
+        ],
+        "seed": 31642
+      },
+      {
+        "id": "forward",
+        "pose": [
+          2,
+          0,
+          0
+        ],
+        "seed": 31643
+      }
+    ]
+  }
+}

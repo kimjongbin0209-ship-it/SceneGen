@@ -120,17 +120,20 @@ def fill_view(world, spec, painter, depth_model, cfg, protected, frozen, output,
     return trial, row | {"status": "accepted", "added": len(trial) - len(world)}
 
 
-def render_layers(primary, background, pose, size):
-    front = render(primary, pose, size)
-    if not len(background):
-        return front
-    back = render(background, pose, size)
-    sky = sky_image(camera_at(*pose, size=size), SKY)
+def composite_layers(front, back, camera):
+    sky = sky_image(camera, SKY)
     contributed_alpha = (1 - front.alpha) * back.alpha
     alpha = front.alpha + contributed_alpha
     rgb = front.rgb.astype("f4") + (1 - front.alpha[..., None]) * (back.rgb.astype("f4") - sky)
     depth = np.where(front.alpha >= ALPHA, front.depth, back.depth)
     return Projection(np.rint(rgb).clip(0, 255).astype("u1"), depth, alpha, alpha >= ALPHA)
+
+
+def render_layers(primary, background, pose, size):
+    front = render(primary, pose, size)
+    if not len(background):
+        return front
+    return composite_layers(front, render(background, pose, size), camera_at(*pose, size=size))
 
 
 def reflect_boundary(image, reliable, edit):
@@ -272,13 +275,15 @@ def camera_path(keyframes, fps):
     return path
 
 
-def export_route(before, primary, background, path, config, basefile, checkpoint, output):
+def export_route(before, primary, background, path, config, basefile, checkpoint, output, *,
+                 before_background=None, compare_labels=("보강 전", "보강 후")):
     frames = []
     root = output / "video-frames"
     root.mkdir()
     stills = {round(row["time"] * config["fps"]): row["id"] for row in config["route"] if "id" in row}
     for index, (seconds, *pose) in enumerate(path):
-        a = render(before, pose, CHECK_SIZE)
+        a = (render(before, pose, CHECK_SIZE) if before_background is None
+             else render_layers(before, before_background, pose, CHECK_SIZE))
         b = render_layers(primary, background, pose, CHECK_SIZE)
         row = {"time": seconds, "pose": pose, "before": measure(a), "after": measure(b)}
         frames.append(row)
@@ -297,11 +302,14 @@ def export_route(before, primary, background, path, config, basefile, checkpoint
     stations += [(LABELS[row["id"]], row["pose"]) for row in config["route"] if "id" in row]
     inspections = [row for row in config["route"] if "id" in row]
     camera = camera_at(0, 0, 0, size=CHECK_SIZE)
+    original = encode_world(basefile)
+    if before_background is not None:
+        original["backgroundStart"] = len(before)
     improved = encode_world(checkpoint) | {"backgroundStart": len(primary)}
     write_viewer({
         "title": config["title"], "initialScene": "filled", "initialStation": "Anchor",
-        "scenes": {"original": encode_world(basefile), "filled": improved},
-        "sceneLabels": {"original": "보강 전", "filled": "보강 후"},
+        "scenes": {"original": original, "filled": improved},
+        "sceneLabels": dict(zip(("original", "filled"), compare_labels, strict=True)),
         "stations": stations, "path": path, "stationLinks": True,
         "inspection_seconds": [0] + [row["time"] for row in inspections],
         "inspectionLabels": ["Anchor"] + [LABELS[row["id"]] for row in inspections],

@@ -90,7 +90,34 @@ PYTHONPATH=src PYTORCH_ENABLE_MPS_FALLBACK=1 python village_route.py \
 python export_splats.py "$route_scratch/run/world.npz" "$route_scratch/village.ply" --include-background
 ```
 
-Open `replay/village/viewer.html` to turn or move freely within the demonstrated route and switch between the starting and extended worlds at the same camera pose. The WebGL viewer uses the recorded layer order. In standard PLY viewers, the imported Gaussians are composited in the viewer's normal depth order.
+## Ray alignment and seam repair
+
+We refine the saved movement world from a padded view that sees both sides of the boundary in one camera. Overlapping pixels pair the existing Gaussian depth with the DA2 prediction. We fit a robust depth scale and shift, interpolate the remaining depth residuals with depth-sensitive weights, and move centers along the corresponding camera rays. The reprojection stays fixed at the alignment camera while other camera locations can show different parallax. [LucidDreamer, Section 3.1](https://arxiv.org/html/2311.13384#S3.SS1) · [Reference implementation](https://github.com/luciddreamer-cvlab/LucidDreamer/blob/main/luciddreamer.py#L372-L437)
+
+We mark the boundary where the primary surface meets earlier synthesized content and set the local strip half-width to projected ε = 0.28 m. The pipeline removes 6,833 splats in that strip. Same-depth neighbors guide masked SDXL Base inpainting, then DA2 and ray alignment supply depth for the 10,316 replacement splats. The same depth field moves 14,097 earlier background centers. Two additional masked passes address residual low-opacity regions at the advance and retreat cameras. The input config records prompts and seeds for all three calls. [Refinement input](inputs/village-refine.json) · [Unrefined movement world](assets/village-movement-base.npz)
+
+On 17,387 boundary pixels in disjoint image tiles, median relative depth error against the prior Gaussian scene fell from 18.67% after global scale and shift to 1.37% after ray correction. The table compares matched pixels across the previous seam in three additional poses with both camera translation and rotation. The depth column reports the median relative jump. RGB is the mean absolute per-channel difference on the 0–255 scale.
+
+| Pose | Depth before | Depth after | RGB before → after |
+| --- | ---: | ---: | ---: |
+| Left turn | 42.9% | 1.8% | 11.8 → 5.4 |
+| Right turn | 37.9% | 1.3% | 14.3 → 5.6 |
+| Retreat | 36.4% | 0.9% | 13.8 → 6.7 |
+
+Across the full 97-pose route, mean low-opacity area changed from 0.15% to 0.04%. The main advance and retreat cameras changed from 0.42% to 0.42% and from 1.06% to 0.04%, respectively. The metrics measure continuity against the reconstructed scene. Inferred surfaces beyond the original view still have uncertain depth. [Experiment record](evidence/village/refinement.json) · [Matched renders](figures/village-seams.png)
+
+Open `replay/village/viewer.html` and use the two scene buttons to compare the old and refined worlds at the same camera pose. The WebGL viewer uses the recorded layer order. In standard PLY viewers, the imported Gaussians are composited in the viewer's normal depth order. The commands below reproduce the refinement and export the finished PLY from the stored checkpoint. The refinement was run on one Apple M4 Pro with SDXL on Metal and DA2 on the CPU. The CLI also supports the CUDA environment above with `--device cuda`.
+
+```sh
+refine_scratch="$(mktemp -d)"
+PYTHONPATH=src PYTORCH_ENABLE_MPS_FALLBACK=1 python village_refine.py \
+  --input inputs/village-refine.json --route inputs/village-route.json \
+  --base assets/village-movement-base.npz --sdxl models/SDXL --depth models/DA2-small \
+  --device mps --output "$refine_scratch/run"
+python export_splats.py assets/village-world.npz replay/village/village.ply --include-background
+```
+
+The refinement run writes its HTML viewer, MP4, matched views, and metrics to the specified output directory.
 
 ## Resources
 
