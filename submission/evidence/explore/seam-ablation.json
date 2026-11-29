@@ -1,0 +1,475 @@
+{
+  "inputs": {
+    "base": "b821e7729518b217a0a41ea82a8409721c470063f0bdb1b9966072c699b75090",
+    "config": "9790f5529c3a94bcf8ca949090ef22dba983510f24dcd0c52463fd1f0c5eb2ba",
+    "method": "bf20cf61a3a0d8a9968599424a8f13fa7d388c7964f2406513476a867089b5cd"
+  },
+  "memory": {
+    "gpu": "GRID A100D-20C",
+    "visible_devices": 1,
+    "nvidia_smi_start": "GRID A100D-20C, 20480, 415, 550.90.07",
+    "device_total_bytes": 21470511104,
+    "budget_bytes": 20000000000,
+    "allocator_limit_bytes": 17400776704,
+    "device_used_at_start_bytes": 2062352384,
+    "device_used_peak_bytes": 15302328320,
+    "sample_count": 214,
+    "sample_interval_s": 0.075,
+    "torch_version": "2.6.0+cu124",
+    "cuda_version": "12.4",
+    "stages": {
+      "width_variants": {
+        "sampled_device_peak_bytes": 15302328320,
+        "allocated_peak_bytes": 9872963584,
+        "reserved_peak_bytes": 13136560128,
+        "seconds": 11.687353651039302
+      },
+      "heldout_matched_camera_views": {
+        "sampled_device_peak_bytes": 2260140032,
+        "allocated_peak_bytes": 74023936,
+        "reserved_peak_bytes": 94371840,
+        "seconds": 3.3749321857467294
+      }
+    },
+    "measurement_error": null
+  },
+  "variants": {
+    "narrow": {
+      "width_m": 0.3,
+      "mask_px": 16659,
+      "accepted_mask_px": 9087,
+      "median_half_width_px": 7.165848255157471,
+      "depth": {
+        "fit": {
+          "train": 37005,
+          "selection": 49261,
+          "audit": 49368,
+          "method": "scale_shift",
+          "audit_absrel": {
+            "input_gauge": 0.2487930953502655,
+            "scale": 0.3475910425186157,
+            "scale_shift": 0.16817253828048706
+          },
+          "selected_audit": 0.16817253828048706,
+          "scale": 1.2357077005041048,
+          "shift_m": -3.645311028649151
+        },
+        "boundary_matches": 37005,
+        "heldout_pixels": 26777,
+        "heldout_median_absrel": {
+          "raw": 0.23063254356384277,
+          "global": 0.16871404647827148,
+          "ray": 0.019744038581848145
+        },
+        "heldout_ray_p90_absrel": 0.4281939506530762
+      },
+      "removed_primary": 4781,
+      "removed_background": 1643,
+      "densities": {
+        "2": {
+          "added": 2268,
+          "total": 495087
+        },
+        "1": {
+          "added": 9087,
+          "total": 501906
+        }
+      }
+    },
+    "wide": {
+      "width_m": 0.95,
+      "mask_px": 49413,
+      "accepted_mask_px": 13408,
+      "median_half_width_px": 25.484115600585938,
+      "depth": {
+        "fit": {
+          "train": 37967,
+          "selection": 50299,
+          "audit": 50980,
+          "method": "scale_shift",
+          "audit_absrel": {
+            "input_gauge": 0.27642905712127686,
+            "scale": 0.35728710889816284,
+            "scale_shift": 0.1672922968864441
+          },
+          "selected_audit": 0.1672922968864441,
+          "scale": 1.1594994817743138,
+          "shift_m": -3.088678849952438
+        },
+        "boundary_matches": 37967,
+        "heldout_pixels": 29372,
+        "heldout_median_absrel": {
+          "raw": 0.27463167905807495,
+          "global": 0.15651750564575195,
+          "ray": 0.01743614673614502
+        },
+        "heldout_ray_p90_absrel": 0.5034608721733094
+      },
+      "removed_primary": 6277,
+      "removed_background": 1731,
+      "densities": {
+        "2": {
+          "added": 3343,
+          "total": 494578
+        },
+        "1": {
+          "added": 13408,
+          "total": 504643
+        }
+      }
+    }
+  },
+  "baseline_world_count": 499243,
+  "views": {
+    "Seam input": [
+      {
+        "label": "Original center",
+        "pose": [
+          0,
+          0,
+          0
+        ],
+        "alpha_before": 0.9990972222222222,
+        "alpha_after": 0.9990972222222222,
+        "low_before": 0.0002517361111111111,
+        "low_after": 0.0002517361111111111,
+        "nearer_on_supported": 0.0,
+        "rim_pairs": 0,
+        "rim_rgb_jump": null,
+        "rim_depth_jump_rel": null,
+        "rim_weak_alpha": null
+      },
+      {
+        "label": "Left oblique",
+        "pose": [
+          0,
+          -3.6,
+          16.066
+        ],
+        "alpha_before": 0.9986371527777778,
+        "alpha_after": 0.9986371527777778,
+        "low_before": 0.00016493055555555556,
+        "low_after": 0.00016493055555555556,
+        "nearer_on_supported": 0.0,
+        "rim_pairs": 2192,
+        "rim_rgb_jump": 6.202402591705322,
+        "rim_depth_jump_rel": 0.0327150896191597,
+        "rim_weak_alpha": 0.0
+      },
+      {
+        "label": "Right oblique",
+        "pose": [
+          0,
+          3.6,
+          -16.066
+        ],
+        "alpha_before": 0.9991189236111111,
+        "alpha_after": 0.9991189236111111,
+        "low_before": 0.0001388888888888889,
+        "low_after": 0.0001388888888888889,
+        "nearer_on_supported": 0.0,
+        "rim_pairs": 2152,
+        "rim_rgb_jump": 5.769981384277344,
+        "rim_depth_jump_rel": 0.043779995292425156,
+        "rim_weak_alpha": 0.0
+      },
+      {
+        "label": "Rear center",
+        "pose": [
+          -3.2,
+          0,
+          0
+        ],
+        "alpha_before": 0.9997612847222223,
+        "alpha_after": 0.9997612847222223,
+        "low_before": 2.604166666666667e-05,
+        "low_after": 2.604166666666667e-05,
+        "nearer_on_supported": 0.0,
+        "rim_pairs": 3470,
+        "rim_rgb_jump": 6.575888633728027,
+        "rim_depth_jump_rel": 0.03552280738949776,
+        "rim_weak_alpha": 0.0
+      }
+    ],
+    "Narrow s2": [
+      {
+        "label": "Original center",
+        "pose": [
+          0,
+          0,
+          0
+        ],
+        "alpha_before": 0.9990972222222222,
+        "alpha_after": 0.9974739583333333,
+        "low_before": 0.0002517361111111111,
+        "low_after": 0.00028645833333333333,
+        "nearer_on_supported": 8.688399249322305e-06,
+        "rim_pairs": 0,
+        "rim_rgb_jump": null,
+        "rim_depth_jump_rel": null,
+        "rim_weak_alpha": null
+      },
+      {
+        "label": "Left oblique",
+        "pose": [
+          0,
+          -3.6,
+          16.066
+        ],
+        "alpha_before": 0.9986371527777778,
+        "alpha_after": 0.9970355902777778,
+        "low_before": 0.00016493055555555556,
+        "low_after": 0.00017361111111111112,
+        "nearer_on_supported": 0.0006997383587006598,
+        "rim_pairs": 2146,
+        "rim_rgb_jump": 5.345138072967529,
+        "rim_depth_jump_rel": 0.019086314365267754,
+        "rim_weak_alpha": 0.016723679209426075
+      },
+      {
+        "label": "Right oblique",
+        "pose": [
+          0,
+          3.6,
+          -16.066
+        ],
+        "alpha_before": 0.9991189236111111,
+        "alpha_after": 0.9954947916666667,
+        "low_before": 0.0001388888888888889,
+        "low_after": 0.00040364583333333333,
+        "nearer_on_supported": 0.0007602184216127925,
+        "rim_pairs": 2053,
+        "rim_rgb_jump": 5.4465012550354,
+        "rim_depth_jump_rel": 0.04132966697216034,
+        "rim_weak_alpha": 0.027881040892193308
+      },
+      {
+        "label": "Rear center",
+        "pose": [
+          -3.2,
+          0,
+          0
+        ],
+        "alpha_before": 0.9997612847222223,
+        "alpha_after": 0.9997612847222223,
+        "low_before": 2.604166666666667e-05,
+        "low_after": 2.604166666666667e-05,
+        "nearer_on_supported": 0.0015845796522607394,
+        "rim_pairs": 3470,
+        "rim_rgb_jump": 6.113160610198975,
+        "rim_depth_jump_rel": 0.02689753845334053,
+        "rim_weak_alpha": 0.0
+      }
+    ],
+    "Narrow s1": [
+      {
+        "label": "Original center",
+        "pose": [
+          0,
+          0,
+          0
+        ],
+        "alpha_before": 0.9990972222222222,
+        "alpha_after": 0.9988802083333334,
+        "low_before": 0.0002517361111111111,
+        "low_after": 0.0002517361111111111,
+        "nearer_on_supported": 4.344199624661153e-06,
+        "rim_pairs": 0,
+        "rim_rgb_jump": null,
+        "rim_depth_jump_rel": null,
+        "rim_weak_alpha": null
+      },
+      {
+        "label": "Left oblique",
+        "pose": [
+          0,
+          -3.6,
+          16.066
+        ],
+        "alpha_before": 0.9986371527777778,
+        "alpha_after": 0.9985112847222222,
+        "low_before": 0.00016493055555555556,
+        "low_after": 0.0001779513888888889,
+        "nearer_on_supported": 0.0007736237754578723,
+        "rim_pairs": 2187,
+        "rim_rgb_jump": 5.26901388168335,
+        "rim_depth_jump_rel": 0.018193628638982773,
+        "rim_weak_alpha": 0.0009230602161046859
+      },
+      {
+        "label": "Right oblique",
+        "pose": [
+          0,
+          3.6,
+          -16.066
+        ],
+        "alpha_before": 0.9991189236111111,
+        "alpha_after": 0.9980078125,
+        "low_before": 0.0001388888888888889,
+        "low_after": 0.00014756944444444445,
+        "nearer_on_supported": 0.0007949712637436631,
+        "rim_pairs": 2126,
+        "rim_rgb_jump": 5.5622453689575195,
+        "rim_depth_jump_rel": 0.03806747496128082,
+        "rim_weak_alpha": 0.009567023835556528
+      },
+      {
+        "label": "Rear center",
+        "pose": [
+          -3.2,
+          0,
+          0
+        ],
+        "alpha_before": 0.9997612847222223,
+        "alpha_after": 0.9997612847222223,
+        "low_before": 2.604166666666667e-05,
+        "low_after": 2.604166666666667e-05,
+        "nearer_on_supported": 0.0015238012546397795,
+        "rim_pairs": 3470,
+        "rim_rgb_jump": 5.933813571929932,
+        "rim_depth_jump_rel": 0.027127137407660484,
+        "rim_weak_alpha": 0.0
+      }
+    ],
+    "Wide s2": [
+      {
+        "label": "Original center",
+        "pose": [
+          0,
+          0,
+          0
+        ],
+        "alpha_before": 0.9990972222222222,
+        "alpha_after": 0.9972395833333333,
+        "low_before": 0.0002517361111111111,
+        "low_after": 0.0004427083333333333,
+        "nearer_on_supported": 0.00015204698686314033,
+        "rim_pairs": 0,
+        "rim_rgb_jump": null,
+        "rim_depth_jump_rel": null,
+        "rim_weak_alpha": null
+      },
+      {
+        "label": "Left oblique",
+        "pose": [
+          0,
+          -3.6,
+          16.066
+        ],
+        "alpha_before": 0.9986371527777778,
+        "alpha_after": 0.9973958333333334,
+        "low_before": 0.00016493055555555556,
+        "low_after": 0.00026041666666666666,
+        "nearer_on_supported": 0.0016254791686586756,
+        "rim_pairs": 2163,
+        "rim_rgb_jump": 5.822622776031494,
+        "rim_depth_jump_rel": 0.02249038964509964,
+        "rim_weak_alpha": 0.004452408101210838
+      },
+      {
+        "label": "Right oblique",
+        "pose": [
+          0,
+          3.6,
+          -16.066
+        ],
+        "alpha_before": 0.9991189236111111,
+        "alpha_after": 0.9973958333333334,
+        "low_before": 0.0001388888888888889,
+        "low_after": 0.00020833333333333335,
+        "nearer_on_supported": 0.004474428424349579,
+        "rim_pairs": 2149,
+        "rim_rgb_jump": 5.789979934692383,
+        "rim_depth_jump_rel": 0.03953976929187775,
+        "rim_weak_alpha": 0.010168379619505796
+      },
+      {
+        "label": "Rear center",
+        "pose": [
+          -3.2,
+          0,
+          0
+        ],
+        "alpha_before": 0.9997612847222223,
+        "alpha_after": 0.9997569444444444,
+        "low_before": 2.604166666666667e-05,
+        "low_after": 2.604166666666667e-05,
+        "nearer_on_supported": 0.006038767935053941,
+        "rim_pairs": 3470,
+        "rim_rgb_jump": 6.18194055557251,
+        "rim_depth_jump_rel": 0.02725682035088539,
+        "rim_weak_alpha": 3.3157598063596274e-05
+      }
+    ],
+    "Wide s1": [
+      {
+        "label": "Original center",
+        "pose": [
+          0,
+          0,
+          0
+        ],
+        "alpha_before": 0.9990972222222222,
+        "alpha_after": 0.9986675347222222,
+        "low_before": 0.0002517361111111111,
+        "low_after": 0.0002517361111111111,
+        "nearer_on_supported": 0.00016507958573712378,
+        "rim_pairs": 0,
+        "rim_rgb_jump": null,
+        "rim_depth_jump_rel": null,
+        "rim_weak_alpha": null
+      },
+      {
+        "label": "Left oblique",
+        "pose": [
+          0,
+          -3.6,
+          16.066
+        ],
+        "alpha_before": 0.9986371527777778,
+        "alpha_after": 0.9981814236111111,
+        "low_before": 0.00016493055555555556,
+        "low_after": 0.00026475694444444447,
+        "nearer_on_supported": 0.0017341341933016351,
+        "rim_pairs": 2192,
+        "rim_rgb_jump": 5.745133876800537,
+        "rim_depth_jump_rel": 0.021478954702615738,
+        "rim_weak_alpha": 0.0007058695770212304
+      },
+      {
+        "label": "Right oblique",
+        "pose": [
+          0,
+          3.6,
+          -16.066
+        ],
+        "alpha_before": 0.9991189236111111,
+        "alpha_after": 0.9987196180555555,
+        "low_before": 0.0001388888888888889,
+        "low_after": 0.00015190972222222222,
+        "nearer_on_supported": 0.005126044214303401,
+        "rim_pairs": 2152,
+        "rim_rgb_jump": 5.686183452606201,
+        "rim_depth_jump_rel": 0.03675748407840729,
+        "rim_weak_alpha": 0.0012027115678985348
+      },
+      {
+        "label": "Rear center",
+        "pose": [
+          -3.2,
+          0,
+          0
+        ],
+        "alpha_before": 0.9997612847222223,
+        "alpha_after": 0.9997612847222223,
+        "low_before": 2.604166666666667e-05,
+        "low_after": 2.604166666666667e-05,
+        "nearer_on_supported": 0.006733378193579196,
+        "rim_pairs": 3470,
+        "rim_rgb_jump": 6.213448524475098,
+        "rim_depth_jump_rel": 0.027260957285761833,
+        "rim_weak_alpha": 0.0
+      }
+    ]
+  }
+}

@@ -1,0 +1,855 @@
+{
+  "memory": {
+    "gpu": "GRID A100D-20C",
+    "visible_devices": 1,
+    "nvidia_smi_start": "GRID A100D-20C, 20480, 415, 550.90.07",
+    "device_total_bytes": 21470511104,
+    "budget_bytes": 20000000000,
+    "allocator_limit_bytes": 17400776704,
+    "device_used_at_start_bytes": 2062352384,
+    "device_used_peak_bytes": 12403605504,
+    "sample_count": 665,
+    "sample_interval_s": 0.075,
+    "torch_version": "2.6.0+cu124",
+    "cuda_version": "12.4",
+    "stages": {
+      "remove_depth_bridges": {
+        "sampled_device_peak_bytes": 2211446784,
+        "allocated_peak_bytes": 55450624,
+        "reserved_peak_bytes": 69206016,
+        "seconds": 2.148610129021108
+      },
+      "side_and_rear_rgbd": {
+        "sampled_device_peak_bytes": 12403605504,
+        "allocated_peak_bytes": 8604029440,
+        "reserved_peak_bytes": 10238296064,
+        "seconds": 44.68288988620043
+      },
+      "paired_rear_renders": {
+        "sampled_device_peak_bytes": 2259681280,
+        "allocated_peak_bytes": 72068096,
+        "reserved_peak_bytes": 94371840,
+        "seconds": 3.4368496909737587
+      }
+    },
+    "measurement_error": null
+  },
+  "base_sha256": "bde9c73aade97462fd40acf34e7b66160cbea77573da0385f9b01c3a950bec0b",
+  "world_sha256": "b821e7729518b217a0a41ea82a8409721c470063f0bdb1b9966072c699b75090",
+  "input_sha256": "9790f5529c3a94bcf8ca949090ef22dba983510f24dcd0c52463fd1f0c5eb2ba",
+  "method_sha256": "960936516ee2b76a003f84bf64115bcf4f05de2772d4989d6790234411ac7425",
+  "gaussians_before": 498053,
+  "gaussians_after": 499243,
+  "removed": 2502,
+  "details": [
+    {
+      "name": "holstein",
+      "center_m": [
+        10.370016992238751,
+        0.4450179746673002,
+        -4.527904205990362
+      ],
+      "radii_m": [
+        1.8236664094914887,
+        0.8591902290247271,
+        0.8761208421365835
+      ],
+      "tail_m": [
+        11.672396659851074,
+        1.3342110045324647,
+        -5.3690128532178845
+      ],
+      "ground_m": -1.608155608262425,
+      "removed": 1431,
+      "removed_anchor": 1337,
+      "retained_anchor_surface": 5335
+    },
+    {
+      "name": "brown",
+      "center_m": [
+        10.340225214878538,
+        0.01312976395095694,
+        1.1343719328982405
+      ],
+      "radii_m": [
+        1.5364027930995854,
+        0.8205540807985743,
+        0.62
+      ],
+      "tail_m": [
+        11.025214195251465,
+        0.7651999439348347,
+        2.4212264142475113
+      ],
+      "ground_m": -1.5287320812763192,
+      "removed": 1071,
+      "removed_anchor": 967,
+      "retained_anchor_surface": 7082
+    }
+  ],
+  "reconstruction": [
+    {
+      "cow": "holstein",
+      "added": 755,
+      "acquisition": [
+        {
+          "id": "left-side",
+          "offset_m": [
+            0.7,
+            -5.6
+          ],
+          "seed_offset": 0,
+          "seed": 364110,
+          "status": "painted",
+          "mask_px": 25204,
+          "candidate_px": 15740,
+          "alignment": {
+            "fit": {
+              "train": 12408,
+              "selection": 16727,
+              "audit": 16722,
+              "method": "scale_shift",
+              "audit_absrel": {
+                "input_gauge": 0.32057973742485046,
+                "scale": 0.29683464765548706,
+                "scale_shift": 0.1329086422920227
+              },
+              "selected_audit": 0.1329086422920227,
+              "scale": 1.9253290525395759,
+              "shift_m": -2.961346316337585
+            },
+            "boundary_matches": 12408,
+            "heldout_pixels": 10719,
+            "heldout_median_absrel": {
+              "raw": 0.28783750534057617,
+              "global": 0.10164117813110352,
+              "ray": 0.012138009071350098
+            },
+            "heldout_ray_p90_absrel": 0.6078303813934327,
+            "mode": "scene ray alignment",
+            "torso_depth_residual_m": 0.0739750862121582
+          },
+          "prompt": {
+            "size_px": [
+              768,
+              432
+            ],
+            "steps": 28,
+            "guidance": 6.3,
+            "repair_prompt": "Photograph of the same grazing black and white Holstein with a warm chestnut flank from a side view. Complete the existing rounded hindquarters and tail root in the mask. Match afternoon rim light, short coat texture and pasture. Keep the long body on one animal.",
+            "repair_prompt_2": "Realistic bovine anatomy, solid curved rump and flank joining the visible body. Natural coat pattern, grazing head stays low and out of the rear view, subtle backlit fur.",
+            "negative_prompt": "second cow, duplicate anatomy, face on rump, extra head, extra leg, floating tail, grass on body, hole, streak, collage, blur, text",
+            "negative_prompt_2": "horns on hindquarters, standing head, transparent animal, joined animals, ghost limbs, overpainted outline, plastic, watermark"
+          },
+          "pose": [
+            8.207620678218502,
+            -9.740776943849173,
+            67.47041937228147
+          ],
+          "fused": 0
+        },
+        {
+          "id": "left-rear",
+          "offset_m": [
+            5.2,
+            -3.4
+          ],
+          "seed_offset": 1,
+          "seed": 364111,
+          "status": "painted",
+          "mask_px": 19847,
+          "candidate_px": 6294,
+          "alignment": {
+            "fit": {
+              "train": 6434,
+              "selection": 8224,
+              "audit": 8648,
+              "method": "scale",
+              "audit_absrel": {
+                "input_gauge": 0.3715318441390991,
+                "scale": 0.17911380529403687,
+                "scale_shift": 0.18077784776687622
+              },
+              "selected_audit": 0.17911380529403687,
+              "scale": 1.6015760063093063,
+              "shift_m": 0.0
+            },
+            "boundary_matches": 6434,
+            "heldout_pixels": 5414,
+            "heldout_median_absrel": {
+              "raw": 0.36861956119537354,
+              "global": 0.1852484941482544,
+              "ray": 0.014510661363601685
+            },
+            "heldout_ray_p90_absrel": 0.14667447805404663,
+            "mode": "scene ray alignment",
+            "torso_depth_residual_m": 0.5977895259857178
+          },
+          "prompt": {
+            "size_px": [
+              768,
+              432
+            ],
+            "steps": 28,
+            "guidance": 6.3,
+            "repair_prompt": "Photograph of the same grazing black and white Holstein with a warm chestnut flank from a rear three-quarter view. Complete the existing rounded hindquarters and tail root in the mask. Match afternoon rim light, short coat texture and pasture. Keep the long body on one animal.",
+            "repair_prompt_2": "Realistic bovine anatomy, solid curved rump and flank joining the visible body. Natural coat pattern, grazing head stays low and out of the rear view, subtle backlit fur.",
+            "negative_prompt": "second cow, duplicate anatomy, face on rump, extra head, extra leg, floating tail, grass on body, hole, streak, collage, blur, text",
+            "negative_prompt_2": "horns on hindquarters, standing head, transparent animal, joined animals, ghost limbs, overpainted outline, plastic, watermark"
+          },
+          "pose": [
+            13.206722443050852,
+            -10.055390269774959,
+            117.16689136398696
+          ],
+          "fused": 380
+        },
+        {
+          "id": "back-left",
+          "offset_m": [
+            6.4,
+            -1.3
+          ],
+          "seed_offset": 2,
+          "seed": 364112,
+          "status": "painted",
+          "mask_px": 16029,
+          "candidate_px": 3181,
+          "alignment": {
+            "fit": {
+              "train": 4997,
+              "selection": 6662,
+              "audit": 6330,
+              "method": "scale",
+              "audit_absrel": {
+                "input_gauge": 0.5030192136764526,
+                "scale": 0.119028240442276,
+                "scale_shift": 0.1862460970878601
+              },
+              "selected_audit": 0.119028240442276,
+              "scale": 1.9859572060670532,
+              "shift_m": 0.0
+            },
+            "boundary_matches": 4997,
+            "heldout_pixels": 3507,
+            "heldout_median_absrel": {
+              "raw": 0.49592339992523193,
+              "global": 0.12451744079589844,
+              "ray": 0.015404582023620605
+            },
+            "heldout_ray_p90_absrel": 0.1957878828048706,
+            "mode": "scene ray alignment",
+            "torso_depth_residual_m": 1.0092005729675293
+          },
+          "prompt": {
+            "size_px": [
+              768,
+              432
+            ],
+            "steps": 28,
+            "guidance": 6.3,
+            "repair_prompt": "Photograph of the same grazing black and white Holstein with a warm chestnut flank from a rear three-quarter view. Complete the existing rounded hindquarters and tail root in the mask. Match afternoon rim light, short coat texture and pasture. Keep the long body on one animal.",
+            "repair_prompt_2": "Realistic bovine anatomy, solid curved rump and flank joining the visible body. Natural coat pattern, grazing head stays low and out of the rear view, subtle backlit fur.",
+            "negative_prompt": "second cow, duplicate anatomy, face on rump, extra head, extra leg, floating tail, grass on body, hole, streak, collage, blur, text",
+            "negative_prompt_2": "horns on hindquarters, standing head, transparent animal, joined animals, ghost limbs, overpainted outline, plastic, watermark"
+          },
+          "pose": [
+            15.288568454735774,
+            -8.824164383257143,
+            138.86341166863158
+          ],
+          "fused": 224
+        },
+        {
+          "id": "back-right",
+          "offset_m": [
+            6.6,
+            1.15
+          ],
+          "seed_offset": 3,
+          "seed": 364113,
+          "status": "painted",
+          "mask_px": 14839,
+          "candidate_px": 3567,
+          "alignment": {
+            "fit": {
+              "train": 5342,
+              "selection": 7058,
+              "audit": 6988,
+              "method": "scale",
+              "audit_absrel": {
+                "input_gauge": 0.4859106242656708,
+                "scale": 0.13611727952957153,
+                "scale_shift": 0.4177425503730774
+              },
+              "selected_audit": 0.13611727952957153,
+              "scale": 1.8931702477875265,
+              "shift_m": 0.0
+            },
+            "boundary_matches": 5342,
+            "heldout_pixels": 4218,
+            "heldout_median_absrel": {
+              "raw": 0.4865904450416565,
+              "global": 0.17301952838897705,
+              "ray": 0.01936584711074829
+            },
+            "heldout_ray_p90_absrel": 0.21057453155517578,
+            "mode": "scene ray alignment",
+            "torso_depth_residual_m": 1.1793029308319092
+          },
+          "prompt": {
+            "size_px": [
+              768,
+              432
+            ],
+            "steps": 28,
+            "guidance": 6.3,
+            "repair_prompt": "Photograph of the same grazing black and white Holstein with a warm chestnut flank from a rear three-quarter view. Complete the existing rounded hindquarters and tail root in the mask. Match afternoon rim light, short coat texture and pasture. Keep the long body on one animal.",
+            "repair_prompt_2": "Realistic bovine anatomy, solid curved rump and flank joining the visible body. Natural coat pattern, grazing head stays low and out of the rear view, subtle backlit fur.",
+            "negative_prompt": "second cow, duplicate anatomy, face on rump, extra head, extra leg, floating tail, grass on body, hole, streak, collage, blur, text",
+            "negative_prompt_2": "horns on hindquarters, standing head, transparent animal, joined animals, ghost limbs, overpainted outline, plastic, watermark"
+          },
+          "pose": [
+            16.674560170786783,
+            -6.794009964736729,
+            160.22952703090172
+          ],
+          "fused": 129
+        },
+        {
+          "id": "right-rear",
+          "offset_m": [
+            5.3,
+            3.35
+          ],
+          "seed_offset": 4,
+          "seed": 364114,
+          "status": "painted",
+          "mask_px": 18367,
+          "candidate_px": 5670,
+          "alignment": {
+            "fit": {
+              "train": 5591,
+              "selection": 7140,
+              "audit": 7433,
+              "method": "scale",
+              "audit_absrel": {
+                "input_gauge": 0.45831090211868286,
+                "scale": 0.11508023738861084,
+                "scale_shift": 0.1387997269630432
+              },
+              "selected_audit": 0.11508023738861084,
+              "scale": 1.8340900166669902,
+              "shift_m": 0.0
+            },
+            "boundary_matches": 5591,
+            "heldout_pixels": 4492,
+            "heldout_median_absrel": {
+              "raw": 0.45678359270095825,
+              "global": 0.1384202241897583,
+              "ray": 0.021771222352981567
+            },
+            "heldout_ray_p90_absrel": 0.31867759227752684,
+            "mode": "scene ray alignment",
+            "torso_depth_residual_m": 0.6004137992858887
+          },
+          "prompt": {
+            "size_px": [
+              768,
+              432
+            ],
+            "steps": 28,
+            "guidance": 6.3,
+            "repair_prompt": "Photograph of the same grazing black and white Holstein with a warm chestnut flank from a rear three-quarter view. Complete the existing rounded hindquarters and tail root in the mask. Match afternoon rim light, short coat texture and pasture. Keep the long body on one animal.",
+            "repair_prompt_2": "Realistic bovine anatomy, solid curved rump and flank joining the visible body. Natural coat pattern, grazing head stays low and out of the rear view, subtle backlit fur.",
+            "negative_prompt": "second cow, duplicate anatomy, face on rump, extra head, extra leg, floating tail, grass on body, hole, streak, collage, blur, text",
+            "negative_prompt_2": "horns on hindquarters, standing head, transparent animal, joined animals, ghost limbs, overpainted outline, plastic, watermark"
+          },
+          "pose": [
+            16.633323552864603,
+            -4.238956239011505,
+            -177.35862059067713
+          ],
+          "fused": 22
+        },
+        {
+          "id": "right-side",
+          "offset_m": [
+            0.65,
+            5.75
+          ],
+          "seed_offset": 5,
+          "seed": 364115,
+          "status": "painted",
+          "mask_px": 33009,
+          "candidate_px": 14779,
+          "alignment": {
+            "fit": {
+              "train": 7046,
+              "selection": 9072,
+              "audit": 9465,
+              "method": "scale",
+              "audit_absrel": {
+                "input_gauge": 0.41095566749572754,
+                "scale": 0.11981028318405151
+              },
+              "selected_audit": 0.11981028318405151,
+              "scale": 1.696627765887194,
+              "shift_m": 0.0
+            },
+            "boundary_matches": 7046,
+            "heldout_pixels": 6160,
+            "heldout_median_absrel": {
+              "raw": 0.3961775302886963,
+              "global": 0.10913237929344177,
+              "ray": 0.010955512523651123
+            },
+            "heldout_ray_p90_absrel": 0.040934991836547856,
+            "mode": "scene ray alignment",
+            "torso_depth_residual_m": 0.390453577041626
+          },
+          "prompt": {
+            "size_px": [
+              768,
+              432
+            ],
+            "steps": 28,
+            "guidance": 6.3,
+            "repair_prompt": "Photograph of the same grazing black and white Holstein with a warm chestnut flank from a side view. Complete the existing rounded hindquarters and tail root in the mask. Match afternoon rim light, short coat texture and pasture. Keep the long body on one animal.",
+            "repair_prompt_2": "Realistic bovine anatomy, solid curved rump and flank joining the visible body. Natural coat pattern, grazing head stays low and out of the rear view, subtle backlit fur.",
+            "negative_prompt": "second cow, duplicate anatomy, face on rump, extra head, extra leg, floating tail, grass on body, hole, streak, collage, blur, text",
+            "negative_prompt_2": "horns on hindquarters, standing head, transparent animal, joined animals, ghost limbs, overpainted outline, plastic, watermark"
+          },
+          "pose": [
+            13.779811043235945,
+            0.14738236595195403,
+            -126.10413168046259
+          ],
+          "fused": 0
+        }
+      ]
+    },
+    {
+      "cow": "brown",
+      "added": 2937,
+      "acquisition": [
+        {
+          "id": "left-side",
+          "offset_m": [
+            0.7,
+            -5.6
+          ],
+          "seed_offset": 0,
+          "seed": 364140,
+          "status": "painted",
+          "mask_px": 29544,
+          "candidate_px": 15672,
+          "alignment": {
+            "fit": {
+              "train": 4276,
+              "selection": 5921,
+              "audit": 5977,
+              "method": "scale_shift",
+              "audit_absrel": {
+                "input_gauge": 0.39358067512512207,
+                "scale": 0.1362541913986206,
+                "scale_shift": 0.14380598068237305
+              },
+              "selected_audit": 0.14380598068237305,
+              "scale": 0.9716311010028387,
+              "shift_m": 2.2789976716041322
+            },
+            "boundary_matches": 4276,
+            "heldout_pixels": 3977,
+            "heldout_median_absrel": {
+              "raw": 0.37323856353759766,
+              "global": 0.1348741054534912,
+              "ray": 0.017547965049743652
+            },
+            "heldout_ray_p90_absrel": 0.20378470420837402,
+            "mode": "scene ray alignment",
+            "torso_depth_residual_m": 0.3927426338195801
+          },
+          "prompt": {
+            "size_px": [
+              768,
+              432
+            ],
+            "steps": 28,
+            "guidance": 6.3,
+            "repair_prompt": "Photograph of the same grazing deep chestnut Jersey cow from a side view. Complete the existing rounded hindquarters and tail root in the mask. Match afternoon rim light, short coat texture and pasture. Keep the long body on one animal.",
+            "repair_prompt_2": "Realistic bovine anatomy, solid curved rump and flank joining the visible body. Natural coat pattern, grazing head stays low and out of the rear view, subtle backlit fur.",
+            "negative_prompt": "second cow, duplicate anatomy, face on rump, extra head, extra leg, floating tail, grass on body, hole, streak, collage, blur, text",
+            "negative_prompt_2": "horns on hindquarters, standing head, transparent animal, joined animals, ghost limbs, overpainted outline, plastic, watermark"
+          },
+          "pose": [
+            15.550106605551028,
+            -1.0352215532471467,
+            157.3912910504249
+          ],
+          "fused": 0
+        },
+        {
+          "id": "left-rear",
+          "offset_m": [
+            5.2,
+            -3.4
+          ],
+          "seed_offset": 1,
+          "seed": 364141,
+          "status": "painted",
+          "mask_px": 16088,
+          "candidate_px": 6909,
+          "alignment": {
+            "fit": {
+              "train": 4687,
+              "selection": 6536,
+              "audit": 6534,
+              "method": "scale_shift",
+              "audit_absrel": {
+                "input_gauge": 0.3812480866909027,
+                "scale": 0.1469062864780426,
+                "scale_shift": 0.11272352933883667
+              },
+              "selected_audit": 0.11272352933883667,
+              "scale": 1.9360070307071184,
+              "shift_m": -1.778555203858344
+            },
+            "boundary_matches": 4687,
+            "heldout_pixels": 4193,
+            "heldout_median_absrel": {
+              "raw": 0.37434977293014526,
+              "global": 0.12169742584228516,
+              "ray": 0.014263391494750977
+            },
+            "heldout_ray_p90_absrel": 0.14554910659790046,
+            "mode": "scene ray alignment",
+            "torso_depth_residual_m": 0.5968222618103027
+          },
+          "prompt": {
+            "size_px": [
+              768,
+              432
+            ],
+            "steps": 28,
+            "guidance": 6.3,
+            "repair_prompt": "Photograph of the same grazing deep chestnut Jersey cow from a rear three-quarter view. Complete the existing rounded hindquarters and tail root in the mask. Match afternoon rim light, short coat texture and pasture. Keep the long body on one animal.",
+            "repair_prompt_2": "Realistic bovine anatomy, solid curved rump and flank joining the visible body. Natural coat pattern, grazing head stays low and out of the rear view, subtle backlit fur.",
+            "negative_prompt": "second cow, duplicate anatomy, face on rump, extra head, extra leg, floating tail, grass on body, hole, streak, collage, blur, text",
+            "negative_prompt_2": "horns on hindquarters, standing head, transparent animal, joined animals, ghost limbs, overpainted outline, plastic, watermark"
+          },
+          "pose": [
+            15.871623637483866,
+            3.963440947680187,
+            -152.91223695786962
+          ],
+          "fused": 1348
+        },
+        {
+          "id": "back-left",
+          "offset_m": [
+            6.4,
+            -1.3
+          ],
+          "seed_offset": 2,
+          "seed": 364142,
+          "status": "painted",
+          "mask_px": 10490,
+          "candidate_px": 1963,
+          "alignment": {
+            "fit": {
+              "train": 4573,
+              "selection": 6325,
+              "audit": 6336,
+              "method": "scale_shift",
+              "audit_absrel": {
+                "input_gauge": 0.33946624398231506,
+                "scale": 0.17741328477859497,
+                "scale_shift": 0.1508437693119049
+              },
+              "selected_audit": 0.1508437693119049,
+              "scale": 1.9093854350444,
+              "shift_m": -2.8043308734268546
+            },
+            "boundary_matches": 4573,
+            "heldout_pixels": 3806,
+            "heldout_median_absrel": {
+              "raw": 0.3189946711063385,
+              "global": 0.15786349773406982,
+              "ray": 0.01793879270553589
+            },
+            "heldout_ray_p90_absrel": 0.1928553283214569,
+            "mode": "scene ray alignment",
+            "torso_depth_residual_m": 1.2971830368041992
+          },
+          "prompt": {
+            "size_px": [
+              768,
+              432
+            ],
+            "steps": 28,
+            "guidance": 6.3,
+            "repair_prompt": "Photograph of the same grazing deep chestnut Jersey cow from a rear three-quarter view. Complete the existing rounded hindquarters and tail root in the mask. Match afternoon rim light, short coat texture and pasture. Keep the long body on one animal.",
+            "repair_prompt_2": "Realistic bovine anatomy, solid curved rump and flank joining the visible body. Natural coat pattern, grazing head stays low and out of the rear view, subtle backlit fur.",
+            "negative_prompt": "second cow, duplicate anatomy, face on rump, extra head, extra leg, floating tail, grass on body, hole, streak, collage, blur, text",
+            "negative_prompt_2": "horns on hindquarters, standing head, transparent animal, joined animals, ghost limbs, overpainted outline, plastic, watermark"
+          },
+          "pose": [
+            14.643274057119259,
+            6.046985357674388,
+            -131.215716653225
+          ],
+          "fused": 260
+        },
+        {
+          "id": "back-right",
+          "offset_m": [
+            6.6,
+            1.15
+          ],
+          "seed_offset": 3,
+          "seed": 364143,
+          "status": "painted",
+          "mask_px": 10344,
+          "candidate_px": 2814,
+          "alignment": {
+            "fit": {
+              "train": 4980,
+              "selection": 6601,
+              "audit": 6616,
+              "method": "scale_shift",
+              "audit_absrel": {
+                "input_gauge": 0.48487183451652527,
+                "scale": 0.30519503355026245,
+                "scale_shift": 0.24331843852996826
+              },
+              "selected_audit": 0.24331843852996826,
+              "scale": 2.233243080450595,
+              "shift_m": -3.1412317492381816
+            },
+            "boundary_matches": 4980,
+            "heldout_pixels": 3412,
+            "heldout_median_absrel": {
+              "raw": 0.46057024598121643,
+              "global": 0.21978759765625,
+              "ray": 0.02878624200820923
+            },
+            "heldout_ray_p90_absrel": 0.4652502000331879,
+            "mode": "scene ray alignment",
+            "torso_depth_residual_m": 0.2449359893798828
+          },
+          "prompt": {
+            "size_px": [
+              768,
+              432
+            ],
+            "steps": 28,
+            "guidance": 6.3,
+            "repair_prompt": "Photograph of the same grazing deep chestnut Jersey cow from a rear three-quarter view. Complete the existing rounded hindquarters and tail root in the mask. Match afternoon rim light, short coat texture and pasture. Keep the long body on one animal.",
+            "repair_prompt_2": "Realistic bovine anatomy, solid curved rump and flank joining the visible body. Natural coat pattern, grazing head stays low and out of the rear view, subtle backlit fur.",
+            "negative_prompt": "second cow, duplicate anatomy, face on rump, extra head, extra leg, floating tail, grass on body, hole, streak, collage, blur, text",
+            "negative_prompt_2": "horns on hindquarters, standing head, transparent animal, joined animals, ghost limbs, overpainted outline, plastic, watermark"
+          },
+          "pose": [
+            12.615035697555355,
+            7.4357794953325,
+            -109.84960129095481
+          ],
+          "fused": 1171
+        },
+        {
+          "id": "right-rear",
+          "offset_m": [
+            5.3,
+            3.35
+          ],
+          "seed_offset": 4,
+          "seed": 364144,
+          "status": "painted",
+          "mask_px": 14483,
+          "candidate_px": 6373,
+          "alignment": {
+            "fit": {
+              "train": 6845,
+              "selection": 9832,
+              "audit": 9357,
+              "method": "scale_shift",
+              "audit_absrel": {
+                "input_gauge": 0.4715951085090637,
+                "scale": 0.41691160202026367,
+                "scale_shift": 0.22783911228179932
+              },
+              "selected_audit": 0.22783911228179932,
+              "scale": 2.2038463993598825,
+              "shift_m": -3.749819135665784
+            },
+            "boundary_matches": 6845,
+            "heldout_pixels": 5720,
+            "heldout_median_absrel": {
+              "raw": 0.46741601824760437,
+              "global": 0.23557153344154358,
+              "ray": 0.04739895462989807
+            },
+            "heldout_ray_p90_absrel": 0.44984583258628846,
+            "mode": "scene ray alignment",
+            "torso_depth_residual_m": 0.19611358642578125
+          },
+          "prompt": {
+            "size_px": [
+              768,
+              432
+            ],
+            "steps": 28,
+            "guidance": 6.3,
+            "repair_prompt": "Photograph of the same grazing deep chestnut Jersey cow from a rear three-quarter view. Complete the existing rounded hindquarters and tail root in the mask. Match afternoon rim light, short coat texture and pasture. Keep the long body on one animal.",
+            "repair_prompt_2": "Realistic bovine anatomy, solid curved rump and flank joining the visible body. Natural coat pattern, grazing head stays low and out of the rear view, subtle backlit fur.",
+            "negative_prompt": "second cow, duplicate anatomy, face on rump, extra head, extra leg, floating tail, grass on body, hole, streak, collage, blur, text",
+            "negative_prompt_2": "horns on hindquarters, standing head, transparent animal, joined animals, ghost limbs, overpainted outline, plastic, watermark"
+          },
+          "pose": [
+            10.059927458652009,
+            7.398071571917851,
+            -87.43774891253372
+          ],
+          "fused": 158
+        },
+        {
+          "id": "right-side",
+          "offset_m": [
+            0.65,
+            5.75
+          ],
+          "seed_offset": 5,
+          "seed": 364145,
+          "status": "painted",
+          "mask_px": 18459,
+          "candidate_px": 9215,
+          "alignment": {
+            "fit": {
+              "train": 11069,
+              "selection": 14577,
+              "audit": 14605,
+              "method": "scale_shift",
+              "audit_absrel": {
+                "input_gauge": 0.5022709369659424,
+                "scale": 0.5578693151473999,
+                "scale_shift": 0.2756161689758301
+              },
+              "selected_audit": 0.2756161689758301,
+              "scale": 2.355805139221653,
+              "shift_m": -3.22031469345079
+            },
+            "boundary_matches": 11069,
+            "heldout_pixels": 8184,
+            "heldout_median_absrel": {
+              "raw": 0.33921554684638977,
+              "global": 0.18334084749221802,
+              "ray": 0.014165729284286499
+            },
+            "heldout_ray_p90_absrel": 0.5356850266456603,
+            "mode": "scene ray alignment",
+            "torso_depth_residual_m": 0.1709916591644287
+          },
+          "prompt": {
+            "size_px": [
+              768,
+              432
+            ],
+            "steps": 28,
+            "guidance": 6.3,
+            "repair_prompt": "Photograph of the same grazing deep chestnut Jersey cow from a side view. Complete the existing rounded hindquarters and tail root in the mask. Match afternoon rim light, short coat texture and pasture. Keep the long body on one animal.",
+            "repair_prompt_2": "Realistic bovine anatomy, solid curved rump and flank joining the visible body. Natural coat pattern, grazing head stays low and out of the rear view, subtle backlit fur.",
+            "negative_prompt": "second cow, duplicate anatomy, face on rump, extra head, extra leg, floating tail, grass on body, hole, streak, collage, blur, text",
+            "negative_prompt_2": "horns on hindquarters, standing head, transparent animal, joined animals, ghost limbs, overpainted outline, plastic, watermark"
+          },
+          "pose": [
+            5.669652195236661,
+            4.550619533437955,
+            -36.18326000231917
+          ],
+          "fused": 0
+        }
+      ]
+    }
+  ],
+  "heldout": [
+    {
+      "label": "Original center",
+      "pose": [
+        0,
+        0,
+        0
+      ],
+      "alpha_before": 1.0,
+      "alpha_after": 0.9990972222222222,
+      "low_before": 0.0,
+      "low_after": 0.0002517361111111111,
+      "nearer_on_supported": 0.0
+    },
+    {
+      "label": "Left oblique",
+      "pose": [
+        0,
+        -3.6,
+        16.066
+      ],
+      "alpha_before": 0.9998524305555555,
+      "alpha_after": 0.9986371527777778,
+      "low_before": 0.0,
+      "low_after": 0.00016493055555555556,
+      "nearer_on_supported": 0.0004731601017511265
+    },
+    {
+      "label": "Right oblique",
+      "pose": [
+        0,
+        3.6,
+        -16.066
+      ],
+      "alpha_before": 0.9999001736111112,
+      "alpha_after": 0.9991189236111111,
+      "low_before": 0.0,
+      "low_after": 0.0001388888888888889,
+      "nearer_on_supported": 0.0004905003537679542
+    },
+    {
+      "label": "Rear center",
+      "pose": [
+        -3.2,
+        0,
+        0
+      ],
+      "alpha_before": 1.0,
+      "alpha_after": 0.9997612847222223,
+      "low_before": 0.0,
+      "low_after": 2.604166666666667e-05,
+      "nearer_on_supported": 0.00015625
+    },
+    {
+      "pose": [
+        16.25184926993764,
+        -7.73858155773712,
+        151.37148638158067
+      ],
+      "label": "Holstein rear",
+      "alpha_before": 0.43552083333333336,
+      "alpha_after": 0.3786892361111111,
+      "low_before": 0.4503342013888889,
+      "low_after": 0.5508333333333333,
+      "nearer_on_supported": 0.02484453480028701
+    },
+    {
+      "pose": [
+        13.559022605168433,
+        7.0117644976554185,
+        -118.7076419402759
+      ],
+      "label": "Jersey rear",
+      "alpha_before": 0.47563368055555555,
+      "alpha_after": 0.47463975694444444,
+      "low_before": 0.5139366319444445,
+      "low_after": 0.5147439236111111,
+      "nearer_on_supported": 0.023962914970890443
+    }
+  ]
+}

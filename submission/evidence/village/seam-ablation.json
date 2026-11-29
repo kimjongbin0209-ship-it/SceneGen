@@ -1,0 +1,475 @@
+{
+  "inputs": {
+    "base": "dae38c6c77578b821c5632d39e892fb906372120a03092595b01f88406a839a3",
+    "config": "562ee6d70ad37f76d2be7a8bcd57a2b0442c2e26a881e23b9d25037678c71569",
+    "method": "bf20cf61a3a0d8a9968599424a8f13fa7d388c7964f2406513476a867089b5cd"
+  },
+  "memory": {
+    "gpu": "GRID A100D-20C",
+    "visible_devices": 1,
+    "nvidia_smi_start": "GRID A100D-20C, 20480, 415, 550.90.07",
+    "device_total_bytes": 21470511104,
+    "budget_bytes": 20000000000,
+    "allocator_limit_bytes": 17400776704,
+    "device_used_at_start_bytes": 2062352384,
+    "device_used_peak_bytes": 15615000576,
+    "sample_count": 179,
+    "sample_interval_s": 0.075,
+    "torch_version": "2.6.0+cu124",
+    "cuda_version": "12.4",
+    "stages": {
+      "width_variants": {
+        "sampled_device_peak_bytes": 15615000576,
+        "allocated_peak_bytes": 10200536064,
+        "reserved_peak_bytes": 13449035776,
+        "seconds": 11.89974142704159
+      },
+      "heldout_matched_camera_views": {
+        "sampled_device_peak_bytes": 2243559424,
+        "allocated_peak_bytes": 46359552,
+        "reserved_peak_bytes": 77594624,
+        "seconds": 1.223599249497056
+      }
+    },
+    "measurement_error": null
+  },
+  "variants": {
+    "narrow": {
+      "width_m": 0.14,
+      "mask_px": 20157,
+      "accepted_mask_px": 19621,
+      "median_half_width_px": 5.526601314544678,
+      "depth": {
+        "fit": {
+          "train": 45944,
+          "selection": 60772,
+          "audit": 61459,
+          "method": "scale",
+          "audit_absrel": {
+            "input_gauge": 0.5174496173858643,
+            "scale": 0.23030441999435425,
+            "scale_shift": 0.3436592221260071
+          },
+          "selected_audit": 0.23030441999435425,
+          "scale": 1.898136350024727,
+          "shift_m": 0.0
+        },
+        "boundary_matches": 45944,
+        "heldout_pixels": 34120,
+        "heldout_median_absrel": {
+          "raw": 0.48818376660346985,
+          "global": 0.2381012737751007,
+          "ray": 0.011149823665618896
+        },
+        "heldout_ray_p90_absrel": 0.1395750403404236
+      },
+      "removed_primary": 4139,
+      "removed_background": 0,
+      "densities": {
+        "2": {
+          "added": 4872,
+          "total": 185136
+        },
+        "1": {
+          "added": 19621,
+          "total": 199885
+        }
+      }
+    },
+    "wide": {
+      "width_m": 0.48,
+      "mask_px": 57938,
+      "accepted_mask_px": 48822,
+      "median_half_width_px": 19.20894432067871,
+      "depth": {
+        "fit": {
+          "train": 46243,
+          "selection": 61123,
+          "audit": 61779,
+          "method": "scale",
+          "audit_absrel": {
+            "input_gauge": 0.5482465028762817,
+            "scale": 0.2460036277770996,
+            "scale_shift": 0.44426584243774414
+          },
+          "selected_audit": 0.2460036277770996,
+          "scale": 1.9280289940159159,
+          "shift_m": 0.0
+        },
+        "boundary_matches": 46243,
+        "heldout_pixels": 34077,
+        "heldout_median_absrel": {
+          "raw": 0.5374415516853333,
+          "global": 0.2549605965614319,
+          "ray": 0.013118982315063477
+        },
+        "heldout_ray_p90_absrel": 0.4395549774169923
+      },
+      "removed_primary": 10287,
+      "removed_background": 0,
+      "densities": {
+        "2": {
+          "added": 12200,
+          "total": 186316
+        },
+        "1": {
+          "added": 48822,
+          "total": 222938
+        }
+      }
+    }
+  },
+  "baseline_world_count": 184403,
+  "views": {
+    "Seam input": [
+      {
+        "label": "Left parallax",
+        "pose": [
+          -0.38,
+          -0.88,
+          -19
+        ],
+        "alpha_before": 0.8021961805555555,
+        "alpha_after": 0.8021961805555555,
+        "low_before": 0.12110243055555556,
+        "low_after": 0.12110243055555556,
+        "nearer_on_supported": 0.0,
+        "rim_pairs": 2517,
+        "rim_rgb_jump": 3.5909152030944824,
+        "rim_depth_jump_rel": 0.0029115895740687847,
+        "rim_weak_alpha": 0.045456611664166556
+      },
+      {
+        "label": "Right parallax",
+        "pose": [
+          -0.38,
+          0.88,
+          19
+        ],
+        "alpha_before": 0.8397135416666667,
+        "alpha_after": 0.8397135416666667,
+        "low_before": 0.08462673611111111,
+        "low_after": 0.08462673611111111,
+        "nearer_on_supported": 0.0,
+        "rim_pairs": 2452,
+        "rim_rgb_jump": 4.948749542236328,
+        "rim_depth_jump_rel": 0.0032732002437114716,
+        "rim_weak_alpha": 0.07302981280332795
+      },
+      {
+        "label": "Advance",
+        "pose": [
+          2,
+          0,
+          0
+        ],
+        "alpha_before": 0.8407942708333334,
+        "alpha_after": 0.8407942708333334,
+        "low_before": 0.0050260416666666665,
+        "low_after": 0.0050260416666666665,
+        "nearer_on_supported": 0.0,
+        "rim_pairs": 1870,
+        "rim_rgb_jump": 4.1263813972473145,
+        "rim_depth_jump_rel": 0.0035864338278770447,
+        "rim_weak_alpha": 0.13385926962717903
+      },
+      {
+        "label": "Retreat",
+        "pose": [
+          -1.25,
+          0,
+          0
+        ],
+        "alpha_before": 0.9417751736111111,
+        "alpha_after": 0.9417751736111111,
+        "low_before": 0.0001171875,
+        "low_after": 0.0001171875,
+        "nearer_on_supported": 0.0,
+        "rim_pairs": 3445,
+        "rim_rgb_jump": 4.3225932121276855,
+        "rim_depth_jump_rel": 0.002707717241719365,
+        "rim_weak_alpha": 0.042117737492793544
+      }
+    ],
+    "Narrow s2": [
+      {
+        "label": "Left parallax",
+        "pose": [
+          -0.38,
+          -0.88,
+          -19
+        ],
+        "alpha_before": 0.8021961805555555,
+        "alpha_after": 0.8038498263888889,
+        "low_before": 0.12110243055555556,
+        "low_after": 0.12105902777777777,
+        "nearer_on_supported": 0.005610682479737699,
+        "rim_pairs": 2505,
+        "rim_rgb_jump": 3.038323402404785,
+        "rim_depth_jump_rel": 0.003198404796421528,
+        "rim_weak_alpha": 0.02836492567843993
+      },
+      {
+        "label": "Right parallax",
+        "pose": [
+          -0.38,
+          0.88,
+          19
+        ],
+        "alpha_before": 0.8397135416666667,
+        "alpha_after": 0.8427517361111111,
+        "low_before": 0.08462673611111111,
+        "low_after": 0.0846484375,
+        "nearer_on_supported": 0.004837959373546286,
+        "rim_pairs": 2383,
+        "rim_rgb_jump": 3.433067560195923,
+        "rim_depth_jump_rel": 0.0037116454914212227,
+        "rim_weak_alpha": 0.041506817656575
+      },
+      {
+        "label": "Advance",
+        "pose": [
+          2,
+          0,
+          0
+        ],
+        "alpha_before": 0.8407942708333334,
+        "alpha_after": 0.8432508680555556,
+        "low_before": 0.0050260416666666665,
+        "low_after": 0.005017361111111111,
+        "nearer_on_supported": 0.008455546435816827,
+        "rim_pairs": 1671,
+        "rim_rgb_jump": 3.991621732711792,
+        "rim_depth_jump_rel": 0.005735702347010374,
+        "rim_weak_alpha": 0.0939050769818043
+      },
+      {
+        "label": "Retreat",
+        "pose": [
+          -1.25,
+          0,
+          0
+        ],
+        "alpha_before": 0.9417751736111111,
+        "alpha_after": 0.9439583333333333,
+        "low_before": 0.0001171875,
+        "low_after": 0.00012586805555555555,
+        "nearer_on_supported": 0.004852870014056271,
+        "rim_pairs": 3435,
+        "rim_rgb_jump": 3.226200819015503,
+        "rim_depth_jump_rel": 0.002934678690508008,
+        "rim_weak_alpha": 0.0260073025430786
+      }
+    ],
+    "Narrow s1": [
+      {
+        "label": "Left parallax",
+        "pose": [
+          -0.38,
+          -0.88,
+          -19
+        ],
+        "alpha_before": 0.8021961805555555,
+        "alpha_after": 0.8042013888888889,
+        "low_before": 0.12110243055555556,
+        "low_after": 0.12107204861111111,
+        "nearer_on_supported": 0.0061841948643589105,
+        "rim_pairs": 2509,
+        "rim_rgb_jump": 2.924671173095703,
+        "rim_depth_jump_rel": 0.003269541310146451,
+        "rim_weak_alpha": 0.024228374017000773
+      },
+      {
+        "label": "Right parallax",
+        "pose": [
+          -0.38,
+          0.88,
+          19
+        ],
+        "alpha_before": 0.8397135416666667,
+        "alpha_after": 0.8432074652777778,
+        "low_before": 0.08462673611111111,
+        "low_after": 0.08463107638888889,
+        "nearer_on_supported": 0.005339329094950122,
+        "rim_pairs": 2439,
+        "rim_rgb_jump": 3.105097770690918,
+        "rim_depth_jump_rel": 0.003986491356045008,
+        "rim_weak_alpha": 0.03531314998844465
+      },
+      {
+        "label": "Advance",
+        "pose": [
+          2,
+          0,
+          0
+        ],
+        "alpha_before": 0.8407942708333334,
+        "alpha_after": 0.8455859375,
+        "low_before": 0.0050260416666666665,
+        "low_after": 0.0049565972222222225,
+        "nearer_on_supported": 0.00947764545553095,
+        "rim_pairs": 1870,
+        "rim_rgb_jump": 3.503208637237549,
+        "rim_depth_jump_rel": 0.006613035686314106,
+        "rim_weak_alpha": 0.06839292530856343
+      },
+      {
+        "label": "Retreat",
+        "pose": [
+          -1.25,
+          0,
+          0
+        ],
+        "alpha_before": 0.9417751736111111,
+        "alpha_after": 0.9444965277777778,
+        "low_before": 0.0001171875,
+        "low_after": 0.00011284722222222222,
+        "nearer_on_supported": 0.0053966864068944855,
+        "rim_pairs": 3445,
+        "rim_rgb_jump": 3.2955007553100586,
+        "rim_depth_jump_rel": 0.002990185050293803,
+        "rim_weak_alpha": 0.022003715328934727
+      }
+    ],
+    "Wide s2": [
+      {
+        "label": "Left parallax",
+        "pose": [
+          -0.38,
+          -0.88,
+          -19
+        ],
+        "alpha_before": 0.8021961805555555,
+        "alpha_after": 0.8057942708333333,
+        "low_before": 0.12110243055555556,
+        "low_after": 0.121171875,
+        "nearer_on_supported": 0.03274431086535444,
+        "rim_pairs": 2475,
+        "rim_rgb_jump": 3.4039056301116943,
+        "rim_depth_jump_rel": 0.0038228619378060102,
+        "rim_weak_alpha": 0.027910359561798263
+      },
+      {
+        "label": "Right parallax",
+        "pose": [
+          -0.38,
+          0.88,
+          19
+        ],
+        "alpha_before": 0.8397135416666667,
+        "alpha_after": 0.8470963541666666,
+        "low_before": 0.08462673611111111,
+        "low_after": 0.0849045138888889,
+        "nearer_on_supported": 0.030841991006357573,
+        "rim_pairs": 2406,
+        "rim_rgb_jump": 3.5198116302490234,
+        "rim_depth_jump_rel": 0.004663231782615185,
+        "rim_weak_alpha": 0.0313381095447192
+      },
+      {
+        "label": "Advance",
+        "pose": [
+          2,
+          0,
+          0
+        ],
+        "alpha_before": 0.8407942708333334,
+        "alpha_after": 0.8518880208333334,
+        "low_before": 0.0050260416666666665,
+        "low_after": 0.004509548611111111,
+        "nearer_on_supported": 0.035515359876935146,
+        "rim_pairs": 1662,
+        "rim_rgb_jump": 3.0274770259857178,
+        "rim_depth_jump_rel": 0.002418704330921173,
+        "rim_weak_alpha": 0.09644993001654155
+      },
+      {
+        "label": "Retreat",
+        "pose": [
+          -1.25,
+          0,
+          0
+        ],
+        "alpha_before": 0.9417751736111111,
+        "alpha_after": 0.9498741319444445,
+        "low_before": 0.0001171875,
+        "low_after": 0.00016927083333333334,
+        "nearer_on_supported": 0.03498859368159089,
+        "rim_pairs": 3424,
+        "rim_rgb_jump": 3.620424509048462,
+        "rim_depth_jump_rel": 0.003919447772204876,
+        "rim_weak_alpha": 0.009480494523092691
+      }
+    ],
+    "Wide s1": [
+      {
+        "label": "Left parallax",
+        "pose": [
+          -0.38,
+          -0.88,
+          -19
+        ],
+        "alpha_before": 0.8021961805555555,
+        "alpha_after": 0.8065755208333333,
+        "low_before": 0.12110243055555556,
+        "low_after": 0.12131944444444444,
+        "nearer_on_supported": 0.03443779554824538,
+        "rim_pairs": 2498,
+        "rim_rgb_jump": 3.353616237640381,
+        "rim_depth_jump_rel": 0.0038320645689964294,
+        "rim_weak_alpha": 0.01636438019909996
+      },
+      {
+        "label": "Right parallax",
+        "pose": [
+          -0.38,
+          0.88,
+          19
+        ],
+        "alpha_before": 0.8397135416666667,
+        "alpha_after": 0.8484678819444444,
+        "low_before": 0.08462673611111111,
+        "low_after": 0.08487847222222222,
+        "nearer_on_supported": 0.03210316844988887,
+        "rim_pairs": 2442,
+        "rim_rgb_jump": 3.2952497005462646,
+        "rim_depth_jump_rel": 0.004824268631637096,
+        "rim_weak_alpha": 0.01811878899930668
+      },
+      {
+        "label": "Advance",
+        "pose": [
+          2,
+          0,
+          0
+        ],
+        "alpha_before": 0.8407942708333334,
+        "alpha_after": 0.855703125,
+        "low_before": 0.0050260416666666665,
+        "low_after": 0.004461805555555556,
+        "nearer_on_supported": 0.039732808862321195,
+        "rim_pairs": 1866,
+        "rim_rgb_jump": 2.6948909759521484,
+        "rim_depth_jump_rel": 0.003426216309890151,
+        "rim_weak_alpha": 0.03791831021758493
+      },
+      {
+        "label": "Retreat",
+        "pose": [
+          -1.25,
+          0,
+          0
+        ],
+        "alpha_before": 0.9417751736111111,
+        "alpha_after": 0.9499696180555556,
+        "low_before": 0.0001171875,
+        "low_after": 0.00021701388888888888,
+        "nearer_on_supported": 0.035587713436412656,
+        "rim_pairs": 3436,
+        "rim_rgb_jump": 3.709739923477173,
+        "rim_depth_jump_rel": 0.004208473023027182,
+        "rim_weak_alpha": 0.0063737108449170455
+      }
+    ]
+  }
+}
