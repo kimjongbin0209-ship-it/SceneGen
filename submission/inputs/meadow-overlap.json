@@ -1,0 +1,141 @@
+{
+  "base_sha256": "4388696b87a8ce6d10432e03e31d3ffad91c3f9a60f89bab2b028456ef88e80b",
+  "frame_px": [
+    960,
+    540
+  ],
+  "comparison_frames": [
+    0,
+    24,
+    48,
+    72,
+    96,
+    120
+  ],
+  "comparison_labels": [
+    "Rear center",
+    "Left rear",
+    "Left oblique",
+    "Original center",
+    "Right oblique",
+    "Right rear"
+  ],
+  "vertical_range": [
+    0.33,
+    0.87
+  ],
+  "acquisition": [
+    {
+      "id": "left-near",
+      "label": "Left near",
+      "pose": [
+        0,
+        -1.35,
+        5.6
+      ],
+      "seed": 392121
+    },
+    {
+      "id": "left-outer",
+      "label": "Left outer",
+      "pose": [
+        -0.28,
+        -2.7,
+        11.7
+      ],
+      "seed": 392122
+    },
+    {
+      "id": "right-near",
+      "label": "Right near",
+      "pose": [
+        0,
+        1.35,
+        -5.6
+      ],
+      "seed": 392123
+    },
+    {
+      "id": "right-outer",
+      "label": "Right outer",
+      "pose": [
+        -0.28,
+        2.7,
+        -11.7
+      ],
+      "seed": 392124
+    },
+    {
+      "id": "rear",
+      "label": "Pulled back",
+      "pose": [
+        -2.74,
+        0,
+        0
+      ],
+      "seed": 392125
+    }
+  ],
+  "views": {
+    "size_px": [
+      960,
+      544
+    ],
+    "reference_size_px": [
+      768,
+      432
+    ],
+    "vertical_range": [
+      0.28,
+      0.94
+    ],
+    "extend_px": 116,
+    "overlap_px": 29,
+    "minimum_overlap": 0.54,
+    "maximum_alignment_error": 0.18,
+    "steps": 29,
+    "guidance": 5.8,
+    "strength": 0.69,
+    "repair_prompt": "A continuous photograph of the same Alpine meadow across the frame. Extend the existing uneven sunlit grass, diagonal hill contours, dark conifer woods and late afternoon shadows. The edges continue the neighboring countryside at the same perspective and scale.",
+    "repair_prompt_2": "The same grassy Alpine slope and pine forest with warm low sunlight. Continue the lawn grain, long soft shadows, and hillside contours through the shared overlap, with natural tonal transitions and fine detail.",
+    "negative_prompt": "extra animals, new cow, new person, house, road, sharp stripe, vertical cut, pasted image, border, blur, duplicated plants, camera frame, text, watermark",
+    "negative_prompt_2": "collage, alternating strips, grey fringe, false horizon, new building, double cattle, misplaced boulder, illustration, repeated tile, characters, text"
+  },
+  "seam": {
+    "size_px": [
+      1088,
+      608
+    ],
+    "reference_size_px": [
+      768,
+      432
+    ],
+    "vertical_range": [
+      0.33,
+      0.87
+    ],
+    "extend_px": 116,
+    "overlap_px": 29,
+    "minimum_overlap": 0.54,
+    "maximum_alignment_error": 0.18,
+    "steps": 29,
+    "guidance": 5.8,
+    "strength": 0.48,
+    "repair_prompt": "Continuous fine pasture grass over a sloping Alpine hillside. Match exactly the grass texture, terrain slope, and natural light on both sides of this narrow join. Preserve the same scenery, woods and distant ridge.",
+    "repair_prompt_2": "A photograph of one continuous hillside with green-gold grass, short fine blades and warm afternoon shadows. Follow the contours and neighboring texture on both sides.",
+    "negative_prompt": "extra animals, new cow, new person, house, road, sharp stripe, vertical cut, pasted image, border, blur, duplicated plants, camera frame, text, watermark",
+    "negative_prompt_2": "collage, alternating strips, grey fringe, false horizon, new building, double cattle, misplaced boulder, illustration, repeated tile, characters, text",
+    "frame": 0,
+    "epsilon_m": 0.18,
+    "side_start_fraction": 0.2,
+    "seed": 392172,
+    "generated_color_weight": 0.56,
+    "preserve_covered_background": true,
+    "maximum_color_delta": 12
+  },
+  "transfer": {
+    "collar_px": 16,
+    "max_absrel": 0.045,
+    "generated_color_weight": 0.24
+  }
+}

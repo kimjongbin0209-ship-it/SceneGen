@@ -3,12 +3,13 @@
 The submission shows a static Alpine pasture with two grazing cows and a timber cabin, alongside a watercolor village. The latest pasture experiment reprojects background RGB and depth before inpainting the hillside and grass join. The 12-second pasture route starts behind the original view, passes both sides, and returns to its starting pose.
 
 - Pasture · [Walkthrough](assets/meadow-reproject-tour.mp4) · [Synchronized comparison video](assets/meadow-reproject-pair.mp4) · [Camera comparison](figures/meadow-reproject.png) · [Gaussian world](assets/meadow-reproject-world.npz)
+- Pasture overlap experiment · [Matched video](assets/meadow-overlap-pair.mp4) · [New view generation](figures/meadow-overlap-generation.jpg)
 - Village · [Walkthrough](assets/village-multiview-tour.mp4) · [Gaussian world](assets/village-multiview-world.npz) · [Camera comparison](figures/village-multiview.png)
 - [Report draft](writeup-draft.pdf)
 
 ## Open the scene
 
-Open `replay/meadow/reproject-viewer.html` or `replay/village/multiview-viewer.html` in a WebGL 2 browser. Drag to look, use WASD to move, or play the recorded route. **보강 전** and **보강 후** switch between the two worlds at the current pose. Use **지도 지점 이동** for the exact inspection cameras.
+Open `replay/meadow/reproject-viewer.html` or `replay/village/multiview-viewer.html` in a WebGL 2 browser. Drag to look, use WASD to move, or play the recorded route. **보강 전** and **보강 후** switch between the two worlds at the current pose. Use **지도 지점 이동** for the exact inspection cameras. The overlapping-generation candidate opens in `replay/meadow/overlap-viewer.html`.
 
 Export the saved worlds as PLYs with NumPy and SciPy installed, then import them into SuperSplat. The self-contained viewer preserves each saved world's primary and background ordering. [SuperSplat Editor](https://superspl.at/editor) · [Import guide](https://developer.playcanvas.com/user-manual/supersplat/editor/import-export/)
 
@@ -40,6 +41,29 @@ ffmpeg -i assets/meadow-multiview-tour.mp4 -i replay/meadow-reprojected/tour.mp4
 python export_multiview.py --input inputs/meadow-multiview.json \
   --base assets/meadow-multiview-world.npz --world assets/meadow-reproject-world.npz \
   --route evidence/explore/world.json --output replay/meadow/reproject-viewer.html
+```
+
+## Overlapping pasture generation and seam reconstruction
+
+We start from 201,944 previously registered anchor splats. Five nearby cameras generate overlapping RGB views with SDXL Base. At each camera, the projected view supplies the known context. The edit includes the new region and a collar of observable terrain up to 29 pixels wide. This lets the image generator continue the texture across the shared view boundary. Depth Anything V2 estimates depth on each completed view. The existing `reconstruction.lucid_world.align` fits the overlapping 3D points with the paper's L1 depth-scale objective and interpolates boundary residuals along the camera rays. The code implements the alignment described in Section 3.1 and uses DA2 and the course-approved SDXL Base for the pretrained components. [LucidDreamer method](https://arxiv.org/html/2311.13384#S3.SS1) · [Upstream ray compensation reference](https://github.com/luciddreamer-cvlab/LucidDreamer/blob/main/luciddreamer.py)
+
+The five projections cover 62.0%–76.9% of their target images and regenerate a total of 353,559 already-visible overlap pixels. Depth and color in the retained projection anchor the new surfaces. The first pass added the entire generated extension and produced conspicuous strips at side views. The final comparison restricts the transfer to the seam neighborhood and gates points against visible depth in additional cameras. The final 0.18 m projected seam cut makes room for a joint SDXL inpaint. Both banks constrain a continuous inverse-depth field with local detail from the aligned DA2 prediction. Removed splats can be recovered where another route view would lose support. [Overlapping RGB and depth views](figures/meadow-overlap-generation.jpg) · [Same-camera renders](figures/meadow-overlap.png)
+
+The five views propose 37,310 new splats, and 1,039 enter the shared scene. We remove 3,803 primary splats in the seam band, add 6,230 replacements, and restore 85 original splats to maintain cross-view support. On the five inspection views with measurable boundary pairs, the mean relative depth jump changes from 0.86% to 0.66% and the mean RGB jump from 6.08 to 6.05 on an 8-bit scale. The left oblique RGB jump increases from 6.81 to 7.46. Overall route support is 99.97% before and after to two decimals. The comparison uses all 145 original poses and ran on one KCLOUD GRID A100D-20C with a sampled peak of 16.03 GiB. [Matched video, prior scene on the left](assets/meadow-overlap-pair.mp4) · [Candidate Gaussian world](assets/meadow-overlap-world.npz) · [CUDA evidence](evidence/explore/overlap.json)
+
+```sh
+export CUDA_VISIBLE_DEVICES=0 PYTHONPATH=src
+mkdir -p replay
+python meadow_overlap.py --input inputs/meadow-overlap.json --subjects inputs/meadow-multiview.json \
+  --base assets/meadow-reproject-world.npz --route evidence/explore/world.json \
+  --anchor-image figures/anchor.png --sdxl models/SDXL --depth models/DA2-small \
+  --output replay/meadow-overlap --world replay/meadow-overlap/world.npz
+ffmpeg -i assets/meadow-reproject-tour.mp4 -i replay/meadow-overlap/tour.mp4 \
+  -filter_complex '[0:v][1:v]hstack=inputs=2[v]' -map '[v]' -an -c:v libx264 \
+  -crf 18 -pix_fmt yuv420p -movflags +faststart replay/meadow-overlap/side-by-side.mp4
+PYTHONPATH=src python export_multiview.py --input inputs/meadow-multiview.json \
+  --base assets/meadow-reproject-world.npz --world assets/meadow-overlap-world.npz \
+  --route evidence/explore/world.json --output replay/meadow/overlap-viewer.html
 ```
 
 ## Shared multi-view geometry on KCLOUD

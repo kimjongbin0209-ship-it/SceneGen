@@ -31,8 +31,8 @@ interpolated poses, mean surface support increases from 76.49\% for the small
 scene to 94.84\% after geometric expansion and repair. The final layered render
 reaches 99.99\% alpha support. Recorded peak device use is 13.52~GiB on one
 20~GB KCLOUD vGPU. Paired views corroborate new 3D samples in the pasture
-and a watercolor village. At the pasture's vegetation join, reprojecting
-existing background before inpainting reduces color and depth jumps.
+and a watercolor village. We also generate overlapping pasture views
+and rebuild their joins with color and depth constraints from both sides.
 \end{abstract}
 
 \section{Visual direction}
@@ -224,42 +224,46 @@ we fuse a candidate. In the pasture, anchor masks localize silhouette depth
 corrections and help remove unsupported auxiliary samples.
 
 \paragraph{Reprojection before synthesis.}
-At the hillside and grass join, we isolate terrain RGB and depth from the
-two oblique pasture cameras. We reproject the pixels into a padded working
-view and check their depths against the local terrain, following the
-visibility-based mask strategy of Huang et al.\ \citep{depthinp}.
-Reprojection supplies 10,777 of 16,766 candidate pixels. The target itself
-supplies 2,379. SDXL edits the remaining 3,610 pixels with the accepted
-projection fixed. The depth check accepts 2,441 pixels. The average RGB
-jump across paired boundary samples drops from 7.24 to 6.08 across five
-route poses, and the mean of their median relative depth jumps drops from
-4.62\% to 0.86\%. The cow silhouettes still show oblique-view artifacts.
+Two oblique pasture views supply terrain RGB-D to a common working view
+using visibility-based masks \citep{depthinp}. They fill 10,777 of 16,766
+candidate pixels. Together with the observed target pixels, this leaves
+3,610 pixels for SDXL. Across five matched cameras, the mean color jump
+drops from 7.24 to 6.08 and the mean median depth jump from 4.62\% to 0.86\%.
+
+\paragraph{Overlapping generation and seam repair.}
+Five novel SDXL views share 62.0\%--76.9\% of their projection with the
+existing cloud. The edit regenerates a visible collar around the new
+region. We reuse our implementation of the LucidDreamer 3D L1 depth
+scale and view-ray interpolation \citep{luciddreamer}. We retain new
+points in the shared scene only where their geometry agrees with the
+visible terrain. A second pass removes a narrow seam strip and repaints
+it jointly, with inverse depth interpolated from both sides.
+The 0.18~m cut removes 3,803 splats. The repair adds 6,230 and restores
+85 where another view loses coverage. Across five inspection poses, mean
+median depth jump changes from 0.86\% to 0.66\% and the mean RGB jump
+from 6.08 to 6.05. The left oblique view has a larger RGB jump.
 
 \begin{figure}[H]
 \centering
-\includegraphics[width=\linewidth]{figures/meadow-reproject.png}\\[3pt]
+\includegraphics[width=\linewidth]{figures/meadow-overlap.png}\\[3pt]
 \includegraphics[width=\linewidth]{figures/village-multiview.png}
-\caption{Matched poses before and after reprojection-first terrain repair
-in the pasture (top) and paired geometry acquisition in the village (bottom).}
+\caption{Matched poses for overlapping generation and seam repair in the
+pasture (top) and paired geometry acquisition in the village (bottom).}
 \label{fig:multiview}
 \end{figure}
 
 \paragraph{Checks.}
-On the pasture, we move 504 splats along anchor rays, remove 1,413
-auxiliary samples, and add 161 corroborated splats. At the two oblique
-poses, the number of detached pixels in isolated cow-silhouette renders
-(\(\alpha>0.55\)) falls from 717 to 164. The full-scene rear contours
-remain incomplete. In the village, we add 8,160 splats. Average support
-in the 97 matched CUDA frames rises from 82.71\% to 87.67\%,
-while the mean share below \(\alpha=0.35\) falls from 0.132\% to 0.090\%.
-The widest side views still expose the edge of the scene.
+In the paired pasture pilot, detached cow-silhouette pixels at the two
+oblique poses fell from 717 to 164. Full-scene rear contours remain
+incomplete. In the village, average support in the 97 matched CUDA frames
+rises from 82.71\% to 87.67\%. The widest side views expose the scene edge.
 
 \paragraph{Reproduction.}
 Run the commands in \texttt{README.md} with the supplied baseline worlds
 and pinned checkpoints. Per scene, we tested five sequential proposals and
 two runs of six paired proposals. We selected the setup with boundary
 attachment and fewer detached additions. Both selected runs took place on
-one KCLOUD GRID A100D-20C. The reprojection experiment peaked at 14.25~GiB.
+one KCLOUD GRID A100D-20C.
 The folder gives the full prompts, poses, seeds, CUDA records, and export
 commands for the browser and SuperSplat \citep{supersplat}.
 
