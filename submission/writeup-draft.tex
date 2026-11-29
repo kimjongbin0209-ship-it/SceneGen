@@ -249,14 +249,19 @@ in the 97 matched CUDA frames rises from 82.71\% to 87.67\%,
 while the mean share below \(\alpha=0.35\) falls from 0.132\% to 0.090\%.
 The widest side views still expose the edge of the scene.
 
+\paragraph{Pasture background registration.}
+Two overlapping SDXL views of the pasture use a shared DA2 depth calibration
+and an adaptation of LucidDreamer's ray residual interpolation \citep{luciddreamer}.
+We fuse terrain with corroborating depth and inpaint the residual hillside strip in
+the shared view. On 1,510 held-out background correspondences,
+median 3D separation falls from 1.17~m to 0.22~m. At five matched
+inspection poses, the mean of the median rim-depth jumps falls from
+0.88\% to 0.70\%. Some oblique color discontinuities remain.
+
 \paragraph{Reproduction.}
-Run the commands in \texttt{README.md} with the supplied baseline worlds
-and pinned checkpoints. Per scene, we tested five sequential proposals and
-two runs of six paired proposals. We selected the setup with boundary
-attachment and fewer detached additions. Both selected runs took place on
-one KCLOUD GRID A100D-20C. The peak recorded device use was 11.55~GiB.
-The folder gives the full prompts, poses, seeds, CUDA records, and export
-commands for the browser and SuperSplat \citep{supersplat}.
+The README records five sequential and two six-view paired trials per
+scene, and the matched 145-frame background experiment. It provides
+prompts, seeds, checkpoints, and KCLOUD and SuperSplat instructions \citep{supersplat}.
 
 \paragraph{Inputs and disclosure.}
 SDXL Base and non-generative DA2 supply the pretrained weights. RGB-D guides,
@@ -273,7 +278,7 @@ Text-to-Image Models. ICCV, 2023. \href{https://arxiv.org/abs/2303.11989}{Paper}
 CVPR, 2024. \href{https://arxiv.org/abs/2312.03884}{Paper}.
 \bibitem{luciddreamer} Chung et al. LucidDreamer: Domain-Free Generation of 3D Gaussian
 Splatting Scenes. IEEE TVCG, 2025. \href{https://doi.org/10.1109/TVCG.2025.3611489}{Paper}.
-\href{https://github.com/luciddreamer-cvlab/LucidDreamer/blob/main/luciddreamer.py}{Alignment reference}.
+\href{https://github.com/luciddreamer-cvlab/LucidDreamer/blob/4ddf48563140c4254c8ce566955d12531b46829c/luciddreamer.py\#L451-L484}{Alignment reference}.
 \bibitem{sdxl} Podell et al. SDXL. ICLR, 2024. \href{https://arxiv.org/abs/2307.01952}{Paper}.
 \href{https://huggingface.co/stabilityai/stable-diffusion-xl-base-1.0}{Base weights and license}.
 \bibitem{da2} Yang et al. Depth Anything V2. NeurIPS, 2024.

@@ -62,6 +62,38 @@ PYTHONPATH=src python export_multiview.py --input inputs/village-multiview.json 
   --route inputs/village-route.json --output replay/village/multiview-viewer.html
 ```
 
+## Pasture background registration on KCLOUD
+
+This experiment starts at the exact pasture world archived in `b49433e`. Two translated cameras resample overlapping strips along the original field and hillside joins with SDXL Base. DA2 Metric Outdoor Small estimates each image's camera-z depth. We fit both depth maps against the same co-visible background points and penalize disagreement in world coordinates. We adapt LucidDreamer's camera-ray projection and linear interpolation of depth residuals, with nearest-neighbor fallback and depth-aware weighting near occlusions. The adapted routine inherits the upstream CC BY-NC-SA 4.0 license. [LucidDreamer source](https://github.com/luciddreamer-cvlab/LucidDreamer/blob/4ddf48563140c4254c8ce566955d12531b46829c/luciddreamer.py#L451-L484) · [Upstream license](https://github.com/luciddreamer-cvlab/LucidDreamer/blob/4ddf48563140c4254c8ce566955d12531b46829c/LICENSE)
+
+Once the registered pixels agree in both depth and RGB, we reproject them into a common scene patch. SDXL fills the remaining hill strip at the shared camera. Its pixels undergo a separate depth check before updating the appearance of the saved surface. Both side views must verify a depth change before an existing Gaussian can move. The run updates the colors of 10,292 Gaussians and moves 6,508. The original pasture serves as the main submission replay, with this run available for direct comparison. [RGB-D workflow](figures/meadow-shared-depth-workflow.jpg) · [Prompts and poses](inputs/meadow-shared-depth.json)
+
+| Matched measurement | Before | Shared depth |
+| --- | ---: | ---: |
+| Median 3D separation at 1,510 shared background points | 1.17 m | 0.22 m |
+| 90th percentile separation at those points | 2.94 m | 2.19 m |
+| Relative depth jump at the rendered join | 0.88% | 0.70% |
+| Absolute 8-bit channel difference at the rendered join | 5.48 | 5.46 |
+| Mean supported pixels over the 145 matched frames | 99.972% | 99.965% |
+
+The first two rows compare raw DA2 depths with the final registration at spatially held-out correspondences on the restored scene. The rim rows average measurements from five fixed inspection views with a visible target seam. At each view we measure the median relative depth jump and mean absolute RGB jump on corresponding pixels supported in both renders. The strongest improvement is in geometric alignment. Some tree and hillside color differences remain at oblique views. Inference and rendering used one KCLOUD GRID A100D-20C. [Paired video, original on the left](assets/meadow-shared-depth-pair.mp4) · [Still comparison](figures/meadow-shared-depth-compare.jpg) · [Gaussian world](assets/meadow-shared-depth-world.npz) · [KCLOUD record](evidence/explore/shared-depth.json)
+
+Open `replay/meadow/shared-depth-viewer.html` for camera control in WebGL 2 or open `replay/meadow/shared-depth.ply` in SuperSplat. Reproduce the experiment and the viewer from this directory.
+
+```sh
+run="$(mktemp -d)"
+CUDA_VISIBLE_DEVICES=0 PYTHONPATH=src python meadow_shared_depth.py \
+  --input inputs/meadow-shared-depth.json --base assets/meadow-multiview-world.npz \
+  --route evidence/explore/world.json --subject-config inputs/meadow-multiview.json \
+  --anchor-image figures/anchor.png --sdxl models/SDXL --depth models/DA2-small \
+  --output "$run" --world "$run/world.npz"
+
+PYTHONPATH=src python export_multiview.py --input inputs/meadow-multiview.json \
+  --base assets/meadow-multiview-world.npz --world "$run/world.npz" \
+  --route evidence/explore/world.json --output "$run/shared-depth-viewer.html"
+python export_splats.py "$run/world.npz" "$run/shared-depth.ply" --include-background
+```
+
 ## Inputs and results
 
 [anchor-config.json](inputs/anchor-config.json) contains the anchor prompt, negative prompt, and regional attention settings. [expansion.json](inputs/expansion.json) records the procedural cameras, landscape prompts, and selected seed. The pipeline starts from text and seeds, and generates its RGB-D references and edit masks. We used an LLM for text prompt brainstorming and Codex for implementation and drafting.

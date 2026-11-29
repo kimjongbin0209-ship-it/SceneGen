@@ -1,0 +1,58 @@
+{
+  "base_sha256": "bde9c73aade97462fd40acf34e7b66160cbea77573da0385f9b01c3a950bec0b",
+  "size_px": [
+    1088,
+    608
+  ],
+  "reference_size_px": [
+    768,
+    432
+  ],
+  "frame_px": [
+    960,
+    540
+  ],
+  "comparison_frames": [
+    0,
+    24,
+    48,
+    72,
+    96,
+    120
+  ],
+  "seam_width_m": 0.32,
+  "depth_range_m": [
+    5.5,
+    72.0
+  ],
+  "captures": [
+    {
+      "id": "Left",
+      "pose": [
+        -1.65,
+        -1.45,
+        6.8
+      ],
+      "seed": 382281
+    },
+    {
+      "id": "Right",
+      "pose": [
+        -1.65,
+        1.45,
+        -6.8
+      ],
+      "seed": 382282
+    }
+  ],
+  "steps": 26,
+  "guidance": 5.6,
+  "strength": 0.71,
+  "repair_prompt": "Continue this same Alpine hillside photograph across the small missing patch. Connect the grass slope and existing tree line in the background, warm afternoon sunlight, matching the adjoining shadows, grass color and vegetation scale. Keep the hills, cabin and cows as seen.",
+  "repair_prompt_2": "Fine natural golden-green pasture grass and existing conifers at a continuous distance and slope. Fill the edit with the same terrain and warm photographic light, matching the edges on both sides.",
+  "negative_prompt": "new cow, animal in the patch, person, fence, road, added building, added tree trunk, flat matte, vertical line, bright border, cutout, collage, ghosting, watermark, text",
+  "negative_prompt_2": "double horizon, repeated scene, landscape seam, shadow stripe, blurry grass, new object, illustration, hard edge, text, overlay",
+  "hillside_width_m": 0.92,
+  "residual_seed": 382283,
+  "residual_strength": 0.76
+}
