@@ -230,6 +230,54 @@ for scene in ghibli-tea-valley anime-indigo-lane; do
 done
 ```
 
+## Three-scene rerun with depth-gated color repair
+
+The rerun uses the existing SDXL Base 1.0 prompts, seeds and saved Gaussian worlds from the three scene builds. Each scene gets three new SDXL proposals at its original left, right and retreat views. The inputs are reprojected from the stored scene and split into depth bands before continuing the visible contours. For the two villages, we detect both nested source footprints and bridge the strip between them in a single edit. The original stonework, roofs, paths and skyline on both sides guide the fill. In the pasture we preserve the animal cores and restrict the texture update to the surrounding scene.
+
+Depth Anything V2 Metric Outdoor Small estimates the proposal's depth. The existing scale fit and camera-ray alignment calibrate the estimate to the scene. Only existing splats whose observed depth agrees with the proposal receive RGB updates, and the output keeps the original means, covariance, opacity and normals byte for byte. The source and aligned frames are recorded alongside the full same-camera renders.
+
+| Scene | RGB jump at four extra route samples | Recolored splats | Tour |
+| --- | ---: | ---: | ---: |
+| Alpine Pasture | 4.36 → 4.20 | 26,389 | 145 frames |
+| Tea Terraces at Golden Hour | 18.99 → 9.45 | 70,540 | 97 frames |
+| An Evening on Indigo Lane | 49.10 → 28.16 | 62,000 | 97 frames |
+
+RGB jump is the mean absolute difference in 8-bit RGB at fixed pairs around the selected source boundaries. The village pairs cross both strip edges with compatible depth and sufficient initial contrast. The pasture pairs use the narrower anchor join. The table compares each scene to its own baseline. All three runs used one KCLOUD GRID A100D-20C with a peak sampled use of 13.08 GiB. The pasture improvement is concentrated in the background. A separate test of reduced opacity on 737 questionable pasture splats showed limited silhouette improvement on both sides, so we kept the saved geometry. Open the local replay to move around the scene or import its PLY into SuperSplat.
+
+[Three-scene comparison](figures/scene-layer-repaint/three-scenes-before-after.jpg) · [Pasture tour comparison](assets/meadow-layered-pair.mp4) · [Tea village tour comparison](assets/ghibli-tea-valley-layered-pair.mp4) · [Indigo lane tour comparison](assets/anime-indigo-lane-layered-pair.mp4)
+
+- **Alpine Pasture** · [World](assets/meadow-layered-world.npz) · [Camera comparisons](figures/scene-layer-repaint/meadow/before-after.jpg) · [SDXL and depth](figures/scene-layer-repaint/meadow/inpaint-and-depth.jpg) · [Run record](evidence/explore/meadow-layer-repaint.json)
+- **Tea Terraces at Golden Hour** · [World](assets/ghibli-tea-valley-layered-world.npz) · [Camera comparisons](figures/scene-layer-repaint/ghibli-tea-valley/before-after.jpg) · [SDXL and depth](figures/scene-layer-repaint/ghibli-tea-valley/inpaint-and-depth.jpg) · [Run record](evidence/village/ghibli-tea-valley-layer-repaint.json)
+- **An Evening on Indigo Lane** · [World](assets/anime-indigo-lane-layered-world.npz) · [Camera comparisons](figures/scene-layer-repaint/anime-indigo-lane/before-after.jpg) · [SDXL and depth](figures/scene-layer-repaint/anime-indigo-lane/inpaint-and-depth.jpg) · [Run record](evidence/village/anime-indigo-lane-layer-repaint.json)
+
+The first and final runs used the same three seeds per scene. The narrower first guides ran nine SDXL calls overall, and the final guides ran nine more. We selected the final guides after checking both the photographed source boundary and additional route frames. The settings file stores the strip widths, generation strengths, candidate blend settings and validation positions. The scene-specific inputs above store all generation prompts and seeds. [Rerun settings](inputs/scene-layer-repaint.json) · [Part of the geometry reference used for depth registration](https://github.com/luciddreamer-cvlab/LucidDreamer/blob/4ddf48563140c4254c8ce566955d12531b46829c/luciddreamer.py#L451-L484)
+
+Run from this directory with the existing KCLOUD CUDA and model environment.
+
+```sh
+export CUDA_VISIBLE_DEVICES=0 PYTHONPATH=src
+run="$(mktemp -d)"
+python repaint_scene_layers.py --input inputs/meadow-lucid.json \
+  --settings inputs/scene-layer-repaint.json --base assets/meadow-lucid-world.npz \
+  --route evidence/explore/world.json --anchor-image figures/anchor.png \
+  --subject-config inputs/meadow-multiview.json --sdxl models/SDXL \
+  --depth models/DA2-small --output "$run/meadow"
+for scene in ghibli-tea-valley anime-indigo-lane; do
+  python repaint_scene_layers.py --input "inputs/$scene-lucid.json" \
+    --settings inputs/scene-layer-repaint.json --base "assets/$scene-lucid-world.npz" \
+    --route "evidence/village/$scene-build.json" --sdxl models/SDXL \
+    --depth models/DA2-small --output "$run/$scene"
+done
+for scene in meadow ghibli-tea-valley anime-indigo-lane; do
+  python export_splats.py "$run/$scene/world.npz" "$run/$scene/scene.ply" --include-background
+  ffmpeg -i "assets/$scene-lucid-tour.mp4" -i "$run/$scene/tour.mp4" \
+    -filter_complex 'hstack=shortest=1' -an -c:v libx264 -crf 18 -pix_fmt yuv420p \
+    -movflags +faststart "$run/$scene/pair.mp4"
+done
+```
+
+When local exports are present, `replay/scene-layer-repaint/<scene>/viewer.html` opens both versions at the same camera. The same directory holds the PLY and the lossless fresh reprojection, mask, guide, decoder, composite and aligned depth PNGs.
+
 ## Inputs and results
 
 [anchor-config.json](inputs/anchor-config.json) contains the anchor prompt, negative prompt, and regional attention settings. [expansion.json](inputs/expansion.json) records the procedural cameras, landscape prompts, and selected seed. The pipeline starts from text and seeds, and generates its RGB-D references and edit masks. We used an LLM for text prompt brainstorming and Codex for implementation and drafting.
