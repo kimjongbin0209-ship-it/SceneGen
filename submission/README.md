@@ -2,13 +2,13 @@
 
 The three synchronized scenes are submission candidates. They use the same SDXL and Depth Anything V2 checkpoints, seeds, mask widths, renderer and camera path. The positive and negative prompts define each scene. [Candidate files](candidates/README.md) · [NeurIPS write-up draft](writeup-draft.pdf) · [LaTeX source](writeup-draft.tex) · [Generated workflow](figures/unified/ghibli-tea-valley/workflow.jpg)
 
-| Candidate | Tour | Matched comparison | 3D Gaussians |
-| --- | --- | --- | --- |
-| Alpine Pasture at Golden Hour | [MP4](candidates/meadow/tour.mp4) | [MP4](candidates/meadow/comparison.mp4) | [NPZ](candidates/meadow/world.npz) |
-| Tea Terraces at Golden Hour | [MP4](candidates/ghibli-tea-valley/tour.mp4) | [MP4](candidates/ghibli-tea-valley/comparison.mp4) | [NPZ](candidates/ghibli-tea-valley/world.npz) |
-| An Evening on Indigo Lane | [MP4](candidates/anime-indigo-lane/tour.mp4) | [MP4](candidates/anime-indigo-lane/comparison.mp4) | [NPZ](candidates/anime-indigo-lane/world.npz) |
+| Candidate | Tour | Matched comparison | 3D Gaussians  SuperSplat |
+| --- | --- | --- | ---  --- |
+| Alpine Pasture at Golden Hour | [MP4](candidates/meadow/tour.mp4) | [MP4](candidates/meadow/comparison.mp4) | [NPZ](candidates/meadow/world.npz)  [PLY](candidates/meadow/scene.ply) |
+| Tea Terraces at Golden Hour | [MP4](candidates/ghibli-tea-valley/tour.mp4) | [MP4](candidates/ghibli-tea-valley/comparison.mp4) | [NPZ](candidates/ghibli-tea-valley/world.npz)  [PLY](candidates/ghibli-tea-valley/scene.ply) |
+| An Evening on Indigo Lane | [MP4](candidates/anime-indigo-lane/tour.mp4) | [MP4](candidates/anime-indigo-lane/comparison.mp4) | [NPZ](candidates/anime-indigo-lane/world.npz)  [PLY](candidates/anime-indigo-lane/scene.ply) |
 
-The comparison videos show the independent-view baseline on the left and the synchronized result on the right, at the same 97 poses and 12 fps. The current source/data archive is saved locally at `replay/CreativeGen-source-data.zip`. It opens with this guide and includes the three worlds, videos, report source and compiled PDF.
+The stand-alone tours enter each scene with a forward camera translation at 24 fps. The comparison videos show the independent-view baseline on the left and the synchronized result on the right, at the same 97 poses and 12 fps. The source/data archive includes the three worlds, SuperSplat PLYs, videos, report source and compiled PDF. [Submission ZIP](CreativeGen-source-data.zip)
 
 ## Synchronized generation
 
@@ -44,7 +44,15 @@ python run_unified_scene.py --input inputs/unified-scene.json \
 
 Add `--scene ghibli-tea-valley`, `--scene meadow` or `--scene anime-indigo-lane` to generate one scene. To recreate the independent benchmark, run the same command with `--mode independent` and a fresh output directory. For the matched comparison, pass its `<scene>/final/world.npz` as `--baseline` to `synchronized_scene.py` with the corresponding `--scene`, `--input`, model paths and another fresh output directory. Use FFmpeg's `hstack=shortest=1` filter with the independent tour as the first input and the synchronized tour as the second. The provided `audit_join_metric.py` uses the Indigo Lane sample pairs and checks the recorded world hashes.
 
-Open the generated `<scene>/viewer.html` with a WebGL 2 browser or import `<scene>/scene.ply` in SuperSplat. To export the PLY from one of the bundled worlds immediately, use `python export_splats.py candidates/meadow/world.npz meadow.ply --include-background`. [SuperSplat editor](https://superspl.at/editor)
+Open the generated `<scene>/viewer.html` with a WebGL 2 browser or import one of the candidate PLY files directly in SuperSplat. [SuperSplat editor](https://superspl.at/editor)
+
+To render a forward tour from a bundled world on KCLOUD, run the following command after setting up the CUDA environment above. The route keyframes control the start, approach and final view.
+
+```sh
+scene=anime-indigo-lane
+python render_candidate_tour.py --input inputs/candidate-tour.json --scene "$scene" \
+  --world "candidates/$scene/world.npz" --output "$(mktemp -d)"
+```
 
 ## Write-up
 

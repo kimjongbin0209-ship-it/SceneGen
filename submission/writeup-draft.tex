@@ -148,12 +148,14 @@ baseline's joins at three inspection stops. Each pair is valid in both renders.}
 
 \paragraph{Candidate trade-offs.}
 We retain all three scenes. The pasture has the lowest measured join
-difference and some blurred grass and animal contours. The tea terraces
-maintain coherent roof lines and hillside silhouettes in lateral motion.
-Indigo Lane reduces the visible side panel and preserves high-contrast
-eaves and wall edges. Its score is investigated on the next page.
-A wide excursion can still reveal surfaces hidden from the source
-panorama, since all geometry comes from a single RGB-D observation.
+difference. Its right turn preserves the grassy slope and cabin edge,
+while the left turn exposes a smeared patch in the foreground grass.
+The tea terraces maintain coherent roof lines and hillside silhouettes
+in lateral motion. Indigo Lane retains an especially clear road and roof
+line through the turns. Its RGB score is investigated on the next page.
+Separate presentation tours translate the camera farther into each scene.
+We choose their endpoints based on visible disocclusions from moving
+through a single RGB-D observation.
 
 \clearpage
 \section{Interpreting the Indigo Lane score}
@@ -197,9 +199,11 @@ camera poses from \texttt{inputs/unified-scene.json}. The recorded runs use
 one 20\,GB KCLOUD vGPU and peaked at 16.21\,GiB of sampled GPU memory.
 We tried five independent builds and four synchronized builds, including
 prompt revisions for the pasture and the lane. The source/data archive
-provides the run command, three saved Gaussian worlds, tours, comparison
-videos and measurements. We used an LLM when developing the prompts and
-Codex to implement the pipeline and draft the write-up.
+provides the run command, three Gaussian worlds with SuperSplat PLY
+exports, matched comparisons and forward tours. The presentation route
+keyframes are in \texttt{inputs/candidate-tour.json}. We used an LLM when
+developing the prompts and Codex to implement the pipeline and draft the
+write-up.
 
 \clearpage
 \setlength{\bibsep}{3pt}
