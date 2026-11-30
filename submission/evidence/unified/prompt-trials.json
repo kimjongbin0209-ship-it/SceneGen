@@ -1,0 +1,48 @@
+{
+  "initial_prompt_trials": {
+    "meadow": {
+      "title": "Alpine Pasture at Golden Hour",
+      "title_ko": "해 질 무렵의 알프스 목초지",
+      "prompt": "Wide eye-level Alpine pasture photograph, two cows grazing naturally several meters apart in the middle distance. One black-and-white Holstein on the left and one chestnut cow on the right, both fully visible. A small timber chalet, layered grassy hills and a winding footpath under warm afternoon light.",
+      "prompt_2": "Natural landscape photography, broad rolling yellow-green meadow and distant pine covered slopes. Two small complete grazing cattle in profile with unobstructed backs and legs, a wooden cabin behind them. Honey sunlight, gentle direction of shadow, crisp fine grass, low distant haze and a pale blue sky.",
+      "negative_prompt": "doubled cow, third animal, calf, cropped legs, extra legs, duplicate head, fused animals, distorted flank, animal in extreme foreground, close-up, warped cabin, repeated cabins, abrupt hill edge, street, fence, illustration, watermark, text",
+      "negative_prompt_2": "human, animal facing camera, giant animal blocking the view, floating feet, malformed hoof, stretched body, duplicated tree, sheer cliff, oversized cabin, painted texture, harsh vignette, fisheye, white gap, caption, logo",
+      "outpaint_prompt": "Continue the same rolling Alpine pasture and distant pine ridge at the same camera height. Follow the existing footpath, warm short grass, downhill grade, and afternoon shadows through the view. Keep the same two visible cows and chalet fixed. Extend the landscape on the newly seen side.",
+      "outpaint_prompt_2": "Natural warm Alpine landscape photograph, rolling grassy slopes with fine grass and distant dark firs. Preserve the mountain silhouette, soft haze and coherent lighting. Match perspective, slope and scale at the existing edge, with open quiet pasture around the existing animals.",
+      "seam_prompt": "Continue the same natural fine pasture texture and woodland contours across the small edit. Connect the hill and footpath at the same slope and light level. Keep the existing grazing animals, cabin, and landscape scale.",
+      "seam_prompt_2": "Late afternoon natural photography with coherent yellow-green grass, warm sunlight and smooth shadows. Maintain the existing cow coat and surrounding pasture at any touched boundary. Continue the same hillside and tree silhouettes.",
+      "seam_negative": "cow added, duplicate hoof, head added, extra tree, extra cottage, clipped landscape, broken hillside, painted outline, unnatural bright edge, repeated texture, dark sky spot, lettering, watermark"
+    },
+    "anime-indigo-lane": {
+      "title": "An Evening on Indigo Lane",
+      "title_ko": "남색 지붕의 저녁 골목",
+      "prompt": "Wide Japanese anime panorama from a riverside walkway at blue hour. The clear cyan river fills the right third, a low red footbridge crosses in midground, a cluster of tiled wooden village houses climbs the far bank. Warm shop windows flank the open stone walkway on the left. Layered mountains, empty streets, readable perspective.",
+      "prompt_2": "Contemporary Japanese TV anime background, precise ink linework, restrained two-tone cel shading on eaves, crisp window frames and paving joints. Deep cobalt and indigo blue hour, lavender clouds, amber shop windows, cool aqua reflections and coral bridge railings. Clean geometric silhouettes, quiet summer evening, wide animation establishing frame.",
+      "negative_prompt": "tight alley, wall across the river, huge facade blocking the view, crowds, recognizable anime character, cars, trains, duplicate bridge, broken railing, bent utility pole, hanging roof, skewed storefront, floating windows, disconnected sidewalk, lens flare, fisheye, missing pixels, illegible text, watermark, logo",
+      "negative_prompt_2": "photograph, photorealism, oil painting, heavy impasto, textured watercolor wash, glossy 3D render, plastic, chibi, comic panels, grainy sketch, neon cyberpunk, black crush, muddy cyan, smeared outlines, overexposed lanterns, repeated railing, subtitles, signature, copyrighted character",
+      "outpaint_prompt": "Continue this empty Japanese village lane at matching eye level. Extend the slate blue tile roofs, amber and cream timber shopfronts, and rose colored paving joints. Preserve aligned eaves, the red utility pole, small clipped trees, and perspective down the same street. Peach mountain slopes beneath a clear cobalt evening sky.",
+      "outpaint_prompt_2": "Same contemporary Japanese animation establishing shot. Thin precise ink lines, two tone cel shading, cool indigo and cobalt, warm cream facades, coral paving, green ornamental foliage and peach light on distant mountains. Maintain the existing shadows, roof geometry, lighting direction and perspective.",
+      "seam_prompt": "Join the narrow seam in the quiet Japanese village lane. Continue the paving joints, cedar walls, tile eaves and clipped green foliage. Match the cobalt roof shadows and warm cream facade colors on both sides, keeping the same lines and perspective.",
+      "seam_prompt_2": "Crisp Japanese cel animation background, consistent ink widths and the same two shadow tones across the seam. Preserve the existing buildings, warm windows, rose pavement and blue evening sky.",
+      "seam_negative": "white seam, brightness band, broken railing, offset eave, floating wire, new bridge, new lantern, new shop sign, brush smear, duplicate building, glare, vignette, borders, subtitle, watermark"
+    }
+  },
+  "retained_prompt_inputs": "inputs/unified-scene.json",
+  "first_synchronized_pilot": {
+    "scene": "ghibli-tea-valley",
+    "settings": {
+      "size_px": [
+        1664,
+        736
+      ],
+      "tile_px": 1024,
+      "context_rim_px": 92,
+      "steps": 30,
+      "strength": 0.84,
+      "guidance": 5.45,
+      "seed": 483123
+    }
+  },
+  "independent_builds": 5,
+  "synchronized_builds": 4
+}

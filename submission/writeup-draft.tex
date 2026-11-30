@@ -3,304 +3,173 @@
 \usepackage[preprint]{neurips_2026}
 \geometry{a4paper}
 \usepackage[T1]{fontenc}
-\usepackage{amsmath,booktabs,float,graphicx,microtype,tikz,xcolor}
-\usetikzlibrary{arrows.meta,positioning}
+\usepackage{amsmath,booktabs,float,graphicx,microtype}
 \usepackage[hidelinks]{hyperref}
 \makeatletter
 \renewcommand{\@noticestring}{KAIST AIC313 / CS378 CreativeGen write-up draft.}
 \makeatother
-\hypersetup{pdftitle={Visibility-Checked Text-to-3D Scene Expansion},
-  pdfsubject={KAIST CreativeGen write-up draft}}
-\title{Visibility-Checked Text-to-3D Scene Expansion}
+\title{Consistent Text-to-3D Scenes from a Shared Latent Panorama}
 \author{[Teammate names and student IDs] \\
   KAIST AIC313 / CS378 CreativeGen, Team [ID]}
-\newcommand{\panel}[3]{%
-  \begin{minipage}[t]{#1}\centering
-    \includegraphics[width=\linewidth]{figures/#2}\par
-    \vspace{2pt}{\small #3}
-  \end{minipage}%
-}
 \begin{document}
 \maketitle
 \begin{abstract}
-We generate an explorable 3D pasture from text and a seed. Each new camera reprojects
-earlier RGB-D observations, inpaints missing content with SDXL Base, and back-projects
-aligned monocular depth into Gaussians. We test additions on the original route and
-represent the last uncovered regions in a separate background layer. Across 138
-interpolated poses, mean surface support increases from 76.49\% for the small
-scene to 94.84\% after geometric expansion and repair. The final layered render
-reaches 99.99\% alpha support. Recorded peak device use is 13.52~GiB on one
-20~GB KCLOUD vGPU. A second pass uses paired views to corroborate new 3D
-samples in the pasture and a watercolor village. This reduces detached cow
-silhouette fragments and improves visible support in the village.
+Independently inpainted camera views can disagree on where a mountain ridge,
+a roof or a cast shadow continues. Depth registration and color matching can
+reduce the discontinuity at their overlap. We introduce a shared SDXL latent
+panorama that lets both extension windows agree during denoising. A single
+Depth Anything V2 prediction lifts the panorama into an explorable Gaussian
+scene. We use the same pipeline and camera route for a photographic pasture,
+a gouache tea village and a cel-shaded Japanese lane. We select
+\emph{Tea Terraces at Golden Hour} as the project scene. Its tour covers 99.95\% of the
+image pixels on average over 97 frames with one KCLOUD vGPU.
 \end{abstract}
 
-\section{Visual direction}
-Two grazing cows establish the foreground of an eye-level view. A timber cabin
-anchors the far side of the field, and diagonal afternoon light separates the
-golden grass from the wooded ridge. The tour begins behind the original camera,
-passes the animals on both sides, and returns to the opening composition.
-The animals and cabin are stationary, giving the viewer time to notice parallax
-between the grass, the cattle, and the hillside.
+\section{Visual approach}
+In the selected painted tea village, a small timber building sits among stone paths and terraces. Ochre roofs, olive hills and blue mountains give the view depth without imposing a strict horizon line. Turning left reveals the adjoining village roofs. Turning right follows the terraced slope toward the same distant ridges.
+
 \begin{figure}[H]
 \centering
-\begin{tikzpicture}[
-  stage/.style={draw=black!40,rounded corners=2pt,text width=.281\linewidth,
-    align=center,inner sep=4pt,outer sep=0pt,font=\small},
-  link/.style={-{Stealth[length=2mm]},semithick},
-  loop/.style={-{Stealth[length=2mm]},semithick,teal!65!black}]
-\node[stage,fill=yellow!7] (rgb) {
-  \textbf{SDXL Base}\\[-2pt] {\footnotesize Regional attention bias}\\[3pt]
-  \includegraphics[width=\linewidth]{figures/anchor.png}\\[2pt]
-  {\footnotesize Generated RGB}};
-\node[stage,fill=violet!6,right=.047\linewidth of rgb] (depth) {
-  \textbf{Depth Anything V2}\\[-2pt] {\footnotesize Metric depth and alignment}\\[3pt]
-  \includegraphics[width=\linewidth]{figures/depth.png}\\[2pt]
-  {\footnotesize Anchor depth}};
-\node[stage,fill=teal!8,right=.047\linewidth of depth] (splat) {
-  \textbf{Gaussian fusion}\\[-2pt] {\footnotesize Back-project and test}\\[3pt]
-  \includegraphics[width=\linewidth]{figures/center-render.png}\\[2pt]
-  {\footnotesize Expanded 3DGS render}};
-\node[anchor=south west,fill=black!5,inner sep=5pt,outer sep=0pt,align=left,
-  text width=\dimexpr.999\linewidth-10pt\relax,font=\small] (prompt)
-  at ([yshift=12pt]rgb.north west) {
-  \textbf{Text prompt and seed 241113}\\
-  \emph{Pastoral landscape photograph of two cows grazing in a peaceful meadow. On the
-  left a black and white Holstein, head down eating grass. In the middle a reddish brown
-  Jersey cow grazing head down, both full bodies visible and spaced apart. On the right
-  a single little timber cabin. Rolling green hills, soft late afternoon sunshine, eye level.}};
-\node[draw=teal!55!black,fill=teal!5,rounded corners=2pt,below=11pt of depth,
-  align=center,inner sep=3pt,outer sep=0pt,font=\footnotesize] (reuse)
-  {\textbf{Render the scene at the next camera}\\
-   Reproject earlier RGB-D and inpaint the gaps};
-\draw[link] (rgb.north |- prompt.south) -- (rgb.north);
-\draw[link] (rgb.east) -- (depth.west);
-\draw[link] (depth.east) -- (splat.west);
-\draw[loop] (splat.south) |- (reuse.east);
-\draw[loop] (reuse.west) -| (rgb.south);
-\end{tikzpicture}
-\caption{The RGB and depth panels come from the selected anchor. The last panel
-renders the expanded scene from the original camera. The feedback path reuses prior
-observations to generate a new view.}
-\label{fig:workflow}
+\includegraphics[width=.90\linewidth]{figures/unified/selected/front.jpg}
+\caption{The opening camera of the selected Gaussian scene. The 3D
+viewer lets the observer shift viewpoint around the foreground and compare
+its motion with the more distant layers.}
 \end{figure}
 
-\clearpage
 \section{Related Work}
-\paragraph{Expanding a scene through generated views.}
-Text2Room \citep{text2room} inpaints partial renders and lifts estimated depth into a
-textured mesh. WonderJourney \citep{wonderjourney} grows scenes across a camera
-trajectory by conditioning image generation on previously rendered views. Both
-constrain synthesis using earlier views. Outdoors, the ground and sky can occupy
-large regions while the recognizable subjects cover a smaller part of the image.
+\paragraph{View extrapolation.}
+Text2Room~\citep{text2room} renders and inpaints from new viewpoints and
+lifts the resulting depth into a mesh. LucidDreamer~\citep{luciddreamer}
+fits depth to the scene and interpolates local corrections along camera
+rays while constructing a cloud. Our independent-view experiment adopts
+the latter alignment principles. Visible differences in the synthesized
+content motivate synchronizing the image generation step.
 
-\paragraph{Gaussian representations and consistency.}
-3D Gaussian Splatting \citep{gaussians} represents scenes with oriented Gaussian
-primitives. LucidDreamer \citep{luciddreamer} constructs a point cloud through
-inpainting and alignment, then optimizes Gaussian splats. We use the Gaussian scene
-during acquisition. Our consistency check tests proposed updates along the original
-route, and a background layer addresses residual gaps after the primary geometry
-is fixed.
+\paragraph{Diffusion synchronization.}
+MultiDiffusion~\citep{multidiffusion} aggregates neighboring crop updates
+as diffusion advances. SyncDiffusion~\citep{syncdiffusion} introduces
+perceptual guidance between predicted outputs. SyncTweedies~\citep{synctweedies}
+synchronizes clean predictions in a shared space. We implement the common
+canvas idea with an anchor-conditioned SDXL Base model and a cosine
+weighted average of clean predictions in the overlap.
 
-\section{Method}
-\paragraph{Small scene.}
-SDXL Base \citep{sdxl} generates a \(1536\times864\) RGB anchor. Early cross-attention
-uses broad left, center, and right bands for \emph{Holstein}, \emph{Jersey}, and
-\emph{timber cabin}. Three adjacent cameras add RGB-D observations by reprojecting
-prior color, masking supported pixels, and inpainting the rest. Depth Anything V2
-Metric Outdoor Large \citep{da2} estimates camera depth. We fuse the four views
-with fixed Gaussian positions and optimize colors against the observed images.
-A disocclusion pass adds 437 Gaussians.
-
-\paragraph{Expansion across the field.}
-The lateral camera spread grows from 1.2 to 7.2~m. Four pans up to \(40^\circ\),
-two rear poses, and twelve side poses add 18 observations. At each pose the rendered
-world and up to six RGB-D keyframes define the guide and preservation mask. Three
-text-generated landscape guides supply texture at the outer edges. A narrow strip
-reflected from the previously visible grass and ridge guides the boundary before
-inpainting. The depth estimator processes the new RGB. The pipeline compares
-scale-only and affine fits \(\hat d = a d+b\) using separate fit, selection, and
-audit rays, and back-projects the aligned depth to initialize new centers.
-
-\paragraph{Replay checks and layered completion.}
-We render the 73 original poses before committing the scene. A check flags lost
-pixel support, depth intrusion over \(\max(0.05\ \mathrm{m},0.025d)\), or more
-than eight levels of mean RGB drift on originally opaque pixels (\(\alpha>0.97\)).
-The export filters contributing splats and checks the route again. The geometry
-repair searches residual gaps for depths supported by nearby observations and behind
-established surfaces. The final scene renders a separate set of splats from residual
-RGB-D rays beneath the primary surface at every pose. For premultiplied colors,
-\(C=C_p+(1-\alpha_p)C_b\).
-
-
-\paragraph{Selecting and repairing a camera.}
-In the village pilot we score candidate poses by uncovered pixels from the current
-scene. A resolution-matched pass evaluates support at the inpainting resolution
-and favors poses with at least 65\% overlap, using the strongest overlap if
-all poses fall below this bound. Candidates still pass the depth
-audit. For a candidate that changes the protected renders, we trace violated
-pixels back to the projected footprints of new splats, remove those splats, and
-render again before committing the update.
-
+\section{A common prompt-to-3D pipeline}
 \begin{figure}[H]
 \centering
-\panel{.31\linewidth}{village-anchor.png}{SDXL anchor}\hfill
-\panel{.31\linewidth}{village-depth.png}{DA2 depth}\hfill
-\panel{.31\linewidth}{village-center-after.png}{3DGS render}
-\caption{The village pilot tests the same text-to-depth workflow on a
-hand-painted scene. The prompts for both SDXL text encoders are in the inputs.}
-\label{fig:village}
+\includegraphics[width=\linewidth]{figures/unified/selected/workflow.jpg}
+\caption{Generated intermediate images at the selected prompt. SDXL produces
+the anchor and then expands its context on a shared latent canvas. A single
+panorama depth map determines the geometry of the final Gaussian scene.}
 \end{figure}
+
+\paragraph{Anchor and shared canvas.}
+SDXL Base 1.0~\citep{sdxl} generates a $1024\times576$ anchor from the scene
+text and seed 483112. We place it at the center of a $1792\times768$ canvas.
+Reflected colors initialize the extension, and the mask releases a 92-pixel
+rim inside the anchor. A single noise field is used for both windows.
+Each $1152\times768$ window predicts a clean latent from the corresponding
+crop of the shared noisy state. The windows overlap by 512 image pixels.
+
+\paragraph{Joint denoising.}
+With an Euler step at noise level $\sigma_t$, SDXL's guided noise prediction
+$\widehat\epsilon_t^{(j)}$ inside crop $j$ defines a clean estimate
+$\widehat{z}_0^{(j)} = z_t^{(j)}-\sigma_t\widehat\epsilon_t^{(j)}$.
+At every covered position $p$, we construct
+\begin{equation}
+\widehat{z}_0(p)=
+  \frac{\sum_{j:p\in j}w_j(p)\widehat{z}_0^{(j)}(p)}
+       {\sum_{j:p\in j}w_j(p)},
+\end{equation}
+where $w_j$ tapers smoothly across the overlap. We take one scheduler step
+using this estimate. The known core is conditioned on the noised anchor
+at the corresponding timestep. The shared inference uses 25 effective
+denoising steps at panorama seed 483123 for each scene.
+
+\paragraph{One RGB-D lift.}
+Depth Anything V2 Metric Outdoor Small~\citep{da2} estimates depth on the
+finished panorama. A median scale from the unchanged anchor core calibrates
+the new depth to the original metric estimate. We backproject the entire
+atlas with one camera and derive the Gaussian footprint from local surface
+derivatives~\citep{gaussians}. One atlas supplies the geometry and color
+throughout the tour, including both sides of the old crop boundary.
 
 \clearpage
-\section{Experiments}
-\paragraph{Samples and selection.}
-Seven candidate anchors used seeds 241107--241113, 30 steps, CFG 6.0, and regional
-attention during the first 12 steps. Seed 241113 shows two distinct grazing animals
-and the cabin walls and roof. A second KCLOUD run reproduced the selected PNG
-hash. Three small-scene inpaints use seeds 241213, 241313, and 241413. The
-expansion uses 18 RGB proposals at 242113--242130 and three landscape guides at
-243113--243115. The files in \texttt{inputs/} and \texttt{evidence/} contain
-the full prompts and per-pose decisions.
+\section{Matched-camera comparison}
 \begin{figure}[H]
 \centering
-\panel{.48\linewidth}{back-before.png}{(a) Small meadow, 73.00\% support.}\hfill
-\panel{.48\linewidth}{back-after.png}{(b) Expanded scene, 100.00\% support.}
-\caption{Paired renders at the same rear camera, 3.2~m behind the starting
-position. The expansion fills exposed grass at the sides and foreground.}
-\label{fig:back}
+\includegraphics[width=\linewidth]{figures/unified/three-scenes.jpg}
+\caption{The three synchronized scenes at the identical front, left and right
+camera poses. Only the scene prompts differ between rows.}
 \end{figure}
-\paragraph{Evaluation on the extended path.}
-The 12-second tour covers 145 sampled poses at \(960\times540\). We measure
-the fraction of rays with \(\alpha\geq0.8\) on the 138 poses that differ from
-all generation poses.
+
 \begin{table}[H]
 \centering
-\caption{Screen support across the same 138 interpolation frames.}
-\label{tab:support}
-\begin{tabular}{@{}lrrr@{}}
+\small
+\begin{tabular}{lrr}
 \toprule
-Stage & Gaussians & Mean (\%) & Min. (\%) \\
+Scene & Tour coverage & RGB difference at old joins \\
 \midrule
-Small scene & 202,703 & 76.49 & 62.27 \\
-18-view expansion & 442,211 & 92.20 & 88.08 \\
-Primary with geometry repair & 455,790 & 94.84 & 92.11 \\
-Primary and background layers & 499,305 & 99.99 & 99.92 \\
+Alpine pasture & 99.999\% & 19.18 $\to$ 4.99 \\
+Tea terraces & 99.948\% & 15.64 $\to$ 7.30 \\
+Japanese animation village & 99.839\% & 30.32 $\to$ 34.86 \\
 \bottomrule
 \end{tabular}
+\caption{Coverage is the average share of sufficiently supported pixels in
+97 synchronized renders. RGB difference averages absolute 8-bit channel
+differences at fixed pairs across the previous layered scene's seams. The
+same pairs are sampled in both renders at the inspection poses.}
 \end{table}
-\paragraph{Effect of each stage.}
-Adding new views contributes 15.71 percentage points in mean support.
-The geometry repair improves it by another 2.64 points with 13,579 committed
-splats. The 43,515 background splats add 5.15 points of visible support. At
-the rear pose (Figure~\ref{fig:back}), supported rays increase from 378,443 to
-518,400. The original 73 checked poses show zero lost supported rays, zero
-foreground-depth violations, and zero opaque pixels above the RGB threshold.
 
+\paragraph{Selection and limitations.}
+We select the tea village for its coherent roof lines, terraced hillside and mountain silhouette in lateral motion. Its measured jump at the old joins falls from 15.64 to 7.30, while the same panorama supplies both sides. The Japanese lane gains coverage, but the measured RGB difference increases at some former seams. The pasture reduces its measured RGB differences and retains some blurred grass and animal edges.
+The independent baseline already uses joint depth calibration, an
+implementation of the LucidDreamer boundary equations, and a masked
+overlap color pass. We observed that a residual bright panel or a shifted
+ridge persisted in several turns. The synchronized trial changes how
+those regions are generated. Wide excursions can still expose surfaces
+occluded by all available rays. The join score can include a real
+texture edge in the new image, so we inspected the comparison videos
+and depth maps alongside the metric.
 
-\paragraph{Stylized village pilot.}
-A second prompt depicts a hand-painted valley with cedar cottages and warm ochre
-roofs. We used anchor seed 27641 and DA2 Metric Outdoor Small. The coarse pass
-held its left candidate (seed 28641) for 14.09\% depth error and its right
-candidate (28642) for 1,999 changed pixels in the protected view. Using the same
-right proposal, trimming 1,443 splat footprints reduced that count to zero and
-increased target-view support from 72.43\% to 95.16\%. The right-only repair raised
-mean support on the 72-frame tour from 82.03\% to 89.71\%. A native-resolution
-selection accepted the nearer right proposal (seed 28643) and reached
-89.45\%. Its nearer left proposal (28641) exceeded the depth limit. We
-used the trimmed wide-right variant as the input for the movement test.
-
-
-
-\paragraph{Two additional animation styles.}
-We applied the same paired-depth and overlap-color pipeline to a painted
-tea valley and a cel-shaded lane. On the same 97-pose KCLOUD route,
-mean support reaches 99.73\% and 99.69\% respectively.
-A masked ray pass lowers the pasture and painted-valley RGB seam scores.
-We retain the cel-shaded lane after its repaint candidates raised that score.
-The release includes full prompts, raw inpaintings, and interactive scenes.
+\paragraph{Reproduction and disclosure.}
+The unified entry point runs the three prompts or a chosen prompt on one
+KCLOUD vGPU. It accepts the common configuration in
+\texttt{inputs/unified-scene.json} and outputs the RGB-D panoramas, 3D
+world, local viewer, PLY and tour. Peak sampled GPU use in the three
+final synchronized runs was 16.21~GiB. During development we ran five
+independent builds and four synchronized builds. We revised the pasture
+and animation prompts after the first textual results. All seeds and
+model IDs are recorded. We used an LLM to develop the prompts and Codex
+to implement the pipeline and draft the write-up.
 
 \clearpage
-\section{Multi-view geometry refinement}
-
-\paragraph{Paired acquisition.}
-Our baselines build on the village's ray-aligned seam repair
-(\(\varepsilon=0.28\)~m), joint panorama regeneration, and the
-pasture's appearance-only panorama pass. We render whole views from
-six translated and rotated poses per scene, mask coherent low-support regions,
-and inpaint with SDXL Base. Following LucidDreamer \citep{luciddreamer}, we fit
-DA2 depth to the saved projection and interpolate residuals along camera rays.
-Each candidate splat must agree in depth and RGB with an independent nearby
-view before we fuse it into the shared cloud. Terrain patches must also
-connect to a supported boundary and respect the existing foreground.
-In the pasture, anchor masks localize silhouette depth corrections and
-help remove auxiliary samples unsupported by the anchor.
-
-\begin{figure}[H]
-\centering
-\includegraphics[width=\linewidth]{figures/meadow-multiview.png}\\[3pt]
-\includegraphics[width=\linewidth]{figures/village-multiview.png}
-\caption{Matched poses in the pasture (top) and village (bottom).
-Within each grid, the upper row is the input and the lower row is the
-multi-view result. These comparisons include off-axis inspection poses
-outside the inpainting cameras.}
-\label{fig:multiview}
-\end{figure}
-
-\paragraph{Checks.}
-On the pasture, we move 504 splats along anchor rays, remove 1,413
-auxiliary samples, and add 161 corroborated splats. At the two oblique
-poses, the number of detached pixels in isolated cow-silhouette renders
-(\(\alpha>0.55\)) falls from 717 to 164. The full-scene rear contours
-remain incomplete. In the village, we add 8,160 splats. Average support
-in the 97 matched CUDA frames rises from 82.71\% to 87.67\%,
-while the mean share below \(\alpha=0.35\) falls from 0.132\% to 0.090\%.
-The widest side views still expose the edge of the scene.
-
-\paragraph{Pasture background checks.}
-Shared DA2 calibration and LucidDreamer ray residuals \citep{luciddreamer}
-align two overlapping SDXL views. On 1,510 held-out correspondences, median
-separation falls from 1.17~m to 0.22~m. Relative rim-depth jumps across five
-matched views fall from 0.88\% to 0.70\%. With the geometry fixed, we match
-CIELAB colors in the overlap and inpaint the hillside and tree rim. On
-451 held-out samples, mean \(\Delta E_{76}\) falls from 11.91 to 8.67.
-In the five inspection views, mean RGB jumps fall from 5.82 to 5.40,
-with residual color breaks at some angles.
-
-\paragraph{Reproduction.}
-The README gives the prompts, seeds, models, and KCLOUD and SuperSplat commands
-for the paired-view experiments and the 145-frame pasture replay \citep{supersplat}.
-
-\paragraph{Inputs and disclosure.}
-SDXL Base and non-generative DA2 supply the pretrained weights. RGB-D guides,
-masks and geometry come from the pipeline. We used an LLM to brainstorm text
-prompts and Codex for implementation and drafting.
-
-\clearpage
-\setlength{\bibsep}{0pt}
+\setlength{\bibsep}{3pt}
 \begin{thebibliography}{9}
 \small
-\bibitem{text2room} H{\"o}llein et al. Text2Room: Extracting Textured 3D Meshes from 2D
-Text-to-Image Models. ICCV, 2023. \href{https://arxiv.org/abs/2303.11989}{Paper}.
-\bibitem{wonderjourney} Yu et al. WonderJourney: Going from Anywhere to Everywhere.
-CVPR, 2024. \href{https://arxiv.org/abs/2312.03884}{Paper}.
-\bibitem{luciddreamer} Chung et al. LucidDreamer: Domain-Free Generation of 3D Gaussian
-Splatting Scenes. IEEE TVCG, 2025. \href{https://doi.org/10.1109/TVCG.2025.3611489}{Paper}.
-\href{https://github.com/luciddreamer-cvlab/LucidDreamer/blob/4ddf48563140c4254c8ce566955d12531b46829c/luciddreamer.py\#L451-L484}{Alignment reference}.
-\bibitem{sdxl} Podell et al. SDXL. ICLR, 2024. \href{https://arxiv.org/abs/2307.01952}{Paper}.
-\href{https://huggingface.co/stabilityai/stable-diffusion-xl-base-1.0}{Base weights and license}.
+\bibitem{text2room} H{\"o}llein et al. Text2Room: Extracting Textured 3D Meshes from
+2D Text-to-Image Models. ICCV, 2023. \href{https://arxiv.org/abs/2303.11989}{Paper}.
+\bibitem{luciddreamer} Chung et al. LucidDreamer: Domain-Free Generation of 3D
+Gaussian Splatting Scenes. IEEE TVCG, 2025. \href{https://arxiv.org/abs/2311.13384}{Paper}.
+\href{https://github.com/luciddreamer-cvlab/LucidDreamer/blob/4ddf48563140c4254c8ce566955d12531b46829c/luciddreamer.py\#L427-L487}{Alignment reference}.
+\bibitem{multidiffusion} Bar-Tal et al. MultiDiffusion: Fusing Diffusion
+Paths for Controlled Image Generation. ICML, 2023.
+\href{https://arxiv.org/abs/2302.08113}{Paper}.
+\href{https://github.com/omerbt/MultiDiffusion/blob/master/panorama.py}{Official panorama implementation}.
+\bibitem{syncdiffusion} Lee et al. SyncDiffusion: Coherent Montage via
+Synchronized Joint Diffusions. NeurIPS, 2023.
+\href{https://arxiv.org/abs/2306.05178}{Paper}.
+\bibitem{synctweedies} Kim et al. SyncTweedies: A General Generative Framework
+Based on Synchronized Diffusions. NeurIPS, 2024.
+\href{https://arxiv.org/abs/2403.14370}{Paper}.
+\href{https://github.com/KAIST-Visual-AI-Group/SyncTweedies}{Official implementation}.
+\bibitem{gaussians} Kerbl et al. 3D Gaussian Splatting for Real-Time Radiance
+Field Rendering. ACM TOG, 2023.
+\href{https://repo-sam.inria.fr/fungraph/3d-gaussian-splatting/}{Paper}.
+\bibitem{sdxl} Podell et al. SDXL: Improving Latent Diffusion Models for
+High-Resolution Image Synthesis. ICLR, 2024. \href{https://arxiv.org/abs/2307.01952}{Paper}.
+\href{https://huggingface.co/stabilityai/stable-diffusion-xl-base-1.0}{Base model weights}.
 \bibitem{da2} Yang et al. Depth Anything V2. NeurIPS, 2024.
 \href{https://arxiv.org/abs/2406.09414}{Paper}.
-\href{https://huggingface.co/depth-anything/Depth-Anything-V2-Metric-Outdoor-Large-hf}{Outdoor Large} and
-\href{https://huggingface.co/depth-anything/Depth-Anything-V2-Metric-Outdoor-Small-hf}{Outdoor Small weights}.
-\bibitem{gaussians} Kerbl et al. 3D Gaussian Splatting for Real-Time Radiance Field Rendering.
-SIGGRAPH, 2023. \href{https://repo-sam.inria.fr/fungraph/3d-gaussian-splatting/}{Paper}.
-\href{https://docs.gsplat.studio/versions/1.5.3/}{gsplat 1.5.3}.
-\bibitem{supersplat} PlayCanvas. \href{https://developer.playcanvas.com/user-manual/supersplat/editor/import-export/}{SuperSplat Editor import and export}.
-\bibitem{software} \href{https://github.com/huggingface/diffusers/tree/v0.35.2}{Diffusers},
-\href{https://github.com/huggingface/transformers/tree/v4.55.4}{Transformers},
-\href{https://pytorch.org/}{PyTorch}, and additional tools in the bundled README.
-\bibitem{format} \href{https://neurips.cc/Conferences/2026/CallForPapers}{NeurIPS 2026 style} and
-\href{https://generative-models.kaist.ac.kr/creativegen/}{CreativeGen guidelines}.
+\href{https://huggingface.co/depth-anything/Depth-Anything-V2-Metric-Outdoor-Small-hf}{Metric Outdoor Small weights}.
 \end{thebibliography}
 \end{document}

@@ -1,4 +1,39 @@
-# Visibility-Checked Text-to-3D Scene Expansion
+# Consistent Text-to-3D Scenes from a Shared Latent Panorama
+
+The selected project scene is **Tea Terraces at Golden Hour**. All three candidates use one prompt-to-3D entry point. The positive and negative prompts define the scene. Model checkpoints, seeds, sampler, mask widths and the camera path are shared. [Selected tour](assets/unified-final-tour.mp4) · [Matched comparison video](assets/unified-final-paired-tour.mp4) · [Gaussian world](assets/unified-final-world.npz) · [Write-up draft](writeup-draft.pdf) · [Prompt-to-3D workflow](figures/unified/selected/workflow.jpg)
+
+## Synchronized generation
+
+Separate SDXL outpaintings can extend the same mountain or roof in different directions. The previous independent-view baseline uses paired depth registration, LucidDreamer ray alignment and depth-gated overlap RGB repair. Its remaining side panels motivated a shared canvas during generation. In the final pipeline, two overlapping crops predict the clean latent at each Euler step. A cosine weighted average makes both crops commit to one update where they overlap. The new model inputs are the text prompts and the anchor produced by our SDXL Base run. The completed panorama gets one Depth Anything V2 Metric Outdoor Small depth map before one Gaussian lift. [MultiDiffusion sampling reference](https://github.com/omerbt/MultiDiffusion/blob/master/panorama.py) · [SyncTweedies reference](https://github.com/KAIST-Visual-AI-Group/SyncTweedies) · [SyncDiffusion paper](https://arxiv.org/abs/2306.05178) · [LucidDreamer depth reference](https://github.com/luciddreamer-cvlab/LucidDreamer/blob/4ddf48563140c4254c8ce566955d12531b46829c/luciddreamer.py#L427-L487)
+
+| Candidate | Mean coverage, independent → synchronized | Mean 8-bit RGB difference at the old joins |
+| --- | ---: | ---: |
+| Alpine pasture | 99.919% → 99.999% | 19.18 → 4.99 |
+| Tea terraces | 99.718% → 99.948% | 15.64 → 7.30 |
+| Japanese animation village | 99.767% → 99.839% | 30.32 → 34.86 |
+
+Coverage uses all 97 frames on the identical route. RGB difference uses fixed sampled pairs around each baseline's nested seams, at the left, right and retreat stops. The pairs can cross genuine new feature boundaries, so we compare the actual renders as well. The tea village has the clearest continuity from its roofs and terraces to the distant ridge. The pasture preserves its grass slope and cabins, with residual blur at some edges. The Japanese lane's high-contrast roof and wall edges are still visible at some turns. [Three candidates](figures/unified/three-scenes.jpg) · [Decision and measurements](evidence/unified/selection.json)
+
+The study includes five independent builds and four synchronized builds. The final three synchronized runs use anchor seed 483112 and panorama seed 483123 with the same 512-pixel overlap. We retain the first pasture and lane texts as recorded trials. The final synchronized runs peaked at 16.21 GiB on one 20 GB KCLOUD GRID A100D-20C. [Common settings and prompts](inputs/unified-scene.json) · [Earlier prompt trials](evidence/unified/prompt-trials.json)
+
+## Run the selected project on KCLOUD
+
+From this directory, install the project dependencies and prepare the two model checkpoints. The command writes the panorama and its depth map, the Gaussian world, the MP4, a local browser viewer and a PLY suitable for SuperSplat.
+
+```sh
+python -m pip install -r requirements.txt
+python -m pip install diffusers==0.36.0 transformers==4.57.3 huggingface-hub==0.36.0
+python models.py models --download --with-village
+export CUDA_VISIBLE_DEVICES=0 PYTHONPATH=src
+run="$(mktemp -d)"
+python run_unified_scene.py --input inputs/unified-scene.json \
+  --scene ghibli-tea-valley --sdxl models/SDXL --depth models/DA2-small --output "$run"
+```
+
+Omit `--scene` to render all three with the same settings. The `--mode independent` flag reproduces the independent-view benchmark. Pass that run's `final/world.npz` to `synchronized_scene.py --baseline` with the corresponding `--scene` and common inputs to recreate the aligned comparison frames and join scores. The browser viewer and PLY for each local replay are in `replay/unified/<scene>/`.
+
+
+## Earlier experiments and saved baselines
 
 The submission shows a static Alpine pasture with two grazing cows and a timber cabin, alongside a watercolor village. Both scenes use a shared multi-view RGB-D refinement pass. The 12-second pasture route starts behind the original view, passes both sides, and returns to its starting pose.
 

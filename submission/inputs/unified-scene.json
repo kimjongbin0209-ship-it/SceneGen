@@ -1,0 +1,251 @@
+{
+  "build": {
+    "size_px": [
+      1024,
+      576
+    ],
+    "panorama_px": [
+      1280,
+      720
+    ],
+    "frame_px": [
+      960,
+      540
+    ],
+    "steps": 33,
+    "guidance": 6.1,
+    "overlap_px": 35,
+    "depth_range_m": [
+      1.4,
+      105.0
+    ],
+    "fps": 12,
+    "route": [
+      {
+        "id": "front",
+        "time": 0,
+        "pose": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "id": "left",
+        "time": 1.5,
+        "pose": [
+          -0.24,
+          -0.47,
+          -12
+        ]
+      },
+      {
+        "id": "forward",
+        "time": 3.5,
+        "pose": [
+          1.18,
+          0.03,
+          0
+        ]
+      },
+      {
+        "id": "right",
+        "time": 5.0,
+        "pose": [
+          -0.24,
+          0.47,
+          12
+        ]
+      },
+      {
+        "id": "back",
+        "time": 6.5,
+        "pose": [
+          -0.84,
+          0,
+          0
+        ]
+      },
+      {
+        "time": 8,
+        "pose": [
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    "outpaint_steps": 30,
+    "outpaint_guidance": 5.8,
+    "outpaint_strength": 0.87,
+    "seam_steps": 28,
+    "seam_guidance": 4.9,
+    "seam_width_px": 20,
+    "seed": 483112,
+    "captures": [
+      {
+        "id": "left",
+        "pose": [
+          -0.2,
+          -0.3,
+          -8.5
+        ],
+        "seed": 483121
+      },
+      {
+        "id": "right",
+        "pose": [
+          -0.2,
+          0.3,
+          8.5
+        ],
+        "seed": 483122
+      }
+    ],
+    "extension_seed": 483123,
+    "seam_seed": 483124,
+    "seam_strengths": [
+      0.49,
+      0.35
+    ],
+    "turn_seeds": {
+      "left": 483131,
+      "right": 483132,
+      "back": 483133
+    }
+  },
+  "alignment": {
+    "size_px": [
+      960,
+      544
+    ],
+    "inspection_ids": [
+      "left",
+      "right",
+      "back"
+    ],
+    "shared": {
+      "route_fractions": [
+        0.12,
+        0.27,
+        0.43,
+        0.59,
+        0.72,
+        0.86
+      ],
+      "strengths": [
+        0.38,
+        0.65,
+        0.95,
+        1.18
+      ],
+      "curvature_limit": 0.03,
+      "matching_rgb_limit": 62.0,
+      "matching_depth_limit": 0.22,
+      "max_offset_ratio": 0.092,
+      "min_view_weight": 1.0
+    },
+    "local": {
+      "edge_range_px": 18,
+      "max_offset_m": 0.68
+    }
+  },
+  "scenes": {
+    "meadow": {
+      "title": "Alpine Pasture at Golden Hour",
+      "title_ko": "해 질 무렵의 알프스 목초지",
+      "prompt": "Pastoral landscape photograph of two cows grazing in a peaceful Alpine meadow. On the left a black and white Holstein, head down eating grass. In the middle a reddish brown Jersey cow grazing head down, both full bodies visible and spaced apart. On the right a small timber cabin. Rolling green hills, afternoon sunshine, eye level.",
+      "prompt_2": "Two independent cows with visible heads, bodies and legs in the lower center of the picture. Holstein with black and white patches on the left, reddish brown Jersey on the right. The animals are the foreground subjects. Fine green grass and a little timber cabin further away, layered hills, natural light, landscape photograph.",
+      "negative_prompt": "herd, calves, people, extra buildings, repeated animals, distorted legs, duplicate head, cropped body, collage, painting, letters, watermark",
+      "negative_prompt_2": "deformed anatomy, missing hooves, duplicated body, extra horns, extreme close-up, sweeping fisheye, artificial edges, empty barren foreground, dense fog, painted texture, caption, logo",
+      "outpaint_prompt": "Continue the same rolling Alpine pasture and distant pine ridge at the same camera height. Follow the existing footpath, warm short grass, downhill grade, and afternoon shadows through the view. Keep the same two visible cows and chalet fixed. Extend the landscape on the newly seen side.",
+      "outpaint_prompt_2": "Natural warm Alpine landscape photograph, rolling grassy slopes with fine grass and distant dark firs. Preserve the mountain silhouette, soft haze and coherent lighting. Match perspective, slope and scale at the existing edge, with open quiet pasture around the existing animals.",
+      "seam_prompt": "Continue the same natural fine pasture texture and woodland contours across the small edit. Connect the hill and footpath at the same slope and light level. Keep the existing grazing animals, cabin, and landscape scale.",
+      "seam_prompt_2": "Late afternoon natural photography with coherent yellow-green grass, warm sunlight and smooth shadows. Maintain the existing cow coat and surrounding pasture at any touched boundary. Continue the same hillside and tree silhouettes.",
+      "seam_negative": "cow added, duplicate hoof, head added, extra tree, extra cottage, clipped landscape, broken hillside, painted outline, unnatural bright edge, repeated texture, dark sky spot, lettering, watermark"
+    },
+    "ghibli-tea-valley": {
+      "title": "Tea Terraces at Golden Hour",
+      "title_ko": "노을이 드는 차밭 마을",
+      "prompt": "Wide eye-level panorama of a small Japanese tea farming hamlet. An ochre path winds between flowering stone walls and modest timber farmhouses with orange tiled roofs. A narrow irrigation stream and wooden footbridge lead down to terraced tea rows, cedar groves, distant hills and a blue sky. Sunlit open foreground.",
+      "prompt_2": "Original Studio Ghibli-inspired painted animation background, opaque gouache and transparent watercolor over fine graphite, irregular leaf clusters, pale straw plaster, moss green tea rows, rust roof tiles, honey sunlight from upper left and blue violet shadows. Thin peach cloud wisps above the ridgeline, layered atmospheric distance, a quiet lived-in mountain hamlet.",
+      "negative_prompt": "people, recognizable characters, huge temple, pagoda, mansion, duplicate cottages, detached roofs, broken bridge, disconnected lane, warped horizon, copied trees, cars, extreme wide angle, fake depth blur, checkerboard, white void, illegible text, signs, signature, watermark, border",
+      "negative_prompt_2": "photograph, realistic skin, glossy CGI, plastic game asset, thick vector outline, cel shading, harsh black edges, neon colors, fluorescent greens, oversaturated orange, dark horror, repeating texture, smeared brushwork, crushed shadows, blown sky, poster layout, letters, logo, copyrighted character",
+      "outpaint_prompt": "Continue the same ochre footpath, low slate walls, tea terraces and quiet mountain hamlet beyond this crop. Carry the narrow stream and terrace contours through the edge at the same scale and perspective. Keep the original cottage roofs and timber bridge coherent. Sparse ferns and wildflowers, honey sunlight from upper left.",
+      "outpaint_prompt_2": "Extend the existing gouache and watercolor animation background, fine graphite contours, warm straw plaster, rust tiles, moss greens and blue violet shadows. Continue the original painted ridgeline and peach summer clouds. Let details recede into atmospheric blue. Silent empty footpath and physically continuous stonework.",
+      "seam_prompt": "Repaint the small join between the tea terraces, cedar foliage and stone lane. Carry the same roof lines, wall top, path edge and water current smoothly across the edit. Match existing olive greens, warm ochre and the dappled afternoon shadow on both sides.",
+      "seam_prompt_2": "Fine hand-painted gouache and watercolor, soft pencil edges and the same leaf clusters across the join. Keep the existing composition, treeline and quiet honey-colored mountain light. Continue surface texture and straight architectural contours through the narrow area.",
+      "seam_negative": "bright seam, hard border, white stripe, extra bridge, new house, new tree trunk, new person, repeated roof, double line, checkerboard, smeared grass, pasted foliage, new shadow, oversaturation, captions, watermark"
+    },
+    "anime-indigo-lane": {
+      "title": "An Evening on Indigo Lane",
+      "title_ko": "남색 지붕의 저녁 골목",
+      "prompt": "Outdoor eye-level establishing shot down a broad Japanese village street. Dark indigo tiled wooden houses and cream shopfronts stand on both sides of an open coral stone lane. A freestanding red utility pole, clipped garden trees and distant peach mountains under open cobalt sky. Original Japanese animation background.",
+      "prompt_2": "A quiet exterior village street filmed from the center of the paving. The road leads between Japanese timber houses to a distant blue tiled roof, peach mountains and clear sky. Crisp precise ink outlines and clean two-tone cel shading, indigo roofs, coral paving, warm ivory facades.",
+      "negative_prompt": "interior, from inside a room, window frame, doorway, porch, balcony, railing, enclosed veranda, looking through a window, indoor floor, temple hall, giant foreground pillar, crowds, cars, broken roof, blurred outlines, illegible lettering, logo, watermark",
+      "negative_prompt_2": "interior, indoor room, view through shoji, window framing, balcony, enclosed pavilion, photograph, harsh photorealism, textured watercolor, plastic 3d, comic panels, dark alley, smeared linework, text",
+      "outpaint_prompt": "Continue this empty Japanese village lane at matching eye level. Extend the slate blue tile roofs, amber and cream timber shopfronts, and rose colored paving joints. Preserve aligned eaves, the red utility pole, small clipped trees, and perspective down the same street. Peach mountain slopes beneath a clear cobalt evening sky.",
+      "outpaint_prompt_2": "Same contemporary Japanese animation establishing shot. Thin precise ink lines, two tone cel shading, cool indigo and cobalt, warm cream facades, coral paving, green ornamental foliage and peach light on distant mountains. Maintain the existing shadows, roof geometry, lighting direction and perspective.",
+      "seam_prompt": "Join the narrow seam in the quiet Japanese village lane. Continue the paving joints, cedar walls, tile eaves and clipped green foliage. Match the cobalt roof shadows and warm cream facade colors on both sides, keeping the same lines and perspective.",
+      "seam_prompt_2": "Crisp Japanese cel animation background, consistent ink widths and the same two shadow tones across the seam. Preserve the existing buildings, warm windows, rose pavement and blue evening sky.",
+      "seam_negative": "white seam, brightness band, broken railing, offset eave, floating wire, new bridge, new lantern, new shop sign, brush smear, duplicate building, glare, vignette, borders, subtitle, watermark"
+    }
+  },
+  "repaint": {
+    "seed": {
+      "left": 483321,
+      "right": 483323,
+      "back": 483324
+    },
+    "seam_width_m": 0.36,
+    "max_seam_px": 13,
+    "steps": 29,
+    "guidance": 5.25,
+    "shared": {
+      "route_validation": [
+        0.15,
+        0.32,
+        0.55,
+        0.82
+      ],
+      "route_tolerance": 0.3,
+      "blends": [
+        [
+          0.55,
+          0.78
+        ],
+        [
+          0.64,
+          1.17
+        ],
+        [
+          0.36,
+          1.35
+        ],
+        [
+          0.8,
+          0.9
+        ]
+      ]
+    },
+    "local": {
+      "wide_strips": true,
+      "color_width_px": 28,
+      "strip_pad_px": 26,
+      "structure_strength": 0.5,
+      "strip_strength": 0.65
+    }
+  },
+  "synchronization": {
+    "size_px": [
+      1792,
+      768
+    ],
+    "tile_px": 1152,
+    "context_rim_px": 92,
+    "steps": 30,
+    "strength": 0.84,
+    "guidance": 5.45,
+    "seed": 483123
+  }
+}
