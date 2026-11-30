@@ -64,6 +64,11 @@ V3 = {"clean_candidates": 8, "structure_weight": 0.125, "clean_init": "sideways"
 # keeps the sideways clean Front, and also penalises panorama candidates whose upper join band is a flat dark haze, and grows
 # the animal mask into non-grass pixels touching it (hooves, tail tips) before painting the clean Front.
 V4 = {"haze_weight": 8.0, "colour_band": 14, "colour_pad": 3}
+# Version 5 also outpaints the panorama `pad` px above and below (sky and near ground) and lifts it
+# with taller rotation-only crops, including one at yaw 0: cameras that move back or turn see more
+# sky and nearer ground than the anchor's vertical field of view, and stations used to fill those
+# strips as stretched streaks. `pad` is in native px; the GRID crop is 3/4 of it.
+V5 = {"pad": 256, "band": 48, "vband": 24, "candidates": 3}
 
 
 def bridge(cam, rgb, depth, animals, source=BRIDGE_SOURCE, stride=2, window=5, jump=0.06, max_gap_m=3.0,
@@ -333,13 +338,21 @@ def seated_depth(raw, known_depth, region, fit_on):
     return seat_depth(aligned, known_depth, region), fit
 
 
+def taller(cam, rows):
+    """`cam` with `rows` more pixel rows, half above and half below, same focal and centre."""
+    from .geometry import Camera
+
+    intrinsic = cam.intrinsic.copy()
+    intrinsic[1, 2] = (cam.height + rows - 1) / 2
+    return Camera(cam.pose, intrinsic, cam.width, cam.height + rows, cam.world_to_camera)
+
+
 def lift(surface, cam, rgb_native, raw, known_depth, region, fit_on, source, history):
     """Fit DA2 depth to existing surface, seat it on the boundary, and lift `region` as splats."""
     from .lucid_world import protect
-    from .meadow_world import GRID
 
     seated, fit = seated_depth(raw, known_depth, region, fit_on)
-    small = cv2.resize(rgb_native, GRID, interpolation=cv2.INTER_AREA)
+    small = cv2.resize(rgb_native, (cam.width, cam.height), interpolation=cv2.INTER_AREA)
     layer = surface(cam, small, seated, region, source)
     kept = protect(layer, history)
     return kept, seated, {"fit": fit, "candidates": len(layer), "added": len(kept)}
@@ -433,8 +446,22 @@ def build(pipe, depth_model, renderer, cloud, front_rgb, front_depth, out, seed,
         record["sky_reference_L"] = list(reference)
     else:
         pano, calls = meadow_panorama.outpaint(pipe, embeddings, warped, seen, seed + 500, vband=VBAND)
+    pad = V5["pad"] if VERSION >= 5 else 0
+    if pad:
+        # Same cylinder, taller: rows keep their pitch, so the centre stays on the anchor's horizon.
+        tall = np.zeros((pano.shape[0] + 2 * pad,) + pano.shape[1:], pano.dtype)
+        tall[pad:pad + pano.shape[0]] = pano
+        known = np.zeros(tall.shape[:2], bool)
+        known[pad:pad + pano.shape[0]] = True
+        tall, calls_v = meadow_panorama.outpaint(
+            pipe, embeddings, tall, known, seed + 600, band=V5["band"], vband=V5["vband"],
+            candidates=V5["candidates"], score_fn=sky_penalty(depth_model, reference, V2["sky_weight"]))
+        calls += [{**c, "vertical": True} for c in calls_v]
+        pano = tall
+        warped = np.pad(warped, ((pad, pad), (0, 0), (0, 0)))
+        seen = np.pad(seen, ((pad, pad), (0, 0)))
     Image.fromarray(pano).save(out / "panorama.png")
-    record["panorama"] = {"calls": calls, "shape": list(pano.shape), "vband": V2["vband"] if v2 else VBAND,
+    record["panorama"] = {"calls": calls, "shape": list(pano.shape), "vband": V2["vband"] if v2 else VBAND, "pad": pad,
                           "sha256": checksum(out / "panorama.png")}
 
     # Anchor pixels the panorama redrew (its join bands): the world shows the panorama there.
@@ -468,13 +495,16 @@ def build(pipe, depth_model, renderer, cloud, front_rgb, front_depth, out, seed,
 
     # 3. Rotation-only crops: no parallax, so the panorama is exact; lift only what is still missing.
     record["crops"] = []
-    for k, yaw in enumerate(YAWS):
+    for k, yaw in enumerate(((0.0,) if pad else ()) + YAWS):
         cam = camera_at(0.0, 0.0, yaw, size=GRID)
-        plate, covered = meadow_panorama.plate(pano, native, cam.resized(*sdxl.SIZE))
+        if pad:
+            cam = taller(cam, 2 * pad * GRID[1] // sdxl.SIZE[1])
+        size = (cam.width, cam.height)
+        plate, covered = meadow_panorama.plate(pano, native, cam.resized(sdxl.SIZE[0], cam.height * sdxl.SIZE[1] // GRID[1]))
         Image.fromarray(plate).save(out / f"crop{yaw:+.0f}.png")
         obs = screen(renderer, background, cam)
-        cover = cv2.resize(covered.astype("f4"), GRID, interpolation=cv2.INTER_AREA) > 0.99
-        raw = cv2.resize(depth_model.estimate(plate)[0], GRID, interpolation=cv2.INTER_AREA)
+        cover = cv2.resize(covered.astype("f4"), size, interpolation=cv2.INTER_AREA) > 0.99
+        raw = cv2.resize(depth_model.estimate(plate)[0], size, interpolation=cv2.INTER_AREA)
         # Near what replaced the anchor, not fully opaque counts as missing: a half-covered border
         # pixel would otherwise stay a crack. Duplicates on the anchor's surface fail `protect`.
         region = (~obs.supported | ((obs.alpha < 0.99) & seen_from_front(cam, front, zone))) & cover
