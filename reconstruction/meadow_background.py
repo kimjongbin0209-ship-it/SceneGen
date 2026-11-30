@@ -77,6 +77,9 @@ NEGATIVE_V7 = ", bumpy terrain, mounds, hummocks, wavy hills, ripples, dunes, te
 # camera that moves sideways looks through a gap there and stations fill it with specks at crest
 # depth. The dome is the panorama's sky, continued down behind the hills by diffusion, lifted at
 # a fixed far depth behind everything (half-resolution crops at yaw 0 and +-40: it is smooth).
+# Version 11: v10 redrawing less of the anchor for the Front view: the low-strength join repaint
+# reaches 16 px (not 64) into the anchor, and the above/below outpaint 8 px (not 24).
+V11 = {"harmonize_inside": 16, "vband": 8}
 # Version 10: v9 without the anchor splats on the animals' outer 2 px.
 V10 = {"fringe_px": 2}
 # Version 9: v8, and every non-grass pixel inside the animal mask stays an animal splat.
@@ -494,7 +497,8 @@ def build(pipe, depth_model, renderer, cloud, front_rgb, front_depth, out, seed,
         reference = sky_reference(clean, depth_model)
         pano, calls = meadow_panorama.outpaint(
             pipe, embeddings, warped, seen, seed + 500, band=V2["band"], vband=V2["vband"],
-            candidates=V2["pano_candidates"], harmonize=V2["harmonize"],
+            candidates=V2["pano_candidates"],
+            harmonize=V2["harmonize"] + ((V11["harmonize_inside"],) if VERSION >= 11 else ()),
             score_fn=sky_penalty(depth_model, reference, V2["sky_weight"],
                                  haze_weight=V4["haze_weight"] if VERSION >= 4 else 0.0))
         record["sky_reference_L"] = list(reference)
@@ -517,7 +521,8 @@ def build(pipe, depth_model, renderer, cloud, front_rgb, front_depth, out, seed,
         known = np.zeros(tall.shape[:2], bool)
         known[pad:pad + pano.shape[0]] = True
         tall, calls_v = meadow_panorama.outpaint(
-            pipe, embeddings, tall, known, seed + 600, band=V5["band"], vband=V5["vband"],
+            pipe, embeddings, tall, known, seed + 600, band=V5["band"],
+            vband=V11["vband"] if VERSION >= 11 else V5["vband"],
             candidates=V5["candidates"], score_fn=sky_penalty(depth_model, reference, V2["sky_weight"]))
         calls += [{**c, "vertical": True} for c in calls_v]
         pano = tall

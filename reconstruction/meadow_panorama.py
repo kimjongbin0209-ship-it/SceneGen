@@ -99,8 +99,9 @@ def outpaint(pipe, embeddings, pano, known, seed, strength=1.0, band=96, candida
     With `vband` the top/bottom gaps of the cylinder warp also widen, by that many px vertically
     (a full `band` there redraws the anchor's own sky and ground).
     `score_fn(joined, edit, have)` adds a penalty to a candidate's join score (lower is better).
-    `harmonize=(width, strength)` repaints +-width px around the join once more at low strength,
-    so a narrow `band` can hide the join without redrawing much of the anchor.
+    `harmonize=(width, strength[, inside])` repaints +-width px around the join once more at low
+    strength (only `inside` px of it on the known side), so a narrow `band` can hide the join
+    without redrawing much of the anchor.
     """
     import cv2
     import torch
@@ -148,8 +149,11 @@ def outpaint(pipe, embeddings, pano, known, seed, strength=1.0, band=96, candida
                 best = (score, joined, s)
         result = np.rint(best[1]).clip(0, 255).astype("u1")
         if harmonize:
-            width, low = harmonize
+            width, low = harmonize[:2]
             soft = join_band(have, hole, width)
+            if len(harmonize) > 2:
+                # Reach only `harmonize[2]` px into what was already there (the anchor).
+                soft &= ~have | join_band(have, hole, harmonize[2])
             with torch.inference_mode():
                 out = pipe(**embeddings, image=Image.fromarray(result), mask_image=Image.fromarray(soft.astype("u1") * 255),
                            strength=low, width=window, height=h, original_size=(h, window),
