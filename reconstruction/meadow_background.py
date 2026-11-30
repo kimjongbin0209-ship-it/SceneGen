@@ -70,6 +70,9 @@ V4 = {"haze_weight": 8.0, "colour_band": 14, "colour_pad": 3}
 # strips as stretched streaks. `pad` is in native px; the GRID crop is 3/4 of it. The sliver gaps the
 # cylinder warp leaves above and below the anchor's corners are filled by diffusion first.
 V5 = {"pad": 256, "band": 48, "vband": 24, "candidates": 3}
+# Version 6: v5 put the mirrored slivers in before outpainting, so the left/right join became a
+# straight full-height edge between mirrored forest and generated sky. v6 outpaints first (as v2)
+# and then replaces the slivers with the mirror, Poisson-joined to what SDXL drew around them.
 
 
 def bridge(cam, rgb, depth, animals, source=BRIDGE_SOURCE, stride=2, window=5, jump=0.06, max_gap_m=3.0,
@@ -437,7 +440,7 @@ def build(pipe, depth_model, renderer, cloud, front_rgb, front_depth, out, seed,
 
     # 2. One panorama of the clean landscape.
     warped, seen = meadow_panorama.anchor_to_cylinder(clean, native)
-    if VERSION >= 5:
+    if VERSION == 5:
         warped, seen = meadow_panorama.fill_slivers(warped, seen)
     if v2:
         reference = sky_reference(clean, depth_model)
@@ -449,6 +452,15 @@ def build(pipe, depth_model, renderer, cloud, front_rgb, front_depth, out, seed,
         record["sky_reference_L"] = list(reference)
     else:
         pano, calls = meadow_panorama.outpaint(pipe, embeddings, warped, seen, seed + 500, vband=VBAND)
+    if VERSION >= 6:
+        # SDXL has filled the corner slivers together with the sides; replace that fill with the
+        # mirrored anchor, Poisson-joined to the SDXL fill around it (no hard edge at the join).
+        from .inpaint import poisson
+
+        mirrored, _ = meadow_panorama.fill_slivers(warped, seen)
+        sliver = ~seen & seen.any(axis=0)[None, :]
+        pano = poisson(mirrored, pano, sliver)
+        record["sliver_px"] = int(sliver.sum())
     pad = V5["pad"] if VERSION >= 5 else 0
     if pad:
         # Same cylinder, taller: rows keep their pitch, so the centre stays on the anchor's horizon.
