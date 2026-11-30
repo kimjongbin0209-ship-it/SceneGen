@@ -1,61 +1,15 @@
 {
-  "submission_candidates": [
-    "meadow",
+  "representative_scenes": [
     "ghibli-tea-valley",
     "anime-indigo-lane"
+  ],
+  "comparison_scenes": [
+    "meadow"
   ],
   "seed": 483112,
   "panorama_seed": 483123,
   "gpu": "GRID A100D-20C",
   "scenes": {
-    "meadow": {
-      "title": "Alpine Pasture at Golden Hour",
-      "frames": 97,
-      "gaussians": 344064,
-      "rgb_at_original_joins": [
-        19.18131368321252,
-        4.993216283447096
-      ],
-      "measured_pairs": 1081,
-      "seam_samples": [
-        {
-          "id": "left",
-          "pairs": 217,
-          "before": 19.033794403076172,
-          "after": 3.3456220626831055
-        },
-        {
-          "id": "right",
-          "pairs": 326,
-          "before": 24.63190269470215,
-          "after": 6.686094284057617
-        },
-        {
-          "id": "back",
-          "pairs": 538,
-          "before": 15.938041687011719,
-          "after": 4.631970405578613
-        }
-      ],
-      "support": [
-        0.9991921017882143,
-        0.9999890424144076
-      ],
-      "min_sync_support": 0.9999266975308642,
-      "low_opacity": [
-        0.00017977599592719867,
-        0.0
-      ],
-      "peak_gib": 16.21258544921875,
-      "baseline_sha256": "2f92bf93e468759f2873c7465d5d563be82c838811844ff4d6ebadf062940f36",
-      "world_sha256": "015d95e616bdb463cbad2911ed326312d6d44d93ce79679b445617634fca2354",
-      "synchronization": {
-        "steps": 25,
-        "first_overlap_x0_difference": 0.2940475642681122,
-        "last_overlap_x0_difference": 0.004123537335544825,
-        "tile_overlap_px": 512
-      }
-    },
     "ghibli-tea-valley": {
       "title": "Tea Terraces at Golden Hour",
       "frames": 97,
@@ -151,22 +105,64 @@
         "last_overlap_x0_difference": 0.005591145716607571,
         "tile_overlap_px": 512
       }
+    },
+    "meadow": {
+      "title": "Alpine Pasture at Golden Hour",
+      "frames": 97,
+      "gaussians": 344064,
+      "rgb_at_original_joins": [
+        19.18131368321252,
+        4.993216283447096
+      ],
+      "measured_pairs": 1081,
+      "seam_samples": [
+        {
+          "id": "left",
+          "pairs": 217,
+          "before": 19.033794403076172,
+          "after": 3.3456220626831055
+        },
+        {
+          "id": "right",
+          "pairs": 326,
+          "before": 24.63190269470215,
+          "after": 6.686094284057617
+        },
+        {
+          "id": "back",
+          "pairs": 538,
+          "before": 15.938041687011719,
+          "after": 4.631970405578613
+        }
+      ],
+      "support": [
+        0.9991921017882143,
+        0.9999890424144076
+      ],
+      "min_sync_support": 0.9999266975308642,
+      "low_opacity": [
+        0.00017977599592719867,
+        0.0
+      ],
+      "peak_gib": 16.21258544921875,
+      "baseline_sha256": "2f92bf93e468759f2873c7465d5d563be82c838811844ff4d6ebadf062940f36",
+      "world_sha256": "015d95e616bdb463cbad2911ed326312d6d44d93ce79679b445617634fca2354",
+      "synchronization": {
+        "steps": 25,
+        "first_overlap_x0_difference": 0.2940475642681122,
+        "last_overlap_x0_difference": 0.004123537335544825,
+        "tile_overlap_px": 512
+      }
     }
   },
   "artifacts": {
-    "meadow": {
-      "world": "candidates/meadow/world.npz",
-      "tour": "candidates/meadow/tour.mp4",
-      "comparison": "candidates/meadow/comparison.mp4",
-      "supersplat_ply": "candidates/meadow/scene.ply",
-      "forward_tour_report": "evidence/unified/meadow-forward-tour.json"
-    },
     "ghibli-tea-valley": {
       "world": "candidates/ghibli-tea-valley/world.npz",
       "tour": "candidates/ghibli-tea-valley/tour.mp4",
       "comparison": "candidates/ghibli-tea-valley/comparison.mp4",
       "supersplat_ply": "candidates/ghibli-tea-valley/scene.ply",
-      "forward_tour_report": "evidence/unified/ghibli-tea-valley-forward-tour.json"
+      "forward_tour_report": "evidence/unified/ghibli-tea-valley-forward-tour.json",
+      "workflow_figure": "figures/unified/ghibli-tea-valley/workflow-detail.jpg"
     },
     "anime-indigo-lane": {
       "world": "candidates/anime-indigo-lane/world.npz",
@@ -174,7 +170,15 @@
       "comparison": "candidates/anime-indigo-lane/comparison.mp4",
       "supersplat_ply": "candidates/anime-indigo-lane/scene.ply",
       "forward_tour_report": "evidence/unified/anime-indigo-lane-forward-tour.json"
+    },
+    "meadow": {
+      "world": "comparison/meadow/world.npz",
+      "tour": "comparison/meadow/tour.mp4",
+      "comparison": "comparison/meadow/comparison.mp4",
+      "supersplat_ply": "comparison/meadow/scene.ply",
+      "forward_tour_report": "evidence/unified/meadow-forward-tour.json"
     }
   },
-  "indigo_lane_diagnostic": "evidence/unified/indigo-lane-join-diagnostic.json"
+  "indigo_lane_diagnostic": "evidence/unified/indigo-lane-join-diagnostic.json",
+  "workflow_scene": "ghibli-tea-valley"
 }
