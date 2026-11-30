@@ -1,0 +1,47 @@
+{
+  "id": "meadow",
+  "size_px": [
+    960,
+    544
+  ],
+  "anchor_source": 0,
+  "pasture": true,
+  "seam_width_m": 0.64,
+  "max_seam_px": 17,
+  "steps": 29,
+  "guidance": 5.25,
+  "strength": 0.61,
+  "views": [
+    {
+      "id": "left",
+      "pose": [
+        0,
+        -3.6,
+        16.066
+      ],
+      "seed": 483310
+    },
+    {
+      "id": "right",
+      "pose": [
+        0,
+        3.6,
+        -16.066
+      ],
+      "seed": 483311
+    },
+    {
+      "id": "back",
+      "pose": [
+        -3.2,
+        0,
+        0
+      ],
+      "seed": 483312
+    }
+  ],
+  "repair_prompt": "Continue the existing Alpine pasture photograph across the narrow edit, with the same rolling grassy slope, dark conifer ridge and warm low sunlight. Follow the visible contour of the hill and the directions of the current shadows. Keep the current animals and cabin in place.",
+  "repair_prompt_2": "Preserve the adjoining hills and foliage texture. Connect the golden green grass, overlapping trees and soft afternoon values across both edges. Natural aerial perspective and continuous surface scale, same eye level and direction of the sun.",
+  "negative_prompt": "new cow, animal in the patch, new building, repeated tree, added trunk, white streak, artificial edge, hard border, gray cutout, blended horizon, new shadow, illustration, watermark, text",
+  "negative_prompt_2": "floating branch, extra roof, painted stripe, harsh brightness jump, cutout edge, halo, collage, fake blur, duplicated foreground, letters, watermark"
+}

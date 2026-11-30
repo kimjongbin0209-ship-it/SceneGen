@@ -1,0 +1,127 @@
+{
+  "size_px": [
+    1024,
+    576
+  ],
+  "panorama_px": [
+    1280,
+    720
+  ],
+  "frame_px": [
+    960,
+    540
+  ],
+  "steps": 33,
+  "guidance": 6.1,
+  "overlap_px": 35,
+  "depth_range_m": [
+    1.4,
+    105.0
+  ],
+  "fps": 12,
+  "route": [
+    {
+      "id": "front",
+      "time": 0,
+      "pose": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "left",
+      "time": 1.5,
+      "pose": [
+        -0.24,
+        -0.47,
+        -12
+      ]
+    },
+    {
+      "id": "forward",
+      "time": 3.5,
+      "pose": [
+        1.18,
+        0.03,
+        0
+      ]
+    },
+    {
+      "id": "right",
+      "time": 5.0,
+      "pose": [
+        -0.24,
+        0.47,
+        12
+      ]
+    },
+    {
+      "id": "back",
+      "time": 6.5,
+      "pose": [
+        -0.84,
+        0,
+        0
+      ]
+    },
+    {
+      "time": 8,
+      "pose": [
+        0,
+        0,
+        0
+      ]
+    }
+  ],
+  "outpaint_steps": 30,
+  "outpaint_guidance": 5.8,
+  "outpaint_strength": 0.87,
+  "seam_steps": 28,
+  "seam_guidance": 4.9,
+  "seam_width_px": 20,
+  "id": "anime-indigo-lane",
+  "title": "An Evening on Indigo Lane",
+  "title_ko": "남색 지붕의 저녁 골목",
+  "seed": 483212,
+  "captures": [
+    {
+      "id": "left",
+      "pose": [
+        -0.2,
+        -0.3,
+        -8.5
+      ],
+      "seed": 483221
+    },
+    {
+      "id": "right",
+      "pose": [
+        -0.2,
+        0.3,
+        8.5
+      ],
+      "seed": 483222
+    }
+  ],
+  "extension_seed": 483223,
+  "seam_seed": 483224,
+  "prompt": "Wide Japanese anime panorama from a riverside walkway at blue hour. The clear cyan river fills the right third, a low red footbridge crosses in midground, a cluster of tiled wooden village houses climbs the far bank. Warm shop windows flank the open stone walkway on the left. Layered mountains, empty streets, readable perspective.",
+  "prompt_2": "Contemporary Japanese TV anime background, precise ink linework, restrained two-tone cel shading on eaves, crisp window frames and paving joints. Deep cobalt and indigo blue hour, lavender clouds, amber shop windows, cool aqua reflections and coral bridge railings. Clean geometric silhouettes, quiet summer evening, wide animation establishing frame.",
+  "negative_prompt": "tight alley, wall across the river, huge facade blocking the view, crowds, recognizable anime character, cars, trains, duplicate bridge, broken railing, bent utility pole, hanging roof, skewed storefront, floating windows, disconnected sidewalk, lens flare, fisheye, missing pixels, illegible text, watermark, logo",
+  "negative_prompt_2": "photograph, photorealism, oil painting, heavy impasto, textured watercolor wash, glossy 3D render, plastic, chibi, comic panels, grainy sketch, neon cyberpunk, black crush, muddy cyan, smeared outlines, overexposed lanterns, repeated railing, subtitles, signature, copyrighted character",
+  "outpaint_prompt": "Continue this empty Japanese village lane at matching eye level. Extend the slate blue tile roofs, amber and cream timber shopfronts, and rose colored paving joints. Preserve aligned eaves, the red utility pole, small clipped trees, and perspective down the same street. Peach mountain slopes beneath a clear cobalt evening sky.",
+  "outpaint_prompt_2": "Same contemporary Japanese animation establishing shot. Thin precise ink lines, two tone cel shading, cool indigo and cobalt, warm cream facades, coral paving, green ornamental foliage and peach light on distant mountains. Maintain the existing shadows, roof geometry, lighting direction and perspective.",
+  "seam_prompt": "Join the narrow seam in the quiet Japanese village lane. Continue the paving joints, cedar walls, tile eaves and clipped green foliage. Match the cobalt roof shadows and warm cream facade colors on both sides, keeping the same lines and perspective.",
+  "seam_prompt_2": "Crisp Japanese cel animation background, consistent ink widths and the same two shadow tones across the seam. Preserve the existing buildings, warm windows, rose pavement and blue evening sky.",
+  "seam_negative": "white seam, brightness band, broken railing, offset eave, floating wire, new bridge, new lantern, new shop sign, brush smear, duplicate building, glare, vignette, borders, subtitle, watermark",
+  "seam_strengths": [
+    0.49,
+    0.35
+  ],
+  "turn_seeds": {
+    "left": 483231,
+    "right": 483232,
+    "back": 483233
+  }
+}

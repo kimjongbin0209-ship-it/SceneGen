@@ -122,6 +122,63 @@ PYTHONPATH=src python export_multiview.py --input inputs/meadow-multiview.json \
 python export_splats.py "$run/world.npz" "$run/color-match.ply" --include-background
 ```
 
+## Reprojection diagnostics and masked camera-ray repair
+
+The three scene comparisons show the reprojected RGB, edit mask, exact SDXL guide, full SDXL decoder output, and composited RGB before geometry fusion. The first three rows use the saved scene at the left, right, and retreat stops of its original tour. The last row uses the anchor splats at the left stop to expose a wide unknown area. The decoder invents an extra head and dark sky fragments in the anchor-only pasture capture. All nine production composites preserve the existing RGB outside the edit. The local lossless bundle includes all 60 PNGs and the camera records at `replay/lucid/stage1-original-images.zip`.
+
+- **Alpine Pasture** · [Reprojection and SDXL frames](figures/meadow-stage1.jpg) · [Matched 3D renders](figures/meadow-lucid-compare.jpg) · [Tour comparison](assets/meadow-lucid-pair.mp4)
+- **Tea Terraces at Golden Hour** · [Reprojection and SDXL frames](figures/ghibli-tea-valley-stage1.jpg) · [Matched 3D renders](figures/ghibli-tea-valley-lucid-compare.jpg) · [Tour comparison](assets/ghibli-tea-valley-lucid-pair.mp4)
+- **An Evening on Indigo Lane** · [Reprojection and SDXL frames](figures/anime-indigo-lane-stage1.jpg) · [Matched 3D renders](figures/anime-indigo-lane-lucid-compare.jpg) · [Tour comparison](assets/anime-indigo-lane-lucid-pair.mp4)
+
+The revised pass matches visible Gaussian centers to the new monocular depth and fits one positive camera-z scale. At the actual edit boundary it projects the existing 3D points onto the generated rays and interpolates their depth corrections into the mask, holding zero correction at all four image corners. The installed patch moves eligible surface splats along the camera ray and tests their appearance and coverage from all three inspection stops. [LucidDreamer boundary implementation](https://github.com/luciddreamer-cvlab/LucidDreamer/blob/4ddf48563140c4254c8ce566955d12531b46829c/luciddreamer.py#L451-L484)
+
+| Scene | Mean 8-bit RGB jump across the inspected seams | Mean support on the full matched route | Repaints accepted |
+| --- | ---: | ---: | ---: |
+| Alpine Pasture | 5.81 → 5.05 | 99.97% → 99.97% | 3/3 |
+| Tea Terraces at Golden Hour | 1.82 → 1.76 | 99.73% → 99.73% | 1/3 |
+| An Evening on Indigo Lane | 1.86 → 1.86 | 99.69% → 99.69% | 0/3 |
+
+The test accepts three pasture updates and one painted-valley update. The cel-shaded lane uses its expanded geometry and colors because its repaint candidates increased the measured RGB join. This preserves the distinct lane style and records where the inpainting step needs improvement.
+
+Run these two stages on KCLOUD with the saved depth-aligned pasture. For either village, first run the earlier two-view build, then pass its `world.npz` and `report.json` as the base and route. Use the matching `inputs/<scene>-lucid.json`. Open `replay/lucid/<scene>-viewer.html` for each scene.
+
+```sh
+run="$(mktemp -d)"
+export CUDA_VISIBLE_DEVICES=0 PYTHONPATH=src
+python lucid_capture.py --input inputs/meadow-lucid.json \
+  --base assets/meadow-color-match-world.npz --sdxl models/SDXL --output "$run/captures"
+python refine_lucid_joins.py --input inputs/meadow-lucid.json \
+  --base assets/meadow-color-match-world.npz --capture "$run/captures" \
+  --route evidence/explore/world.json --depth models/DA2-small --output "$run/repaired"
+```
+
+## Two animated villages on KCLOUD
+
+We generated an original gouache-and-watercolor tea village and a contemporary cel-shaded Japanese lane. Each input stores both SDXL encoders' detailed positive and negative prompts, seeds, and the prompts for extending the sides and repainting seams. The tea village uses ochre roofs, olive terraces and blue mountain layers. The animation lane pairs indigo tiles with coral paving, precise ink contours and two-tone shadows.
+
+- **Tea Terraces at Golden Hour** · [Detailed prompts](inputs/ghibli-tea-valley.json) · [Tour](assets/ghibli-tea-valley-lucid-tour.mp4) · [Gaussian world](assets/ghibli-tea-valley-lucid-world.npz) · [Workflow](figures/ghibli-tea-valley-workflow.jpg) · [Inspection views](figures/ghibli-tea-valley-views.jpg) · [Run record](evidence/village/ghibli-tea-valley-build.json)
+- **An Evening on Indigo Lane** · [Detailed prompts](inputs/anime-indigo-lane.json) · [Tour](assets/anime-indigo-lane-lucid-tour.mp4) · [Gaussian world](assets/anime-indigo-lane-lucid-world.npz) · [Workflow](figures/anime-indigo-lane-workflow.jpg) · [Inspection views](figures/anime-indigo-lane-views.jpg) · [Run record](evidence/village/anime-indigo-lane-build.json)
+
+The pipeline starts with a single SDXL Base anchor and DA2 Metric Outdoor Small depth. Two translated and rotated cameras outpaint overlapping views. Shared background landmarks calibrate both depth maps, then LucidDreamer camera-ray residuals correct local differences. We fuse the co-visible color using robust luminance and chroma matching in CIELAB. Depth-checked inpainting fills newly visible turn gaps. A final narrow masked pass edits seam colors on the fixed Gaussian geometry. [LucidDreamer alignment source](https://github.com/luciddreamer-cvlab/LucidDreamer/blob/4ddf48563140c4254c8ce566955d12531b46829c/luciddreamer.py#L451-L484)
+
+| Scene | Mean route support, anchor → final | Held-out median 3D gap | Held-out mean ΔE76 |
+| --- | ---: | ---: | ---: |
+| Tea Terraces at Golden Hour | 87.46% → 99.73% | 2.87 → 0.05 m | 14.19 → 6.82 |
+| An Evening on Indigo Lane | 88.52% → 99.69% | 0.56 → 0.10 m | 22.93 → 13.26 |
+
+Both scenes use the same 97-pose, 960 × 540, 12 fps route. Support counts image rays with alpha at least 0.8 and depth above 0.1 m. Each depth and color metric uses its own held-out set of correspondences between the two generated views. The runs executed on one KCLOUD GRID A100D-20C. Large rotations can expose the edge of the reconstructed scene.
+
+Open `replay/lucid/ghibli-tea-valley-viewer.html` or `replay/lucid/anime-indigo-lane-viewer.html` to play the tour, look around, or move through the reconstruction. Each replay has a PLY for SuperSplat.
+
+```sh
+run="$(mktemp -d)"
+for scene in ghibli-tea-valley anime-indigo-lane; do
+  CUDA_VISIBLE_DEVICES=0 PYTHONPATH=src python build_animated_village.py \
+    --input "inputs/$scene.json" --sdxl models/SDXL --depth models/DA2-small --output "$run/$scene"
+  python export_splats.py "$run/$scene/world.npz" "$run/$scene/$scene.ply" --include-background
+done
+```
+
 ## Inputs and results
 
 [anchor-config.json](inputs/anchor-config.json) contains the anchor prompt, negative prompt, and regional attention settings. [expansion.json](inputs/expansion.json) records the procedural cameras, landscape prompts, and selected seed. The pipeline starts from text and seeds, and generates its RGB-D references and edit masks. We used an LLM for text prompt brainstorming and Codex for implementation and drafting.
