@@ -77,6 +77,7 @@ NEGATIVE_V7 = ", bumpy terrain, mounds, hummocks, wavy hills, ripples, dunes, te
 # camera that moves sideways looks through a gap there and stations fill it with specks at crest
 # depth. The dome is the panorama's sky, continued down behind the hills by diffusion, lifted at
 # a fixed far depth behind everything (half-resolution crops at yaw 0 and +-40: it is smooth).
+# Version 9: v8, and every non-grass pixel inside the animal mask stays an animal splat.
 V8 = {"depth_m": 150.0, "margin_px": 80, "yaws": (0.0, -40.0, 40.0), "scale": 0.5}
 DOME_SOURCE = SOURCE + 10
 # Version 6: v5 put the mirrored slivers in before outpainting, so the left/right join became a
@@ -284,6 +285,13 @@ def animal_mask(depth, max_depth=20.0, halo=HALO):
     return cv2.dilate(out, np.ones((2 * halo + 1, 2 * halo + 1), "u1")) > 0
 
 
+def grass_like(rgb):
+    """Sunlit grass or a green/yellow shadow (OpenCV HSV hue 0..180)."""
+    hsv = cv2.cvtColor(np.ascontiguousarray(rgb), cv2.COLOR_RGB2HSV)
+    H, S, V = hsv[..., 0], hsv[..., 1], hsv[..., 2]
+    return ((H >= 24) & (H <= 55) & (S > 70)) | ((V < 70) & (H >= 20) & (H <= 70))
+
+
 def grow_by_colour(rgb, mask, band=14, pad=3):
     """Add to `mask` the non-grass pixels connected to it within `band` px (hooves, a tail tip).
 
@@ -291,12 +299,8 @@ def grow_by_colour(rgb, mask, band=14, pad=3):
     of the clean Front then diffuses its colour into the painted ground as a soft smear."""
     from scipy import ndimage
 
-    hsv = cv2.cvtColor(np.ascontiguousarray(rgb), cv2.COLOR_RGB2HSV)
-    H, S, V = hsv[..., 0], hsv[..., 1], hsv[..., 2]
-    grass = (H >= 24) & (H <= 55) & (S > 70)
-    shade = (V < 70) & (H >= 20) & (H <= 70)
     near = cv2.dilate(mask.astype("u1"), np.ones((2 * band + 1, 2 * band + 1), "u1")) > 0
-    candidate = ~(grass | shade) & near & ~mask
+    candidate = ~grass_like(rgb) & near & ~mask
     candidate = cv2.morphologyEx(candidate.astype("u1"), cv2.MORPH_OPEN, np.ones((2, 2), "u1")) > 0
     labels, _ = ndimage.label(candidate | mask)
     added = np.isin(labels, np.unique(labels[mask])) & candidate
@@ -461,6 +465,10 @@ def build(pipe, depth_model, renderer, cloud, front_rgb, front_depth, out, seed,
     seated, _ = seated_depth(raw, known, animals, fit_on)
     # Pixels the colour test added stand at ground depth but are animal (hooves): keep the anchor's.
     cows = animals & ((front_depth < 0.95 * seated) | hooves)
+    if VERSION >= 9:
+        # Lower legs and hooves stand at ground depth inside the mask; replacing them with painted
+        # pasture cut the feet off the body (a detached piece at the Original and Rear cameras).
+        cows |= animals & ~grass_like(cv2.resize(front_rgb, GRID, interpolation=cv2.INTER_AREA))
     ground = animals & ~cows
     # Around the mask the clean image equals the anchor: overlap there instead of leaving a seam gap.
     rim = ring(animals, OVERLAP)
