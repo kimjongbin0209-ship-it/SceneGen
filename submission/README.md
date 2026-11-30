@@ -175,6 +175,34 @@ CUDA_VISIBLE_DEVICES=0 PYTHONPATH=src python meadow_lucid_mask_ablation.py \
   --prior-capture "$run/captures/anchor-only" --sdxl models/SDXL --output "$run/mask-ablation"
 ```
 
+## Pasture occlusion and skyline repair
+
+At the original 960 × 544 left oblique camera `[0, -3.6, 16.066]`, the reprojection already shows pale fragments along both cows. The previous 12 px rim preserves some partially covered pixels as context. Its sky and grass masks do not rebuild the right mountain, which drops at the projection boundary.
+
+We implement two ideas independently with the existing SDXL Base 1.0 pipeline. [3D Photography](https://arxiv.org/abs/2004.04727) separates foreground occlusions from farther scene layers. We remove cow rays when projecting the grass guide, transfer detail from the remaining grass projections, and derive their shading from the target view's surroundings. We inpaint the farther layer with the animals hidden, restore 41,164 high-confidence cow pixels from the anchor, then inpaint only the remaining portions of their outlines. [Official 3D Photography reference implementation](https://github.com/vt-vl-lab/3d-photo-inpainting/blob/master/mesh.py)
+
+[EdgeConnect](https://arxiv.org/abs/1901.00212) completes the structure before generating RGB. We fit a cubic Hermite curve to the measured left skyline and the previous SDXL result at the far-right endpoint. We use this curve to align the sky and terrain guides, then repaint across both parts of the join. All visual inputs come from our own pipeline. The official repositories supplied methodological references. The experiment uses our implementation and the same allowed SDXL Base checkpoint. [Official EdgeConnect reference implementation](https://github.com/knazeri/edge-connect/blob/master/src/edge_connect.py) · [Course rules](https://generative-models.kaist.ac.kr/creativegen/)
+
+| Matched image at the fixed camera | Right skyline jump | Blue-gray fringe pixels near the cows |
+| --- | ---: | ---: |
+| Previous narrow-rim composite | 37 px | 1,135 |
+| Softer inpainting | 0 px | 62 |
+| Selected balanced inpainting | 0 px | 18 |
+
+The skyline jump compares the median detected sky-to-terrain crossing in columns 745–751 and 763–770. The fringe count detects the pale blue-gray matte tint in a fixed band around the disocclusions. This color metric measures the projection fringe. Cow anatomy and novel-view geometry need independent verification. The selected left hindquarters and some grass still have visible texture differences. This experiment ends at the 2D composite. [Full-frame comparison](figures/meadow-layered/before-after.jpg) · [Cow detail](figures/meadow-layered/cow-detail.jpg) · [Ridge detail](figures/meadow-layered/ridge-detail.jpg) · [Exact SDXL decoder stages](figures/meadow-layered/sdxl-decoder-stages.jpg) · [KCLOUD record](evidence/explore/meadow-layered-inpaint.json)
+
+We tested eight candidates with 22 SDXL calls on one KCLOUD GRID A100D-20C. Trials 1–2 used shared cow-and-grass edits (cow and ridge seed pairs 483717/483807 and 483723/483819). Trials 3–4 separated grass, cow outlines, and ridge (seed triples 483851/483857/483807 and 483873/483879/483819). Trials 5–6 added brightness matching and a connected flank guide (483901/483911/483807 and 483927/483937/483819). Trials 7–8 restricted the grass edit further (483927/483937/483819 and 483952/483969/483807). We kept trial 6 by visual inspection of the coat boundary, grass texture and right skyline. Trial 6 had fewer visible grass seams than the narrower trials. Its re-run produced the selected composite and all three raw decoder PNGs byte for byte.
+
+Run the existing reprojection and mask commands above, then reproduce the two retained candidates with the same generated scene and checkpoint.
+
+```sh
+CUDA_VISIBLE_DEVICES=0 PYTHONPATH=src python meadow_layered_inpaint.py \
+  --input inputs/meadow-layered-inpaint.json --base assets/meadow-color-match-world.npz \
+  --anchor-image figures/anchor.png --subject-config inputs/meadow-multiview.json \
+  --prior-capture "$run/captures/anchor-only" --mask-ablation "$run/mask-ablation" \
+  --sdxl models/SDXL --output "$run/layered-inpaint"
+```
+
 ## Two animated villages on KCLOUD
 
 We generated an original gouache-and-watercolor tea village and a contemporary cel-shaded Japanese lane. Each input stores both SDXL encoders' detailed positive and negative prompts, seeds, and the prompts for extending the sides and repainting seams. The tea village uses ochre roofs, olive terraces and blue mountain layers. The animation lane pairs indigo tiles with coral paving, precise ink contours and two-tone shadows.
