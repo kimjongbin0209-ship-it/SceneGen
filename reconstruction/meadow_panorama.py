@@ -59,7 +59,16 @@ def join_score(rgb, generated):
     return score["ratio"] if score else float("inf")
 
 
-def outpaint(pipe, embeddings, pano, known, seed, strength=1.0, band=96, candidates=4, vband=0):
+def join_band(have, hole, width):
+    """Pixels within `width` px horizontally of the anchor's left/right join (both sides)."""
+    import cv2
+
+    k = np.ones((1, 2 * width + 1), "u1")
+    return (cv2.dilate(hole.astype("u1"), k) > 0) & (cv2.dilate(have.astype("u1"), k) > 0)
+
+
+def outpaint(pipe, embeddings, pano, known, seed, strength=1.0, band=96, candidates=4, vband=0,
+             score_fn=None, harmonize=None):
     """Fill the cylinder left and right of the anchor with SDXL inpainting.
 
     The edit is widened by `band` px into the anchor so SDXL redraws the join itself; the result
@@ -67,6 +76,9 @@ def outpaint(pipe, embeddings, pano, known, seed, strength=1.0, band=96, candida
     least visible join is kept (inference-time search, as in CreativeGen's seam search).
     With `vband` the top/bottom gaps of the cylinder warp also widen, by that many px vertically
     (a full `band` there redraws the anchor's own sky and ground).
+    `score_fn(joined, edit, have)` adds a penalty to a candidate's join score (lower is better).
+    `harmonize=(width, strength)` repaints +-width px around the join once more at low strength,
+    so a narrow `band` can hide the join without redrawing much of the anchor.
     """
     import cv2
     import torch
@@ -105,10 +117,26 @@ def outpaint(pipe, embeddings, pano, known, seed, strength=1.0, band=96, candida
                            generator=torch.Generator(device="cpu").manual_seed(s)).images[0]
             joined = poisson(np.asarray(out), part, edit)
             score = join_score(joined, edit)
-            calls.append({"window": [start, start + window], "seed": s, "join_ratio": score})
+            row = {"window": [start, start + window], "seed": s, "join_ratio": score}
+            if score_fn is not None:
+                penalty = score_fn(joined, edit, have)
+                row["penalty"], score = penalty, score + penalty
+            calls.append(row)
             if best is None or score < best[0]:
                 best = (score, joined, s)
-        pano[:, sl], known[:, sl] = best[1], True
+        result = np.rint(best[1]).clip(0, 255).astype("u1")
+        if harmonize:
+            width, low = harmonize
+            soft = join_band(have, hole, width)
+            with torch.inference_mode():
+                out = pipe(**embeddings, image=Image.fromarray(result), mask_image=Image.fromarray(soft.astype("u1") * 255),
+                           strength=low, width=window, height=h, original_size=(h, window),
+                           target_size=(h, window), num_inference_steps=32, guidance_scale=5.0,
+                           generator=torch.Generator(device="cpu").manual_seed(best[2] + 50)).images[0]
+            result = np.rint(poisson(np.asarray(out), result, soft)).clip(0, 255).astype("u1")
+            calls.append({"window": [start, start + window], "harmonize": [width, low],
+                          "join_ratio": join_score(result, edit | soft)})
+        pano[:, sl], known[:, sl] = result, True
         calls.append({"window": [start, start + window], "selected_seed": best[2], "edited_px": int(edit.sum())})
     return pano, calls
 

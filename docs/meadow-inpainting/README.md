@@ -144,10 +144,26 @@ README의 명령을 KCLOUD에서 처음부터 다시 실행했다(`runs/meadow_p
 모든 조건에서 최종 지지율은 99.99%이고, 기존 73프레임 보호 위반은 0이다. 현재 코드에서 키프레임이 더한 가우시안은 757개다(이전 1.7만 개). 회전만 하는 Pan 정거장 4개는 새로 더한 것이 없다.
 
 - **지지율과 먼지는 크게 좋아졌다.** 융합 직후 지지율이 +4.8 pp(최저 프레임 +8.2 pp) 올랐다. 소 주변 고립 가우시안은 92%(A)와 88%(B) 줄었다.
-- **이음선 지표는 나빠졌다.** 보이는 이음선 픽셀은 2,967에서 5,182로, 경계 그래디언트 비는 0.891에서 0.965로 올랐다. `anchor | keyframes`(1,078)는 사라졌다. 대신 `anchor | shared` 2,807, `shared | shared` 1,575가 생겼다. 틈을 막으려고 층을 겹치게 한 단계에서 3,765에서 5,182로 늘었다. 겹친 곳에서는 출처 라벨이 번갈아 나와 경계 길이가 길어진다. 이 지표는 경계 길이로 정규화하지 않는다는 것이 우리의 추정이지만, 따로 검증하지는 않았다.
+- **이음선 지표는 나빠졌다.** 보이는 이음선 픽셀은 2,967에서 5,182로, 경계 그래디언트 비는 0.891에서 0.965로 올랐다. `anchor | keyframes`(1,078)는 사라졌다. 대신 `anchor | shared` 2,807, `shared | shared` 1,575가 생겼다. 틈을 막으려고 층을 겹치게 한 단계에서 3,765에서 5,182로 늘었다. 겹친 곳에서는 출처 라벨이 번갈아 나와 경계 길이가 길어진다. 다만 경계 길이만으로는 설명되지 않는다. 보이는 이음선을 경계 픽셀 수로 나누면 기준선 0.153, 정거장별 참고 이미지 0.145, 파노라마 v1 0.139, v3 0.142, 공유 배경 0.176이다. 공유 배경은 경계가 44% 길어진 데다, 경계 픽셀당 이음선 비율도 가장 높다. 상위 쌍은 `anchor | shared`(19.0%)와 `shared | shared`(19.8%)다.
 - **눈으로 보면 판단이 반대다.** 같은 프레임에서 기준선, 정거장별 참고 이미지, 마스크 안 땅 교체(sb3), 현재 코드(sb)를 비교했다. 소 뒤의 갈색 먼지 띠, 프레임 102·123의 소 B 뒤 삼각형 패치, 왼쪽 언덕의 세로 이음선이 사라지고 풍경이 하나로 이어진다. sb3에서 잔디를 가로지르던 긴 틈도 현재 코드에서는 사라졌다. [프레임 15·45·61](evidence/shared-background-15-45-61.jpg) · [프레임 102·123](evidence/shared-background-102-123.jpg)
 - **남은 결함.** 오른쪽 하늘의 짧은 흰 틈, 파노라마가 그린 왼쪽 위의 어두운 구름 띠, 오른쪽 언덕 아래의 검은 선, 소 B 발치의 노란 빛 얼룩(소를 지운 앵커가 그린 햇빛 자국), 소 A 왼쪽 윤곽의 갈색 번짐(앵커 윤곽 픽셀)이 있다. Front 시점에서는 다시 그린 띠(앵커 면적의 약 25%)가 원래 앵커 대신 파노라마로 보인다.
-- 장면 하나, 시드 하나의 결과다. 이음선 지표와 육안 판단이 엇갈리므로, 다음에는 경계 길이를 정규화한 지표나 사람 평가가 필요하다. [단계별 근거](evidence/shared-background-record.json) · [이음선·먼지](evidence/meadow-edge-dp-sb-seams.json) · [출처별 분해](evidence/seam-by-station-meadow-edge-dp-sb.json)
+- 장면 하나, 시드 하나의 결과다. 이음선 지표와 육안 판단이 엇갈린다. 경계 길이로 정규화해도 지표는 공유 배경이 나쁘다. 육안에서 사라진 이음선(언덕의 세로 경계, 소 뒤 패치)이 지표가 새로 센 이음선(겹친 층 사이의 작은 색 차이)보다 크고 눈에 띄기 때문으로 보지만, 사람 평가로 확인하지는 않았다. [단계별 근거](evidence/shared-background-record.json) · [이음선·먼지](evidence/meadow-edge-dp-sb-seams.json) · [출처별 분해](evidence/seam-by-station-meadow-edge-dp-sb.json)
+
+## 제출본 검사 카메라에서 비교 (2026-11-30)
+
+팀 제출본(`submission/final`)은 네 검사 시점(Original, Left·Right oblique ±16°·±3.6 m, Rear −3.2 m)에서 소를 따로 렌더하고, alpha>0.55 픽셀 중 가장 큰 연결 성분 밖에 있는 픽셀 수("detached")를 센다. `reconstruction/meadow_inspect.py`가 제출본의 `observe`·`anchor_subjects`를 그대로 불러 같은 수치를 낸다. 제출본의 월드는 우리 기준선 월드와 같다(rgb 최대 차이 6e-8).
+
+| 월드 | Original | Left oblique | Right oblique | Rear |
+|---|---:|---:|---:|---:|
+| 기준선 | 0 | 465 | 252 | 91 |
+| 제출본 최종 (`complete_multiview`) | 0 | 201 | 130 | 2 |
+| 공유 배경 | 90 | 118 | 119 | 68 |
+| 공유 배경 + 제출본 `complete_multiview` | 62 | 172 | 125 | 64 |
+
+- 사선 시점에서 공유 배경이 소 뒤 먼지를 제출본 최종보다 덜 남긴다. 숫자(118 대 201)와 그림이 같은 방향이다. [검사 그리드](evidence/inspect-base-team-sb.jpg)
+- 두 방식을 합쳐도 나아지지 않는다. `complete_multiview`가 공유 배경 월드에 더한 가우시안은 63/37/26/9개뿐이다. 공유 배경이 이미 그 시점의 빈곳을 채웠기 때문이다.
+- Original 시점의 detached 90은 먼지가 아니다. 소를 따로 렌더할 때 공유 배경이 교체한 마스크 안 땅 가우시안이 빠지면서, 소 윤곽에 작은 조각이 떨어져 보인다. Rear는 두 소가 겹친 시점이다.
+- 공유 배경의 남은 결함: Front가 앵커와 다르게 보인다(파노라마가 그린 먹구름, 외딴 나무). 오른쪽 하늘의 흰 세로 줄은 앵커 테두리 가우시안이다(출처별 렌더로 확인). 갈색 소 발치의 노란 얼룩. 사선 시점에서 소 엉덩이가 떨어진 판처럼 보인다.
 
 ## 재현
 
@@ -162,4 +178,5 @@ python -m reconstruction.meadow_dust --world OUT/expanded/explore/world.npz --pa
   --anchor-rgbd BASE/world/Front-rgbd.npz --boxes-from BASE/expanded/explore/world.npz --frames 41 102 123 --seam-every 6 --output DUST
 python -m reconstruction.meadow_seam_by_station --run OUT --output SEAMS/OUT.json          # 파노라마가 있으면 plate 정렬도 잰다
 python -m reconstruction.meadow_seam_by_station --run OUT --output SEAMS/overlay --overlay 41 123
+scripts/meadow_eval.sh runs/OUT        # 위 지표 + 제출본 검사 카메라 (~/worldgen-submission 필요)
 ~~~

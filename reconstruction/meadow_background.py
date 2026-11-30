@@ -34,6 +34,164 @@ CANDIDATES = 3
 VBAND = 24  # px the panorama join also reaches into the anchor above and below
 OVERLAP = 4  # GRID px new layers overlap the anchor around what they replace, so no crack opens
 
+# `--shared-background 2` (2026-11-30): fixes for what the submission's inspection cameras showed.
+# - the Front view must stay the anchor: a narrow full-strength join band plus one low-strength
+#   repaint around the join, instead of redrawing 96 px of the anchor (and 24 px top/bottom);
+# - no dark storm sky: candidates are penalised when their generated sky is darker than the
+#   anchor's (sky = far DA2 depth in the upper part of the image), and more seeds are tried;
+# - no sunlit patch where the cows were: candidates are penalised for pixels brighter than the
+#   surrounding ground;
+# - anchor splats on the left/right image border (unreliable edge depth, seen as a white streak
+#   at oblique views) are replaced by the panorama like the join band.
+VERSION = 1
+NEGATIVE_V2 = (", storm clouds, dark clouds, dramatic sky, lone tree, isolated tree, acacia, savanna,"
+               " sunlit patch, bright spot, glare, puddle")
+V2 = {"clean_candidates": 5, "bright_weight": 30.0, "band": 32, "vband": 0, "pano_candidates": 6,
+      "harmonize": (64, 0.4), "border_px": 8, "sky_weight": 1.0}
+
+
+# `--shared-background 3`: version 2 plus bridges inside the animals. An animal lifted from one
+# view is a relief: where its own depth steps (the far haunch behind the body), an oblique camera
+# looks through the step onto the ground and the haunch reads as a detached flap. Each pixel on the
+# near side of such a step is extruded along its ray to the far side, so the step shows coat.
+BRIDGE_SOURCE = SOURCE + 9
+BRIDGE = {"window": 5, "jump": 0.06, "max_gap_m": 3.0, "max_samples": 40}
+# Version 3 also paints the clean Front from grass copied sideways (same image rows, so the same
+# perspective scale) at reduced strength: a full-strength fill often grows a mound where a cow stood.
+# Candidates are still scored for new low-frequency structure.
+V3 = {"clean_candidates": 8, "structure_weight": 0.125, "clean_init": "sideways", "clean_strength": 0.6}
+
+
+def bridge(cam, rgb, depth, animals, source=BRIDGE_SOURCE, stride=2, window=5, jump=0.06, max_gap_m=3.0,
+           max_samples=40):
+    """Splats behind near-side pixels of depth steps inside `animals`, spaced to look solid."""
+    from .geometry import Cloud, CELL_METERS
+
+    kernel = np.ones((window, window), "u1")
+    finite = animals & np.isfinite(depth) & (depth > 0.15)
+    lo = cv2.erode(np.where(finite, depth, np.inf).astype("f4"), kernel)
+    hi = cv2.dilate(np.where(finite, depth, 0).astype("f4"), kernel)
+    inner = cv2.erode(finite.astype("u1"), kernel) > 0
+    gap = hi - lo
+    near = inner & (gap > jump * lo) & (gap < max_gap_m) & (depth - lo < 0.5 * gap)
+    y, x = np.nonzero(near)
+    on = ((y % stride) == stride // 2) & ((x % stride) == stride // 2)
+    y, x = y[on], x[on]
+    if not len(x):
+        return None, 0
+    z0, z1 = depth[y, x].astype("f8"), hi[y, x].astype("f8")
+    foot = 0.68 * stride * z0 / cam.focal
+    count = np.clip(np.ceil((z1 - z0) / (1.5 * foot)), 1, max_samples).astype(int)
+    rep = np.repeat(np.arange(len(x)), count)
+    k = np.concatenate([np.arange(1, c + 1) for c in count]) / np.repeat(count, count)
+    z = z0[rep] + (z1 - z0)[rep] * k
+    rays = cam.rays()[y, x][rep]
+    centre = cam.pose.center * CELL_METERS
+    means = (centre + rays * z[:, None]).astype("f4")
+    sigma = np.maximum(foot[rep], 0.6 * (z1 - z0)[rep] / count[rep])
+    covars = (np.eye(3)[None] * (sigma ** 2)[:, None, None]).astype("f4")
+    colours = rgb[y, x][rep].astype("f4") / 255
+    normals = (-rays / np.linalg.norm(rays, axis=1, keepdims=True)).astype("f4")
+    cloud = Cloud(means, normals, covars, colours, np.full(len(z), 0.94, "f4"), np.full(len(z), source, "u2"))
+    return cloud, int(len(x))
+
+
+def configure(version):
+    global VERSION
+    VERSION = int(version)
+
+
+def lightness(rgb):
+    return cv2.cvtColor(np.ascontiguousarray(rgb), cv2.COLOR_RGB2LAB)[..., 0].astype("f4") * (100 / 255)
+
+
+def bright_patches(rgb, edit, ring_px=30):
+    """Share of edited pixels brighter than almost all of the ground around the edit."""
+    ring = (cv2.dilate(edit.astype("u1"), np.ones((2 * ring_px + 1, 2 * ring_px + 1), "u1")) > 0) & ~edit
+    if not edit.any() or not ring.any():
+        return 0.0
+    L = lightness(rgb)
+    return float((L[edit] > np.percentile(L[ring], 99) + 3).mean())
+
+
+def new_structure(rgb, edit, sigma=8.0):
+    """Mean |low-pass lightness - smooth membrane from the surroundings| inside `edit` (L units).
+
+    Empty ground behind an animal should continue the shading around it; a mound, a patch of
+    light or a shadow SDXL adds shows up as low-frequency lightness the membrane does not have."""
+    if not edit.any():
+        return 0.0
+    L = cv2.GaussianBlur(lightness(rgb), (0, 0), sigma)
+    small = (L.shape[1] // 4, L.shape[0] // 4)
+    l4 = cv2.resize(L, small, interpolation=cv2.INTER_AREA)
+    e4 = cv2.resize(edit.astype("u1"), small, interpolation=cv2.INTER_NEAREST)
+    e4 = cv2.dilate(e4, np.ones((3, 3), "u1"))
+    membrane = cv2.inpaint(np.clip(l4 * 2.55, 0, 255).astype("u1"), e4, 15, cv2.INPAINT_TELEA).astype("f4") / 2.55
+    return float(np.abs(l4 - membrane)[e4 > 0].mean())
+
+
+def sideways_fill(rgb, edit, margin=12, step=8):
+    """Fill each component of `edit` with the image beside it in the same rows, Poisson-joined.
+
+    Ground at the same image rows has the same perspective scale, so grass copied sideways keeps
+    the pasture flat; it is a starting point that SDXL then repaints at low strength."""
+    from scipy import ndimage
+
+    from .inpaint import poisson
+
+    h, w = edit.shape
+    out = rgb.copy()
+    labels, count = ndimage.label(edit)
+    taken = edit.copy()
+    for k in range(1, count + 1):
+        comp = labels == k
+        ys, xs = np.nonzero(comp)
+        width = xs.max() - xs.min() + 1
+        best = None
+        for base in range(width + margin, w, step):
+            for dx in (base, -base):
+                x2 = xs + dx
+                if x2.min() < 0 or x2.max() >= w:
+                    continue
+                clash = taken[ys, x2].mean()
+                if best is None or clash < best[0]:
+                    best = (clash, dx)
+            if best is not None and best[0] == 0:
+                break
+        if best is None:
+            continue
+        out[ys, xs] = rgb[ys, xs + best[1]]
+    return np.rint(poisson(out, rgb, edit)).clip(0, 255).astype("u1")
+
+
+def sky_mask(depth, fraction=0.8, top=0.6):
+    rows = np.arange(depth.shape[0])[:, None] < top * depth.shape[0]
+    return rows & (depth >= fraction * float(depth.max()))
+
+
+def sky_reference(rgb, depth_model):
+    """Mean and 5th-percentile lightness of the anchor's sky (pale fallback if it shows none)."""
+    sky = sky_mask(depth_model.estimate(rgb)[0])
+    if sky.sum() < 500:
+        return 75.0, 60.0
+    L = lightness(rgb)[sky]
+    return float(L.mean()), float(np.percentile(L, 5))
+
+
+def sky_penalty(depth_model, reference, weight):
+    """Score term for outpaint candidates: generated sky darker than the anchor's sky."""
+    mean, low = reference
+
+    def score(joined, edit, have):
+        joined = np.rint(joined).clip(0, 255).astype("u1")
+        sky = sky_mask(depth_model.estimate(joined)[0]) & edit
+        if sky.sum() < 500:
+            return 0.0
+        L = lightness(joined)[sky]
+        return weight * (max(0.0, mean - float(L.mean())) / 10 + 2 * float((L < low - 10).mean()))
+
+    return score
+
 
 def animal_mask(depth, max_depth=20.0, halo=HALO):
     """The two largest near blobs clearly in front of their surroundings (the cows), grown by `halo`.
@@ -66,8 +224,12 @@ def animal_mask(depth, max_depth=20.0, halo=HALO):
     return cv2.dilate(out, np.ones((2 * halo + 1, 2 * halo + 1), "u1")) > 0
 
 
-def inpaint_best(pipe, embeddings, rgb, edit, seed, candidates=CANDIDATES):
-    """SDXL Base inpaint of `edit`, Poisson-joined to the rest; the seed with the least visible join wins."""
+def inpaint_best(pipe, embeddings, rgb, edit, seed, candidates=CANDIDATES, bright_weight=0.0, structure_weight=0.0,
+                 init=None, strength=1.0):
+    """SDXL Base inpaint of `edit`, Poisson-joined to the rest; the seed with the least visible join wins.
+
+    With `bright_weight`, a candidate's score also grows with its share of unusually bright pixels.
+    `init` replaces the default guide image (e.g. `sideways_fill`), usually with `strength` < 1."""
     import torch
     from types import SimpleNamespace
 
@@ -76,19 +238,27 @@ def inpaint_best(pipe, embeddings, rgb, edit, seed, candidates=CANDIDATES):
     from .town_memory import guide_image
 
     h, w = edit.shape
-    init = guide_image(SimpleNamespace(rgb=rgb, supported=~edit), edit)
+    if init is None:
+        init = guide_image(SimpleNamespace(rgb=rgb, supported=~edit), edit)
     best, calls = None, []
     for c in range(candidates):
         s = seed + c
         with torch.inference_mode():
             out = pipe(**embeddings, image=Image.fromarray(init), mask_image=Image.fromarray(edit.astype("u1") * 255),
-                       strength=1.0, width=w, height=h, original_size=(h, w), target_size=(h, w),
+                       strength=strength, width=w, height=h, original_size=(h, w), target_size=(h, w),
                        num_inference_steps=32, guidance_scale=5.0,
                        generator=torch.Generator(device="cpu").manual_seed(s)).images[0]
         joined = np.rint(poisson(np.asarray(out), rgb, edit)).clip(0, 255).astype("u1")
         joined[~edit] = rgb[~edit]
         score = join_score(joined, edit)
-        calls.append({"seed": s, "join_ratio": score})
+        row = {"seed": s, "join_ratio": score}
+        if bright_weight:
+            row["bright"] = bright_patches(joined, edit)
+            score += bright_weight * row["bright"]
+        if structure_weight:
+            row["structure_L"] = new_structure(joined, edit)
+            score += structure_weight * row["structure_L"]
+        calls.append(row)
         if best is None or score < best[0]:
             best = (score, joined, s)
     return best[1], {"calls": calls, "selected_seed": best[2], "edited_px": int(edit.sum())}
@@ -152,13 +322,32 @@ def build(pipe, depth_model, renderer, cloud, front_rgb, front_depth, out, seed,
     out.mkdir(parents=True, exist_ok=True)
     front = camera_at(0.0, 0.0, 0.0, size=GRID)
     native = camera_at(0.0, 0.0, 0.0, size=sdxl.SIZE)
-    record = {"source": SOURCE, "yaws": list(YAWS), "halo_px": HALO, "candidates": CANDIDATES}
-    embeddings = encode(pipe, LANDSCAPE)
+    v2 = VERSION >= 2
+    record = {"source": SOURCE, "yaws": list(YAWS), "halo_px": HALO, "candidates": CANDIDATES,
+              "version": VERSION, **({"v2": V2, "negative_extra": NEGATIVE_V2} if v2 else {}),
+              **({"v3": V3, "bridge": BRIDGE} if VERSION >= 3 else {})}
+    if v2:
+        from .meadow_expand import NEGATIVE
+
+        embeddings = encode(pipe, LANDSCAPE, NEGATIVE + ", visible sun, sun disc, lens flare" + NEGATIVE_V2)
+    else:
+        embeddings = encode(pipe, LANDSCAPE)
 
     # 1. Paint the pasture behind the animals once.
     animals = animal_mask(front_depth)
     edit = cv2.resize(animals.astype("u1"), sdxl.SIZE, interpolation=cv2.INTER_NEAREST) > 0
-    clean, info = inpaint_best(pipe, embeddings, front_rgb, edit, seed + 700)
+    if VERSION >= 3:
+        init = sideways_fill(front_rgb, edit) if V3["clean_init"] == "sideways" else None
+        if init is not None:
+            Image.fromarray(init).save(out / "clean-init.png")
+        clean, info = inpaint_best(pipe, embeddings, front_rgb, edit, seed + 700, candidates=V3["clean_candidates"],
+                                   bright_weight=V2["bright_weight"], structure_weight=V3["structure_weight"],
+                                   init=init, strength=V3["clean_strength"] if init is not None else 1.0)
+    elif v2:
+        clean, info = inpaint_best(pipe, embeddings, front_rgb, edit, seed + 700,
+                                   candidates=V2["clean_candidates"], bright_weight=V2["bright_weight"])
+    else:
+        clean, info = inpaint_best(pipe, embeddings, front_rgb, edit, seed + 700)
     Image.fromarray(clean).save(out / "clean-front.png")
     Image.fromarray(animals.astype("u1") * 255).save(out / "animal-mask.png")
     record["clean_front"] = {**info, "sha256": checksum(out / "clean-front.png")}
@@ -187,9 +376,17 @@ def build(pipe, depth_model, renderer, cloud, front_rgb, front_depth, out, seed,
 
     # 2. One panorama of the clean landscape.
     warped, seen = meadow_panorama.anchor_to_cylinder(clean, native)
-    pano, calls = meadow_panorama.outpaint(pipe, embeddings, warped, seen, seed + 500, vband=VBAND)
+    if v2:
+        reference = sky_reference(clean, depth_model)
+        pano, calls = meadow_panorama.outpaint(
+            pipe, embeddings, warped, seen, seed + 500, band=V2["band"], vband=V2["vband"],
+            candidates=V2["pano_candidates"], harmonize=V2["harmonize"],
+            score_fn=sky_penalty(depth_model, reference, V2["sky_weight"]))
+        record["sky_reference_L"] = list(reference)
+    else:
+        pano, calls = meadow_panorama.outpaint(pipe, embeddings, warped, seen, seed + 500, vband=VBAND)
     Image.fromarray(pano).save(out / "panorama.png")
-    record["panorama"] = {"calls": calls, "shape": list(pano.shape), "vband": VBAND,
+    record["panorama"] = {"calls": calls, "shape": list(pano.shape), "vband": V2["vband"] if v2 else VBAND,
                           "sha256": checksum(out / "panorama.png")}
 
     # Anchor pixels the panorama redrew (its join bands): the world shows the panorama there.
@@ -200,6 +397,11 @@ def build(pipe, depth_model, renderer, cloud, front_rgb, front_depth, out, seed,
     vi = np.clip(np.rint(v).astype(int), 0, pano.shape[0] - 1)
     redrawn = inside & redrawn_cyl[vi, ui] & ~animals
     redrawn = cv2.dilate(redrawn.astype("u1"), np.ones((3, 3), "u1")).astype(bool) & ~animals
+    if v2:
+        # Left/right border pixels of the anchor carry unreliable edge depth; the panorama has them.
+        border = np.zeros_like(redrawn)
+        border[:, :V2["border_px"]] = border[:, -V2["border_px"]:] = True
+        redrawn |= border & ~animals
     replaced = anchor_splats & (redrawn | ground)[y, x]
     animal_splats = anchor_splats & cows[y, x]
     cloud = cloud.take(~replaced)
@@ -234,6 +436,12 @@ def build(pipe, depth_model, renderer, cloud, front_rgb, front_depth, out, seed,
         record["crops"].append({"yaw": yaw, "missing_px": int(region.sum()), **info})
         print("shared background", f"{yaw:+.0f}", int(region.sum()), len(layer), flush=True)
 
+    if VERSION >= 3:
+        small = cv2.resize(front_rgb, GRID, interpolation=cv2.INTER_AREA)
+        bridges, pixels = bridge(front, small, front_depth, cows, **{k: v for k, v in BRIDGE.items()})
+        record["bridge"] = {**BRIDGE, "pixels": pixels, "splats": 0 if bridges is None else len(bridges)}
+        if bridges is not None:
+            layers.append(bridges)
     for layer in layers:
         cloud = cloud.append(layer)
     record["added"] = int(sum(len(layer) for layer in layers))

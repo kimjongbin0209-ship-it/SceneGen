@@ -83,14 +83,14 @@ def stations():
     return views
 
 
-def encode(pipe, prompt):
+def encode(pipe, prompt, negative=None):
     with torch.inference_mode():
         return dict(
             zip(
                 EMB_KEYS,
                 pipe.encode_prompt(
                     prompt=prompt,
-                    negative_prompt=NEGATIVE + ", visible sun, sun disc, lens flare",
+                    negative_prompt=negative or NEGATIVE + ", visible sun, sun disc, lens flare",
                     device="cuda",
                 ),
                 strict=True,

@@ -277,7 +277,8 @@ def build(args):
         "diffusers": version("diffusers"),
         "strength": STRENGTH,
         "stride": STRIDE,
-        **({"shared_background": "meadow_background"} if SHARED_BACKGROUND else {}),
+        **({"shared_background": "meadow_background", "shared_background_version": SHARED_BACKGROUND}
+           if SHARED_BACKGROUND else {}),
     }
     manifest = out / "generation.json"
     if manifest.exists() and json.loads(manifest.read_text()) != json.loads(
@@ -410,11 +411,16 @@ if __name__ == "__main__":
         parser.add_argument("--" + k, type=Path, required=True)
     parser.add_argument("--seed", type=int, required=True)
     parser.add_argument("--edge-aware", action="store_true", help="Snap silhouette depths, no foreground colour in fills")
-    parser.add_argument("--shared-background", action="store_true",
-                        help="Lift one animal-free RGB-D panorama after the anchor; later stages fill only the rest")
+    parser.add_argument("--shared-background", nargs="?", type=int, const=1, default=0,
+                        help="Lift one animal-free RGB-D panorama after the anchor; later stages fill only the rest"
+                             " (2: the 2026-11-30 fixes in meadow_background)")
     args = parser.parse_args()
     EDGE_AWARE = args.edge_aware
     SHARED_BACKGROUND = args.shared_background
+    if SHARED_BACKGROUND:
+        from . import meadow_background
+
+        meadow_background.configure(SHARED_BACKGROUND)
     args.output.mkdir(parents=True, exist_ok=True)
     with (args.output / "build.lock").open("a") as lock:
         fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
