@@ -219,6 +219,7 @@ v1의 남은 결함 중 Front 시점이 앵커와 달라 보이는 문제(먹구
 | v5 (위아래 확장) | **3,364** | 0.9995 | 0.146 | 199 / 421 | 14,637 |
 | v6 | 3,498 | 1.024 | 0.144 | 199 / 400 | 14,358 |
 | v7 (둔덕 negative) | 3,404 | 1.014 | 0.142 | 197 / 385 | 13,127 |
+| **v8 (하늘 돔)** | 3,384 | 1.015 | 0.143 | 197 / 382 | 12,557 |
 | v2, `--shared-seed 1000` | 3,425 | 0.899 | 0.144 | 357 / 428 | 37,990 |
 | v6, `--shared-seed 1000` | 4,229 | 1.052 | 0.176 | 190 / 384 | 14,592 |
 
@@ -236,6 +237,24 @@ v1의 남은 결함 중 Front 시점이 앵커와 달라 보이는 문제(먹구
 
 **v8: 능선 뒤 하늘 돔.** 뒤쪽·사선 시점에서 왼쪽 위 능선 주변에 뜨는 점들은, 원점에서 찍은 회전 조각이 능선 뒤 하늘을 본 적이 없어서 생긴다. 카메라가 옆으로 움직이면 능선 뒤가 비고, 정거장이 그 틈을 능선 깊이로 채운다. v8은 파노라마의 하늘(DA2 깊이가 가장 먼 픽셀, 먼 산 포함)을 하늘 픽셀에서만 확산해 능선 아래 80 px까지 잇고, 150 m에 고정해 반 해상도 조각 3개(yaw 0, ±40)로 들어 올린다. 원점에서는 기존 하늘 뒤에 가려 보이지 않는다.
 
+v8 결과: 프레임 123과 Right oblique에서 능선 위 점이 사라졌다. 틈 보정이 더한 가우시안이 1,505개(v6)에서 443개로, 배경층이 3,124개에서 1,734개로 줄었다. 이음선 지표는 v7과 같은 수준이다.
+
+## 현재 결론 (2026-11-30)
+
+제출본 검사 카메라 4개에서 기준선, 제출본 최종, 공유 배경 v2, v8을 같은 코드로 렌더했다. [그리드](evidence/inspect-baseline-submission-v2-v8.jpg)
+
+| detached (소 A + 소 B) | Original | Left oblique | Right oblique | Rear |
+|---|---:|---:|---:|---:|
+| 기준선 | 0 | 465 | 252 | 91 |
+| 제출본 최종 | 0 | 197–201 | 130–132 | 2 |
+| 공유 배경 v8 | 62 | 82–85 | 65–74 | 51–54 |
+
+범위는 같은 월드를 세 번 잰 값이다. 제출본의 소 가우시안 선택(`anchor_subjects`)이 실행마다 수십 개씩 달라지기 때문이다. v2는 한 번은 Left 85, 다른 번은 118로 나왔다. [반복 측정](evidence/inspect-repeat-noise.json)
+
+- 사선 시점의 소 먼지는 v8이 제출본 최종의 절반 이하다. 배경도 소 뒤 둔덕, 하늘 얼룩, 능선 위 점, 화면 위아래 줄무늬가 없다.
+- Original과 Rear에서는 제출본이 낫다(0과 2, v8은 62와 약 52). 대부분 소 B의 윤곽 조각이다. 제출본 `complete_multiview`의 소 보정은 공유 배경과 따로 동작하므로, 두 방식을 합치는 것이 다음 후보다.
+- 이음선 지표(경계 그래디언트 비)는 v2가 가장 좋고, v5 이후는 기준선보다 나쁘다. 위의 오버레이 분석대로 하늘 조각 경계가 비율을 올린다.
+
 ## 재현
 
 ~~~sh
@@ -246,7 +265,7 @@ EA=--edge-aware BLEND=--depth-poisson FROM=runs/meadow-edge scripts/meadow_pipel
 EA=--edge-aware BLEND="--depth-poisson --panorama" FROM=runs/meadow-edge scripts/meadow_pipeline.sh runs/meadow-edge-dp-pano
 EA=--edge-aware BLEND=--depth-poisson SB=--shared-background ANCHORS=runs/meadow-edge scripts/meadow_pipeline.sh runs/meadow-edge-dp-sb
 EA=--edge-aware BLEND=--depth-poisson SB="--shared-background 2" ANCHORS=runs/meadow-edge scripts/meadow_pipeline.sh runs/meadow-sb2a
-EA=--edge-aware BLEND=--depth-poisson SB="--shared-background 6" ANCHORS=runs/meadow-edge scripts/meadow_pipeline.sh runs/meadow-sb6a   # 3..7도 같은 방식, --shared-seed N으로 시드 변경
+EA=--edge-aware BLEND=--depth-poisson SB="--shared-background 6" ANCHORS=runs/meadow-edge scripts/meadow_pipeline.sh runs/meadow-sb6a   # 3..8도 같은 방식, --shared-seed N으로 시드 변경
 python -m reconstruction.meadow_dust --world OUT/expanded/explore/world.npz --path OUT/expanded/explore/world.json \
   --anchor-rgbd BASE/world/Front-rgbd.npz --boxes-from BASE/expanded/explore/world.npz --frames 41 102 123 --seam-every 6 --output DUST
 python -m reconstruction.meadow_seam_by_station --run OUT --output SEAMS/OUT.json          # 파노라마가 있으면 plate 정렬도 잰다
