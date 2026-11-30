@@ -152,6 +152,29 @@ python refine_lucid_joins.py --input inputs/meadow-lucid.json \
   --route evidence/explore/world.json --depth models/DA2-small --output "$run/repaired"
 ```
 
+## Fixed-camera pasture mask experiment on KCLOUD
+
+We start from the archived anchor-only pasture at pose \([0,-3.6,16.066]\). The three cases share a 960 × 544 image, point reprojection and identical first-pass SDXL seeds. We adapt LucidDreamer's linear projected-color interpolation and 9 × 9 / 11 × 11 support filters, using front-surface visibility for the saved Gaussian scene. Each case uses separate prompts and masks for the sky and for grass behind the cows. [LucidDreamer projection and mask code](https://github.com/luciddreamer-cvlab/LucidDreamer/blob/4ddf48563140c4254c8ce566955d12531b46829c/luciddreamer.py#L383-L419) · [Inputs](inputs/meadow-lucid-mask-ablation.json)
+
+The overlap case dilates both context masks by up to 34 px. The strict case excludes every original projected pixel. The two-stage case starts with that exact strict result and erases a narrow band within 12 px of the original/generated boundary before repainting. The sky and grass are seeded from the retained pixels on both sides of the band. All three final composites preserve 52,980 reprojected cow pixels. The split masks preserve the chosen anchor's surrounding scene outside the test regions.
+
+| Mask policy | Projected pixels within the edit | Projected pixels changed | Mean RGB jump on the fixed join |
+| --- | ---: | ---: | ---: |
+| 34 px overlap | 64,374 | 63,861 | 12.51 |
+| Strict no overlap | 0 | 0 | 43.16 |
+| No overlap followed by a 12 px rim | 25,330 | 24,644 | 14.53 |
+
+The last row describes the second pass applied to the strict result. RGB scores average the absolute 8-bit channel difference across 2,619 fixed pixel pairs. The second pass reduces the bright fringe visible with strict masking. A narrow light contour remains along parts of the Holstein. These results record the 2D inpainting stage. [Matched SDXL decoder outputs](figures/meadow-mask-ablation/sdxl-raw-comparison.jpg) · [Masks and protected composites](figures/meadow-mask-ablation/masks-and-composites.jpg) · [KCLOUD record](evidence/explore/meadow-mask-ablation.json)
+
+The local lossless bundle is `replay/meadow-mask-ablation/meadow-mask-ablation-originals.zip`. To reproduce the inputs, run the reprojection diagnostic above and use its `captures/anchor-only` output.
+
+```sh
+CUDA_VISIBLE_DEVICES=0 PYTHONPATH=src python meadow_lucid_mask_ablation.py \
+  --input inputs/meadow-lucid-mask-ablation.json --base assets/meadow-color-match-world.npz \
+  --anchor-image figures/anchor.png --subject-config inputs/meadow-multiview.json \
+  --prior-capture "$run/captures/anchor-only" --sdxl models/SDXL --output "$run/mask-ablation"
+```
+
 ## Two animated villages on KCLOUD
 
 We generated an original gouache-and-watercolor tea village and a contemporary cel-shaded Japanese lane. Each input stores both SDXL encoders' detailed positive and negative prompts, seeds, and the prompts for extending the sides and repainting seams. The tea village uses ochre roofs, olive terraces and blue mountain layers. The animation lane pairs indigo tiles with coral paving, precise ink contours and two-tone shadows.

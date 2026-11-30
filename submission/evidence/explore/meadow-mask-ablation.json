@@ -1,0 +1,81 @@
+{
+  "baseline_commit": "b18a4fa",
+  "base_sha256": "486fb65b31da1b2d474b20743e4acd39be5814099bd4a2b96150d8fb9aa59ff0",
+  "input_sha256": "d0272f024c924932fc50e33b77c8d8f96c2559bb3188cc109a4481e2ed429da6",
+  "method_sha256": "cf0063dd2c802a1aa627d2fd7e215c86fdd801bd675e590bc258b3e0ce89d488",
+  "helpers_sha256": "220ad6cbabd1f34eb7d54cdf4c4ed084d495c059f870e801cee5408eef126f02",
+  "baseline_raw_sha256": "a32b467c5c7e3fbd764ca856ee5d9e682dc4943dcb134be226c02ee649fb16c7",
+  "common_base_sha256": "0fd2c481b2dfad298051a0965c9cdeaa54c391acd4a1c18b86b3a438b0633e97",
+  "luciddreamer_source": "https://github.com/luciddreamer-cvlab/LucidDreamer/blob/4ddf48563140c4254c8ce566955d12531b46829c/luciddreamer.py#L383-L419",
+  "pose": [
+    0,
+    -3.6,
+    16.066
+  ],
+  "resolution": [
+    960,
+    544
+  ],
+  "device": "GRID A100D-20C",
+  "cuda": "12.4",
+  "diffusers": "0.36.0",
+  "point_matches": 143613,
+  "projected_original_px": 404010,
+  "luciddreamer_trusted_px": 378493,
+  "protected_cow_px": 52980,
+  "retained_flank_px": 4747,
+  "fixed_boundary_pairs": 2619,
+  "cases": [
+    {
+      "case": "overlap-34",
+      "sky_px": 50721,
+      "pasture_px": 58937,
+      "sky_overlap_original_px": 15203,
+      "pasture_overlap_original_px": 49171,
+      "changed_original_px": 63861,
+      "fixed_boundary_rgb_jump": 12.511263847351074
+    },
+    {
+      "case": "no-overlap",
+      "sky_px": 35518,
+      "pasture_px": 9766,
+      "sky_overlap_original_px": 0,
+      "pasture_overlap_original_px": 0,
+      "changed_original_px": 0,
+      "fixed_boundary_rgb_jump": 43.16036605834961
+    },
+    {
+      "case": "no-overlap-then-rim",
+      "sky_px": 12026,
+      "pasture_px": 29143,
+      "sky_overlap_original_px": 5758,
+      "pasture_overlap_original_px": 19572,
+      "changed_original_px": 24644,
+      "fixed_boundary_rgb_jump": 14.525518417358398
+    }
+  ],
+  "measurements": {
+    "gpu": "GRID A100D-20C",
+    "visible_devices": 1,
+    "nvidia_smi_start": "GRID A100D-20C, 20480, 415, 550.90.07",
+    "device_total_bytes": 21470511104,
+    "budget_bytes": 20000000000,
+    "allocator_limit_bytes": 17400776704,
+    "device_used_at_start_bytes": 2062352384,
+    "device_used_peak_bytes": 14041677824,
+    "sample_count": 322,
+    "sample_interval_s": 0.075,
+    "torch_version": "2.6.0+cu124",
+    "cuda_version": "12.4",
+    "stages": {
+      "luciddreamer_projection_and_mask_trials": {
+        "sampled_device_peak_bytes": 14041677824,
+        "allocated_peak_bytes": 9238646784,
+        "reserved_peak_bytes": 11878268928,
+        "seconds": 24.42236735764891
+      }
+    },
+    "measurement_error": null
+  },
+  "world_updates": 0
+}
