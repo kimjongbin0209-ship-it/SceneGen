@@ -77,6 +77,8 @@ NEGATIVE_V7 = ", bumpy terrain, mounds, hummocks, wavy hills, ripples, dunes, te
 # camera that moves sideways looks through a gap there and stations fill it with specks at crest
 # depth. The dome is the panorama's sky, continued down behind the hills by diffusion, lifted at
 # a fixed far depth behind everything (half-resolution crops at yaw 0 and +-40: it is smooth).
+# Version 10: v9 without the anchor splats on the animals' outer 2 px.
+V10 = {"fringe_px": 2}
 # Version 9: v8, and every non-grass pixel inside the animal mask stays an animal splat.
 V8 = {"depth_m": 150.0, "margin_px": 80, "yaws": (0.0, -40.0, 40.0), "scale": 0.5}
 DOME_SOURCE = SOURCE + 10
@@ -469,6 +471,13 @@ def build(pipe, depth_model, renderer, cloud, front_rgb, front_depth, out, seed,
         # Lower legs and hooves stand at ground depth inside the mask; replacing them with painted
         # pasture cut the feet off the body (a detached piece at the Original and Rear cameras).
         cows |= animals & ~grass_like(cv2.resize(front_rgb, GRID, interpolation=cv2.INTER_AREA))
+    if VERSION >= 10:
+        # The outermost px of each animal mix its coat with what is behind it and sit at blended
+        # depth; seen from the side they stretch into a hairy fringe. Treated as ground, they are
+        # replaced by the painted pasture behind the animals.
+        core = cv2.erode(cows.astype("u1"), np.ones((2 * V10["fringe_px"] + 1,) * 2, "u1")) > 0
+        record["fringe_px"] = int((cows & ~core).sum())
+        cows &= core
     ground = animals & ~cows
     # Around the mask the clean image equals the anchor: overlap there instead of leaving a seam gap.
     rim = ring(animals, OVERLAP)
