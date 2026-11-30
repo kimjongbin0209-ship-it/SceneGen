@@ -165,6 +165,36 @@ README의 명령을 KCLOUD에서 처음부터 다시 실행했다(`runs/meadow_p
 - 공유 배경은 Original 시점에서 detached가 0에서 90으로 늘었다. 그리드의 Original 열에는 먼지가 보이지 않으므로, 소 윤곽에 남은 작은 조각으로 추정한다. 원인은 아직 확인하지 않았다.
 - 공유 배경의 남은 결함: Front가 앵커와 다르게 보인다(파노라마가 그린 먹구름, 외딴 나무). 오른쪽 하늘의 흰 세로 줄은 앵커 테두리 가우시안이다(출처별 렌더로 확인). 갈색 소 발치의 노란 얼룩. 사선 시점에서 소 엉덩이가 떨어진 판처럼 보인다.
 
+## 공유 배경 v2 (`--shared-background 2`, 2026-11-30)
+
+v1의 남은 결함 중 Front 시점이 앵커와 달라 보이는 문제(먹구름, 외딴 나무, 소 자리의 햇빛 얼룩)와 오른쪽 하늘의 흰 줄을 겨냥했다. 생성 모델은 그대로 SDXL Base다.
+
+- negative prompt에 먹구름·외딴 나무·아카시아·햇빛 얼룩을 추가했다.
+- 파노라마 후보를 6개로 늘렸다. 생성한 하늘(DA2 깊이가 먼 위쪽)이 앵커 하늘보다 어두우면 감점한다.
+- 접합 띠를 96 px에서 32 px로 줄였다. 대신 접합 ±64 px를 strength 0.4로 한 번 더 그리고 포아송으로 붙인다. 앵커를 다시 그리는 면적이 줄어 Front가 앵커에 더 가깝다.
+- 소를 지운 앵커: 후보 5개. 주변 땅보다 밝은 픽셀 비율을 감점한다.
+- 앵커 좌우 테두리 8 px 가우시안은 깊이가 불안정하다(사선 시점의 흰 줄). 파노라마로 교체한다.
+
+| 조건 (모두 `--edge-aware --depth-poisson`) | 보이는 이음선 | 경계 그래디언트 비 | 경계 픽셀당 이음선 | 고립 가우시안 (A / B) |
+|---|---:|---:|---:|---:|
+| 기준선 (옵션 없음) | 2,995 | 0.902 | 0.153 | 3,787 / 3,107 |
+| 정거장별 참고 이미지 | 2,967 | 0.891 | 0.145 | 2,962 / 3,105 |
+| 공유 배경 v1 | 5,182 | 0.965 | 0.176 | 248 / 379 |
+| **공유 배경 v2** | 3,389 | **0.853** | **0.136** | 300 / 351 |
+
+| 검사 카메라 detached | Original | Left oblique | Right oblique | Rear |
+|---|---:|---:|---:|---:|
+| 제출본 최종 | 0 | 201 | 130 | 2 |
+| 공유 배경 v1 | 90 | 118 | 119 | 68 |
+| **공유 배경 v2** | 62 | **85** | **74** | 54 |
+
+- **이음선 지표가 처음으로 기준선보다 좋아졌다.** 경계 그래디언트 비가 0.902에서 0.853으로, 경계 픽셀당 이음선이 0.153에서 0.136으로 내려갔다. 보이는 이음선 픽셀 수는 아직 기준선보다 13% 많은데, 경계가 길기 때문이다(프레임당 24,873 대 기준선 20,431 픽셀). `anchor | shared`의 이음선 비율이 19.0%에서 12.6%로 내려간 것이 가장 크다. 줄인 접합 띠와 테두리 교체의 효과로 본다. `shared | shared`는 19.8%에서 22.5%로 올랐다.
+- **사선 시점의 소 먼지가 더 줄었다.** detached가 제출본 최종보다 Left 58%, Right 43% 적다. [검사 그리드](evidence/inspect-base-sb2.jpg)
+- Front는 앵커에 가까워졌다. 먹구름과 외딴 나무가 사라졌고 하늘이 앵커처럼 옅다.
+- **남은 결함.** 소를 지운 앵커가 갈색 소 자리에 풀 언덕을 그렸다. 언덕이 프레임 123 같은 뒤쪽 시점에서 소 B 오른쪽의 둔덕으로 보인다. 정면 후보 10개 중 대부분이 언덕이나 그림자를 그렸다. "새 저역 구조" 점수(주변에서 매끄럽게 이은 막과의 밝기 차)로는 언덕 후보를 가려내지 못했다. 언덕이 뒤쪽 덤불처럼 어두워서다. [전체 strength 후보](evidence/clean-front-full-strength.jpg) 위쪽 가운데 하늘에 작은 어두운 얼룩이 남는다.
+
+**소 자리를 옆 잔디로 채우기.** 같은 이미지 행의 땅은 원근 배율이 같다. 그래서 각 마스크 성분을 같은 행의 옆 잔디(마스크와 겹치지 않는 가장 가까운 위치)에서 복사해 포아송으로 붙이고, 그것을 init으로 SDXL을 낮은 strength로 돌렸다. strength 0.45–0.6에서는 9개 중 언덕이 생긴 후보가 없었다. 0.75에서는 둔덕이 다시 생기기 시작했다. [strength·시드 비교](evidence/clean-front-sideways-strength.jpg) v3는 이 방식(strength 0.6)으로 정면을 만든다.
+
 ## 재현
 
 ~~~sh
@@ -174,6 +204,7 @@ EA=--edge-aware scripts/meadow_pipeline.sh runs/meadow-edge   # 옵션
 EA=--edge-aware BLEND=--depth-poisson FROM=runs/meadow-edge scripts/meadow_pipeline.sh runs/meadow-edge-dpoisson
 EA=--edge-aware BLEND="--depth-poisson --panorama" FROM=runs/meadow-edge scripts/meadow_pipeline.sh runs/meadow-edge-dp-pano
 EA=--edge-aware BLEND=--depth-poisson SB=--shared-background ANCHORS=runs/meadow-edge scripts/meadow_pipeline.sh runs/meadow-edge-dp-sb
+EA=--edge-aware BLEND=--depth-poisson SB="--shared-background 2" ANCHORS=runs/meadow-edge scripts/meadow_pipeline.sh runs/meadow-sb2a
 python -m reconstruction.meadow_dust --world OUT/expanded/explore/world.npz --path OUT/expanded/explore/world.json \
   --anchor-rgbd BASE/world/Front-rgbd.npz --boxes-from BASE/expanded/explore/world.npz --frames 41 102 123 --seam-every 6 --output DUST
 python -m reconstruction.meadow_seam_by_station --run OUT --output SEAMS/OUT.json          # 파노라마가 있으면 plate 정렬도 잰다
