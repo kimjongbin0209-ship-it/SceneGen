@@ -262,6 +262,8 @@ v10이 지금 가장 낫다. 제출본 검사 카메라 4개 모두에서 detach
 
 v9를 공유 배경 시드만 바꿔 돌려도(`--shared-seed 1000`) detached는 같고, 사선 시점 그림도 깨끗하다. 경계 픽셀당 이음선은 0.142와 0.153(기준선 0.153)이다. [시드 1000](evidence/inspect-base-sb9-seed1000.jpg) 보고서용 문단: [report/shared-background.tex](report/shared-background.tex)
 
+**전달 파일.** v10 월드는 [assets/meadow-shared-v10-world.npz](assets/meadow-shared-v10-world.npz)다(제출본 `meadow-world.npz`와 같은 키, `background_start` 포함, sha256 `be9847…d412`, 37.5 MB). 경로 기록은 같은 이름의 `.json`이다. 제출본 `complete_multiview.py`의 `layers`/`observe`로 바로 렌더된다.
+
 **팀원의 11/30 목초지 변형과 비교.** `submission/final`의 11/30 커밋 기준(fa2c232)으로 같은 앵커를 쓰는 목초지 월드 4개(`meadow-layered`, `meadow-color-match`, `meadow-shared-depth`, `meadow-lucid-depth`)를 같은 검사 카메라로 쟀다. 네 월드 모두 detached가 11/29 multiview와 같다(Left 197–201, Right 130–132, Rear 2). 그림에서도 사선 시점의 소 뒤 먼지가 그대로 남아 있다. `comparison/meadow`는 앵커가 다른 장면(흰 지붕 헛간, 작은 소 세 마리)이라 비교에서 뺐다. [그리드](evidence/inspect-team-latest-vs-v10.jpg)
 
 **경로 영상.** 제출본의 걷기 경로 145프레임을 기준선 · 제출본 최종 · v2 · v9로 2×2 분할해 렌더했다(`reconstruction/meadow_tour.py`). [영상](evidence/tour-baseline-submission-v2-v9.mp4) · [프레임 48](evidence/tour-frame-048.jpg)
