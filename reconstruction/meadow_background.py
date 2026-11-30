@@ -60,7 +60,8 @@ BRIDGE = {"window": 5, "jump": 0.06, "max_gap_m": 3.0, "max_samples": 40}
 # perspective scale) at reduced strength: a full-strength fill often grows a mound where a cow stood.
 # Candidates are still scored for new low-frequency structure.
 V3 = {"clean_candidates": 8, "structure_weight": 0.125, "clean_init": "sideways", "clean_strength": 0.6}
-# Version 4 also penalises panorama candidates whose upper join band is a flat dark haze, and grows
+# Version 4 drops the bridges (they read as horizontal fins beside the animals at oblique views),
+# keeps the sideways clean Front, and also penalises panorama candidates whose upper join band is a flat dark haze, and grows
 # the animal mask into non-grass pixels touching it (hooves, tail tips) before painting the clean Front.
 V4 = {"haze_weight": 8.0, "colour_band": 14, "colour_pad": 3}
 
@@ -365,7 +366,7 @@ def build(pipe, depth_model, renderer, cloud, front_rgb, front_depth, out, seed,
     v2 = VERSION >= 2
     record = {"source": SOURCE, "yaws": list(YAWS), "halo_px": HALO, "candidates": CANDIDATES,
               "version": VERSION, **({"v2": V2, "negative_extra": NEGATIVE_V2} if v2 else {}),
-              **({"v3": V3, "bridge": BRIDGE} if VERSION >= 3 else {}), **({"v4": V4} if VERSION >= 4 else {})}
+              **({"v3": V3} if VERSION >= 3 else {}), **({"bridge": BRIDGE} if VERSION == 3 else {}), **({"v4": V4} if VERSION >= 4 else {})}
     if v2:
         from .meadow_expand import NEGATIVE
 
@@ -483,7 +484,7 @@ def build(pipe, depth_model, renderer, cloud, front_rgb, front_depth, out, seed,
         record["crops"].append({"yaw": yaw, "missing_px": int(region.sum()), **info})
         print("shared background", f"{yaw:+.0f}", int(region.sum()), len(layer), flush=True)
 
-    if VERSION >= 3:
+    if VERSION == 3:  # bridges extrude the silhouette into fins at oblique views; not kept after v3
         small = cv2.resize(front_rgb, GRID, interpolation=cv2.INTER_AREA)
         bridges, pixels = bridge(front, small, front_depth, cows, **{k: v for k, v in BRIDGE.items()})
         record["bridge"] = {**BRIDGE, "pixels": pixels, "splats": 0 if bridges is None else len(bridges)}
