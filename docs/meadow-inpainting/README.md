@@ -256,6 +256,8 @@ v9가 지금 가장 낫다. 제출본 검사 카메라 4개 모두에서 detache
 
 v9를 공유 배경 시드만 바꿔 돌려도(`--shared-seed 1000`) detached는 같고, 사선 시점 그림도 깨끗하다. 경계 픽셀당 이음선은 0.142와 0.153(기준선 0.153)이다. [시드 1000](evidence/inspect-base-sb9-seed1000.jpg) 보고서용 문단: [report/shared-background.tex](report/shared-background.tex)
 
+**경로 영상.** 제출본의 걷기 경로 145프레임을 기준선 · 제출본 최종 · v2 · v9로 2×2 분할해 렌더했다(`reconstruction/meadow_tour.py`). [영상](evidence/tour-baseline-submission-v2-v9.mp4) · [프레임 48](evidence/tour-frame-048.jpg)
+
 **정면 충실도.** Original 렌더를 앵커 이미지와 비교한 PSNR은 기준선 27.8 dB, 제출본 27.4 dB, v9 25.4 dB다. 좌우 15% 띠만 보면 28.9, 27.6, 23.6 dB이고, 가운데는 27.5, 27.3, 26.4 dB다. 오차 지도로 보면 v9의 손실은 파노라마로 바꾼 좌우 끝 띠와 소 다리 사이를 칠한 풀밭에 몰려 있다. 둘 다 다른 시점에서 이음선을 숨기려고 앵커를 바꾼 곳이다. [오차 지도: 앵커 · 기준선 · v9](evidence/front-error-baseline-v9.jpg)
 
 ### 2026-11-30 기록 (v8 기준)
@@ -292,4 +294,5 @@ python -m reconstruction.meadow_dust --world OUT/expanded/explore/world.npz --pa
 python -m reconstruction.meadow_seam_by_station --run OUT --output SEAMS/OUT.json          # 파노라마가 있으면 plate 정렬도 잰다
 python -m reconstruction.meadow_seam_by_station --run OUT --output SEAMS/overlay --overlay 41 123
 scripts/meadow_eval.sh runs/OUT        # 위 지표 + 제출본 검사 카메라 (~/worldgen-submission 필요)
+python -m reconstruction.meadow_tour --submission ~/worldgen-submission --world A=... --world B=... --output OUT/tour.mp4
 ~~~
