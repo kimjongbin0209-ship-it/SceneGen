@@ -50,6 +50,28 @@ def anchor_to_cylinder(rgb, anchor):
     return pano, known
 
 
+def fill_slivers(pano, known):
+    """Fill the top/bottom corner gaps of the warped anchor by mirroring the anchor at its edge.
+
+    On the cylinder the anchor's top and bottom edges bow, leaving sliver gaps above and below its
+    corners (up to ~100 px at 80 degrees field of view). SDXL paints such slivers with little room
+    and diffusion smears them; where the anchor's dark hill meets its top edge both read as a
+    dark smudge in the sky. Mirroring continues the texture (forest, sky, grass) without a step."""
+    pano, filled = pano.copy(), known.copy()
+    h = known.shape[0]
+    for x in np.nonzero(known.any(axis=0))[0]:
+        rows = np.nonzero(known[:, x])[0]
+        top, bottom = rows[0], rows[-1]
+        if top > 0:
+            r = np.arange(top)
+            pano[r, x] = pano[np.minimum(2 * top - r, bottom), x]
+        if bottom < h - 1:
+            r = np.arange(bottom + 1, h)
+            pano[r, x] = pano[np.maximum(2 * bottom - r, top), x]
+        filled[:, x] = True
+    return pano, filled
+
+
 def join_score(rgb, generated):
     """Visible-seam score of a composite: low-pass gradient on the join over 12 px away."""
     from .meadow_dust import seam_step

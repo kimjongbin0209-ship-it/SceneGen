@@ -67,7 +67,8 @@ V4 = {"haze_weight": 8.0, "colour_band": 14, "colour_pad": 3}
 # Version 5 also outpaints the panorama `pad` px above and below (sky and near ground) and lifts it
 # with taller rotation-only crops, including one at yaw 0: cameras that move back or turn see more
 # sky and nearer ground than the anchor's vertical field of view, and stations used to fill those
-# strips as stretched streaks. `pad` is in native px; the GRID crop is 3/4 of it.
+# strips as stretched streaks. `pad` is in native px; the GRID crop is 3/4 of it. The sliver gaps the
+# cylinder warp leaves above and below the anchor's corners are filled by diffusion first.
 V5 = {"pad": 256, "band": 48, "vband": 24, "candidates": 3}
 
 
@@ -436,6 +437,8 @@ def build(pipe, depth_model, renderer, cloud, front_rgb, front_depth, out, seed,
 
     # 2. One panorama of the clean landscape.
     warped, seen = meadow_panorama.anchor_to_cylinder(clean, native)
+    if VERSION >= 5:
+        warped, seen = meadow_panorama.fill_slivers(warped, seen)
     if v2:
         reference = sky_reference(clean, depth_model)
         pano, calls = meadow_panorama.outpaint(
