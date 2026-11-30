@@ -47,6 +47,7 @@ FOREGROUND_WINDOW = 41
 # Opt-in (--shared-background): one animal-free RGB-D panorama is lifted right after the anchor and
 # every later stage only fills what it leaves missing (reconstruction/meadow_background.py).
 SHARED_BACKGROUND = False
+SHARED_SEED = 0
 
 
 def snap_edges(depth, window=EDGE_WINDOW, jump=EDGE_JUMP):
@@ -277,7 +278,8 @@ def build(args):
         "diffusers": version("diffusers"),
         "strength": STRENGTH,
         "stride": STRIDE,
-        **({"shared_background": "meadow_background", "shared_background_version": SHARED_BACKGROUND}
+        **({"shared_background": "meadow_background", "shared_background_version": SHARED_BACKGROUND,
+              "shared_seed_offset": SHARED_SEED}
            if SHARED_BACKGROUND else {}),
     }
     manifest = out / "generation.json"
@@ -384,7 +386,7 @@ def build(args):
 
                     with meter.measure("shared_background"):
                         cloud, _, rgbs[0] = meadow_background.build(pipe, depth_model, renderer, cloud, rgb, z,
-                                                                    out / "background", args.seed, surface)
+                                                                    out / "background", args.seed + args.shared_seed, surface)
             del pipe, emb, depth_model
             gc.collect()
             torch.cuda.empty_cache()
@@ -413,10 +415,13 @@ if __name__ == "__main__":
     parser.add_argument("--edge-aware", action="store_true", help="Snap silhouette depths, no foreground colour in fills")
     parser.add_argument("--shared-background", nargs="?", type=int, const=1, default=0,
                         help="Lift one animal-free RGB-D panorama after the anchor; later stages fill only the rest"
-                             " (2: the 2026-11-30 fixes in meadow_background)")
+                             " (2..7: the later versions in meadow_background)")
+    parser.add_argument("--shared-seed", type=int, default=0,
+                        help="Offset added to --seed for the shared background's SDXL calls only (seed spread)")
     args = parser.parse_args()
     EDGE_AWARE = args.edge_aware
     SHARED_BACKGROUND = args.shared_background
+    SHARED_SEED = args.shared_seed
     if SHARED_BACKGROUND:
         from . import meadow_background
 

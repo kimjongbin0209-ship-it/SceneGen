@@ -70,6 +70,9 @@ V4 = {"haze_weight": 8.0, "colour_band": 14, "colour_pad": 3}
 # strips as stretched streaks. `pad` is in native px; the GRID crop is 3/4 of it. The sliver gaps the
 # cylinder warp leaves above and below the anchor's corners are filled by diffusion first.
 V5 = {"pad": 256, "band": 48, "vband": 24, "candidates": 3}
+# Version 7: v6 with negatives against the wavy, mound-covered slopes the panorama drew on the left
+# since v4 (they read as waves at oblique views).
+NEGATIVE_V7 = ", bumpy terrain, mounds, hummocks, wavy hills, ripples, dunes, terraces"
 # Version 6: v5 put the mirrored slivers in before outpainting, so the left/right join became a
 # straight full-height edge between mirrored forest and generated sky. v6 outpaints first (as v2)
 # and then replaces the slivers with the mirror, Poisson-joined to what SDXL drew around them.
@@ -383,11 +386,13 @@ def build(pipe, depth_model, renderer, cloud, front_rgb, front_depth, out, seed,
     v2 = VERSION >= 2
     record = {"source": SOURCE, "yaws": list(YAWS), "halo_px": HALO, "candidates": CANDIDATES,
               "version": VERSION, **({"v2": V2, "negative_extra": NEGATIVE_V2} if v2 else {}),
-              **({"v3": V3} if VERSION >= 3 else {}), **({"bridge": BRIDGE} if VERSION == 3 else {}), **({"v4": V4} if VERSION >= 4 else {})}
+              **({"v3": V3} if VERSION >= 3 else {}), **({"bridge": BRIDGE} if VERSION == 3 else {}), **({"v4": V4} if VERSION >= 4 else {}),
+              **({"v5": V5} if VERSION >= 5 else {}), **({"negative_v7": NEGATIVE_V7} if VERSION >= 7 else {})}
     if v2:
         from .meadow_expand import NEGATIVE
 
-        embeddings = encode(pipe, LANDSCAPE, NEGATIVE + ", visible sun, sun disc, lens flare" + NEGATIVE_V2)
+        embeddings = encode(pipe, LANDSCAPE, NEGATIVE + ", visible sun, sun disc, lens flare" + NEGATIVE_V2
+                            + (NEGATIVE_V7 if VERSION >= 7 else ""))
     else:
         embeddings = encode(pipe, LANDSCAPE)
 
