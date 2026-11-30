@@ -60,6 +60,9 @@ BRIDGE = {"window": 5, "jump": 0.06, "max_gap_m": 3.0, "max_samples": 40}
 # perspective scale) at reduced strength: a full-strength fill often grows a mound where a cow stood.
 # Candidates are still scored for new low-frequency structure.
 V3 = {"clean_candidates": 8, "structure_weight": 0.125, "clean_init": "sideways", "clean_strength": 0.6}
+# Version 4 also penalises panorama candidates whose upper join band is a flat dark haze, and grows
+# the animal mask into non-grass pixels touching it (hooves, tail tips) before painting the clean Front.
+V4 = {"haze_weight": 8.0, "colour_band": 14, "colour_pad": 3}
 
 
 def bridge(cam, rgb, depth, animals, source=BRIDGE_SOURCE, stride=2, window=5, jump=0.06, max_gap_m=3.0,
@@ -178,17 +181,35 @@ def sky_reference(rgb, depth_model):
     return float(L.mean()), float(np.percentile(L, 5))
 
 
-def sky_penalty(depth_model, reference, weight):
+def haze(rgb, have, reference, width=96, top=0.45, window=9, flat=2.5):
+    """Share of the upper join band that is flat and darker than the anchor's sky.
+
+    Where the anchor's dark hill touches its top edge and the outpaint put sky beside it, the
+    Poisson join smears the hill into the sky as a smooth dark haze. Foliage is as dark but textured."""
+    from .meadow_panorama import join_band
+
+    band = join_band(have, ~have, width)
+    band[int(top * band.shape[0]):] = False
+    if band.sum() < 500:
+        return 0.0
+    L = lightness(rgb)
+    m = cv2.blur(L, (window, window))
+    sd = np.sqrt(np.maximum(cv2.blur(L * L, (window, window)) - m * m, 0))
+    return float(((sd < flat) & (m < reference[1] - 10))[band].mean())
+
+
+def sky_penalty(depth_model, reference, weight, haze_weight=0.0):
     """Score term for outpaint candidates: generated sky darker than the anchor's sky."""
     mean, low = reference
 
     def score(joined, edit, have):
         joined = np.rint(joined).clip(0, 255).astype("u1")
+        extra = haze_weight * haze(joined, have, reference) if haze_weight else 0.0
         sky = sky_mask(depth_model.estimate(joined)[0]) & edit
         if sky.sum() < 500:
-            return 0.0
+            return extra
         L = lightness(joined)[sky]
-        return weight * (max(0.0, mean - float(L.mean())) / 10 + 2 * float((L < low - 10).mean()))
+        return weight * (max(0.0, mean - float(L.mean())) / 10 + 2 * float((L < low - 10).mean())) + extra
 
     return score
 
@@ -222,6 +243,25 @@ def animal_mask(depth, max_depth=20.0, halo=HALO):
     # Hooves stand on the ground at ground depth, below the outline foreground() finds.
     out = cv2.dilate(out, np.ones((FEET + 1, 1), "u1"), anchor=(0, FEET))
     return cv2.dilate(out, np.ones((2 * halo + 1, 2 * halo + 1), "u1")) > 0
+
+
+def grow_by_colour(rgb, mask, band=14, pad=3):
+    """Add to `mask` the non-grass pixels connected to it within `band` px (hooves, a tail tip).
+
+    The depth outline can stop a few px short of a hoof standing at ground depth; the Poisson join
+    of the clean Front then diffuses its colour into the painted ground as a soft smear."""
+    from scipy import ndimage
+
+    hsv = cv2.cvtColor(np.ascontiguousarray(rgb), cv2.COLOR_RGB2HSV)
+    H, S, V = hsv[..., 0], hsv[..., 1], hsv[..., 2]
+    grass = (H >= 24) & (H <= 55) & (S > 70)
+    shade = (V < 70) & (H >= 20) & (H <= 70)
+    near = cv2.dilate(mask.astype("u1"), np.ones((2 * band + 1, 2 * band + 1), "u1")) > 0
+    candidate = ~(grass | shade) & near & ~mask
+    candidate = cv2.morphologyEx(candidate.astype("u1"), cv2.MORPH_OPEN, np.ones((2, 2), "u1")) > 0
+    labels, _ = ndimage.label(candidate | mask)
+    added = np.isin(labels, np.unique(labels[mask])) & candidate
+    return mask | (cv2.dilate(added.astype("u1"), np.ones((2 * pad + 1, 2 * pad + 1), "u1")) > 0), added
 
 
 def inpaint_best(pipe, embeddings, rgb, edit, seed, candidates=CANDIDATES, bright_weight=0.0, structure_weight=0.0,
@@ -325,7 +365,7 @@ def build(pipe, depth_model, renderer, cloud, front_rgb, front_depth, out, seed,
     v2 = VERSION >= 2
     record = {"source": SOURCE, "yaws": list(YAWS), "halo_px": HALO, "candidates": CANDIDATES,
               "version": VERSION, **({"v2": V2, "negative_extra": NEGATIVE_V2} if v2 else {}),
-              **({"v3": V3, "bridge": BRIDGE} if VERSION >= 3 else {})}
+              **({"v3": V3, "bridge": BRIDGE} if VERSION >= 3 else {}), **({"v4": V4} if VERSION >= 4 else {})}
     if v2:
         from .meadow_expand import NEGATIVE
 
@@ -335,6 +375,11 @@ def build(pipe, depth_model, renderer, cloud, front_rgb, front_depth, out, seed,
 
     # 1. Paint the pasture behind the animals once.
     animals = animal_mask(front_depth)
+    hooves = np.zeros_like(animals)
+    if VERSION >= 4:
+        animals, hooves = grow_by_colour(cv2.resize(front_rgb, GRID, interpolation=cv2.INTER_AREA), animals,
+                                         V4["colour_band"], V4["colour_pad"])
+        record["colour_grown_px"] = int(hooves.sum())
     edit = cv2.resize(animals.astype("u1"), sdxl.SIZE, interpolation=cv2.INTER_NEAREST) > 0
     if VERSION >= 3:
         init = sideways_fill(front_rgb, edit) if V3["clean_init"] == "sideways" else None
@@ -365,7 +410,8 @@ def build(pipe, depth_model, renderer, cloud, front_rgb, front_depth, out, seed,
     known = np.where(animals, np.nan, front_depth).astype("f4")
     fit_on = ~cv2.dilate(animals.astype("u1"), np.ones((25, 25), "u1")).astype(bool) & np.isfinite(known)
     seated, _ = seated_depth(raw, known, animals, fit_on)
-    cows = animals & (front_depth < 0.95 * seated)
+    # Pixels the colour test added stand at ground depth but are animal (hooves): keep the anchor's.
+    cows = animals & ((front_depth < 0.95 * seated) | hooves)
     ground = animals & ~cows
     # Around the mask the clean image equals the anchor: overlap there instead of leaving a seam gap.
     rim = ring(animals, OVERLAP)
@@ -381,7 +427,8 @@ def build(pipe, depth_model, renderer, cloud, front_rgb, front_depth, out, seed,
         pano, calls = meadow_panorama.outpaint(
             pipe, embeddings, warped, seen, seed + 500, band=V2["band"], vband=V2["vband"],
             candidates=V2["pano_candidates"], harmonize=V2["harmonize"],
-            score_fn=sky_penalty(depth_model, reference, V2["sky_weight"]))
+            score_fn=sky_penalty(depth_model, reference, V2["sky_weight"],
+                                 haze_weight=V4["haze_weight"] if VERSION >= 4 else 0.0))
         record["sky_reference_L"] = list(reference)
     else:
         pano, calls = meadow_panorama.outpaint(pipe, embeddings, warped, seen, seed + 500, vband=VBAND)
