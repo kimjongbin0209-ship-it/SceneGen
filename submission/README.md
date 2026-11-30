@@ -278,6 +278,50 @@ done
 
 When local exports are present, `replay/scene-layer-repaint/<scene>/viewer.html` opens both versions at the same camera. The same directory holds the PLY and the lossless fresh reprojection, mask, guide, decoder, composite and aligned depth PNGs.
 
+## LucidDreamer depth alignment on the three saved scenes
+
+The previous color repair estimated depth to validate RGB updates. This pass uses the same three color-repaired worlds and commits the depth corrections to the Gaussian centers. We reimplement the matching objective and boundary correction in the official LucidDreamer repository. The only requirements are the saved scene, route and the existing CUDA rasterizer. [LucidDreamer implementation, scale and ray correction](https://github.com/luciddreamer-cvlab/LucidDreamer/blob/4ddf48563140c4254c8ce566955d12531b46829c/luciddreamer.py#L427-L487)
+
+At each original inspection camera, the anchor and extension layers are rendered separately. We use stable, co-visible pixels near each join and extrapolate the trusted side in inverse depth. These estimates provide 3D matches on the extension side. We solve the squared coordinate residual for one scalar in camera-centered coordinates. We then project the remaining boundary residual onto each viewing ray, set the correction to zero at the four image corners, and interpolate it within the seam band.
+
+We fuse depth offsets across the three fitting cameras and move the eligible extension splats along the original camera ray. The covariance scales with depth to preserve the projected footprint. The anchor positions, stored RGB, normals, opacities and splat counts are identical to the color-repaired inputs. The stronger pasture candidates reduced scene coverage, so the selected strength is 0.38. Both villages use 0.95.
+
+| Scene | Mean absolute relative depth error at separate route views | Moved splats |
+| --- | ---: | ---: |
+| Alpine Pasture | 5.59% → 5.14% | 29,182 |
+| Tea Terraces at Golden Hour | 2.72% → 0.91% | 40,127 |
+| An Evening on Indigo Lane | 2.88% → 1.20% | 37,947 |
+
+The reference is an extrapolated surface from the unedited scene. We measure the same ray pairs before and after, on views excluded from the alignment fit. Five separate route views contributed for the tea village and six each for the other scenes. The table describes continuity at the sampled joins. The pasture's unseen cow backs still show artifacts. All Gaussian worlds and tour frames in this pass were generated on KCLOUD, and a repeat produced identical world files.
+
+[Depth-change overview](figures/lucid-depth/three-scenes-depth-change.jpg) · [Pasture comparison video](assets/meadow-lucid-depth-pair.mp4) · [Tea village comparison video](assets/ghibli-tea-valley-lucid-depth-pair.mp4) · [Indigo lane comparison video](assets/anime-indigo-lane-lucid-depth-pair.mp4)
+
+- **Alpine Pasture** · [Depth maps](figures/lucid-depth/meadow/depth-before-after.jpg) · [RGB comparison](figures/lucid-depth/meadow/rgb-before-after.jpg) · [Gaussian world](assets/meadow-lucid-depth-world.npz) · [Run record](evidence/explore/meadow-lucid-depth.json)
+- **Tea Terraces at Golden Hour** · [Depth maps](figures/lucid-depth/ghibli-tea-valley/depth-before-after.jpg) · [RGB comparison](figures/lucid-depth/ghibli-tea-valley/rgb-before-after.jpg) · [Gaussian world](assets/ghibli-tea-valley-lucid-depth-world.npz) · [Run record](evidence/village/ghibli-tea-valley-lucid-depth.json)
+- **An Evening on Indigo Lane** · [Depth maps](figures/lucid-depth/anime-indigo-lane/depth-before-after.jpg) · [RGB comparison](figures/lucid-depth/anime-indigo-lane/rgb-before-after.jpg) · [Gaussian world](assets/anime-indigo-lane-lucid-depth-world.npz) · [Run record](evidence/village/anime-indigo-lane-lucid-depth.json)
+
+```sh
+export CUDA_VISIBLE_DEVICES=0 PYTHONPATH=src
+run="$(mktemp -d)"
+python align_lucid_scene_depth.py --input inputs/meadow-lucid.json \
+  --settings inputs/lucid-scene-depth.json --base assets/meadow-layered-world.npz \
+  --route evidence/explore/world.json --anchor-image figures/anchor.png \
+  --subject-config inputs/meadow-multiview.json --output "$run/meadow"
+for scene in ghibli-tea-valley anime-indigo-lane; do
+  python align_lucid_scene_depth.py --input "inputs/$scene-lucid.json" \
+    --settings inputs/lucid-scene-depth.json --base "assets/$scene-layered-world.npz" \
+    --route "evidence/village/$scene-build.json" --output "$run/$scene"
+done
+for scene in meadow ghibli-tea-valley anime-indigo-lane; do
+  python export_splats.py "$run/$scene/world.npz" "$run/$scene/scene.ply" --include-background
+  ffmpeg -i "assets/$scene-layered-tour.mp4" -i "$run/$scene/tour.mp4" \
+    -filter_complex 'hstack=shortest=1' -an -c:v libx264 -crf 18 -pix_fmt yuv420p \
+    -movflags +faststart "$run/$scene/pair.mp4"
+done
+```
+
+The local comparison viewer and the SuperSplat export are in `replay/lucid-depth/<scene>/`.
+
 ## Inputs and results
 
 [anchor-config.json](inputs/anchor-config.json) contains the anchor prompt, negative prompt, and regional attention settings. [expansion.json](inputs/expansion.json) records the procedural cameras, landscape prompts, and selected seed. The pipeline starts from text and seeds, and generates its RGB-D references and edit masks. We used an LLM for text prompt brainstorming and Codex for implementation and drafting.
