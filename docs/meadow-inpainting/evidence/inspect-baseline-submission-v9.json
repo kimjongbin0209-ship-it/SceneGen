@@ -1,0 +1,318 @@
+{
+ "config": "Alpine pasture",
+ "size": [
+  640,
+  360
+ ],
+ "worlds": [
+  {
+   "label": "baseline",
+   "path": "runs/meadow-base/expanded/explore/world.npz",
+   "gaussians": 499305,
+   "subject_splats": [
+    7385,
+    9086
+   ],
+   "views": [
+    {
+     "label": "Original center",
+     "pose": [
+      0,
+      0,
+      0
+     ],
+     "support": 1.0,
+     "low_alpha": 0.0,
+     "cows": [
+      {
+       "solid": 9526,
+       "detached": 0,
+       "partial": 446
+      },
+      {
+       "solid": 11708,
+       "detached": 0,
+       "partial": 482
+      }
+     ],
+     "detached_total": 0
+    },
+    {
+     "label": "Left oblique",
+     "pose": [
+      0,
+      -3.6,
+      16.066
+     ],
+     "support": 1.0,
+     "low_alpha": 0.0,
+     "cows": [
+      {
+       "solid": 12723,
+       "detached": 339,
+       "partial": 1912
+      },
+      {
+       "solid": 8874,
+       "detached": 126,
+       "partial": 826
+      }
+     ],
+     "detached_total": 465
+    },
+    {
+     "label": "Right oblique",
+     "pose": [
+      0,
+      3.6,
+      -16.066
+     ],
+     "support": 1.0,
+     "low_alpha": 0.0,
+     "cows": [
+      {
+       "solid": 6522,
+       "detached": 133,
+       "partial": 801
+      },
+      {
+       "solid": 11909,
+       "detached": 119,
+       "partial": 1065
+      }
+     ],
+     "detached_total": 252
+    },
+    {
+     "label": "Rear center",
+     "pose": [
+      -3.2,
+      0,
+      0
+     ],
+     "support": 1.0,
+     "low_alpha": 0.0,
+     "cows": [
+      {
+       "solid": 5695,
+       "detached": 89,
+       "partial": 506
+      },
+      {
+       "solid": 6866,
+       "detached": 2,
+       "partial": 348
+      }
+     ],
+     "detached_total": 91
+    }
+   ]
+  },
+  {
+   "label": "submission",
+   "path": "/root/worldgen-submission/assets/meadow-multiview-world.npz",
+   "gaussians": 498053,
+   "subject_splats": [
+    7340,
+    9118
+   ],
+   "views": [
+    {
+     "label": "Original center",
+     "pose": [
+      0,
+      0,
+      0
+     ],
+     "support": 1.0,
+     "low_alpha": 0.0,
+     "cows": [
+      {
+       "solid": 9476,
+       "detached": 0,
+       "partial": 422
+      },
+      {
+       "solid": 11778,
+       "detached": 0,
+       "partial": 475
+      }
+     ],
+     "detached_total": 0
+    },
+    {
+     "label": "Left oblique",
+     "pose": [
+      0,
+      -3.6,
+      16.066
+     ],
+     "support": 0.9998524305555555,
+     "low_alpha": 0.0,
+     "cows": [
+      {
+       "solid": 12447,
+       "detached": 74,
+       "partial": 1182
+      },
+      {
+       "solid": 8977,
+       "detached": 127,
+       "partial": 839
+      }
+     ],
+     "detached_total": 201
+    },
+    {
+     "label": "Right oblique",
+     "pose": [
+      0,
+      3.6,
+      -16.066
+     ],
+     "support": 0.9999001736111112,
+     "low_alpha": 0.0,
+     "cows": [
+      {
+       "solid": 6325,
+       "detached": 33,
+       "partial": 544
+      },
+      {
+       "solid": 11939,
+       "detached": 97,
+       "partial": 919
+      }
+     ],
+     "detached_total": 130
+    },
+    {
+     "label": "Rear center",
+     "pose": [
+      -3.2,
+      0,
+      0
+     ],
+     "support": 1.0,
+     "low_alpha": 0.0,
+     "cows": [
+      {
+       "solid": 5515,
+       "detached": 0,
+       "partial": 295
+      },
+      {
+       "solid": 6861,
+       "detached": 2,
+       "partial": 334
+      }
+     ],
+     "detached_total": 2
+    }
+   ]
+  },
+  {
+   "label": "shared bg v9",
+   "path": "runs/meadow-sb9a/expanded/explore/world.npz",
+   "gaussians": 798744,
+   "subject_splats": [
+    7258,
+    9026
+   ],
+   "views": [
+    {
+     "label": "Original center",
+     "pose": [
+      0,
+      0,
+      0
+     ],
+     "support": 1.0,
+     "low_alpha": 0.0,
+     "cows": [
+      {
+       "solid": 9445,
+       "detached": 0,
+       "partial": 463
+      },
+      {
+       "solid": 11694,
+       "detached": 0,
+       "partial": 487
+      }
+     ],
+     "detached_total": 0
+    },
+    {
+     "label": "Left oblique",
+     "pose": [
+      0,
+      -3.6,
+      16.066
+     ],
+     "support": 1.0,
+     "low_alpha": 0.0,
+     "cows": [
+      {
+       "solid": 11789,
+       "detached": 15,
+       "partial": 914
+      },
+      {
+       "solid": 8576,
+       "detached": 21,
+       "partial": 487
+      }
+     ],
+     "detached_total": 36
+    },
+    {
+     "label": "Right oblique",
+     "pose": [
+      0,
+      3.6,
+      -16.066
+     ],
+     "support": 1.0,
+     "low_alpha": 0.0,
+     "cows": [
+      {
+       "solid": 6090,
+       "detached": 0,
+       "partial": 449
+      },
+      {
+       "solid": 11723,
+       "detached": 23,
+       "partial": 723
+      }
+     ],
+     "detached_total": 23
+    },
+    {
+     "label": "Rear center",
+     "pose": [
+      -3.2,
+      0,
+      0
+     ],
+     "support": 1.0,
+     "low_alpha": 0.0,
+     "cows": [
+      {
+       "solid": 5373,
+       "detached": 7,
+       "partial": 332
+      },
+      {
+       "solid": 6794,
+       "detached": 6,
+       "partial": 333
+      }
+     ],
+     "detached_total": 13
+    }
+   ]
+  }
+ ]
+}
