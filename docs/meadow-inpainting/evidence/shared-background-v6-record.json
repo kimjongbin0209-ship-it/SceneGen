@@ -1,0 +1,462 @@
+{
+  "source": 40,
+  "yaws": [
+    -20.0,
+    20.0,
+    -40.0,
+    40.0
+  ],
+  "halo_px": 6,
+  "candidates": 3,
+  "version": 6,
+  "v2": {
+    "clean_candidates": 5,
+    "bright_weight": 30.0,
+    "band": 32,
+    "vband": 0,
+    "pano_candidates": 6,
+    "harmonize": [
+      64,
+      0.4
+    ],
+    "border_px": 8,
+    "sky_weight": 1.0
+  },
+  "negative_extra": ", storm clouds, dark clouds, dramatic sky, lone tree, isolated tree, acacia, savanna, sunlit patch, bright spot, glare, puddle",
+  "v3": {
+    "clean_candidates": 8,
+    "structure_weight": 0.125,
+    "clean_init": "sideways",
+    "clean_strength": 0.6
+  },
+  "v4": {
+    "haze_weight": 8.0,
+    "colour_band": 14,
+    "colour_pad": 3
+  },
+  "colour_grown_px": 258,
+  "clean_front": {
+    "calls": [
+      {
+        "seed": 241813,
+        "join_ratio": 1.0288106203079224,
+        "bright": 0.00040456443878583075,
+        "structure_L": 11.302847862243652
+      },
+      {
+        "seed": 241814,
+        "join_ratio": 1.0332491397857666,
+        "bright": 0.0005354529336871289,
+        "structure_L": 11.546422958374023
+      },
+      {
+        "seed": 241815,
+        "join_ratio": 0.9947077035903931,
+        "bright": 0.0003450696683761497,
+        "structure_L": 11.552395820617676
+      },
+      {
+        "seed": 241816,
+        "join_ratio": 0.9859127998352051,
+        "bright": 0.00017848431122904297,
+        "structure_L": 10.259787559509277
+      },
+      {
+        "seed": 241817,
+        "join_ratio": 0.9766514301300049,
+        "bright": 0.0011125522066610346,
+        "structure_L": 11.664875030517578
+      },
+      {
+        "seed": 241818,
+        "join_ratio": 1.0017262697219849,
+        "bright": 0.00010114110969645769,
+        "structure_L": 10.256912231445312
+      },
+      {
+        "seed": 241819,
+        "join_ratio": 0.9950450658798218,
+        "bright": 4.759581632774479e-05,
+        "structure_L": 12.275972366333008
+      },
+      {
+        "seed": 241820,
+        "join_ratio": 0.9972994327545166,
+        "bright": 0.00012493901786033007,
+        "structure_L": 10.524799346923828
+      }
+    ],
+    "selected_seed": 241816,
+    "edited_px": 168082,
+    "sha256": "65567b09f0619b020f074ff32a9845b51cb935cdb17f0ee30e2d9bd845e6251f"
+  },
+  "behind_animals": {
+    "fit": {
+      "train": 91036,
+      "selection": 121681,
+      "audit": 121624,
+      "method": "scale",
+      "audit_absrel": {
+        "input_gauge": 0.07449023333474597,
+        "scale": 0.025750384330383846,
+        "scale_shift": 0.027921400332167445
+      },
+      "selected_audit": 0.025750384330383846,
+      "scale": 1.080274710792223,
+      "shift_m": 0.0
+    },
+    "candidates": 25709,
+    "added": 25664,
+    "animal_px": 67195,
+    "ground_px": 27336
+  },
+  "sky_reference_L": [
+    56.0819091796875,
+    27.843137741088867
+  ],
+  "sliver_px": 91120,
+  "panorama": {
+    "calls": [
+      {
+        "window": [
+          0,
+          1536
+        ],
+        "seed": 241613,
+        "join_ratio": 0.9534475803375244,
+        "penalty": 3.271932335386703
+      },
+      {
+        "window": [
+          0,
+          1536
+        ],
+        "seed": 241614,
+        "join_ratio": 1.010343074798584,
+        "penalty": 2.2007229884243946
+      },
+      {
+        "window": [
+          0,
+          1536
+        ],
+        "seed": 241615,
+        "join_ratio": 1.0025662183761597,
+        "penalty": 2.1432269748416912
+      },
+      {
+        "window": [
+          0,
+          1536
+        ],
+        "seed": 241616,
+        "join_ratio": 1.0997090339660645,
+        "penalty": 2.200246815119137
+      },
+      {
+        "window": [
+          0,
+          1536
+        ],
+        "seed": 241617,
+        "join_ratio": 0.9079344272613525,
+        "penalty": 2.467771158934786
+      },
+      {
+        "window": [
+          0,
+          1536
+        ],
+        "seed": 241618,
+        "join_ratio": 1.1037685871124268,
+        "penalty": 1.64177431338556
+      },
+      {
+        "window": [
+          0,
+          1536
+        ],
+        "harmonize": [
+          64,
+          0.4
+        ],
+        "join_ratio": 0.7597682476043701
+      },
+      {
+        "window": [
+          0,
+          1536
+        ],
+        "selected_seed": 241618,
+        "edited_px": 631740
+      },
+      {
+        "window": [
+          1021,
+          2557
+        ],
+        "seed": 241713,
+        "join_ratio": 0.9903193116188049,
+        "penalty": 0.5493373067937937
+      },
+      {
+        "window": [
+          1021,
+          2557
+        ],
+        "seed": 241714,
+        "join_ratio": 0.9533752202987671,
+        "penalty": 0.07968213058419243
+      },
+      {
+        "window": [
+          1021,
+          2557
+        ],
+        "seed": 241715,
+        "join_ratio": 0.9292614459991455,
+        "penalty": 0.0007517182130584193
+      },
+      {
+        "window": [
+          1021,
+          2557
+        ],
+        "seed": 241716,
+        "join_ratio": 0.9261255860328674,
+        "penalty": 0.27963917525773196
+      },
+      {
+        "window": [
+          1021,
+          2557
+        ],
+        "seed": 241717,
+        "join_ratio": 0.9100449085235596,
+        "penalty": 0.024806701030927834
+      },
+      {
+        "window": [
+          1021,
+          2557
+        ],
+        "seed": 241718,
+        "join_ratio": 1.0050270557403564,
+        "penalty": 0.0007517182130584193
+      },
+      {
+        "window": [
+          1021,
+          2557
+        ],
+        "harmonize": [
+          64,
+          0.4
+        ],
+        "join_ratio": 0.8410317301750183
+      },
+      {
+        "window": [
+          1021,
+          2557
+        ],
+        "selected_seed": 241715,
+        "edited_px": 623284
+      },
+      {
+        "window": [
+          0,
+          1536
+        ],
+        "seed": 241713,
+        "join_ratio": 0.9770011901855469,
+        "penalty": 0.0,
+        "vertical": true
+      },
+      {
+        "window": [
+          0,
+          1536
+        ],
+        "seed": 241714,
+        "join_ratio": 1.1525077819824219,
+        "penalty": 0.04395980834960937,
+        "vertical": true
+      },
+      {
+        "window": [
+          0,
+          1536
+        ],
+        "seed": 241715,
+        "join_ratio": 0.9565511345863342,
+        "penalty": 0.0,
+        "vertical": true
+      },
+      {
+        "window": [
+          0,
+          1536
+        ],
+        "selected_seed": 241715,
+        "edited_px": 860160,
+        "vertical": true
+      },
+      {
+        "window": [
+          1021,
+          2557
+        ],
+        "seed": 241813,
+        "join_ratio": 0.9707922339439392,
+        "penalty": 0.0,
+        "vertical": true
+      },
+      {
+        "window": [
+          1021,
+          2557
+        ],
+        "seed": 241814,
+        "join_ratio": 1.0959064960479736,
+        "penalty": 0.0,
+        "vertical": true
+      },
+      {
+        "window": [
+          1021,
+          2557
+        ],
+        "seed": 241815,
+        "join_ratio": 1.0824403762817383,
+        "penalty": 0.0,
+        "vertical": true
+      },
+      {
+        "window": [
+          1021,
+          2557
+        ],
+        "selected_seed": 241813,
+        "edited_px": 596336,
+        "vertical": true
+      }
+    ],
+    "shape": [
+      1376,
+      2557,
+      3
+    ],
+    "vband": 0,
+    "pad": 256,
+    "sha256": "ccd6794e6dc300dd973a53a0aa1f37b84e9dcbff2ae6fb8113576a24c2bdd81e"
+  },
+  "replaced_anchor": {
+    "band_px": 133264,
+    "ground_px": 27336,
+    "splats": 40127
+  },
+  "crops": [
+    {
+      "yaw": 0.0,
+      "missing_px": 585884,
+      "fit": {
+        "train": 89523,
+        "selection": 119216,
+        "audit": 119463,
+        "method": "scale_shift",
+        "audit_absrel": {
+          "input_gauge": 0.31292940775300715,
+          "scale": 0.056650202950147,
+          "scale_shift": 0.034231844114431365
+        },
+        "selected_audit": 0.034231844114431365,
+        "scale": 0.8178944255350976,
+        "shift_m": -1.3807810676721888
+      },
+      "candidates": 146480,
+      "added": 146420
+    },
+    {
+      "yaw": -20.0,
+      "missing_px": 404239,
+      "fit": {
+        "train": 119564,
+        "selection": 160033,
+        "audit": 160137,
+        "method": "scale_shift",
+        "audit_absrel": {
+          "input_gauge": 0.1627139888383382,
+          "scale": 0.10540622239953157,
+          "scale_shift": 0.04821902454855498
+        },
+        "selected_audit": 0.04821902454855498,
+        "scale": 0.9254120640343501,
+        "shift_m": -1.6113768372723458
+      },
+      "candidates": 100647,
+      "added": 100224
+    },
+    {
+      "yaw": 20.0,
+      "missing_px": 384770,
+      "fit": {
+        "train": 120471,
+        "selection": 160284,
+        "audit": 160645,
+        "method": "scale_shift",
+        "audit_absrel": {
+          "input_gauge": 0.45664897139308946,
+          "scale": 0.07509881591398382,
+          "scale_shift": 0.05304086218841131
+        },
+        "selected_audit": 0.05304086218841131,
+        "scale": 0.7526255165723176,
+        "shift_m": -1.1670094417237402
+      },
+      "candidates": 96314,
+      "added": 95901
+    },
+    {
+      "yaw": -40.0,
+      "missing_px": 374706,
+      "fit": {
+        "train": 120238,
+        "selection": 160292,
+        "audit": 159822,
+        "method": "scale_shift",
+        "audit_absrel": {
+          "input_gauge": 0.12820542942565405,
+          "scale": 0.1374151624351378,
+          "scale_shift": 0.10327986464240724
+        },
+        "selected_audit": 0.10327986464240724,
+        "scale": 1.086499751925057,
+        "shift_m": -2.192873743894332
+      },
+      "candidates": 93753,
+      "added": 93491
+    },
+    {
+      "yaw": 40.0,
+      "missing_px": 373567,
+      "fit": {
+        "train": 120148,
+        "selection": 160136,
+        "audit": 160050,
+        "method": "scale_shift",
+        "audit_absrel": {
+          "input_gauge": 0.52328019664497,
+          "scale": 0.10566869493961129,
+          "scale_shift": 0.07445618676914872
+        },
+        "selected_audit": 0.07445618676914872,
+        "scale": 0.6944294384520209,
+        "shift_m": -0.7961392962456499
+      },
+      "candidates": 93438,
+      "added": 93222
+    }
+  ],
+  "added": 554922
+}

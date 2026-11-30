@@ -1,0 +1,363 @@
+{
+  "source": 40,
+  "yaws": [
+    -20.0,
+    20.0,
+    -40.0,
+    40.0
+  ],
+  "halo_px": 6,
+  "candidates": 3,
+  "version": 4,
+  "v2": {
+    "clean_candidates": 5,
+    "bright_weight": 30.0,
+    "band": 32,
+    "vband": 0,
+    "pano_candidates": 6,
+    "harmonize": [
+      64,
+      0.4
+    ],
+    "border_px": 8,
+    "sky_weight": 1.0
+  },
+  "negative_extra": ", storm clouds, dark clouds, dramatic sky, lone tree, isolated tree, acacia, savanna, sunlit patch, bright spot, glare, puddle",
+  "v3": {
+    "clean_candidates": 8,
+    "structure_weight": 0.125,
+    "clean_init": "sideways",
+    "clean_strength": 0.6
+  },
+  "v4": {
+    "haze_weight": 8.0,
+    "colour_band": 14,
+    "colour_pad": 3
+  },
+  "colour_grown_px": 258,
+  "clean_front": {
+    "calls": [
+      {
+        "seed": 241813,
+        "join_ratio": 1.0288106203079224,
+        "bright": 0.00040456443878583075,
+        "structure_L": 11.302847862243652
+      },
+      {
+        "seed": 241814,
+        "join_ratio": 1.0332491397857666,
+        "bright": 0.0005354529336871289,
+        "structure_L": 11.546422958374023
+      },
+      {
+        "seed": 241815,
+        "join_ratio": 0.9947077035903931,
+        "bright": 0.0003450696683761497,
+        "structure_L": 11.552395820617676
+      },
+      {
+        "seed": 241816,
+        "join_ratio": 0.9859127998352051,
+        "bright": 0.00017848431122904297,
+        "structure_L": 10.259787559509277
+      },
+      {
+        "seed": 241817,
+        "join_ratio": 0.9766514301300049,
+        "bright": 0.0011125522066610346,
+        "structure_L": 11.664875030517578
+      },
+      {
+        "seed": 241818,
+        "join_ratio": 1.0017262697219849,
+        "bright": 0.00010114110969645769,
+        "structure_L": 10.256912231445312
+      },
+      {
+        "seed": 241819,
+        "join_ratio": 0.9950450658798218,
+        "bright": 4.759581632774479e-05,
+        "structure_L": 12.275972366333008
+      },
+      {
+        "seed": 241820,
+        "join_ratio": 0.9972994327545166,
+        "bright": 0.00012493901786033007,
+        "structure_L": 10.524799346923828
+      }
+    ],
+    "selected_seed": 241816,
+    "edited_px": 168082,
+    "sha256": "65567b09f0619b020f074ff32a9845b51cb935cdb17f0ee30e2d9bd845e6251f"
+  },
+  "behind_animals": {
+    "fit": {
+      "train": 91036,
+      "selection": 121681,
+      "audit": 121624,
+      "method": "scale",
+      "audit_absrel": {
+        "input_gauge": 0.07449023333474597,
+        "scale": 0.025750384330383846,
+        "scale_shift": 0.027921400332167445
+      },
+      "selected_audit": 0.025750384330383846,
+      "scale": 1.080274710792223,
+      "shift_m": 0.0
+    },
+    "candidates": 25709,
+    "added": 25664,
+    "animal_px": 67195,
+    "ground_px": 27336
+  },
+  "sky_reference_L": [
+    56.0819091796875,
+    27.843137741088867
+  ],
+  "panorama": {
+    "calls": [
+      {
+        "window": [
+          0,
+          1536
+        ],
+        "seed": 241613,
+        "join_ratio": 0.9534475803375244,
+        "penalty": 3.271932335386703
+      },
+      {
+        "window": [
+          0,
+          1536
+        ],
+        "seed": 241614,
+        "join_ratio": 1.010343074798584,
+        "penalty": 2.2007229884243946
+      },
+      {
+        "window": [
+          0,
+          1536
+        ],
+        "seed": 241615,
+        "join_ratio": 1.0025662183761597,
+        "penalty": 2.1432269748416912
+      },
+      {
+        "window": [
+          0,
+          1536
+        ],
+        "seed": 241616,
+        "join_ratio": 1.0997090339660645,
+        "penalty": 2.200246815119137
+      },
+      {
+        "window": [
+          0,
+          1536
+        ],
+        "seed": 241617,
+        "join_ratio": 0.9079344272613525,
+        "penalty": 2.467771158934786
+      },
+      {
+        "window": [
+          0,
+          1536
+        ],
+        "seed": 241618,
+        "join_ratio": 1.1037685871124268,
+        "penalty": 1.64177431338556
+      },
+      {
+        "window": [
+          0,
+          1536
+        ],
+        "harmonize": [
+          64,
+          0.4
+        ],
+        "join_ratio": 0.7597682476043701
+      },
+      {
+        "window": [
+          0,
+          1536
+        ],
+        "selected_seed": 241618,
+        "edited_px": 631740
+      },
+      {
+        "window": [
+          1021,
+          2557
+        ],
+        "seed": 241713,
+        "join_ratio": 0.9903193116188049,
+        "penalty": 0.5493373067937937
+      },
+      {
+        "window": [
+          1021,
+          2557
+        ],
+        "seed": 241714,
+        "join_ratio": 0.9533752202987671,
+        "penalty": 0.07968213058419243
+      },
+      {
+        "window": [
+          1021,
+          2557
+        ],
+        "seed": 241715,
+        "join_ratio": 0.9292614459991455,
+        "penalty": 0.0007517182130584193
+      },
+      {
+        "window": [
+          1021,
+          2557
+        ],
+        "seed": 241716,
+        "join_ratio": 0.9261255860328674,
+        "penalty": 0.27963917525773196
+      },
+      {
+        "window": [
+          1021,
+          2557
+        ],
+        "seed": 241717,
+        "join_ratio": 0.9100449085235596,
+        "penalty": 0.024806701030927834
+      },
+      {
+        "window": [
+          1021,
+          2557
+        ],
+        "seed": 241718,
+        "join_ratio": 1.0050270557403564,
+        "penalty": 0.0007517182130584193
+      },
+      {
+        "window": [
+          1021,
+          2557
+        ],
+        "harmonize": [
+          64,
+          0.4
+        ],
+        "join_ratio": 0.8410317301750183
+      },
+      {
+        "window": [
+          1021,
+          2557
+        ],
+        "selected_seed": 241715,
+        "edited_px": 623284
+      }
+    ],
+    "shape": [
+      864,
+      2557,
+      3
+    ],
+    "vband": 0,
+    "pad": 0,
+    "sha256": "4ef90cf28b52fb1557b0c1b13ef257a19945dd116d3f162b865dd4513751572b"
+  },
+  "replaced_anchor": {
+    "band_px": 126372,
+    "ground_px": 27336,
+    "splats": 38408
+  },
+  "crops": [
+    {
+      "yaw": -20.0,
+      "missing_px": 295122,
+      "fit": {
+        "train": 68995,
+        "selection": 91871,
+        "audit": 91834,
+        "method": "scale_shift",
+        "audit_absrel": {
+          "input_gauge": 0.21345569946940185,
+          "scale": 0.10574005685081933,
+          "scale_shift": 0.09308797891637832
+        },
+        "selected_audit": 0.09308797891637832,
+        "scale": 1.1715800592252827,
+        "shift_m": 0.780483740454818
+      },
+      "candidates": 73550,
+      "added": 73267
+    },
+    {
+      "yaw": 20.0,
+      "missing_px": 282664,
+      "fit": {
+        "train": 69148,
+        "selection": 92440,
+        "audit": 91912,
+        "method": "scale_shift",
+        "audit_absrel": {
+          "input_gauge": 0.02831934794150681,
+          "scale": 0.02827570476182295,
+          "scale_shift": 0.027964447336526477
+        },
+        "selected_audit": 0.027964447336526477,
+        "scale": 0.9926623248285377,
+        "shift_m": 0.07495942137989478
+      },
+      "candidates": 70785,
+      "added": 70458
+    },
+    {
+      "yaw": -40.0,
+      "missing_px": 244375,
+      "fit": {
+        "train": 75290,
+        "selection": 100713,
+        "audit": 101099,
+        "method": "scale",
+        "audit_absrel": {
+          "input_gauge": 0.31454733114067635,
+          "scale": 0.12079780516038718,
+          "scale_shift": 0.13409353194312346
+        },
+        "selected_audit": 0.12079780516038718,
+        "scale": 1.4578851452551778,
+        "shift_m": 0.0
+      },
+      "candidates": 61278,
+      "added": 61117
+    },
+    {
+      "yaw": 40.0,
+      "missing_px": 243433,
+      "fit": {
+        "train": 74016,
+        "selection": 98450,
+        "audit": 98374,
+        "method": "scale_shift",
+        "audit_absrel": {
+          "input_gauge": 0.0752462778130823,
+          "scale": 0.06736588951420192,
+          "scale_shift": 0.06044633679549072
+        },
+        "selected_audit": 0.06044633679549072,
+        "scale": 0.9060272422388096,
+        "shift_m": 0.6076978433539753
+      },
+      "candidates": 60752,
+      "added": 60599
+    }
+  ],
+  "added": 291105
+}

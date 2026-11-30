@@ -207,6 +207,24 @@ v1의 남은 결함 중 Front 시점이 앵커와 달라 보이는 문제(먹구
 - 정거장이 더한 가우시안이 3.8만 개(v2)에서 1.5만 개로 줄었다. 프레임 123의 아래쪽이 정거장 대신 공유 배경으로 바뀌었다. 보이는 이음선은 3,364로 공유 배경 중 가장 적다(경계 픽셀당 0.146). 경계 그래디언트 비는 0.9995로 v2(0.853)보다 나쁘다.
 - 거울 채우기를 바깥 그리기 **전에** 넣었더니 왼쪽 접합이 위아래로 곧은 경계가 됐다. 반사된 숲과 생성된 하늘이 접합에서 바로 만난다. 프레임 123과 Rear 시점에서 보인다. [프레임 123](evidence/frame-123-v5.jpg) v6는 바깥 그리기를 먼저 하고, 틈만 거울 채우기로 바꿔 주변에 포아송으로 잇는다.
 
+**v6: 틈은 바깥 그리기 뒤에 거울로 바꾼다.** SDXL이 양옆과 함께 틈을 채운 뒤, 틈 픽셀만 거울 채우기로 바꾸고 SDXL이 그린 주변에 포아송으로 잇는다. 왼쪽 접합의 곧은 경계가 사라졌다. 왼쪽 위의 어두운 얼룩은 질감 있는 옅은 숲이 됐다. [파노라마](evidence/panorama-v6.jpg) · [검사 그리드](evidence/inspect-base-sb6.jpg) · [프레임 123, v2](evidence/frame-123-v2.jpg) · [프레임 123, v6](evidence/frame-123-v6.jpg)
+
+| 조건 (모두 `--edge-aware --depth-poisson`) | 보이는 이음선 | 경계 그래디언트 비 | 경계 픽셀당 이음선 | 고립 가우시안 (A / B) | 정거장 가우시안 |
+|---|---:|---:|---:|---:|---:|
+| 기준선 (옵션 없음) | 2,995 | 0.902 | 0.153 | 3,787 / 3,107 | |
+| 공유 배경 v1 | 5,182 | 0.965 | 0.176 | 248 / 379 | |
+| v2 | 3,389 | **0.853** | **0.136** | 300 / 351 | 38,010 |
+| v3 (다리) | 4,277 | 0.907 | 0.156 | 450 / 279 | |
+| v4 | 4,217 | 0.914 | 0.165 | 197 / 362 | |
+| v5 (위아래 확장) | **3,364** | 0.9995 | 0.146 | 199 / 421 | 14,637 |
+| v6 | 3,498 | 1.024 | 0.144 | 199 / 400 | 14,358 |
+
+검사 카메라 detached는 v2부터 모두 같다(62 / 85 / 74 / 54). 이 지표는 앵커 가우시안 중 소에 속한 것만 센다. v2부터 소 가우시안이 바뀌지 않았기 때문이다.
+
+- 눈으로 보면 v6가 뒤쪽·사선 시점에서 가장 깨끗하다. 소 자리 둔덕, 하늘 얼룩, 화면 위아래 줄무늬가 줄었다. 경계 그래디언트 비는 반대로 v2가 가장 좋다. v5·v6는 위아래 띠를 정거장 대신 공유 배경이 덮으면서 출처 경계가 하늘과 가까운 땅으로 옮겨 갔다. 그 경계의 대비가 비율을 올린 것으로 보지만 확인하지 않았다.
+- v4부터 왼쪽 파노라마에 물결 같은 둔덕이 생겼다. 사선 시점에서 파도처럼 보인다. v7은 negative prompt로 이것을 줄여 본다.
+- 남은 결함: 뒤쪽 시점에서 왼쪽 위 언덕 능선 주변에 작은 점들이 뜬다. 정거장·틈 보정이 더한 가우시안이다. 늦은 단계 가우시안 중 작은 고립 덩어리만 지우는 필터를 시험했지만, 연결 반지름을 좁히면 점이 남고 넓히면 능선과 헛간 옆 틈이 다시 열렸다. 넣지 않았다.
+
 ## 재현
 
 ~~~sh
@@ -217,6 +235,7 @@ EA=--edge-aware BLEND=--depth-poisson FROM=runs/meadow-edge scripts/meadow_pipel
 EA=--edge-aware BLEND="--depth-poisson --panorama" FROM=runs/meadow-edge scripts/meadow_pipeline.sh runs/meadow-edge-dp-pano
 EA=--edge-aware BLEND=--depth-poisson SB=--shared-background ANCHORS=runs/meadow-edge scripts/meadow_pipeline.sh runs/meadow-edge-dp-sb
 EA=--edge-aware BLEND=--depth-poisson SB="--shared-background 2" ANCHORS=runs/meadow-edge scripts/meadow_pipeline.sh runs/meadow-sb2a
+EA=--edge-aware BLEND=--depth-poisson SB="--shared-background 6" ANCHORS=runs/meadow-edge scripts/meadow_pipeline.sh runs/meadow-sb6a   # 3..7도 같은 방식, --shared-seed N으로 시드 변경
 python -m reconstruction.meadow_dust --world OUT/expanded/explore/world.npz --path OUT/expanded/explore/world.json \
   --anchor-rgbd BASE/world/Front-rgbd.npz --boxes-from BASE/expanded/explore/world.npz --frames 41 102 123 --seam-every 6 --output DUST
 python -m reconstruction.meadow_seam_by_station --run OUT --output SEAMS/OUT.json          # 파노라마가 있으면 plate 정렬도 잰다
