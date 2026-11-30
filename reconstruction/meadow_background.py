@@ -77,6 +77,8 @@ NEGATIVE_V7 = ", bumpy terrain, mounds, hummocks, wavy hills, ripples, dunes, te
 # camera that moves sideways looks through a gap there and stations fill it with specks at crest
 # depth. The dome is the panorama's sky, continued down behind the hills by diffusion, lifted at
 # a fixed far depth behind everything (half-resolution crops at yaw 0 and +-40: it is smooth).
+# Version 13: v10 with the near ground below the anchor mirrored instead of outpainted (v12's prompt
+# still drew tall tufts there); SDXL extends only the sky. v12 is a branch, not kept.
 # Version 12: v10 (not v11) with its own prompt for the above/below outpaint: the landscape prompt's
 # "uneven pasture grass in the foreground" drew dark, tall tufts in the near ground the rear camera sees.
 NEAR_GROUND = ("Detailed landscape photograph of an Alpine pasture in golden late afternoon side light. "
@@ -526,8 +528,14 @@ def build(pipe, depth_model, renderer, cloud, front_rgb, front_depth, out, seed,
         tall[pad:pad + pano.shape[0]] = pano
         known = np.zeros(tall.shape[:2], bool)
         known[pad:pad + pano.shape[0]] = True
+        if VERSION >= 13:
+            # The near ground below the anchor is mirrored from the rows above it, not generated.
+            h0 = pano.shape[0]
+            rows = np.arange(pad + h0, tall.shape[0])
+            tall[rows] = tall[np.maximum(2 * (pad + h0 - 1) - rows, pad)]
+            known[rows] = True
         tall_embeddings = embeddings
-        if VERSION >= 12:
+        if VERSION == 12:
             from .meadow_expand import NEGATIVE
 
             tall_embeddings = encode(pipe, NEAR_GROUND, NEGATIVE + ", visible sun, sun disc, lens flare"
