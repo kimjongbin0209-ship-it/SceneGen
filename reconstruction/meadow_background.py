@@ -73,6 +73,12 @@ V5 = {"pad": 256, "band": 48, "vband": 24, "candidates": 3}
 # Version 7: v6 with negatives against the wavy, mound-covered slopes the panorama drew on the left
 # since v4 (they read as waves at oblique views).
 NEGATIVE_V7 = ", bumpy terrain, mounds, hummocks, wavy hills, ripples, dunes, terraces"
+# Version 8: v7 plus a sky dome. Rotation-only crops never see the sky behind a hill crest, so a
+# camera that moves sideways looks through a gap there and stations fill it with specks at crest
+# depth. The dome is the panorama's sky, continued down behind the hills by diffusion, lifted at
+# a fixed far depth behind everything (half-resolution crops at yaw 0 and +-40: it is smooth).
+V8 = {"depth_m": 150.0, "margin_px": 80, "yaws": (0.0, -40.0, 40.0), "scale": 0.5}
+DOME_SOURCE = SOURCE + 10
 # Version 6: v5 put the mirrored slivers in before outpainting, so the left/right join became a
 # straight full-height edge between mirrored forest and generated sky. v6 outpaints first (as v2)
 # and then replaces the slivers with the mirror, Poisson-joined to what SDXL drew around them.
@@ -225,6 +231,26 @@ def sky_penalty(depth_model, reference, weight, haze_weight=0.0):
         return weight * (max(0.0, mean - float(L.mean())) / 10 + 2 * float((L < low - 10).mean())) + extra
 
     return score
+
+
+def sky_dome(pano, depth_model, margin):
+    """The panorama's sky continued down behind the hills: (image, mask of the dome's rows)."""
+    sky = sky_mask(depth_model.estimate(pano)[0])
+    h, w = sky.shape
+    has = sky.any(axis=0)
+    lowest = (h - 1 - np.argmax(sky[::-1], axis=0)).astype("f4")
+    # Columns where a tree hides all sky take the sky line of their neighbours.
+    lowest = np.interp(np.arange(w), np.nonzero(has)[0], lowest[has]) if has.any() else np.full(w, -1.0)
+    # A crest seen from a little to the side hides sky a few columns over: widen sideways.
+    lowest = cv2.dilate(lowest.astype("f4")[None], np.ones((1, 61), "u1"))[0].astype(int)
+    dome = np.arange(h)[:, None] <= (lowest + margin)[None, :]
+    small = (w // 4, h // 4)
+    # Continue the sky only from sky pixels: everything else is hole, so no hill colour bleeds in.
+    hole = cv2.resize((~sky).astype("u1"), small, interpolation=cv2.INTER_NEAREST)
+    filled = cv2.inpaint(cv2.resize(pano, small, interpolation=cv2.INTER_AREA), hole, 9, cv2.INPAINT_TELEA)
+    filled = cv2.GaussianBlur(cv2.resize(filled, (w, h), interpolation=cv2.INTER_LINEAR), (0, 0), 3)
+    image = np.where(sky[..., None], pano, filled)
+    return np.where(dome[..., None], image, 0).astype("u1"), dome
 
 
 def animal_mask(depth, max_depth=20.0, halo=HALO):
@@ -533,6 +559,25 @@ def build(pipe, depth_model, renderer, cloud, front_rgb, front_depth, out, seed,
         layers.append(layer)
         record["crops"].append({"yaw": yaw, "missing_px": int(region.sum()), **info})
         print("shared background", f"{yaw:+.0f}", int(region.sum()), len(layer), flush=True)
+
+    if VERSION >= 8:
+        dome, dome_mask = sky_dome(pano, depth_model, V8["margin_px"])
+        Image.fromarray(dome).save(out / "sky-dome.png")
+        record["dome"] = {**V8, "pano_px": int(dome_mask.sum()), "crops": []}
+        for yaw in V8["yaws"]:
+            cam = taller(camera_at(0.0, 0.0, yaw, size=GRID), 2 * pad * GRID[1] // sdxl.SIZE[1])
+            cam = cam.resized(int(cam.width * V8["scale"]), int(cam.height * V8["scale"]))
+            view = cam.resized(sdxl.SIZE[0], cam.height * sdxl.SIZE[0] // cam.width)
+            plate, covered = meadow_panorama.plate(dome, native, view)
+            inside, _ = meadow_panorama.plate(dome_mask.astype("u1") * 255, native, view)
+            size = (cam.width, cam.height)
+            region = (cv2.resize(inside, size, interpolation=cv2.INTER_AREA) > 127) & (
+                cv2.resize(covered.astype("f4"), size, interpolation=cv2.INTER_AREA) > 0.99)
+            small = cv2.resize(plate, size, interpolation=cv2.INTER_AREA)
+            layer = surface(cam, small, np.full(size[::-1], V8["depth_m"], "f4"), region, DOME_SOURCE)
+            layers.append(layer)
+            record["dome"]["crops"].append({"yaw": yaw, "region_px": int(region.sum()), "splats": len(layer)})
+            print("sky dome", f"{yaw:+.0f}", int(region.sum()), len(layer), flush=True)
 
     if VERSION == 3:  # bridges extrude the silhouette into fins at oblique views; not kept after v3
         small = cv2.resize(front_rgb, GRID, interpolation=cv2.INTER_AREA)
