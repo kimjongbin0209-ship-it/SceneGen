@@ -17,7 +17,7 @@ Both tours advance into the scene while sweeping left and right. The terrace sce
 
 Do nearby views stay more consistent if their extensions share an image state during denoising and enter 3D at a common depth scale? We compare a pipeline that does this with independent outpainting followed by depth and color alignment. The three scenes use matched camera poses for the comparison. The record includes a case where a real wall edge makes a seam metric rise. [Settings and measured results](submission/evidence/unified/selection.json)
 
-The method builds on existing work in overlapping diffusion crops and panoramic Gaussian scene generation. Our study evaluates these ideas in a short-range, anchor-preserving setting and traces a disagreement between the fixed-coordinate metric and the rendered scene. It measures the combined pipeline. A factorized follow-up would vary crop synchronization with the lift fixed, then vary depth alignment with the RGB panorama fixed. A visibility-aware evaluation could track the same surfaces as the camera moves. [MultiDiffusion](https://arxiv.org/abs/2302.08113) · [SyncTweedies](https://arxiv.org/abs/2403.14370) · [DreamScene360](https://arxiv.org/abs/2404.06903)
+The method builds on existing work in overlapping diffusion crops and panoramic Gaussian scene generation. Our study evaluates these ideas in a short-range, anchor-preserving setting and traces a disagreement between the fixed-coordinate metric and the rendered scene. The matched benchmark measures the combined pipeline. The controlled Tea Terraces study then varies crop coupling and depth calibration separately. A visibility-aware evaluation could track the same surfaces as the camera moves. [MultiDiffusion](https://arxiv.org/abs/2302.08113) · [SyncTweedies](https://arxiv.org/abs/2403.14370) · [DreamScene360](https://arxiv.org/abs/2404.06903)
 
 ## Model architecture
 
@@ -42,6 +42,10 @@ The example traces one run from its SDXL anchor through the edited canvas and me
 | Alpine Pasture | 99.919% → 99.999% | 19.18 → 4.99 |
 
 The coverage values use the common 97-frame path. The RGB score uses fixed pixel pairs spanning the original joins. During the Indigo Lane right turn, the original coordinates cross a cream wall and a dark post in the new render, which raises the pooled score. [Annotated result](submission/figures/unified/anime-indigo-lane/join-diagnostic.jpg) · [Per-view measurements](submission/evidence/unified/indigo-lane-join-diagnostic.json)
+
+## Controlled Tea Terraces comparisons
+
+Both pairs use the same 289 camera poses. The fixed-geometry comparison reduces the old-seam RGB jump from 9.55 to 8.77 with shared denoising. The fixed-RGB comparison changes it from 8.97 to 8.77 with a shared depth scale, while held-out depth error increases slightly. [Denoising video](submission/comparison/tea-terraces/denoising.mp4) · [Depth-alignment video](submission/comparison/tea-terraces/depth-alignment.mp4) · [Measurements and controls](submission/comparison/tea-terraces/README.md)
 
 ## Reproduce on KCLOUD
 

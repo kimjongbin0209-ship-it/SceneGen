@@ -19,7 +19,7 @@
 
 We study whether enforcing agreement during image generation improves short lateral tours of prompt-generated scenes. The independent baseline outpaints separately, aligns depth using a LucidDreamer-style camera-ray correction, and repairs overlap color. The other pipeline shares the SDXL crop updates and lifts one anchor-calibrated panorama. The matched-camera comparison measures both pipelines end to end.
 
-The project records a failure mode of fixed seam coordinates in addition to the benchmark scores. A natural edge can enter the sampled region after generation and increase the score. A controlled follow-up can vary crop synchronization with the lift fixed, then vary depth alignment with the panorama fixed. [LucidDreamer](https://arxiv.org/abs/2311.13384) · [MultiDiffusion](https://arxiv.org/abs/2302.08113) · [SyncTweedies](https://arxiv.org/abs/2403.14370) · [DreamScene360](https://arxiv.org/abs/2404.06903)
+The project records a failure mode of fixed seam coordinates in addition to the benchmark scores. A natural edge can enter the sampled region after generation and increase the score. A controlled Tea Terraces study varies crop synchronization with the lift fixed, then varies depth alignment with RGB and raw depth fixed. [LucidDreamer](https://arxiv.org/abs/2311.13384) · [MultiDiffusion](https://arxiv.org/abs/2302.08113) · [SyncTweedies](https://arxiv.org/abs/2403.14370) · [DreamScene360](https://arxiv.org/abs/2404.06903)
 
 ## Model architecture
 
@@ -48,6 +48,10 @@ The project records a failure mode of fixed seam coordinates in addition to the 
 Coverage uses all 97 frames on the shared benchmark route. The RGB difference samples fixed pixel pairs along the baseline joins at the left turn, right turn and retreat. At the Indigo Lane right turn (5.00 s), a screen region containing 72 pairs spans a white wall and dark timber post in the new render. Those pairs add 5.69 points to the pooled change and the other 1,250 pairs contribute −1.15 points. The original score includes all 1,322 pairs. [Three-scene gallery](figures/unified/three-scenes.jpg) · [Measurements](evidence/unified/selection.json) · [Measured right-turn pixels](figures/unified/anime-indigo-lane/join-diagnostic.jpg) · [Per-view diagnosis](evidence/unified/indigo-lane-join-diagnostic.json)
 
 The study includes five independent builds and four synchronized builds. Final runs use anchor seed 483112, panorama seed 483123 and a 512-pixel overlap. They peaked at 16.21 GiB on a single 20 GB KCLOUD GRID A100D-20C. [Complete positive and negative prompts](inputs/unified-scene.json) · [Earlier prompt trials](evidence/unified/prompt-trials.json)
+
+## Controlled Tea Terraces comparisons
+
+The paired videos follow the same existing 12.04-second tour. With fixed geometry, synchronized denoising reduces final overlap latent MAE from 0.11657 to 0.00454 and the old-seam RGB jump from 9.55 to 8.77. With fixed RGB and raw depth, the shared scale gives a smaller RGB-jump reduction from 8.97 to 8.77 and slightly higher error against the held-out anchor depth estimates. [Denoising-only video](comparison/tea-terraces/denoising.mp4) · [Depth-alignment-only video](comparison/tea-terraces/depth-alignment.mp4) · [Controls, metrics and commands](comparison/tea-terraces/README.md)
 
 ## Reproduce on KCLOUD
 
