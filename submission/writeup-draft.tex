@@ -15,49 +15,41 @@
 \begin{document}
 \maketitle
 \begin{abstract}
-Independently inpainted views can extend the same roof or ridgeline in
-different directions. We couple the SDXL updates from both extension
-windows on one latent canvas and lift the resulting RGB panorama into
-one Gaussian field with anchor-calibrated metric depth. Shared image
-coordinates carry the overlap agreement into 3D. We compare this approach with independent
-outpainting plus depth and color alignment on a common 97-frame camera
-path. \emph{Tea Terraces} and \emph{Indigo Lane} are the two representative
-scenes, each with a 12-second camera tour and an interactive Gaussian
-export. \emph{Alpine Pasture} provides a photorealistic comparison. Color
-jumps at the original seams fall in two scenes. In the cel-shaded lane,
-a new wall edge drives the measured increase.
+Lateral motion exposes seams and disocclusions in prompt-generated
+outdoor scenes. We study where to enforce cross-view agreement under
+a single-GPU budget. Our shared-panorama pipeline couples the SDXL crop
+updates during denoising and lifts one anchor-calibrated RGB-D map into a
+Gaussian field. We compare it against independent outpainting with
+depth and color repair on the same 97 camera poses. Coverage improves
+across three scenes, and old-join RGB jumps drop in Tea Terraces and
+Alpine Pasture. In Indigo Lane, a dark post raises the fixed-coordinate
+score because it crosses a former seam sample. The two representative
+villages include 12-second tours and reusable Gaussian exports.
 \end{abstract}
 
-\section{Representative scenes and visual approach}
-\paragraph{Tea Terraces at Golden Hour.}
-The ochre path, stone walls and tiled roofs lead from a nearby farmhouse
-to layered tea terraces and hazy mountains. The prompt pairs
-\textit{opaque gouache and transparent watercolor over fine graphite}
-with warm plaster and violet shadows. The side view reveals the layout
-of the terraces and their relation to the distant hillside.
-
-\paragraph{An Evening on Indigo Lane.}
-An eye-level walk through a cel-shaded Japanese village alternates
-between close eaves and the open road toward a distant ridge. The
-prompt calls for \textit{indigo roofs, coral paving, warm ivory facades}.
-The framing and hard contours make the alignment of roof and wall
-edges visible when the camera turns.
+\section{Research question and representative scenes}
+We ask whether lateral continuity improves when nearby extensions share
+their image state during generation and enter 3D with a common depth
+scale. The independent-view baseline addresses discontinuities with
+geometric and color alignment after generation. A shared camera
+trajectory lets us inspect both variants at equivalent poses.
 
 \begin{figure}[H]
 \centering
-\includegraphics[width=.49\linewidth]{figures/unified/ghibli-tea-valley/tour-still.jpg}\hfill
-\includegraphics[width=.49\linewidth]{figures/unified/anime-indigo-lane/tour-still.jpg}
-\caption{Frames from the representative 12-second tours. Left,
-\emph{Tea Terraces at Golden Hour} as the camera turns toward the
-terraced slope at 8.75\,s. Right, \emph{An Evening on Indigo Lane} as the
-camera looks toward the left eaves at 3.25\,s.}
+\includegraphics[width=\linewidth]{figures/unified/model-overview.png}
+\caption{Model architecture. SDXL encodes the reflected guide and
+updates one latent from both overlapping crop predictions. Anchor and
+panorama depths determine a common scale. Calibrated RGB-D and panorama
+intrinsics define the Gaussian field, which supplies the PLY and tour.}
 \end{figure}
 
-\paragraph{Tour design.}
-The tours translate forward while sweeping from left to right.
-Foreground roofs and walls shift faster than the ridge, showing
-parallax at a constant focal length. Each tour has 289 frames at
-24\,fps, and each Gaussian field has a PLY export for interactive viewing.
+\paragraph{Representative scenes.}
+\emph{Tea Terraces at Golden Hour} uses painted roof lines, a terraced
+hillside and soft aerial perspective. \emph{An Evening on Indigo Lane}
+uses crisp cel-shaded eaves and ivory wall panels along an open road.
+\emph{Alpine Pasture} is the photorealistic comparison. The showcase
+tours sweep left and right while translating forward, so foreground and
+distant surfaces move at different rates.
 
 \clearpage
 \section{Related Work}
@@ -65,7 +57,9 @@ parallax at a constant focal length. Each tour has 289 frames at
 Text2Room~\citep{text2room} inpaints novel views and lifts them into a
 mesh. LucidDreamer~\citep{luciddreamer} aligns new depth to an existing
 cloud and interpolates ray-wise depth corrections at mask boundaries.
-This geometric alignment inspires our independent-view baseline.
+DreamScene360~\citep{dreamscene360} uses monocular panorama depth to
+initialize Gaussian geometry. Our comparison examines where to enforce
+consistency along short outdoor tours.
 
 \paragraph{Diffusion synchronization.}
 MultiDiffusion~\citep{multidiffusion} aggregates overlapping crop
@@ -73,7 +67,7 @@ updates. SyncDiffusion~\citep{syncdiffusion} uses perceptual guidance
 between outputs, and SyncTweedies~\citep{synctweedies} synchronizes clean
 predictions in a shared space.
 
-\section{Model workflow}
+\section{Tea Terraces worked example}
 \begin{figure}[H]
 \centering
 \begin{minipage}{\linewidth}
@@ -86,8 +80,9 @@ narrow stream and terrace contours through the edge}. Negative
 \end{minipage}\par\smallskip
 \includegraphics[width=\linewidth]{figures/unified/ghibli-tea-valley/workflow-detail.jpg}
 \caption{Tea Terraces from SDXL anchor to novel 3DGS view. In (2), the
-colored boxes mark the two crops and the dashed box marks the protected
-core. In (4), the inset is the anchor depth used to scale the wide depth.}
+colored boxes mark the crops and the dashed box marks the protected core.
+In (4), the inset provides the anchor depth. The bottom row traces
+calibrated RGB-D to the frontal and 8.75\,s tour renders of one field.}
 \end{figure}
 
 \paragraph{(1--2) Generate and protect the anchor.}
@@ -130,15 +125,14 @@ and the pasture comparison occupies the bottom row. Model weights,
 seeds, geometry settings and benchmark trajectory are shared.}
 \end{figure}
 
-\paragraph{Project contribution.}
-The baseline generates independent SDXL extensions and aligns their depth
-and color with a LucidDreamer-style ray correction and masked repair.
-Our method couples generation and geometry through a single shared
-panorama. Crop predictions update one latent state at each step. The
-subsequent depth calibration fixes one metric scale before lifting.
-In Tea Terraces, the mean difference between crop clean-latent estimates
-in the overlap drops from 0.2433 at the first step to 0.00454 at the last.
-The matched benchmark evaluates the combined pipeline.
+\paragraph{Study design.}
+The baseline generates separate extensions and aligns depth and color
+with ray correction and masked repair. The panorama variant enforces
+overlap agreement during denoising and uses a common depth scale for
+lifting. Matched cameras, prompts and anchors support an end-to-end
+comparison across three visual regimes. In Tea Terraces, the difference
+between clean latent estimates in the overlap drops from 0.2433 to
+0.00454 over the denoising steps.
 
 \begin{table}[H]
 \centering
@@ -200,12 +194,16 @@ Pooled     & 1322 & 30.32 & 34.86 & $+4.54$ \\
 by the fraction of the 1,322 pairs sampled at that stop.}
 \end{table}
 
-The right-turn wall and post region contributes $+5.69$ points to the
-pooled change from 72 pairs. The other 1,250 pairs together contribute
-$-1.15$. We retain every pair in the reported result. Because the metric
-samples fixed coordinates along the old joins, it responds to scene
-edges that move through those coordinates. The paired video and the
-marked render show which change the pooled score captures.
+The 72 pairs around the right-turn post contribute $+5.69$ points to
+the pooled change and the other 1,250 contribute $-1.15$. This identifies
+a limitation of fixed seam coordinates. A natural edge can enter the
+sampled strip after generation and raise its score.
+
+\paragraph{Research direction.}
+A controlled follow-up would hold the RGB-to-3D lift fixed while varying
+crop synchronization, then hold the panorama fixed while varying depth
+alignment. Tracking co-visible surfaces across poses would help
+distinguish moving structural edges from seam artifacts.
 
 \section{Reproduction and disclosure}
 \texttt{run\_unified\_scene.py} reads the complete prompts, seeds and shared
@@ -221,13 +219,16 @@ the prompts and Codex to implement the pipeline and draft the write-up.
 
 \clearpage
 \setlength{\bibsep}{3pt}
-\begin{thebibliography}{9}
+\begin{thebibliography}{10}
 \small
 \bibitem{text2room} H{\"o}llein et al. Text2Room: Extracting Textured 3D Meshes from
 2D Text-to-Image Models. ICCV, 2023. \href{https://arxiv.org/abs/2303.11989}{Paper}.
 \bibitem{luciddreamer} Chung et al. LucidDreamer: Domain-Free Generation of 3D
 Gaussian Splatting Scenes. IEEE TVCG, 2025. \href{https://arxiv.org/abs/2311.13384}{Paper}.
 \href{https://github.com/luciddreamer-cvlab/LucidDreamer/blob/4ddf48563140c4254c8ce566955d12531b46829c/luciddreamer.py\#L427-L487}{Alignment reference}.
+\bibitem{dreamscene360} Zhou et al. DreamScene360: Unconstrained Text-to-3D
+Scene Generation with Panoramic Gaussian Splatting. ECCV, 2024.
+\href{https://arxiv.org/abs/2404.06903}{Paper}.
 \bibitem{multidiffusion} Bar-Tal et al. MultiDiffusion: Fusing Diffusion
 Paths for Controlled Image Generation. ICML, 2023.
 \href{https://arxiv.org/abs/2302.08113}{Paper}.

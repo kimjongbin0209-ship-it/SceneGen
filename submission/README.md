@@ -15,9 +15,15 @@
 
 **Alpine Pasture at Golden Hour** tests the same pipeline on grazing animals and grassy slopes. The benchmark comparison videos use the same 97 poses at 12 fps across all three scenes. The independent-view baseline is shown on the left and the synchronized result on the right. [Pasture matched comparison](comparison/meadow/comparison.mp4) · [Pasture tour](comparison/meadow/tour.mp4) · [Pasture PLY](comparison/meadow/scene.ply) · [Pasture NPZ](comparison/meadow/world.npz)
 
-## Project contribution
+## Research question and comparison
 
-The independent-view baseline outpaints separately, registers depth with a LucidDreamer-style camera-ray correction, and repairs overlap color. The submitted method couples SDXL's left and right crop updates during generation. A protected anchor provides image context and a metric depth reference. The synchronized panorama supplies one set of image coordinates and one calibrated depth map to the Gaussian lift. This integration carries overlap agreement from the RGB generation stage into the renderable geometry. [MultiDiffusion crop sampling](https://github.com/omerbt/MultiDiffusion/blob/master/panorama.py) · [SyncTweedies clean-prediction synchronization](https://github.com/KAIST-Visual-AI-Group/SyncTweedies) · [LucidDreamer depth correction](https://github.com/luciddreamer-cvlab/LucidDreamer/blob/4ddf48563140c4254c8ce566955d12531b46829c/luciddreamer.py#L427-L487)
+We study whether enforcing agreement during image generation improves short lateral tours of prompt-generated scenes. The independent baseline outpaints separately, aligns depth using a LucidDreamer-style camera-ray correction, and repairs overlap color. The other pipeline shares the SDXL crop updates and lifts one anchor-calibrated panorama. The matched-camera comparison measures both pipelines end to end.
+
+The project records a failure mode of fixed seam coordinates in addition to the benchmark scores. A natural edge can enter the sampled region after generation and increase the score. A controlled follow-up can vary crop synchronization with the lift fixed, then vary depth alignment with the panorama fixed. [LucidDreamer](https://arxiv.org/abs/2311.13384) · [MultiDiffusion](https://arxiv.org/abs/2302.08113) · [SyncTweedies](https://arxiv.org/abs/2403.14370) · [DreamScene360](https://arxiv.org/abs/2404.06903)
+
+## Model architecture
+
+![Anchor generation, synchronized outpainting, depth calibration and Gaussian scene rendering](figures/unified/model-overview.png)
 
 ## Tea Terraces workflow
 
