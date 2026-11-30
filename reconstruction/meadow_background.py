@@ -77,7 +77,13 @@ NEGATIVE_V7 = ", bumpy terrain, mounds, hummocks, wavy hills, ripples, dunes, te
 # camera that moves sideways looks through a gap there and stations fill it with specks at crest
 # depth. The dome is the panorama's sky, continued down behind the hills by diffusion, lifted at
 # a fixed far depth behind everything (half-resolution crops at yaw 0 and +-40: it is smooth).
-# Version 11: v10 redrawing less of the anchor for the Front view: the low-strength join repaint
+# Version 12: v10 (not v11) with its own prompt for the above/below outpaint: the landscape prompt's
+# "uneven pasture grass in the foreground" drew dark, tall tufts in the near ground the rear camera sees.
+NEAR_GROUND = ("Detailed landscape photograph of an Alpine pasture in golden late afternoon side light. "
+               "Short, evenly sunlit grass close to the camera continues the same meadow, a pale sky above "
+               "the hills. Ground level wide-angle photograph.")
+NEGATIVE_V12 = ", tall grass, grass tufts, dark patches, deep shadows, mud, rocks"
+# Version 11 (a branch, not kept by v12): v10 redrawing less of the anchor for the Front view: the low-strength join repaint
 # reaches 16 px (not 64) into the anchor, and the above/below outpaint 8 px (not 24).
 V11 = {"harmonize_inside": 16, "vband": 8}
 # Version 10: v9 without the anchor splats on the animals' outer 2 px.
@@ -498,7 +504,7 @@ def build(pipe, depth_model, renderer, cloud, front_rgb, front_depth, out, seed,
         pano, calls = meadow_panorama.outpaint(
             pipe, embeddings, warped, seen, seed + 500, band=V2["band"], vband=V2["vband"],
             candidates=V2["pano_candidates"],
-            harmonize=V2["harmonize"] + ((V11["harmonize_inside"],) if VERSION >= 11 else ()),
+            harmonize=V2["harmonize"] + ((V11["harmonize_inside"],) if VERSION == 11 else ()),
             score_fn=sky_penalty(depth_model, reference, V2["sky_weight"],
                                  haze_weight=V4["haze_weight"] if VERSION >= 4 else 0.0))
         record["sky_reference_L"] = list(reference)
@@ -520,9 +526,16 @@ def build(pipe, depth_model, renderer, cloud, front_rgb, front_depth, out, seed,
         tall[pad:pad + pano.shape[0]] = pano
         known = np.zeros(tall.shape[:2], bool)
         known[pad:pad + pano.shape[0]] = True
+        tall_embeddings = embeddings
+        if VERSION >= 12:
+            from .meadow_expand import NEGATIVE
+
+            tall_embeddings = encode(pipe, NEAR_GROUND, NEGATIVE + ", visible sun, sun disc, lens flare"
+                                     + NEGATIVE_V2 + NEGATIVE_V7 + NEGATIVE_V12)
+            record["near_ground_prompt"] = NEAR_GROUND
         tall, calls_v = meadow_panorama.outpaint(
-            pipe, embeddings, tall, known, seed + 600, band=V5["band"],
-            vband=V11["vband"] if VERSION >= 11 else V5["vband"],
+            pipe, tall_embeddings, tall, known, seed + 600, band=V5["band"],
+            vband=V11["vband"] if VERSION == 11 else V5["vband"],
             candidates=V5["candidates"], score_fn=sky_penalty(depth_model, reference, V2["sky_weight"]))
         calls += [{**c, "vertical": True} for c in calls_v]
         pano = tall
