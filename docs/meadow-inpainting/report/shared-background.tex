@@ -47,9 +47,12 @@ above. The later stages now add little: keyframes, stations, gap repair and the 
 34, 12,408, 625 and 1,732 splats, against 16,079, 239,508, 13,579 and 43,515 in the baseline;
 the shared layer holds 636,614.
 Over 25 route frames, seam pixels at source boundaries with more than twice the
-low-pass colour gradient of nearby pixels rise from 2,995 to 3,337. The boundary is longer,
-because more of the view now comes from the shared layer. The rate per boundary pixel falls
-from 0.153 to 0.142. A second shared-background seed gives the same picture.
+low-pass colour gradient of nearby pixels rise from 2,995 to 3,337 and 3,496 for two
+shared-background seeds. The source boundary is longer, because more of each view now
+comes from the shared layer; per boundary pixel the rate is 0.142 and 0.153, against 0.153.
+This metric misses the most visible defects of the baseline (dust behind the cows, the
+vertical hill seam at the rear pose), which the renders show gone. The second seed gives the
+same detached counts.
 
 \paragraph{Limitations.}
 The cows remain single-view reliefs: from the side, the far haunch reads as a flat
