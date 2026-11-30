@@ -256,6 +256,8 @@ v9가 지금 가장 낫다. 제출본 검사 카메라 4개 모두에서 detache
 
 v9를 공유 배경 시드만 바꿔 돌려도(`--shared-seed 1000`) detached는 같고, 사선 시점 그림도 깨끗하다. 경계 픽셀당 이음선은 0.142와 0.153(기준선 0.153)이다. [시드 1000](evidence/inspect-base-sb9-seed1000.jpg) 보고서용 문단: [report/shared-background.tex](report/shared-background.tex)
 
+**정면 충실도.** Original 렌더를 앵커 이미지와 비교한 PSNR은 기준선 27.8 dB, 제출본 27.4 dB, v9 25.4 dB다. 좌우 15% 띠만 보면 28.9, 27.6, 23.6 dB이고, 가운데는 27.5, 27.3, 26.4 dB다. 오차 지도로 보면 v9의 손실은 파노라마로 바꾼 좌우 끝 띠와 소 다리 사이를 칠한 풀밭에 몰려 있다. 둘 다 다른 시점에서 이음선을 숨기려고 앵커를 바꾼 곳이다. [오차 지도: 앵커 · 기준선 · v9](evidence/front-error-baseline-v9.jpg)
+
 ### 2026-11-30 기록 (v8 기준)
 
 제출본 검사 카메라 4개에서 기준선, 제출본 최종, 공유 배경 v2, v8을 같은 코드로 렌더했다. [그리드](evidence/inspect-baseline-submission-v2-v8.jpg)
