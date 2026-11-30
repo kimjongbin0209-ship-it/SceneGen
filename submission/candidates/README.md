@@ -1,6 +1,6 @@
 # Submission candidates
 
-Each scene directory contains its synchronized Gaussian world, SuperSplat PLY, forward tour and matched comparison. Open the PLY directly in SuperSplat. The forward tours enter the scenes over 253 frames at 24 fps. In the comparisons, the independent-view baseline appears on the left and the synchronized version appears on the right, at the same 97 camera poses and 12 fps. [Forward camera keyframes](../inputs/candidate-tour.json)
+Each scene directory contains its synchronized Gaussian world, SuperSplat PLY, forward tour and matched comparison. Open the PLY directly in SuperSplat. The tours advance into each scene with visible left and right camera movement over 289 frames at 24 fps. In the comparisons, the independent-view baseline appears on the left and the synchronized version appears on the right, at the same 97 camera poses and 12 fps. [Forward camera keyframes](../inputs/candidate-tour.json)
 
 | Scene | Gaussian world | Tour | Before and after | Prompt-to-3D images  SuperSplat |
 | --- | --- | --- | --- | ---  --- |

@@ -8,7 +8,7 @@ The three synchronized scenes are submission candidates. They use the same SDXL 
 | Tea Terraces at Golden Hour | [MP4](candidates/ghibli-tea-valley/tour.mp4) | [MP4](candidates/ghibli-tea-valley/comparison.mp4) | [NPZ](candidates/ghibli-tea-valley/world.npz)  [PLY](candidates/ghibli-tea-valley/scene.ply) |
 | An Evening on Indigo Lane | [MP4](candidates/anime-indigo-lane/tour.mp4) | [MP4](candidates/anime-indigo-lane/comparison.mp4) | [NPZ](candidates/anime-indigo-lane/world.npz)  [PLY](candidates/anime-indigo-lane/scene.ply) |
 
-The stand-alone tours enter each scene with a forward camera translation at 24 fps. The comparison videos show the independent-view baseline on the left and the synchronized result on the right, at the same 97 poses and 12 fps. The source/data archive includes the three worlds, SuperSplat PLYs, videos, report source and compiled PDF. [Submission ZIP](CreativeGen-source-data.zip)
+The 12-second stand-alone tours advance into each scene with a left sweep at 3.25 s and a right sweep at 8.75 s. The comparison videos show the independent-view baseline on the left and the synchronized result on the right, at the same 97 poses and 12 fps. The source/data archive includes the three worlds, SuperSplat PLYs, videos, report source and compiled PDF. [Submission ZIP](CreativeGen-source-data.zip)
 
 ## Synchronized generation
 
@@ -46,7 +46,7 @@ Add `--scene ghibli-tea-valley`, `--scene meadow` or `--scene anime-indigo-lane`
 
 Open the generated `<scene>/viewer.html` with a WebGL 2 browser or import one of the candidate PLY files directly in SuperSplat. [SuperSplat editor](https://superspl.at/editor)
 
-To render a forward tour from a bundled world on KCLOUD, run the following command after setting up the CUDA environment above. The route keyframes control the start, approach and final view.
+To render a forward tour from a bundled world on KCLOUD, run the following command after setting up the CUDA environment above. The route keyframes control the approach, both lateral turns and the final forward view.
 
 ```sh
 scene=anime-indigo-lane
