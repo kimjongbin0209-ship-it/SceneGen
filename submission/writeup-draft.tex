@@ -11,136 +11,195 @@
 \title{Consistent Text-to-3D Scenes from a Shared Latent Panorama}
 \author{[Teammate names and student IDs] \\
   KAIST AIC313 / CS378 CreativeGen, Team [ID]}
+\raggedbottom
 \begin{document}
 \maketitle
 \begin{abstract}
-Independently inpainted camera views can disagree on where a mountain ridge,
-a roof or a cast shadow continues. Depth registration and color matching can
-reduce the discontinuity at their overlap. We introduce a shared SDXL latent
-panorama that lets both extension windows agree during denoising. A single
-Depth Anything V2 prediction lifts the panorama into an explorable Gaussian
-scene. We use the same pipeline and camera route for a photographic pasture,
-a gouache tea village and a cel-shaded Japanese lane. We select
-\emph{Tea Terraces at Golden Hour} as the project scene. Its tour covers 99.95\% of the
-image pixels on average over 97 frames with one KCLOUD vGPU.
+Independently inpainted views can extend the same roof or ridgeline in
+different directions. We synchronize two overlapping SDXL windows on one
+latent canvas and lift the resulting RGB panorama into a Gaussian scene
+using one panorama depth map. We compare this approach with independent
+outpainting plus depth and color alignment for three prompts on a common
+97-frame camera path. The synchronized scenes cover 99.839--99.999\% of
+pixels on average. Color jumps at the original seams fall in two scenes.
+In the cel-shaded lane, a new wall edge drives the measured increase.
 \end{abstract}
 
 \section{Visual approach}
-In the selected painted tea village, a small timber building sits among stone paths and terraces. Ochre roofs, olive hills and blue mountains give the view depth without imposing a strict horizon line. Turning left reveals the adjoining village roofs. Turning right follows the terraced slope toward the same distant ridges.
+In \emph{Alpine Pasture at Golden Hour}, two grazing cows and a small cabin
+give scale to the layered hills. The prompt asks for \textit{a black and white
+Holstein} and \textit{a reddish brown Jersey cow}. \emph{Tea Terraces at Golden
+Hour} pairs \textit{opaque gouache and transparent watercolor over fine graphite}
+with stone walls, ochre roofs and blue mountains. \emph{An Evening on Indigo
+Lane} uses \textit{indigo roofs, coral paving, warm ivory facades} and clean cel
+shading. We tailor the negative prompts to each composition, screening for
+duplicate animals, detached roofs or accidental interiors. The camera
+turns to both sides and moves forward and back, revealing parallax between
+the near subjects and the distant scenery.
 
 \begin{figure}[H]
 \centering
-\includegraphics[width=.90\linewidth]{figures/unified/selected/front.jpg}
-\caption{The opening camera of the selected Gaussian scene. The 3D
-viewer lets the observer shift viewpoint around the foreground and compare
-its motion with the more distant layers.}
+\includegraphics[width=.90\linewidth]{figures/unified/ghibli-tea-valley/front.jpg}
+\caption{The opening view of \emph{Tea Terraces at Golden Hour}.
+Lateral camera movement in the Gaussian scene reveals adjoining roofs,
+the terraced slope and the distant ridge.}
 \end{figure}
 
+\clearpage
 \section{Related Work}
 \paragraph{View extrapolation.}
 Text2Room~\citep{text2room} renders and inpaints from new viewpoints and
 lifts the resulting depth into a mesh. LucidDreamer~\citep{luciddreamer}
-fits depth to the scene and interpolates local corrections along camera
-rays while constructing a cloud. Our independent-view experiment adopts
-the latter alignment principles. Visible differences in the synthesized
-content motivate synchronizing the image generation step.
+fits the new depth to an existing cloud and interpolates corrections
+along the camera rays near the mask boundary. We apply the latter
+alignment principles to the independent-view baseline. Residual
+content disagreements between independently generated views motivate
+sharing context during generation.
 
 \paragraph{Diffusion synchronization.}
 MultiDiffusion~\citep{multidiffusion} aggregates neighboring crop updates
-as diffusion advances. SyncDiffusion~\citep{syncdiffusion} introduces
-perceptual guidance between predicted outputs. SyncTweedies~\citep{synctweedies}
-synchronizes clean predictions in a shared space. We implement the common
-canvas idea with an anchor-conditioned SDXL Base model and a cosine
-weighted average of clean predictions in the overlap.
+during denoising. SyncDiffusion~\citep{syncdiffusion} introduces perceptual
+guidance between predicted outputs. SyncTweedies~\citep{synctweedies}
+synchronizes clean predictions in a common space. Our pipeline uses an
+anchor-conditioned SDXL Base model with a cosine-weighted average of clean
+predictions where the crop windows overlap.
 
 \section{A common prompt-to-3D pipeline}
 \begin{figure}[H]
 \centering
-\includegraphics[width=\linewidth]{figures/unified/selected/workflow.jpg}
-\caption{Generated intermediate images at the selected prompt. SDXL produces
-the anchor and then expands its context on a shared latent canvas. A single
-panorama depth map determines the geometry of the final Gaussian scene.}
+\includegraphics[width=\linewidth]{figures/unified/ghibli-tea-valley/workflow.jpg}
+\caption{Intermediate images for the tea terrace prompt. Read each row
+from left to right. SDXL generates the anchor, the first depth estimate
+provides a metric reference, and the padded RGB guide supplies context
+for outpainting. The bottom row follows the synchronized RGB panorama
+through its calibrated depth map to the Gaussian render.}
 \end{figure}
 
 \paragraph{Anchor and shared canvas.}
 SDXL Base 1.0~\citep{sdxl} generates a $1024\times576$ anchor from the scene
 text and seed 483112. We place it at the center of a $1792\times768$ canvas.
-Reflected colors initialize the extension, and the mask releases a 92-pixel
-rim inside the anchor. A single noise field is used for both windows.
-Each $1152\times768$ window predicts a clean latent from the corresponding
-crop of the shared noisy state. The windows overlap by 512 image pixels.
+Reflected colors initialize the extension. A mask lets the model edit
+a 92-pixel rim inside the anchor to connect the original image with its
+extension. Both windows use a single noise field. Each $1152\times768$
+window predicts a clean latent from its crop of the shared noisy state.
+The windows overlap by 512 image pixels.
 
 \paragraph{Joint denoising.}
-With an Euler step at noise level $\sigma_t$, SDXL's guided noise prediction
-$\widehat\epsilon_t^{(j)}$ inside crop $j$ defines a clean estimate
+At an Euler step with noise level $\sigma_t$, SDXL's guided noise
+prediction $\widehat\epsilon_t^{(j)}$ inside crop $j$ defines a clean estimate
 $\widehat{z}_0^{(j)} = z_t^{(j)}-\sigma_t\widehat\epsilon_t^{(j)}$.
-At every covered position $p$, we construct
+At each covered position $p$ we construct
 \begin{equation}
 \widehat{z}_0(p)=
   \frac{\sum_{j:p\in j}w_j(p)\widehat{z}_0^{(j)}(p)}
        {\sum_{j:p\in j}w_j(p)},
 \end{equation}
-where $w_j$ tapers smoothly across the overlap. We take one scheduler step
-using this estimate. The known core is conditioned on the noised anchor
-at the corresponding timestep. The shared inference uses 25 effective
-denoising steps at panorama seed 483123 for each scene.
+where $w_j$ tapers across the overlap. One scheduler step updates the
+common state with this estimate. We restore the known core using the
+anchor with noise at the corresponding timestep. The panorama inference
+uses 25 effective denoising steps at seed 483123 for each scene.
 
 \paragraph{One RGB-D lift.}
 Depth Anything V2 Metric Outdoor Small~\citep{da2} estimates depth on the
-finished panorama. A median scale from the unchanged anchor core calibrates
-the new depth to the original metric estimate. We backproject the entire
-atlas with one camera and derive the Gaussian footprint from local surface
-derivatives~\citep{gaussians}. One atlas supplies the geometry and color
-throughout the tour, including both sides of the old crop boundary.
+finished panorama and the anchor. The median ratio of their depth values
+in the unchanged anchor core calibrates the panorama. We backproject
+the entire calibrated RGB-D map with one camera and use local surface
+derivatives to set Gaussian covariances~\citep{gaussians}. Each scene has
+344,064 Gaussians. The same set of primitives supplies color and geometry
+as the camera turns through the former join.
 
 \clearpage
 \section{Matched-camera comparison}
 \begin{figure}[H]
 \centering
 \includegraphics[width=\linewidth]{figures/unified/three-scenes.jpg}
-\caption{The three synchronized scenes at the identical front, left and right
-camera poses. Only the scene prompts differ between rows.}
+\caption{Synchronized Gaussian renders for the pasture, tea terraces
+and Indigo Lane at the same front, left and right camera poses.
+All three scenes share the model weights, seeds, geometry settings and
+trajectory.}
 \end{figure}
+
+\paragraph{Independent-view baseline.}
+For each prompt, we compare against separate SDXL outpaintings of the
+same anchor. The baseline fits depth jointly, applies a camera-ray
+boundary correction based on LucidDreamer and repairs overlap colors.
+A shifted ridge or a bright side panel can persist after these steps.
+The synchronized variant moves the intervention to the joint image
+generation stage, then lifts the panorama using one depth map.
 
 \begin{table}[H]
 \centering
 \small
 \begin{tabular}{lrr}
 \toprule
-Scene & Tour coverage & RGB difference at old joins \\
+Scene & Mean tour coverage & RGB difference at old joins \\
 \midrule
-Alpine pasture & 99.999\% & 19.18 $\to$ 4.99 \\
-Tea terraces & 99.948\% & 15.64 $\to$ 7.30 \\
-Japanese animation village & 99.839\% & 30.32 $\to$ 34.86 \\
+Alpine Pasture & 99.919\% $\to$ 99.999\% & 19.18 $\to$ 4.99 \\
+Tea Terraces & 99.718\% $\to$ 99.948\% & 15.64 $\to$ 7.30 \\
+Indigo Lane & 99.767\% $\to$ 99.839\% & 30.32 $\to$ 34.86 \\
 \bottomrule
 \end{tabular}
-\caption{Coverage is the average share of sufficiently supported pixels in
-97 synchronized renders. RGB difference averages absolute 8-bit channel
-differences at fixed pairs across the previous layered scene's seams. The
-same pairs are sampled in both renders at the inspection poses.}
+\caption{Independent and synchronized results along the common camera
+path. Coverage averages the fraction of pixels with sufficient
+opacity and valid depth in 97 frames. RGB difference averages the
+absolute 8-bit channel differences at fixed pixel pairs across the
+baseline's joins at three inspection stops. Each pair is valid in both renders.}
 \end{table}
 
-\paragraph{Selection and limitations.}
-We select the tea village for its coherent roof lines, terraced hillside and mountain silhouette in lateral motion. Its measured jump at the old joins falls from 15.64 to 7.30, while the same panorama supplies both sides. The Japanese lane gains coverage, but the measured RGB difference increases at some former seams. The pasture reduces its measured RGB differences and retains some blurred grass and animal edges.
-The independent baseline already uses joint depth calibration, an
-implementation of the LucidDreamer boundary equations, and a masked
-overlap color pass. We observed that a residual bright panel or a shifted
-ridge persisted in several turns. The synchronized trial changes how
-those regions are generated. Wide excursions can still expose surfaces
-occluded by all available rays. The join score can include a real
-texture edge in the new image, so we inspected the comparison videos
-and depth maps alongside the metric.
+\paragraph{Candidate trade-offs.}
+We retain all three scenes. The pasture has the lowest measured join
+difference and some blurred grass and animal contours. The tea terraces
+maintain coherent roof lines and hillside silhouettes in lateral motion.
+Indigo Lane reduces the visible side panel and preserves high-contrast
+eaves and wall edges. Its score is investigated on the next page.
+A wide excursion can still reveal surfaces hidden from the source
+panorama, since all geometry comes from a single RGB-D observation.
 
-\paragraph{Reproduction and disclosure.}
-The unified entry point runs the three prompts or a chosen prompt on one
-KCLOUD vGPU. It accepts the common configuration in
-\texttt{inputs/unified-scene.json} and outputs the RGB-D panoramas, 3D
-world, local viewer, PLY and tour. Peak sampled GPU use in the three
-final synchronized runs was 16.21~GiB. During development we ran five
-independent builds and four synchronized builds. We revised the pasture
-and animation prompts after the first textual results. All seeds and
-model IDs are recorded. We used an LLM to develop the prompts and Codex
-to implement the pipeline and draft the write-up.
+\clearpage
+\section{Interpreting the Indigo Lane score}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{figures/unified/anime-indigo-lane/join-diagnostic.jpg}
+\caption{The same right-turn camera at 5.00\,s. Colored dots mark the
+original sample pair in both renders. The synchronized render places
+the second pixel on a dark timber post beside a white wall. The
+8-bit RGB difference for this pair rises from 21.3 to 216.0.}
+\end{figure}
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabular}{lrrrr}
+\toprule
+Inspection stop & Pairs & Independent & Synchronized & Contribution to pooled change \\
+\midrule
+Left turn  & 346 & 28.65 & 24.22 & $-1.16$ \\
+Right turn & 292 & 37.09 & 56.36 & $+4.26$ \\
+Retreat    & 684 & 28.27 & 31.07 & $+1.44$ \\
+\midrule
+Pooled     & 1322 & 30.32 & 34.86 & $+4.54$ \\
+\bottomrule
+\end{tabular}
+\caption{Each contribution is the mean change at the stop multiplied
+by the fraction of the 1,322 pairs sampled at that stop.}
+\end{table}
+
+The right-turn wall and post region contributes $+5.69$ points to the
+pooled change from 72 pairs. The other 1,250 pairs together contribute
+$-1.15$. We retain every pair in the reported result. Because the metric
+samples fixed coordinates along the old joins, it responds to scene
+edges that move through those coordinates. The paired video and the
+marked render show which change the pooled score captures.
+
+\section{Reproduction and disclosure}
+\texttt{run\_unified\_scene.py} reads the complete prompts, seeds and shared
+camera poses from \texttt{inputs/unified-scene.json}. The recorded runs use
+one 20\,GB KCLOUD vGPU and peaked at 16.21\,GiB of sampled GPU memory.
+We tried five independent builds and four synchronized builds, including
+prompt revisions for the pasture and the lane. The source/data archive
+provides the run command, three saved Gaussian worlds, tours, comparison
+videos and measurements. We used an LLM when developing the prompts and
+Codex to implement the pipeline and draft the write-up.
 
 \clearpage
 \setlength{\bibsep}{3pt}
