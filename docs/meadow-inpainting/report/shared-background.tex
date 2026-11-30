@@ -1,0 +1,57 @@
+% Drop-in section for submission/writeup-draft.tex (same macros: \panel, natbib keys luciddreamer, sdxl, da2).
+% Figure: copy docs/meadow-inpainting/evidence/inspect-baseline-submission-v9.jpg to figures/.
+\section{Shared background layer}
+
+\paragraph{Motivation.}
+Each expansion stage inpaints its own background into its own holes. The same hill is
+therefore drawn several times, and the copies meet in visible seams. Behind the cows,
+monocular depth blends the silhouette into the ground, so silhouette pixels float at
+intermediate depth and appear as brown dust at oblique poses. Supplying a panorama only
+as an appearance guide did not help: every station still redraws it (strength 0.55)
+and re-estimates its depth.
+
+\paragraph{Method.}
+Right after the anchor is fused, we build the background once and later stages only render it.
+(1) We mask the two cows by depth and colour. We fill their region with grass copied
+from the same image rows, which share the same perspective scale. SDXL Base then repaints
+the fill at strength 0.6, and the result is Poisson-joined to the anchor. Inside the mask,
+anchor pixels that are neither in front of the painted ground nor grass-coloured are
+replaced, so hooves standing at ground depth stay attached to the body.
+(2) We warp the clean image onto a cylinder and outpaint it to $\pm80^\circ$ of yaw and
+256 px above and below. Seed search penalises a dark sky and a hazy join. The corner
+slivers of the warp are filled by mirroring the anchor at its edge.
+(3) We lift the panorama with DA2 \citep{da2} on rotation-only crops about the anchor's
+optical centre, so the panorama needs no parallax correction. Each crop is fitted to the depth
+already lifted. A sky dome at 150~m continues the sky behind the hill crests, which moved
+cameras otherwise see through.
+All generation uses SDXL Base \citep{sdxl}; the rest is classical (Poisson, diffusion, HSV tests).
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{figures/inspect-baseline-submission-v9.jpg}
+\caption{The four inspection poses. Rows: the expanded baseline, the multi-view result
+(Figure~\ref{fig:multiview}), and the shared background. The same renderer and
+compositing are used for every row.}
+\label{fig:shared}
+\end{figure}
+
+\paragraph{Checks.}
+We render all worlds with the inspection code of the multi-view pass and recompute the
+cow subjects on each world. At the original, left-oblique, right-oblique and rear poses,
+detached cow pixels ($\alpha>0.55$) are 0, 465, 252 and 91 for the baseline;
+0, 197--201, 130--132 and 2 for the multi-view result; and 0, 36, 23 and 13 with
+the shared background. Ranges are three repeated measurements; subject selection
+varies by a few dozen splats between runs. Recomputing subjects per world gives 327
+detached pixels at the two oblique poses for the multi-view world, not the 164 reported
+above. The later stages now add little: keyframes, stations, gap repair and the background layer add
+34, 12,408, 625 and 1,732 splats, against 16,079, 239,508, 13,579 and 43,515 in the baseline;
+the shared layer holds 636,614.
+Over 25 route frames, seam pixels at source boundaries with more than twice the
+low-pass colour gradient of nearby pixels rise from 2,995 to 3,337. The boundary is longer,
+because more of the view now comes from the shared layer. The rate per boundary pixel falls
+from 0.153 to 0.142. A second shared-background seed gives the same picture.
+
+\paragraph{Limitations.}
+The cows remain single-view reliefs: from the side, the far haunch reads as a flat
+plate. Extruding depth steps inside the animals made this worse. Near ground seen from
+the rear pose is still stretched, and the panorama's slopes vary with the seed.
