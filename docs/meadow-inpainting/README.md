@@ -225,6 +225,7 @@ v1의 남은 결함 중 Front 시점이 앵커와 달라 보이는 문제(먹구
 | v9, `--shared-seed 1000` | 3,496 | 1.015 | 0.153 | 267 / 416 | 15,259 |
 | **v10 (윤곽 2 px 제거)** | 3,444 | 1.011 | 0.144 | 175 / 355 | 12,358 |
 | v10, `--shared-seed 1000` | 3,646 | 1.013 | 0.155 | 173 / 360 | 15,310 |
+| v10, `--shared-seed 2000` | 3,613 | 0.995 | 0.159 | 342 / 329 | 12,873 |
 | v11 (앵커 다시 그리기 축소) | **3,017** | 0.985 | 0.142 | 174 / 362 | 11,909 |
 | v12 (가까운 땅 프롬프트) | 3,800 | 1.078 | 0.167 | 172 / 382 | 18,900 |
 | v13 (아래쪽 거울 채우기) | 3,083 | 0.969 | **0.134** | 173 / 351 | 11,115 |
@@ -269,8 +270,9 @@ v10이 지금 가장 낫다. 제출본 검사 카메라 4개 모두에서 detach
 | 공유 배경 v9 | 0 | 36 | 23 | 13 |
 | **공유 배경 v10** | **0** | **18** | **4** | **0** |
 | 공유 배경 v10, `--shared-seed 1000` | 3 | 17 | 8 | 2 |
+| 공유 배경 v10, `--shared-seed 2000` | 0 | 20 | 4 | 0 |
 
-공유 배경 시드만 바꿔 돌려도(`--shared-seed 1000`) detached는 거의 같고(v10: 3 / 17 / 8 / 2, v9: 그대로), 사선 시점 그림도 깨끗하다. v10의 보이는 이음선은 3,444와 3,646(기준선 2,995), 경계 픽셀당 0.144와 0.155(기준선 0.153)다. [v9 시드 1000](evidence/inspect-base-sb9-seed1000.jpg) 보고서용 문단: [report/shared-background.tex](report/shared-background.tex)
+공유 배경 시드만 바꿔 돌려도(`--shared-seed 1000`) detached는 거의 같고(v10: 3 / 17 / 8 / 2, v9: 그대로), 사선 시점 그림도 깨끗하다. v10의 보이는 이음선은 세 시드에서 3,444–3,646(기준선 2,995), 경계 픽셀당 0.144–0.159(기준선 0.153)다. [v10 시드 2000](evidence/inspect-base-sb10-seed2000.jpg) [v9 시드 1000](evidence/inspect-base-sb9-seed1000.jpg) 보고서용 문단: [report/shared-background.tex](report/shared-background.tex)
 
 **전달 파일.** v10 월드는 [assets/meadow-shared-v10-world.npz](assets/meadow-shared-v10-world.npz)다(제출본 `meadow-world.npz`와 같은 키, `background_start` 포함, sha256 `be9847…d412`, 37.5 MB). 경로 기록은 같은 이름의 `.json`이다. 제출본 `complete_multiview.py`의 `layers`/`observe`로 바로 렌더된다.
 

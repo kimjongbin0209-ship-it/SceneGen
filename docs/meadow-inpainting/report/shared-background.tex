@@ -40,16 +40,16 @@ compositing are used for every row.}
 We render all worlds with the inspection code of the multi-view pass and recompute the
 cow subjects on each world. At the original, left-oblique, right-oblique and rear poses,
 detached cow pixels ($\alpha>0.55$) are 0, 465, 252 and 91 for the baseline;
-0, 197--201, 130--132 and 2 for the multi-view result; and 0, 18, 4 and 0 with
-the shared background (3, 17, 8 and 2 with a second shared-background seed). Ranges are three repeated measurements; subject selection
+0, 197--201, 130--132 and 2 for the multi-view result; and 0--3, 17--20, 4--8 and 0--2 with
+the shared background over three shared-background seeds. Ranges are three repeated measurements; subject selection
 varies by a few dozen splats between runs. Recomputing subjects per world gives 327
 detached pixels at the two oblique poses for the multi-view world, not the 164 reported
 above. The later stages now add little: keyframes, stations, gap repair and the background layer add
 34, 12,358, 646 and 1,781 splats, against 16,079, 239,508, 13,579 and 43,515 in the baseline;
 the shared layer holds 638,624.
 Over 25 route frames, seam pixels at source boundaries with more than twice the
-low-pass colour gradient of nearby pixels rise from 2,995 to 3,444 and 3,646 for the two seeds. The source boundary is longer, because more of each view now
-comes from the shared layer; per boundary pixel the rate is 0.144 and 0.155, against 0.153.
+low-pass colour gradient of nearby pixels rise from 2,995 to 3,444--3,646 over the three seeds. The source boundary is longer, because more of each view now
+comes from the shared layer; per boundary pixel the rate is 0.144--0.159, against 0.153.
 This metric misses the most visible defects of the baseline (dust behind the cows, the
 vertical hill seam at the rear pose), which the renders show gone.
 
