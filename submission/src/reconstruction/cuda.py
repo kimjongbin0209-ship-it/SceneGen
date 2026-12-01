@@ -1,23 +1,16 @@
-"""CUDA depth inference, Gaussian rendering, and fixed-camera affine fitting."""
+"""Single-GPU memory tracking and Gaussian rasterization."""
 
+import subprocess
 from contextlib import contextmanager
 from importlib.metadata import version
 from threading import Event, Lock, Thread
 from time import perf_counter
-import gc
-import subprocess
 
-import cv2
 import numpy as np
 import torch
-from torch.nn.functional import smooth_l1_loss
-
-from .geometry import correspondences, nearest_observations, pixels_at
 
 
-MODEL_ID = "depth-anything/DA3METRIC-LARGE"
-ALIGN_SCALE = 0.15
-ALIGN_TRANSLATION_M = 0.18
+BUDGET_BYTES = 20_000_000_000
 
 
 class MemoryBudget:
@@ -117,37 +110,6 @@ class MemoryBudget:
         }
 
 
-def estimate_all(views, model_path, output, memory):
-    from depth_anything_3.api import DepthAnything3
-
-    with memory.measure("da3_model"):
-        model = DepthAnything3.from_pretrained(model_path).eval().to("cuda")
-    try:
-        for view in views:
-            with memory.measure(f"da3_{view.id}"), torch.inference_mode():
-                prediction = model.inference(image=[view.read_rgb()], process_res=504,
-                                             process_res_method="upper_bound_resize", infer_gs=False)
-                canonical = np.asarray(prediction.depth[0], dtype=np.float32)
-                if canonical.shape != (378, 504):
-                    raise ValueError(f"Unexpected DA3 processing grid {canonical.shape} for the fixed input.")
-                focal = view.camera.resized(canonical.shape[1], canonical.shape[0]).focal
-                metric = canonical * (focal / 300.0)
-                valid = np.isfinite(metric) & (metric > 0)
-                size = view.camera.width, view.camera.height
-                metric = cv2.resize(np.where(valid, metric, 0), size, interpolation=cv2.INTER_LINEAR)
-                weight = cv2.resize(valid.astype(np.float32), size, interpolation=cv2.INTER_LINEAR)
-                metric[weight < 0.999] = np.nan
-                np.save(output / f"{view.id}.npy", metric, allow_pickle=False)
-                del prediction
-            print(f"DA3 {view.id}", flush=True)
-    finally:
-        del model
-        gc.collect()
-        torch.cuda.empty_cache()
-    return {"checkpoint": model_path, "architecture": MODEL_ID, "processing_grid_px": [504, 378],
-            "focal_conversion": "f_proc / 300 applied once"}
-
-
 def to_gpu(value):
     return torch.as_tensor(np.ascontiguousarray(value), dtype=torch.float32, device="cuda")
 
@@ -189,121 +151,3 @@ class Renderer:
                 "uploaded_gaussians": len(active), "visible_gaussians": int(meta["gaussian_ids"].numel()),
                 "tile_intersections": int(meta["isect_ids"].numel()),
             }
-
-
-def fit_affine(old, layer, camera, renderer, *, fit_mask=None):
-    screen, _ = nearest_observations(old, camera, 4.5)
-    src, dst, _ = correspondences(old, layer, camera, screen)
-    uv, _ = camera.project(layer.means)
-    pixels, _ = pixels_at(uv, camera)
-    if fit_mask is not None:
-        eligible = fit_mask[pixels[:, 1], pixels[:, 0]]
-        keep = eligible[src]
-        src, dst = src[keep], dst[keep]
-    check_points = ((pixels[:, 0] // 12 + 2 * (pixels[:, 1] // 12)) % 5) == 0
-    vs, vd = src[check_points[src]], dst[check_points[src]]
-    train = ~check_points[src]
-    identity = np.eye(3, dtype=np.float32)
-    zero = np.zeros(3, np.float32)
-    status = {"accepted": False, "matrix": identity.tolist(), "translation_m": zero.tolist(),
-              "training_matches": int(train.sum()), "validation_matches": len(vs)}
-    if train.sum() < 80 or len(vs) < 25:
-        return layer, status | {"reason": "insufficient_overlap"}
-    a, b = src[train], dst[train]
-    pivot = np.median(layer.means[a], axis=0)
-    n = old.normals[b]
-    jacobian = np.column_stack(((n[:, :, None] * (layer.means[a] - pivot)[:, None, :]).reshape(-1, 9) * ALIGN_SCALE,
-                                n * ALIGN_TRANSLATION_M))
-    _, spectrum, directions = np.linalg.svd(jacobian, full_matrices=False)
-    basis = directions[spectrum >= spectrum[0] * 0.025]
-    projector = to_gpu(basis.T @ basis)
-    parameters = torch.zeros(12, device="cuda", requires_grad=True)
-    optimizer = torch.optim.Adam([parameters], lr=0.065)
-    cam = camera.resized(224, 168)
-    view = renderer.camera(cam)
-    reference, reference_alpha, _ = renderer.rasterize(old, cam)
-    ref = to_gpu(reference)
-    ref_alpha = to_gpu(reference_alpha)
-    means, covars = to_gpu(layer.means), to_gpu(layer.covars)
-    opacity, rgb = to_gpu(layer.opacity), to_gpu(layer.rgb)
-    origin = to_gpu(pivot)
-    eye = to_gpu(identity)
-
-    def transform():
-        delta = projector @ parameters
-        delta = delta / (1 + torch.linalg.vector_norm(delta))
-        matrix = eye + delta[:9].reshape(3, 3) * ALIGN_SCALE
-        offset = delta[9:] * ALIGN_TRANSLATION_M
-        positions = origin + (means - origin) @ matrix.T + offset
-        return matrix, offset, positions
-
-    for _ in range(3):
-        with torch.no_grad():
-            mat, move, _ = transform()
-            candidate = layer.transform(mat.cpu().numpy(), move.cpu().numpy(), pivot)
-        src, dst, proposed_pixels = correspondences(old, candidate, camera, screen)
-        if fit_mask is not None:
-            keep = eligible[src] & fit_mask[proposed_pixels[:, 1], proposed_pixels[:, 0]]
-            src, dst = src[keep], dst[keep]
-        a, b = src[~check_points[src]], dst[~check_points[src]]
-        if len(a) < 80:
-            break
-        offset_xy, _ = cam.project(layer.means[a])
-        p, inside = pixels_at(offset_xy, cam)
-        x, y = p[inside].T
-        mask = np.zeros((cam.height, cam.width), np.uint8)
-        mask[y, x] = 1
-        # Use fixed matched input neighborhoods and remove spatially held-out blocks.
-        mask = cv2.dilate(mask, np.ones((3, 3), np.uint8)).astype(bool)
-        coarse_y, coarse_x = np.mgrid[:cam.height, :cam.width]
-        native_x = ((coarse_x + 0.5) * camera.width / cam.width - 0.5).round().astype(int)
-        native_y = ((coarse_y + 0.5) * camera.height / cam.height - 0.5).round().astype(int)
-        stable = mask & (reference_alpha > 0.35) & (((native_x // 12 + 2 * (native_y // 12)) % 5) != 0)
-        if fit_mask is not None:
-            stable &= fit_mask[native_y, native_x]
-        anchor_normals = to_gpu(old.normals[b])
-        anchor_points = to_gpu(old.means[b])
-        original = to_gpu(uv[a])
-        indices = torch.as_tensor(a, device="cuda")
-        r = to_gpu(camera.world_to_camera)
-        k = to_gpu(camera.intrinsic)
-        for _ in range(8):
-            optimizer.zero_grad(set_to_none=True)
-            mat, move, positions = transform()
-            xyz = positions[indices]
-            residual = ((xyz - anchor_points) * anchor_normals).sum(dim=-1)
-            plane_loss = smooth_l1_loss(residual, torch.zeros_like(residual), beta=0.035)
-            proj = (xyz @ r[:, :3].T + r[:, 3]) @ k.T
-            reprojection = smooth_l1_loss(proj[:, :2] / proj[:, 2:3].clamp(min=0.03), original, beta=4.0)
-            loss = plane_loss + 0.0015 * reprojection + 0.024 * ((mat - eye).square().sum() + move.square().sum())
-            if stable.any():
-                rendered, coverage, _ = renderer.raster(positions, mat @ covars @ mat.T, opacity, rgb, view)
-                estimate = rendered[0][stable]
-                alpha = coverage[0, :, :, 0][stable].clamp(min=0.04)
-                target = ref[stable]
-                target_alpha = ref_alpha[stable]
-                depth_loss = smooth_l1_loss(estimate[:, 3], target[:, 3], beta=0.10)
-                rgb_loss = smooth_l1_loss(estimate[:, :3] / alpha[:, None], target[:, :3] / target_alpha[:, None],
-                                          beta=0.1)
-                loss = loss + 0.19 * depth_loss + 0.045 * rgb_loss + 0.02 * (1 - alpha).mean()
-            loss.backward()
-            optimizer.step()
-
-    with torch.no_grad():
-        mat, move, _ = transform()
-        matrix, offset = mat.cpu().numpy(), move.cpu().numpy()
-    updated = layer.transform(matrix, offset, pivot)
-    error = np.abs(((layer.means[vs] - old.means[vd]) * old.normals[vd]).sum(axis=1))
-    aligned = np.abs(((updated.means[vs] - old.means[vd]) * old.normals[vd]).sum(axis=1))
-    finite = np.isfinite(aligned).all()
-    before = float(np.median(error))
-    after = float(np.median(aligned)) if finite else None
-    p90_before = float(np.percentile(error, 90))
-    p90_after = float(np.percentile(aligned, 90)) if finite else None
-    ok = finite and np.linalg.det(matrix) > 0 and after < before - 1e-4 and p90_after <= p90_before + 0.01
-    status.update(accepted=bool(ok), pivot_m=pivot.tolist(), identifiable_rank=len(basis),
-                  validation_before_m=before, validation_candidate_m=after,
-                  validation_p90_before_m=p90_before, validation_p90_candidate_m=p90_after)
-    if ok:
-        return updated, status | {"matrix": matrix.tolist(), "translation_m": offset.tolist()}
-    return layer, status | {"reason": "held_out_overlap_did_not_improve"}

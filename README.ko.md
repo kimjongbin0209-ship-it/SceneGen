@@ -49,4 +49,4 @@ SDXL Base가 앵커 이미지를 만들고, 512픽셀 겹치는 두 창이 하�
 
 ## KCLOUD에서 재현
 
-제출 폴더의 설정과 명령으로 두 대표 장면과 목초지를 생성할 수 있습니다. 동기화 방식으로 장면을 생성할 때 측정한 GPU 메모리 최고치는 16.21 GiB입니다. [환경과 실행 방법](submission/README.md#reproduce-on-kcloud) · [이전 실험](submission/EXPERIMENTS.md) · [초기 맵 기반 설계](docs/worldgen-design.pdf)
+제출 폴더의 설정과 명령으로 두 대표 장면과 목초지를 생성할 수 있습니다. 동기화 방식으로 장면을 생성할 때 측정한 GPU 메모리 최고치는 16.21 GiB입니다. [환경과 실행 방법](submission/README.md#reproduce-on-kcloud)

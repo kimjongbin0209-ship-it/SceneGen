@@ -49,4 +49,4 @@ Both pairs use the same 289 camera poses. The fixed-geometry comparison reduces 
 
 ## Reproduce on KCLOUD
 
-Start with the prompts and pinned checkpoints in the submission guide. The unified entry point recreates both village scenes and the pasture comparison. Recorded synchronized generation peaked at 16.21 GiB. [Environment and commands](submission/README.md#reproduce-on-kcloud) · [Earlier experiments](submission/EXPERIMENTS.md) · [Early map-based design](docs/worldgen-design.pdf)
+Start with the prompts and pinned checkpoints in the submission guide. The unified entry point recreates both village scenes and the pasture comparison. Recorded synchronized generation peaked at 16.21 GiB. [Environment and commands](submission/README.md#reproduce-on-kcloud)

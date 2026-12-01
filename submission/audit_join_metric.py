@@ -8,12 +8,12 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 import torch
 
-from complete_multiview import observe
-from repaint_scene_layers import side_strips, strip_pairs
 from reconstruction.cuda import Renderer
-from reconstruction.harbor_pose_sampling import checksum
-from reconstruction.town_geometry import camera_at
-from village_refine import layers, outline
+from reconstruction.geometry import camera_at
+from reconstruction.masks import outline
+from reconstruction.rendering import observe
+from reconstruction.scene_io import checksum, layers
+from reconstruction.seams import side_strips, strip_pairs
 
 
 def audit_view(renderer, before, after, pose, size):

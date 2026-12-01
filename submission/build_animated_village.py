@@ -12,24 +12,51 @@ from PIL import Image
 import torch
 from diffusers import StableDiffusionXLInpaintPipeline
 
-from complete_multiview import expand, guard_patch, observe, shrink, video
-from meadow_color_match import harmonize, recolor, to_lab, to_rgb, visible_pixels
-from meadow_shared_depth import (
-    UPSTREAM, View, at, depth_colors, fit_affines, lift_mask, lucid_ray_residual,
-    mask_overlay, measure_alignment, panorama_camera, rays_at, sheet, smoothstep, stable,
+from reconstruction.alignment import (
+    UPSTREAM,
+    View,
+    at,
+    fit_affines,
+    lift_mask,
+    lucid_ray_residual,
+    measure_alignment,
+    ray_depth,
+    rays_at,
 )
-from reconstruction.cuda import MemoryBudget, Renderer
-from reconstruction.geometry import interior, pixels_at
-from reconstruction.harbor_pose_sampling import BUDGET_BYTES, checksum, write_record
-from reconstruction.keyframe_mask import optical_center
-from reconstruction.lucid_da2 import MetricDepth
-from reconstruction.meadow_world import surface
-from reconstruction.town_geometry import camera_at
-from reconstruction.town_memory import Projection, SKY
-from reconstruction.town_viewer import encode_world, write_viewer
-from village import load_pipeline, sample
-from village_refine import nearest, outline, ray_depth
-from village_route import camera_path, hole_mask, reflect_boundary, save_layers
+from reconstruction.colors import harmonize, recolor, to_lab, to_rgb, visible_pixels
+from reconstruction.completion import guard_patch
+from reconstruction.cuda import BUDGET_BYTES, MemoryBudget, Renderer
+from reconstruction.depth import MetricDepth
+from reconstruction.geometry import (
+    camera_at,
+    camera_path,
+    interior,
+    optical_center,
+    panorama_camera,
+    pixels_at,
+    surface,
+)
+from reconstruction.masks import (
+    expand,
+    hole_mask,
+    nearest,
+    outline,
+    reflect_boundary,
+    shrink,
+    smoothstep,
+)
+from reconstruction.rendering import (
+    Projection,
+    depth_colors,
+    mask_overlay,
+    observe,
+    sheet,
+    stable,
+    video,
+)
+from reconstruction.scene_io import checksum, save_layers, write_record
+from reconstruction.sdxl import load_pipeline, sample
+from reconstruction.viewer import export_viewer
 
 
 def painting_settings(config, stage):
@@ -235,28 +262,6 @@ def rim_color(before, after, edge, keep):
         phase: float(np.abs(image.reshape(-1, 3)[a].astype("f4") - image.reshape(-1, 3)[b]).mean())
         for phase, image in (("before", before.rgb), ("after", after.rgb))
     }
-
-
-def export_viewer(spec, route, checkpoint, output):
-    size = tuple(spec["frame_px"])
-    cam = camera_at(*route[0][1:], size=size)
-    points = np.asarray(route)[:, 1:3]
-    labels = {"front": "정면", "left": "왼쪽", "forward": "앞으로", "right": "오른쪽", "back": "뒤로"}
-    inspections = [row for row in spec["route"] if "id" in row]
-    bounds = np.r_[points.min(axis=0) - [.45, .33], points.max(axis=0) + [.45, .33]].tolist()
-    with np.load(checkpoint, allow_pickle=False) as data:
-        item = encode_world(checkpoint) | {"backgroundStart": int(data["background_start"])}
-    write_viewer({
-        "title": spec["title_ko"], "initialScene": "village", "initialStation": "정면",
-        "scenes": {"village": item}, "sceneLabels": {"village": spec["title_ko"]},
-        "stations": [(labels[row["id"]], row["pose"]) for row in inspections],
-        "stationLinks": True, "path": route,
-        "inspection_seconds": [row["time"] for row in inspections],
-        "inspectionLabels": [labels[row["id"]] for row in inspections],
-        "size": size, "focal": cam.focal, "center": cam.intrinsic[:2, 2].tolist(), "walkSpeed": .48,
-        "ground_bounds_m": bounds, "sidewalks_m": [bounds], "buildings": [], "mapTriangles": [],
-        "eyeY": float(optical_center(cam)[1]), "mapFar": 160, "farPlane": 160, "background": list(SKY),
-    }, output / "viewer.html")
 
 
 def main():

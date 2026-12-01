@@ -7,12 +7,12 @@ from pathlib import Path
 import numpy as np
 import torch
 
-from complete_multiview import observe
 from reconstruction.cuda import Renderer
-from reconstruction.harbor_pose_sampling import checksum, write_record
-from reconstruction.town_geometry import camera_at
-from repaint_scene_layers import side_strips, strip_pairs
-from village_refine import layers, outline
+from reconstruction.geometry import camera_at
+from reconstruction.masks import outline
+from reconstruction.rendering import observe
+from reconstruction.scene_io import checksum, layers, write_record
+from reconstruction.seams import side_strips, strip_pairs
 
 
 def rgb_jump(view, a, b):

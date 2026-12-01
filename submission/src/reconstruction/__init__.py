@@ -1,1 +1,1 @@
-"""Fixed-camera, sequential RGB-D reconstruction for Experiment 2."""
+"""Shared code for the CreativeGen submission."""

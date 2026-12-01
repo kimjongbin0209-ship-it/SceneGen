@@ -7,7 +7,6 @@ from pathlib import Path
 import subprocess
 import sys
 
-
 PROMPTS = frozenset({
     "prompt", "prompt_2", "negative_prompt", "negative_prompt_2",
     "outpaint_prompt", "outpaint_prompt_2", "seam_prompt", "seam_prompt_2", "seam_negative",
@@ -22,7 +21,7 @@ def write_config(output, data):
 
 def finish(scene, prompts, data, sdxl, depth, initial, aligned, final, launcher):
     """Repaint the common overlap strip and export the final world."""
-    from build_animated_village import export_viewer
+    from reconstruction.viewer import export_viewer
 
     scripts = Path(__file__).resolve().parent
     recipe = data["build"]
@@ -132,7 +131,8 @@ def main():
     if args.mode == "synchronized" and len(names) > 1:
         import numpy as np
         from PIL import Image
-        from meadow_shared_depth import sheet
+
+        from reconstruction.rendering import sheet
 
         panels = []
         for name in names:

@@ -10,12 +10,10 @@ import numpy as np
 from scipy.interpolate import PchipInterpolator
 import torch
 
-from complete_multiview import observe
-from meadow_shared_depth import sheet
-from reconstruction.cuda import MemoryBudget, Renderer
-from reconstruction.harbor_pose_sampling import BUDGET_BYTES, checksum, write_record
-from reconstruction.town_geometry import camera_at
-from village_refine import layers
+from reconstruction.cuda import BUDGET_BYTES, MemoryBudget, Renderer
+from reconstruction.geometry import camera_at
+from reconstruction.rendering import observe, sheet
+from reconstruction.scene_io import checksum, layers, write_record
 
 
 def render(renderer, world, path, fps, size, output):

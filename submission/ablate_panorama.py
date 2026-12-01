@@ -12,15 +12,13 @@ import numpy as np
 from PIL import Image
 import torch
 
-from meadow_panorama import panorama_camera
-from meadow_shared_depth import smoothstep
-from reconstruction.cuda import MemoryBudget
-from reconstruction.harbor_pose_sampling import BUDGET_BYTES, checksum, write_record
-from reconstruction.lucid_da2 import MetricDepth
-from reconstruction.meadow_world import STRIDE, surface
+from reconstruction.cuda import BUDGET_BYTES, MemoryBudget
+from reconstruction.depth import MetricDepth
+from reconstruction.geometry import STRIDE, panorama_camera, surface
+from reconstruction.masks import smoothstep
+from reconstruction.scene_io import checksum, save_layers, write_record
+from reconstruction.sdxl import load_pipeline, sample
 from synchronized_scene import outpaint, panorama_input, window_weights
-from village import load_pipeline, sample
-from village_route import save_layers
 
 
 @torch.inference_mode()

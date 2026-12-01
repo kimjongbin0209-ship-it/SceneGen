@@ -9,22 +9,25 @@ from pathlib import Path
 import cv2
 import numpy as np
 from PIL import Image
-from scipy.ndimage import median_filter
 import torch
 from diffusers import StableDiffusionXLInpaintPipeline
 
-from complete_multiview import anchor_subjects, expand, largest, observe, paths, screen_subject, shrink, video
-from lucid_capture import RecordedDecode, footprint_join, save_capture
-from meadow_shared_depth import depth_colors, sheet, smoothstep, stable
-from reconstruction.cuda import MemoryBudget, Renderer
-from reconstruction.geometry import pixels_at
-from reconstruction.harbor_pose_sampling import BUDGET_BYTES, checksum, write_record
-from reconstruction.lucid_da2 import MetricDepth
-from reconstruction.town_geometry import camera_at
-from refine_lucid_joins import align
-from village import load_pipeline, sample
-from village_refine import layers, nearest, outline
-from village_route import hole_mask, reflect_boundary, save_layers
+from reconstruction.alignment import align
+from reconstruction.completion import (
+    RecordedDecode,
+    anchor_subjects,
+    footprint_join,
+    protected_subjects,
+    save_capture,
+)
+from reconstruction.cuda import BUDGET_BYTES, MemoryBudget, Renderer
+from reconstruction.depth import MetricDepth
+from reconstruction.geometry import camera_at, pixels_at
+from reconstruction.masks import expand, hole_mask, nearest, outline, reflect_boundary, smoothstep
+from reconstruction.rendering import depth_colors, observe, sheet, video
+from reconstruction.scene_io import checksum, layers, paths, save_layers, write_record
+from reconstruction.sdxl import load_pipeline, sample
+from reconstruction.seams import side_strips, strip_pairs
 
 
 @dataclass(frozen=True)
@@ -38,64 +41,6 @@ class Inspection:
     protected: np.ndarray
     strips: tuple
     pairs: tuple[np.ndarray, np.ndarray]
-
-
-def protected_subjects(renderer, subjects, camera, view):
-    protected = np.zeros(view.alpha.shape, bool)
-    for part in subjects:
-        alpha, z = screen_subject(renderer, part, camera)
-        solid = largest((alpha >= .75) & (z > .15)
-                        & (abs(z-view.depth) <= np.maximum(.24, .06*view.depth)))
-        protected |= expand(solid, 11)
-    return protected
-
-
-def side_strips(inner, outer, pad):
-    """Find the gap between nested source footprints on either side."""
-    height, width = inner.shape
-    y = np.arange(height)
-    xx = np.arange(width)[None, :]
-    good = (y >= .14*height) & (y <= .88*height)
-    shared = np.any(inner, axis=1) & np.any(outer, axis=1)
-    strips = []
-    for side in (-1, 1):
-        ix = np.argmax(inner[:, ::-side], axis=1)
-        ox = np.argmax(outer[:, ::-side], axis=1)
-        if side == 1:
-            ix, ox = width-1-ix, width-1-ox
-        distance = (ox-ix) * side
-        stable_y = shared & good & (distance >= 13) & (distance <= .22*width)
-        stable_y &= (ix > 26) & (ix < width-27)
-        if stable_y.sum() < .30*height:
-            continue
-        ix = np.interp(y, y[stable_y], ix[stable_y])
-        ox = np.interp(y, y[stable_y], ox[stable_y])
-        ix = median_filter(ix, size=13)
-        ox = median_filter(ox, size=13)
-        l, r = np.minimum(ix, ox), np.maximum(ix, ox)
-        coverage = ((xx >= (l-pad)[:, None]) & (xx <= (r+pad)[:, None])
-                    & ((y >= 5) & (y < height-5))[:, None])
-        strips.append((coverage, l, r))
-    return tuple(strips)
-
-
-def strip_pairs(view, strips):
-    """Sample fixed jumps at both source edges across compatible depth."""
-    h, w = view.alpha.shape
-    y = np.arange(h)
-    pairs = []
-    rgb = view.rgb.astype("f4")
-    for _, left, right in strips:
-        for boundary in (left, right):
-            x = np.rint(boundary).astype("i4")
-            a, b = (x-5).clip(0, w-1), (x+5).clip(0, w-1)
-            za, zb = view.depth[y, a], view.depth[y, b]
-            same = abs(za-zb) <= np.maximum(.23, .085*np.minimum(za, zb))
-            jump = abs(rgb[y, a]-rgb[y, b]).mean(axis=1)
-            good = (view.supported[y, a] & view.supported[y, b] & same
-                    & (jump >= 8) & (y >= .08*h) & (y <= .91*h))
-            pairs.append((y[good]*w+a[good], y[good]*w+b[good]))
-    return tuple(np.concatenate(parts) for parts in zip(*pairs, strict=True)) if pairs else None
 
 
 def strip_guide(reference, estimate, strips, mask, pad):
