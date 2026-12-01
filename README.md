@@ -2,7 +2,7 @@
 
 KAIST CreativeGen project studying where to enforce view consistency in text-generated Gaussian scenes. A single 20 GB KCLOUD vGPU generates and renders the two village showcases and the photorealistic pasture comparison.
 
-[한국어](README.ko.md) · [NeurIPS write-up](submission/writeup-draft.pdf) · [Source and data ZIP](submission/CreativeGen-source-data.zip) · [Reproduction guide](submission/README.md#reproduce-on-kcloud)
+[한국어](README.ko.md) · [write-up](submission/writeup-draft.pdf) · [Source and data ZIP](submission/CreativeGen-source-data.zip) · [Reproduction guide](submission/README.md#reproduce-on-kcloud)
 
 ## Representative 12-second tours
 
