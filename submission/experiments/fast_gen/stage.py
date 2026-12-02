@@ -1,5 +1,6 @@
-"""Set the shared Euler schedule while executing the original synchronized generator."""
+"""Instrument the shared sampler while executing the original synchronized generator."""
 
+from contextlib import contextmanager
 from functools import wraps
 import hashlib
 import importlib
@@ -13,15 +14,20 @@ from time import perf_counter
 import numpy as np
 
 
+TEACHER_STEPS = 19
+
+
 def digest(array):
     return hashlib.sha256(array.tobytes()).hexdigest()
 
 
-def fixed_start_scheduler(native, original_steps, strength, stats):
+def fixed_start_scheduler(native, original_steps, strength, stats, teacher_indices, solver):
     """Keep the original strength slice and replace its active Karras tail."""
 
-    class FixedStartEuler(native):
-        def set_timesteps(self, num_inference_steps=None, device=None):
+    import torch
+
+    class FixedStartScheduler(native):
+        def set_karras_timesteps(self, num_inference_steps, device):
             super().set_timesteps(original_steps, device=device)
             begin = original_steps - round(original_steps * strength)
             head, tail = float(self.sigmas[begin]), float(self.sigmas[-2])
@@ -37,10 +43,27 @@ def fixed_start_scheduler(native, original_steps, strength, stats):
                 sigmas[skip], sigmas[-2] = head, tail
                 super().set_timesteps(device=device, sigmas=sigmas)
                 self.timesteps[skip], self.timesteps[-1] = first_t, last_t
-            return None
+
+        def set_timesteps(self, num_inference_steps=None, device=None):
+            if teacher_indices is None:
+                self.set_karras_timesteps(num_inference_steps, device)
+            else:
+                teacher_nominal = round(TEACHER_STEPS / strength)
+                self.set_karras_timesteps(teacher_nominal, device)
+                teacher_begin = teacher_nominal - TEACHER_STEPS
+                selected = [teacher_begin + index for index in teacher_indices]
+                skip = num_inference_steps - len(selected)
+                self.sigmas = torch.cat((self.sigmas[:skip], self.sigmas[selected], self.sigmas[-1:]))
+                self.timesteps = torch.cat((self.timesteps[:skip], self.timesteps[selected]))
+                self.num_inference_steps = num_inference_steps
+            self.dpm = None
+            if solver == "dpmpp-2m":
+                self.dpm = dpm_on_euler_grid(self, device, stats)
 
         def set_begin_index(self, begin_index=0):
             super().set_begin_index(begin_index)
+            if self.dpm is not None:
+                self.dpm.set_begin_index(begin_index)
             stats.update(start_sigma=float(self.sigmas[begin_index]),
                          terminal_sigma=float(self.sigmas[-1]),
                          last_denoise_sigma=float(self.sigmas[-2]),
@@ -48,12 +71,53 @@ def fixed_start_scheduler(native, original_steps, strength, stats):
                          active_sigmas=self.sigmas[begin_index:].tolist(),
                          active_timesteps=self.timesteps[begin_index:].tolist())
 
-    return FixedStartEuler
+        def step(self, model_output, timestep, sample, *, return_dict=True, **kwargs):
+            if self.dpm is None:
+                stats["solver_orders"].append(1)
+                return super().step(model_output, timestep, sample, return_dict=return_dict, **kwargs)
+            # The fused latent uses Euler coordinates. DPM-Solver++ expects VP coordinates.
+            vp_sample = self.scale_model_input(sample, timestep)
+            output = self.dpm.step(model_output, timestep, vp_sample, **kwargs)
+            self._step_index = self.dpm.step_index
+            previous = output.prev_sample * (self.sigmas[self.step_index] ** 2 + 1) ** 0.5
+            return type(output)(prev_sample=previous) if return_dict else (previous,)
+
+    return FixedStartScheduler
 
 
-def instrument(stage, steps, output):
+def dpm_on_euler_grid(euler, device, stats):
+    from diffusers import DPMSolverMultistepScheduler
+
+    class MeasuredDPM(DPMSolverMultistepScheduler):
+        def dpm_solver_first_order_update(self, *args, **kwargs):
+            stats["solver_orders"].append(1)
+            return super().dpm_solver_first_order_update(*args, **kwargs)
+
+        def multistep_dpm_solver_second_order_update(self, *args, **kwargs):
+            stats["solver_orders"].append(2)
+            return super().multistep_dpm_solver_second_order_update(*args, **kwargs)
+
+    if euler.config.prediction_type != "epsilon" or float(euler.sigmas[-1]) != 0:
+        raise ValueError("This solver comparison uses epsilon prediction and a zero terminal sigma.")
+    dpm = MeasuredDPM.from_config(
+        euler.config, algorithm_type="dpmsolver++", solver_order=2, solver_type="midpoint",
+        use_karras_sigmas=False, use_flow_sigmas=False, thresholding=False, final_sigmas_type="zero",
+    )
+    dpm.set_timesteps(euler.num_inference_steps, device=device)
+    # Preserve the exact fractional timesteps and sigma ratios chosen by Euler, including the inactive prefix.
+    dpm.timesteps, dpm.sigmas = euler.timesteps.clone(), euler.sigmas.clone()
+    return dpm
+
+
+@contextmanager
+def instrument(stage, steps, output, *, teacher_indices=None, solver="euler"):
     import torch
 
+    if teacher_indices is not None and (len(teacher_indices) != steps or teacher_indices[0] != 0
+            or list(teacher_indices) != sorted(set(teacher_indices)) or teacher_indices[-1] >= TEACHER_STEPS):
+        raise ValueError("Teacher indices must be increasing, start at zero, and match the active step count.")
+    if solver not in {"euler", "dpmpp-2m"} or (solver != "euler" and teacher_indices is None):
+        raise ValueError("Use Euler or test DPM-Solver++ against an explicit teacher grid.")
     native = stage.outpaint
     native_sample = stage.sample
     native_scheduler = stage.EulerDiscreteScheduler
@@ -85,6 +149,7 @@ def instrument(stage, steps, output):
         stats = {
             "nominal_steps": nominal, "effective_steps": steps, "unet_calls": 0, "seed": settings["seed"],
             "anchor_unet_calls": anchor_calls,
+            "solver": solver, "solver_orders": [], "teacher_indices": teacher_indices,
             "strength": strength, "guidance": settings["guidance"], "tile_px": settings["tile_px"],
             "guide_sha256": digest(guide), "protected_mask_sha256": digest(exact),
             "protected_pixels": int(exact.sum()), "initial_noise_sha256": digest(noise.numpy()),
@@ -97,7 +162,9 @@ def instrument(stage, steps, output):
                 stats["first_crop_unet_inputs_sha256"].append(digest(args[0].detach().cpu().numpy()))
 
         hook = pipe.unet.register_forward_pre_hook(count)
-        stage.EulerDiscreteScheduler = fixed_start_scheduler(native_scheduler, settings["steps"], strength, stats)
+        stage.EulerDiscreteScheduler = fixed_start_scheduler(
+            native_scheduler, settings["steps"], strength, stats, teacher_indices, solver,
+        )
         gpu_start = torch.cuda.Event(enable_timing=True)
         gpu_end = torch.cuda.Event(enable_timing=True)
         torch.cuda.synchronize()
@@ -112,7 +179,7 @@ def instrument(stage, steps, output):
         finally:
             hook.remove()
             stage.EulerDiscreteScheduler = native_scheduler
-        if summary["steps"] != steps or stats["unet_calls"] != steps * 2:
+        if summary["steps"] != steps or stats["unet_calls"] != steps * 2 or len(stats["solver_orders"]) != steps:
             raise RuntimeError(f"The native shared denoiser did not run {steps} updates and {steps * 2} calls.")
         stats["total_unet_calls"] = anchor_calls + stats["unet_calls"]
         np.save(output / "protected-mask.npy", exact, allow_pickle=False)
@@ -123,6 +190,11 @@ def instrument(stage, steps, output):
 
     stage.sample = sample
     stage.outpaint = outpaint
+    try:
+        yield
+    finally:
+        stage.sample = native_sample
+        stage.outpaint = native
 
 
 def use_da3_depth(stage):
@@ -159,10 +231,13 @@ def main():
     if Path(stage.__file__).resolve() != target.resolve():
         raise RuntimeError(f"Imported a different synchronized scene generator than {target}.")
     output = Path(sys.argv[sys.argv.index("--output") + 1])
-    instrument(stage, int(os.environ["CREATIVEGEN_SYNC_STEPS"]), output)
     if os.environ.get("CREATIVEGEN_DEPTH_BACKEND", "da2") == "da3":
         use_da3_depth(stage)
-    stage.main()
+    teacher_indices = json.loads(os.environ.get("CREATIVEGEN_SYNC_TEACHER_INDICES", "null"))
+    solver = os.environ.get("CREATIVEGEN_SYNC_SOLVER", "euler")
+    with instrument(stage, int(os.environ["CREATIVEGEN_SYNC_STEPS"]), output,
+                    teacher_indices=teacher_indices, solver=solver):
+        stage.main()
 
 
 if __name__ == "__main__":

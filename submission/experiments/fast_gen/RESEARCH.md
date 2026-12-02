@@ -1,6 +1,6 @@
 # 공유 파노라마 FastGen 연구 기록
 
-현재 결과는 [1차 고정 Karras 스텝 비교 결과](#1차-고정-karras-스텝-비교-결과)에 있고, 단계별 설계는 [DA2 고정 후 실행안](#da2-고정-후-실행안)에 있다.
+현재 결과는 [2차 노이즈 배치와 solver 비교](#2차-동일-호출-수-노이즈-배치와-solver-비교)에 있고, 단계별 설계는 [DA2 고정 후 실행안](#da2-고정-후-실행안)에 있다.
 
 ## 연구 질문
 
@@ -66,6 +66,7 @@
 | 2026-12-02 | 장면 확장 검증 | Tea Terraces와 Alpine Pasture를 추가했다. Alpine Pasture는 두 조건이 비슷했고 Tea Terraces의 DA3는 전진 시 포인트 스케일 문제가 드러났다. [세 장면 비교](#세-제출-장면에서의-깊이-비교) |
 | 2026-12-02 | 1차 실행안 검토 | DA2를 고정하고 기존 Euler Karras의 2·4·8·12·19스텝을 비교하는 설계를 작성했다. 노이즈 시간표, solver, 학습 조건은 앞 단계의 수치와 화면을 검토한 뒤 정한다. [승인 범위](#평가-승인-범위-이후-결정) |
 | 2026-12-02 | 1차 완료 | 19스텝 참조 3건을 정확히 재현하고, 같은 고정 Karras의 2·4·8·12스텝을 비교했다. 2·4스텝에서 새 영역의 질감과 경계 품질이 감소했다. [결과와 재현](#1차-고정-karras-스텝-비교-결과) |
+| 2026-12-02 | 2차 완료 | 복귀 깊이 오차 5% 이하를 허용선, 1% 미만을 목표로 삼았다. 동일 격자의 4스텝 DPM-Solver++는 평균 오차를 낮췄고 12스텝만 단축 조건에서 세 장면 5%를 통과했다. [결과와 재현](#2차-동일-호출-수-노이즈-배치와-solver-비교) |
 
 후속 기록은 이 표에 연구 질문의 변경, 시행한 대조, 결론, 코드 커밋, 서버 기록과 결과 화면의 링크를 추가한다.
 
@@ -237,3 +238,76 @@ python "$bootstrap" "$study/compare_steps.py" --source "$submission" --runs "$ru
 ```
 
 서버의 `/root/creativegen-fast-gen.keAeG6/da2-step-ablation.OANfgp`에 `runs`, `replay`, `evidence`를 보존했다. `replay`에는 기존 출력에 `cmp`를 통과한 19스텝 산출물의 SHA-256이 있다.
+
+## 2차 동일 호출 수 노이즈 배치와 solver 비교
+
+정면 복귀 카메라의 19스텝 대비 깊이 AbsRel을 기준으로 **장면별 5% 이하**를 허용선, **1% 미만**을 목표로 정했다. DA2와 19스텝 참조를 사용하고, 1차의 12스텝을 가장 강한 무학습 단축 대조군으로 재사용했다. 같은 앵커, 시작 노이즈, 보호 마스크, 카메라 경로와 리프팅으로 비교했다. [1차 실행 결과](#1차-고정-karras-스텝-비교-결과)
+
+### 노이즈 배치 선택과 solver 동일성
+
+Indigo Lane과 Tea Terraces에서 2스텝 노이즈 배치 9개와 4스텝 배치 7개를 각각 평가했다. 2스텝은 양수 sigma 한 점을 바꾸고, 4스텝은 기존 위치에서 한 점씩 움직였다. 시작 sigma와 최종 0을 공유했다. 후보마다 실제 파노라마를 생성해 DA2로 리프팅하고 정면 복귀 카메라를 렌더했다. 앵커와 모델 로딩을 공유하는 탐색의 2·4스텝 Karras 통제 조건은 기존 파노라마와 Gaussian 배열을 정확히 재현했다. 두 장면 중 큰 깊이 오차가 가장 작은 후보를 골랐고, 동률은 평균 새 영역 PSNR로 판정했다. Alpine Pasture는 시간표 선택에서 홀드아웃했다. [32조건 탐색 기록](results/schedule-ablation/probe/selection.json) · [탐색 코드](probe_schedules.py)
+
+| 조건 | 19스텝 격자 인덱스 | 양수 sigma 및 종점 |
+| --- | --- | --- |
+| 2스텝 선택 Euler | 0, 2 | 5.6958 → 3.8011 → 0 |
+| 4스텝 선택 Euler 및 DPM-Solver++ | 0, 6, 12, 17 | 5.6958 → 1.5663 → 0.3212 → 0.0608 → 0 |
+
+세 장면에서 선택 Euler 2·4스텝과 동일 격자의 DPM-Solver++ 4스텝을 각각 전체 경로로 실행했다. 개발 장면의 선택 Euler는 탐색 파노라마를 바이트 단위로 다시 만들었다. 4스텝 두 solver의 실제 sigma와 fractional timestep, 첫 두 crop의 U-Net 입력 해시, 보호 코어 RGB가 일치했다. DPM-Solver++ 내부 계산에 필요한 VP 좌표로 latent를 변환하고 업데이트 뒤 원래 좌표로 되돌렸다. 실제 차수는 Euler 1·1·1·1, DPM-Solver++(2M) 1·2·2·1이었다. 양쪽 모두 파노라마 U-Net을 8회 호출했다. [solver 어댑터](stage.py) · [Diffusers 0.36.0 구현](https://github.com/huggingface/diffusers/blob/v0.36.0/src/diffusers/schedulers/scheduling_dpmsolver_multistep.py)
+
+### 전체 파이프라인 결과
+
+| 조건 | Indigo Lane 복귀 깊이 | Tea Terraces | Alpine Pasture | 평균 깊이 오차 ↓ | 평균 새 영역 PSNR ↑ | 파노라마 / 전체 시간 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 2 Karras | 35.02% | 13.59% | 28.30% | 25.64% | 18.48 dB | 1.24 / 40.59초 |
+| 2 선택 Euler | 29.78% | 12.79% | 32.50% | 25.02% | 21.50 dB | 1.16 / 39.57초 |
+| 4 Karras | 19.69% | 8.44% | 26.05% | 18.06% | 21.64 dB | 1.67 / 41.29초 |
+| 4 선택 Euler | 19.25% | 8.39% | 26.23% | 17.96% | 21.69 dB | 1.61 / 39.64초 |
+| 4 같은 격자 DPM-Solver++ | 17.62% | 8.58% | 23.66% | 16.62% | 22.31 dB | 1.57 / 40.76초 |
+| 12 Karras | **3.87%** | **3.06%** | **3.70%** | **3.54%** | **31.12 dB** | 3.18 / 41.65초 |
+| 19 참조 | 0.00% | 0.00% | 0.00% | 0.00% | 기준 | 4.58 / 43.69초 |
+
+시간은 KCLOUD GRID A100D-20C에서 조건별 한 번 측정한 결과의 장면 평균이다. 1차의 Karras 대조 시간을 참조로 사용했다. 전체 시간에는 정면 앵커, 모델 초기화, 깊이·리프팅과 영상·PLY 내보내기가 포함된다. [집계 JSON](results/schedule-ablation/summary.json)
+
+- 2스텝 sigma 배치를 바꾸자 새 영역 PSNR이 평균 3.02 dB 높아졌다. 선택에서 제외했던 Alpine Pasture에서는 깊이 오차가 28.30%에서 32.50%로 증가했다. 3.5초 전진 프레임의 커버리지는 95.37%에서 82.65%로 떨어졌고 이미지 상하와 오두막 오른쪽에 빈 점이 드러났다.
+- 동일한 4스텝 격자에서 DPM-Solver++는 평균 복귀 깊이 오차를 1.34%p 줄였고 접합부 RGB 기울기 오차를 3.59에서 3.38로 낮췄다. Tea Terraces에서는 복귀 깊이 오차가 8.39%에서 8.58%로 증가했다. Alpine Pasture의 경로 최저 커버리지는 99.995%에서 97.797%로 줄었으며, DPM-Solver++의 최저는 전진 시점이었다.
+- 세 장면의 5% 허용선을 통과한 단축 조건은 12스텝이다. 비교한 단축 조건 중 1% 미만 목표에 도달한 조건은 없었다. 선택 2·4스텝은 지붕, 풀밭과 벽의 접합부에서 질감 손실이 남았다. [실제 3DGS 카메라 비교](results/schedule-ablation/camera-overview.jpg) · [3DGS 전 파노라마](results/schedule-ablation/panorama-overview.jpg)
+
+| 씬 | 같은 카메라 렌더 | 생성 직후 접합부 | 투어 | 수치와 시간표 |
+| --- | --- | --- | --- | --- |
+| Indigo Lane | [화면](results/schedule-ablation/anime-indigo-lane/matched-views.jpg) | [확대](results/schedule-ablation/anime-indigo-lane/blend-details.jpg) | [영상](results/schedule-ablation/anime-indigo-lane/matched-tour.mp4) | [JSON](results/schedule-ablation/anime-indigo-lane/measurements.json) |
+| Tea Terraces | [화면](results/schedule-ablation/ghibli-tea-valley/matched-views.jpg) | [확대](results/schedule-ablation/ghibli-tea-valley/blend-details.jpg) | [영상](results/schedule-ablation/ghibli-tea-valley/matched-tour.mp4) | [JSON](results/schedule-ablation/ghibli-tea-valley/measurements.json) |
+| Alpine Pasture | [화면](results/schedule-ablation/meadow/matched-views.jpg) | [확대](results/schedule-ablation/meadow/blend-details.jpg) | [영상](results/schedule-ablation/meadow/matched-tour.mp4) | [JSON](results/schedule-ablation/meadow/measurements.json) |
+
+파노라마 비교판은 실제 확장 생성 사이즈인 1,792 × 768의 중간 이미지를 축소해서 보여 준다. `Left`·`Right`·`Forward`·`Return`은 이 이미지를 DA2 깊이와 함께 3DGS로 올린 후 각 카메라에서 렌더한 960 × 540 화면이다. `camera-overview.jpg`는 Indigo Lane의 `right.jpg`와 Alpine Pasture의 `forward.jpg`를 모은 것이다. 투어의 왼쪽 열부터 선택 2 Euler, 선택 4 Euler, 같은 격자 4 DPM-Solver++, 12, 19 순으로 배치했다.
+
+### KCLOUD 재현
+
+동일한 [검증 환경](README.md#kcloud-재현)에서 `references`는 1차 `runs` 경로를 가리킨다. `probes`, `full`, `evidence`에는 새 경로를 지정한다. 아래 위치는 탐색에서 고른 값이다.
+
+```bash
+export PYTHONPATH="$study:$submission:$submission/src:${PYTHONPATH:-}"
+python "$bootstrap" "$study/probe_schedules.py" --source "$submission" --sdxl "$sdxl" \
+    --depth "$depth" --references "$references" --output "$probes"
+run_case() {
+    local scene="$1" group="$2" solver="$3" steps="$4"
+    shift 4
+    python "$study/run.py" --source "$submission" --sdxl "$sdxl" --depth "$depth" \
+        --depth-backend da2 --cuda-bootstrap "$bootstrap" --scene "$scene" --output "$full/$group" \
+        --steps "$steps" --solver "$solver" --teacher-indices "$@"
+}
+for scene in anime-indigo-lane ghibli-tea-valley meadow; do
+    run_case "$scene" euler2 euler 2 0 2
+    if [[ "$scene" == ghibli-tea-valley ]]; then
+        run_case "$scene" dpm4 dpmpp-2m 4 0 6 12 17
+        run_case "$scene" euler4 euler 4 0 6 12 17
+    else
+        run_case "$scene" euler4 euler 4 0 6 12 17
+        run_case "$scene" dpm4 dpmpp-2m 4 0 6 12 17
+    fi
+done
+python "$bootstrap" "$study/compare_schedules.py" --source "$submission" \
+    --references "$references" --full "$full" --selection "$probes/selection.json" \
+    --output "$evidence" --revision b3ee82c0f94499b1a2557aeabd71c466f5e2c323
+```
+
+원본은 서버의 `/root/creativegen-fast-gen.keAeG6/da2-schedule-ablation.Y76E0j`에 보존했다.

@@ -1,0 +1,2155 @@
+{
+  "development": [
+    "anime-indigo-lane",
+    "ghibli-tea-valley"
+  ],
+  "validation": "meadow",
+  "reference_step": 19,
+  "control_step": 12,
+  "selection_rule": "lowest worst development return depth AbsRel, then highest mean outside-anchor PSNR",
+  "probes": {
+    "2": [
+      {
+        "scene": "anime-indigo-lane",
+        "teacher_indices": [
+          0,
+          18
+        ],
+        "panorama_sha256": "5a1ed3891e23330fb9e33816e6ac56129424a9c2f11c38f8ea11ef0458d2e1a0",
+        "depth_scale": 1.3939365148544312,
+        "outside_psnr_db": 16.654555070985566,
+        "blend_gradient_mae_8bit": 4.5563991769547325,
+        "return": {
+          "rgb_psnr_db": 20.1763888844891,
+          "depth_absrel": 0.35019630193710327,
+          "shared_rgb_fraction": 1.0,
+          "shared_stable_depth_fraction": 0.9013155864197531,
+          "coverage": 1.0
+        },
+        "schedule": {
+          "nominal_steps": 2,
+          "effective_steps": 2,
+          "unet_calls": 4,
+          "seed": 483123,
+          "anchor_unet_calls": 0,
+          "solver": "euler",
+          "solver_orders": [
+            1,
+            1
+          ],
+          "teacher_indices": [
+            0,
+            18
+          ],
+          "strength": 0.84,
+          "guidance": 5.45,
+          "tile_px": 1152,
+          "guide_sha256": "13590a5afcf0dac28c1aa98ed751b9b5554ed5c322dc806dc195bf9272990b56",
+          "protected_mask_sha256": "7b7716d1bbd596520b53e291acddcf4c0a699ca0c772c1eea573d79eb1d2a794",
+          "protected_pixels": 331748,
+          "initial_noise_sha256": "efbfb9ad7bb4251d8050c67b858611cda2e898e960f6a684f6b872cc2faaf33c",
+          "first_crop_unet_inputs_sha256": [
+            "323639ac9cb3a298c4571f5ca58fe5f62c0da1ac3d85ff31df93d462bb4200d6",
+            "741c207d0014adca6fe046cc2efd0f8c4c7e8f34855d57c72a9388e468c40da0"
+          ],
+          "start_sigma": 5.695816993713379,
+          "terminal_sigma": 0.0,
+          "last_denoise_sigma": 0.04131447896361351,
+          "start_timestep": 823.343505859375,
+          "active_sigmas": [
+            5.695816993713379,
+            0.04131447896361351,
+            0.0
+          ],
+          "active_timesteps": [
+            823.343505859375,
+            1.0
+          ],
+          "outpaint_seconds": 1.9619512688368559,
+          "outpaint_cuda_elapsed_seconds": 1.9618212890625,
+          "total_unet_calls": 4
+        }
+      },
+      {
+        "scene": "anime-indigo-lane",
+        "teacher_indices": [
+          0,
+          2
+        ],
+        "panorama_sha256": "6882ffb491db3e5e3dd7d1b383320b1634451792de7d398cc2a2aaf34b64b441",
+        "depth_scale": 1.227233648300171,
+        "outside_psnr_db": 18.87355116840746,
+        "blend_gradient_mae_8bit": 4.895964138741917,
+        "return": {
+          "rgb_psnr_db": 21.875238230395023,
+          "depth_absrel": 0.2978116273880005,
+          "shared_rgb_fraction": 1.0,
+          "shared_stable_depth_fraction": 0.9018711419753086,
+          "coverage": 1.0
+        },
+        "schedule": {
+          "nominal_steps": 2,
+          "effective_steps": 2,
+          "unet_calls": 4,
+          "seed": 483123,
+          "anchor_unet_calls": 0,
+          "solver": "euler",
+          "solver_orders": [
+            1,
+            1
+          ],
+          "teacher_indices": [
+            0,
+            2
+          ],
+          "strength": 0.84,
+          "guidance": 5.45,
+          "tile_px": 1152,
+          "guide_sha256": "13590a5afcf0dac28c1aa98ed751b9b5554ed5c322dc806dc195bf9272990b56",
+          "protected_mask_sha256": "7b7716d1bbd596520b53e291acddcf4c0a699ca0c772c1eea573d79eb1d2a794",
+          "protected_pixels": 331748,
+          "initial_noise_sha256": "efbfb9ad7bb4251d8050c67b858611cda2e898e960f6a684f6b872cc2faaf33c",
+          "first_crop_unet_inputs_sha256": [
+            "323639ac9cb3a298c4571f5ca58fe5f62c0da1ac3d85ff31df93d462bb4200d6",
+            "741c207d0014adca6fe046cc2efd0f8c4c7e8f34855d57c72a9388e468c40da0"
+          ],
+          "start_sigma": 5.695816993713379,
+          "terminal_sigma": 0.0,
+          "last_denoise_sigma": 3.801050901412964,
+          "start_timestep": 823.343505859375,
+          "active_sigmas": [
+            5.695816993713379,
+            3.801050901412964,
+            0.0
+          ],
+          "active_timesteps": [
+            823.343505859375,
+            732.0874633789062
+          ],
+          "outpaint_seconds": 1.0794610008597374,
+          "outpaint_cuda_elapsed_seconds": 1.0793660888671874,
+          "total_unet_calls": 4
+        }
+      },
+      {
+        "scene": "anime-indigo-lane",
+        "teacher_indices": [
+          0,
+          4
+        ],
+        "panorama_sha256": "b1f58dbb31c940962aaaadac6ba021825ceca6d3c1361b6db432c0b33ada00ea",
+        "depth_scale": 1.0401281118392944,
+        "outside_psnr_db": 19.613052793286826,
+        "blend_gradient_mae_8bit": 4.894300411522634,
+        "return": {
+          "rgb_psnr_db": 22.412594740682813,
+          "depth_absrel": 0.30394232273101807,
+          "shared_rgb_fraction": 1.0,
+          "shared_stable_depth_fraction": 0.9010223765432098,
+          "coverage": 1.0
+        },
+        "schedule": {
+          "nominal_steps": 2,
+          "effective_steps": 2,
+          "unet_calls": 4,
+          "seed": 483123,
+          "anchor_unet_calls": 0,
+          "solver": "euler",
+          "solver_orders": [
+            1,
+            1
+          ],
+          "teacher_indices": [
+            0,
+            4
+          ],
+          "strength": 0.84,
+          "guidance": 5.45,
+          "tile_px": 1152,
+          "guide_sha256": "13590a5afcf0dac28c1aa98ed751b9b5554ed5c322dc806dc195bf9272990b56",
+          "protected_mask_sha256": "7b7716d1bbd596520b53e291acddcf4c0a699ca0c772c1eea573d79eb1d2a794",
+          "protected_pixels": 331748,
+          "initial_noise_sha256": "efbfb9ad7bb4251d8050c67b858611cda2e898e960f6a684f6b872cc2faaf33c",
+          "first_crop_unet_inputs_sha256": [
+            "323639ac9cb3a298c4571f5ca58fe5f62c0da1ac3d85ff31df93d462bb4200d6",
+            "741c207d0014adca6fe046cc2efd0f8c4c7e8f34855d57c72a9388e468c40da0"
+          ],
+          "start_sigma": 5.695816993713379,
+          "terminal_sigma": 0.0,
+          "last_denoise_sigma": 2.474437952041626,
+          "start_timestep": 823.343505859375,
+          "active_sigmas": [
+            5.695816993713379,
+            2.474437952041626,
+            0.0
+          ],
+          "active_timesteps": [
+            823.343505859375,
+            622.0138549804688
+          ],
+          "outpaint_seconds": 1.0797268087044358,
+          "outpaint_cuda_elapsed_seconds": 1.07961669921875,
+          "total_unet_calls": 4
+        }
+      },
+      {
+        "scene": "anime-indigo-lane",
+        "teacher_indices": [
+          0,
+          6
+        ],
+        "panorama_sha256": "fa208d4885ce32f40bd8936291a4f5f32ca40abeac5f55ea2b28410ee606ff32",
+        "depth_scale": 1.266840934753418,
+        "outside_psnr_db": 18.905813342834456,
+        "blend_gradient_mae_8bit": 4.774585537918871,
+        "return": {
+          "rgb_psnr_db": 21.80078004498931,
+          "depth_absrel": 0.3635362982749939,
+          "shared_rgb_fraction": 1.0,
+          "shared_stable_depth_fraction": 0.8960474537037038,
+          "coverage": 1.0
+        },
+        "schedule": {
+          "nominal_steps": 2,
+          "effective_steps": 2,
+          "unet_calls": 4,
+          "seed": 483123,
+          "anchor_unet_calls": 0,
+          "solver": "euler",
+          "solver_orders": [
+            1,
+            1
+          ],
+          "teacher_indices": [
+            0,
+            6
+          ],
+          "strength": 0.84,
+          "guidance": 5.45,
+          "tile_px": 1152,
+          "guide_sha256": "13590a5afcf0dac28c1aa98ed751b9b5554ed5c322dc806dc195bf9272990b56",
+          "protected_mask_sha256": "7b7716d1bbd596520b53e291acddcf4c0a699ca0c772c1eea573d79eb1d2a794",
+          "protected_pixels": 331748,
+          "initial_noise_sha256": "efbfb9ad7bb4251d8050c67b858611cda2e898e960f6a684f6b872cc2faaf33c",
+          "first_crop_unet_inputs_sha256": [
+            "323639ac9cb3a298c4571f5ca58fe5f62c0da1ac3d85ff31df93d462bb4200d6",
+            "741c207d0014adca6fe046cc2efd0f8c4c7e8f34855d57c72a9388e468c40da0"
+          ],
+          "start_sigma": 5.695816993713379,
+          "terminal_sigma": 0.0,
+          "last_denoise_sigma": 1.5662671327590942,
+          "start_timestep": 823.343505859375,
+          "active_sigmas": [
+            5.695816993713379,
+            1.5662671327590942,
+            0.0
+          ],
+          "active_timesteps": [
+            823.343505859375,
+            490.1929626464844
+          ],
+          "outpaint_seconds": 1.0900472607463598,
+          "outpaint_cuda_elapsed_seconds": 1.0899515380859375,
+          "total_unet_calls": 4
+        }
+      },
+      {
+        "scene": "anime-indigo-lane",
+        "teacher_indices": [
+          0,
+          8
+        ],
+        "panorama_sha256": "17fbe66f901f8881768e80b244e0c1b95c2deaab8076e131535d50bb9f1955bc",
+        "depth_scale": 1.2979373931884766,
+        "outside_psnr_db": 18.05217898251589,
+        "blend_gradient_mae_8bit": 4.730432098765432,
+        "return": {
+          "rgb_psnr_db": 21.404412750176107,
+          "depth_absrel": 0.35456493496894836,
+          "shared_rgb_fraction": 1.0,
+          "shared_stable_depth_fraction": 0.8980073302469136,
+          "coverage": 1.0
+        },
+        "schedule": {
+          "nominal_steps": 2,
+          "effective_steps": 2,
+          "unet_calls": 4,
+          "seed": 483123,
+          "anchor_unet_calls": 0,
+          "solver": "euler",
+          "solver_orders": [
+            1,
+            1
+          ],
+          "teacher_indices": [
+            0,
+            8
+          ],
+          "strength": 0.84,
+          "guidance": 5.45,
+          "tile_px": 1152,
+          "guide_sha256": "13590a5afcf0dac28c1aa98ed751b9b5554ed5c322dc806dc195bf9272990b56",
+          "protected_mask_sha256": "7b7716d1bbd596520b53e291acddcf4c0a699ca0c772c1eea573d79eb1d2a794",
+          "protected_pixels": 331748,
+          "initial_noise_sha256": "efbfb9ad7bb4251d8050c67b858611cda2e898e960f6a684f6b872cc2faaf33c",
+          "first_crop_unet_inputs_sha256": [
+            "323639ac9cb3a298c4571f5ca58fe5f62c0da1ac3d85ff31df93d462bb4200d6",
+            "741c207d0014adca6fe046cc2efd0f8c4c7e8f34855d57c72a9388e468c40da0"
+          ],
+          "start_sigma": 5.695816993713379,
+          "terminal_sigma": 0.0,
+          "last_denoise_sigma": 0.9602118730545044,
+          "start_timestep": 823.343505859375,
+          "active_sigmas": [
+            5.695816993713379,
+            0.9602118730545044,
+            0.0
+          ],
+          "active_timesteps": [
+            823.343505859375,
+            341.7462463378906
+          ],
+          "outpaint_seconds": 1.080509388819337,
+          "outpaint_cuda_elapsed_seconds": 1.08041455078125,
+          "total_unet_calls": 4
+        }
+      },
+      {
+        "scene": "anime-indigo-lane",
+        "teacher_indices": [
+          0,
+          10
+        ],
+        "panorama_sha256": "a13e68d65cace578cf0378e1b4977cf80afeaa508150a1ff38fa919122fbcd8d",
+        "depth_scale": 1.2209484577178955,
+        "outside_psnr_db": 17.556545597207386,
+        "blend_gradient_mae_8bit": 4.555376249265138,
+        "return": {
+          "rgb_psnr_db": 20.984189779944288,
+          "depth_absrel": 0.34143969416618347,
+          "shared_rgb_fraction": 1.0,
+          "shared_stable_depth_fraction": 0.901400462962963,
+          "coverage": 1.0
+        },
+        "schedule": {
+          "nominal_steps": 2,
+          "effective_steps": 2,
+          "unet_calls": 4,
+          "seed": 483123,
+          "anchor_unet_calls": 0,
+          "solver": "euler",
+          "solver_orders": [
+            1,
+            1
+          ],
+          "teacher_indices": [
+            0,
+            10
+          ],
+          "strength": 0.84,
+          "guidance": 5.45,
+          "tile_px": 1152,
+          "guide_sha256": "13590a5afcf0dac28c1aa98ed751b9b5554ed5c322dc806dc195bf9272990b56",
+          "protected_mask_sha256": "7b7716d1bbd596520b53e291acddcf4c0a699ca0c772c1eea573d79eb1d2a794",
+          "protected_pixels": 331748,
+          "initial_noise_sha256": "efbfb9ad7bb4251d8050c67b858611cda2e898e960f6a684f6b872cc2faaf33c",
+          "first_crop_unet_inputs_sha256": [
+            "323639ac9cb3a298c4571f5ca58fe5f62c0da1ac3d85ff31df93d462bb4200d6",
+            "741c207d0014adca6fe046cc2efd0f8c4c7e8f34855d57c72a9388e468c40da0"
+          ],
+          "start_sigma": 5.695816993713379,
+          "terminal_sigma": 0.0,
+          "last_denoise_sigma": 0.5674021244049072,
+          "start_timestep": 823.343505859375,
+          "active_sigmas": [
+            5.695816993713379,
+            0.5674021244049072,
+            0.0
+          ],
+          "active_timesteps": [
+            823.343505859375,
+            198.20826721191406
+          ],
+          "outpaint_seconds": 1.0820412831380963,
+          "outpaint_cuda_elapsed_seconds": 1.0819423828125,
+          "total_unet_calls": 4
+        }
+      },
+      {
+        "scene": "anime-indigo-lane",
+        "teacher_indices": [
+          0,
+          12
+        ],
+        "panorama_sha256": "b919992561ea7553fb59a825722bd03bd72cd8be248405a0d26cd89ec7f1ea68",
+        "depth_scale": 1.2836189270019531,
+        "outside_psnr_db": 17.188534318318677,
+        "blend_gradient_mae_8bit": 4.543077601410935,
+        "return": {
+          "rgb_psnr_db": 20.701453794264424,
+          "depth_absrel": 0.35029149055480957,
+          "shared_rgb_fraction": 1.0,
+          "shared_stable_depth_fraction": 0.9015663580246913,
+          "coverage": 1.0
+        },
+        "schedule": {
+          "nominal_steps": 2,
+          "effective_steps": 2,
+          "unet_calls": 4,
+          "seed": 483123,
+          "anchor_unet_calls": 0,
+          "solver": "euler",
+          "solver_orders": [
+            1,
+            1
+          ],
+          "teacher_indices": [
+            0,
+            12
+          ],
+          "strength": 0.84,
+          "guidance": 5.45,
+          "tile_px": 1152,
+          "guide_sha256": "13590a5afcf0dac28c1aa98ed751b9b5554ed5c322dc806dc195bf9272990b56",
+          "protected_mask_sha256": "7b7716d1bbd596520b53e291acddcf4c0a699ca0c772c1eea573d79eb1d2a794",
+          "protected_pixels": 331748,
+          "initial_noise_sha256": "efbfb9ad7bb4251d8050c67b858611cda2e898e960f6a684f6b872cc2faaf33c",
+          "first_crop_unet_inputs_sha256": [
+            "323639ac9cb3a298c4571f5ca58fe5f62c0da1ac3d85ff31df93d462bb4200d6",
+            "741c207d0014adca6fe046cc2efd0f8c4c7e8f34855d57c72a9388e468c40da0"
+          ],
+          "start_sigma": 5.695816993713379,
+          "terminal_sigma": 0.0,
+          "last_denoise_sigma": 0.32124626636505127,
+          "start_timestep": 823.343505859375,
+          "active_sigmas": [
+            5.695816993713379,
+            0.32124626636505127,
+            0.0
+          ],
+          "active_timesteps": [
+            823.343505859375,
+            89.99684143066406
+          ],
+          "outpaint_seconds": 1.0795295909047127,
+          "outpaint_cuda_elapsed_seconds": 1.079439208984375,
+          "total_unet_calls": 4
+        }
+      },
+      {
+        "scene": "anime-indigo-lane",
+        "teacher_indices": [
+          0,
+          14
+        ],
+        "panorama_sha256": "a28f70981e4d6c76eadd9ff54d4a0bc8e47e94ce31db3dff4133552defceea3d",
+        "depth_scale": 1.289835810661316,
+        "outside_psnr_db": 16.9370512487895,
+        "blend_gradient_mae_8bit": 4.504438565549677,
+        "return": {
+          "rgb_psnr_db": 20.504381488204537,
+          "depth_absrel": 0.3395044207572937,
+          "shared_rgb_fraction": 1.0,
+          "shared_stable_depth_fraction": 0.9022299382716049,
+          "coverage": 1.0
+        },
+        "schedule": {
+          "nominal_steps": 2,
+          "effective_steps": 2,
+          "unet_calls": 4,
+          "seed": 483123,
+          "anchor_unet_calls": 0,
+          "solver": "euler",
+          "solver_orders": [
+            1,
+            1
+          ],
+          "teacher_indices": [
+            0,
+            14
+          ],
+          "strength": 0.84,
+          "guidance": 5.45,
+          "tile_px": 1152,
+          "guide_sha256": "13590a5afcf0dac28c1aa98ed751b9b5554ed5c322dc806dc195bf9272990b56",
+          "protected_mask_sha256": "7b7716d1bbd596520b53e291acddcf4c0a699ca0c772c1eea573d79eb1d2a794",
+          "protected_pixels": 331748,
+          "initial_noise_sha256": "efbfb9ad7bb4251d8050c67b858611cda2e898e960f6a684f6b872cc2faaf33c",
+          "first_crop_unet_inputs_sha256": [
+            "323639ac9cb3a298c4571f5ca58fe5f62c0da1ac3d85ff31df93d462bb4200d6",
+            "741c207d0014adca6fe046cc2efd0f8c4c7e8f34855d57c72a9388e468c40da0"
+          ],
+          "start_sigma": 5.695816993713379,
+          "terminal_sigma": 0.0,
+          "last_denoise_sigma": 0.17294903099536896,
+          "start_timestep": 823.343505859375,
+          "active_sigmas": [
+            5.695816993713379,
+            0.17294903099536896,
+            0.0
+          ],
+          "active_timesteps": [
+            823.343505859375,
+            30.866405487060547
+          ],
+          "outpaint_seconds": 1.0822992622852325,
+          "outpaint_cuda_elapsed_seconds": 1.0822071533203126,
+          "total_unet_calls": 4
+        }
+      },
+      {
+        "scene": "anime-indigo-lane",
+        "teacher_indices": [
+          0,
+          16
+        ],
+        "panorama_sha256": "761df89228bc464dce4cc2805108b597f6126d823bb685156bf12d097e2b5b7d",
+        "depth_scale": 1.3381848335266113,
+        "outside_psnr_db": 16.796275315678827,
+        "blend_gradient_mae_8bit": 4.459950029394474,
+        "return": {
+          "rgb_psnr_db": 20.313114480222367,
+          "depth_absrel": 0.3408147394657135,
+          "shared_rgb_fraction": 1.0,
+          "shared_stable_depth_fraction": 0.9017746913580247,
+          "coverage": 1.0
+        },
+        "schedule": {
+          "nominal_steps": 2,
+          "effective_steps": 2,
+          "unet_calls": 4,
+          "seed": 483123,
+          "anchor_unet_calls": 0,
+          "solver": "euler",
+          "solver_orders": [
+            1,
+            1
+          ],
+          "teacher_indices": [
+            0,
+            16
+          ],
+          "strength": 0.84,
+          "guidance": 5.45,
+          "tile_px": 1152,
+          "guide_sha256": "13590a5afcf0dac28c1aa98ed751b9b5554ed5c322dc806dc195bf9272990b56",
+          "protected_mask_sha256": "7b7716d1bbd596520b53e291acddcf4c0a699ca0c772c1eea573d79eb1d2a794",
+          "protected_pixels": 331748,
+          "initial_noise_sha256": "efbfb9ad7bb4251d8050c67b858611cda2e898e960f6a684f6b872cc2faaf33c",
+          "first_crop_unet_inputs_sha256": [
+            "323639ac9cb3a298c4571f5ca58fe5f62c0da1ac3d85ff31df93d462bb4200d6",
+            "741c207d0014adca6fe046cc2efd0f8c4c7e8f34855d57c72a9388e468c40da0"
+          ],
+          "start_sigma": 5.695816993713379,
+          "terminal_sigma": 0.0,
+          "last_denoise_sigma": 0.0876760333776474,
+          "start_timestep": 823.343505859375,
+          "active_sigmas": [
+            5.695816993713379,
+            0.0876760333776474,
+            0.0
+          ],
+          "active_timesteps": [
+            823.343505859375,
+            7.822068691253662
+          ],
+          "outpaint_seconds": 1.081331712193787,
+          "outpaint_cuda_elapsed_seconds": 1.08123828125,
+          "total_unet_calls": 4
+        }
+      },
+      {
+        "scene": "ghibli-tea-valley",
+        "teacher_indices": [
+          0,
+          18
+        ],
+        "panorama_sha256": "058a89a3f116faa45a91163a4ac669b24b76f3689d10ed81ed199db77c091484",
+        "depth_scale": 1.6221815347671509,
+        "outside_psnr_db": 19.47681290692212,
+        "blend_gradient_mae_8bit": 3.6482686654908876,
+        "return": {
+          "rgb_psnr_db": 23.553173011348242,
+          "depth_absrel": 0.1359054446220398,
+          "shared_rgb_fraction": 1.0,
+          "shared_stable_depth_fraction": 0.989945987654321,
+          "coverage": 1.0
+        },
+        "schedule": {
+          "nominal_steps": 2,
+          "effective_steps": 2,
+          "unet_calls": 4,
+          "seed": 483123,
+          "anchor_unet_calls": 0,
+          "solver": "euler",
+          "solver_orders": [
+            1,
+            1
+          ],
+          "teacher_indices": [
+            0,
+            18
+          ],
+          "strength": 0.84,
+          "guidance": 5.45,
+          "tile_px": 1152,
+          "guide_sha256": "3be214c2fb6ead7da4f15581c602fa377810875d0a6041c99df08ef191fc4cef",
+          "protected_mask_sha256": "7b7716d1bbd596520b53e291acddcf4c0a699ca0c772c1eea573d79eb1d2a794",
+          "protected_pixels": 331748,
+          "initial_noise_sha256": "efbfb9ad7bb4251d8050c67b858611cda2e898e960f6a684f6b872cc2faaf33c",
+          "first_crop_unet_inputs_sha256": [
+            "e4786e6ea089ce64e1ab1152eb1d64c234f0fa2d869516ff0c18e7d6d0a9d1e0",
+            "2106851b9c574b3a88275d3d172f441a52db2ac7b36b51d4254f074e86f4818a"
+          ],
+          "start_sigma": 5.695816993713379,
+          "terminal_sigma": 0.0,
+          "last_denoise_sigma": 0.04131447896361351,
+          "start_timestep": 823.343505859375,
+          "active_sigmas": [
+            5.695816993713379,
+            0.04131447896361351,
+            0.0
+          ],
+          "active_timesteps": [
+            823.343505859375,
+            1.0
+          ],
+          "outpaint_seconds": 1.096211233176291,
+          "outpaint_cuda_elapsed_seconds": 1.0961168212890624,
+          "total_unet_calls": 4
+        }
+      },
+      {
+        "scene": "ghibli-tea-valley",
+        "teacher_indices": [
+          0,
+          2
+        ],
+        "panorama_sha256": "830d9ce1368ef54677b96d2ef076fa8801b0633632d3c3ad86c0cff4061a77cc",
+        "depth_scale": 1.7272353172302246,
+        "outside_psnr_db": 23.289177724481064,
+        "blend_gradient_mae_8bit": 4.100799529688419,
+        "return": {
+          "rgb_psnr_db": 26.7011071106915,
+          "depth_absrel": 0.1278529018163681,
+          "shared_rgb_fraction": 1.0,
+          "shared_stable_depth_fraction": 0.989945987654321,
+          "coverage": 1.0
+        },
+        "schedule": {
+          "nominal_steps": 2,
+          "effective_steps": 2,
+          "unet_calls": 4,
+          "seed": 483123,
+          "anchor_unet_calls": 0,
+          "solver": "euler",
+          "solver_orders": [
+            1,
+            1
+          ],
+          "teacher_indices": [
+            0,
+            2
+          ],
+          "strength": 0.84,
+          "guidance": 5.45,
+          "tile_px": 1152,
+          "guide_sha256": "3be214c2fb6ead7da4f15581c602fa377810875d0a6041c99df08ef191fc4cef",
+          "protected_mask_sha256": "7b7716d1bbd596520b53e291acddcf4c0a699ca0c772c1eea573d79eb1d2a794",
+          "protected_pixels": 331748,
+          "initial_noise_sha256": "efbfb9ad7bb4251d8050c67b858611cda2e898e960f6a684f6b872cc2faaf33c",
+          "first_crop_unet_inputs_sha256": [
+            "e4786e6ea089ce64e1ab1152eb1d64c234f0fa2d869516ff0c18e7d6d0a9d1e0",
+            "2106851b9c574b3a88275d3d172f441a52db2ac7b36b51d4254f074e86f4818a"
+          ],
+          "start_sigma": 5.695816993713379,
+          "terminal_sigma": 0.0,
+          "last_denoise_sigma": 3.801050901412964,
+          "start_timestep": 823.343505859375,
+          "active_sigmas": [
+            5.695816993713379,
+            3.801050901412964,
+            0.0
+          ],
+          "active_timesteps": [
+            823.343505859375,
+            732.0874633789062
+          ],
+          "outpaint_seconds": 1.0788903078064322,
+          "outpaint_cuda_elapsed_seconds": 1.078802490234375,
+          "total_unet_calls": 4
+        }
+      },
+      {
+        "scene": "ghibli-tea-valley",
+        "teacher_indices": [
+          0,
+          4
+        ],
+        "panorama_sha256": "0ff3de1a5f06bf3eb9287b75d5b15fc9d5427104ce37e31f9deccc0edc2e3635",
+        "depth_scale": 1.7622151374816895,
+        "outside_psnr_db": 23.585652922986213,
+        "blend_gradient_mae_8bit": 3.9373162845385066,
+        "return": {
+          "rgb_psnr_db": 27.342182852616894,
+          "depth_absrel": 0.11772644519805908,
+          "shared_rgb_fraction": 1.0,
+          "shared_stable_depth_fraction": 0.989945987654321,
+          "coverage": 1.0
+        },
+        "schedule": {
+          "nominal_steps": 2,
+          "effective_steps": 2,
+          "unet_calls": 4,
+          "seed": 483123,
+          "anchor_unet_calls": 0,
+          "solver": "euler",
+          "solver_orders": [
+            1,
+            1
+          ],
+          "teacher_indices": [
+            0,
+            4
+          ],
+          "strength": 0.84,
+          "guidance": 5.45,
+          "tile_px": 1152,
+          "guide_sha256": "3be214c2fb6ead7da4f15581c602fa377810875d0a6041c99df08ef191fc4cef",
+          "protected_mask_sha256": "7b7716d1bbd596520b53e291acddcf4c0a699ca0c772c1eea573d79eb1d2a794",
+          "protected_pixels": 331748,
+          "initial_noise_sha256": "efbfb9ad7bb4251d8050c67b858611cda2e898e960f6a684f6b872cc2faaf33c",
+          "first_crop_unet_inputs_sha256": [
+            "e4786e6ea089ce64e1ab1152eb1d64c234f0fa2d869516ff0c18e7d6d0a9d1e0",
+            "2106851b9c574b3a88275d3d172f441a52db2ac7b36b51d4254f074e86f4818a"
+          ],
+          "start_sigma": 5.695816993713379,
+          "terminal_sigma": 0.0,
+          "last_denoise_sigma": 2.474437952041626,
+          "start_timestep": 823.343505859375,
+          "active_sigmas": [
+            5.695816993713379,
+            2.474437952041626,
+            0.0
+          ],
+          "active_timesteps": [
+            823.343505859375,
+            622.0138549804688
+          ],
+          "outpaint_seconds": 1.0755655094981194,
+          "outpaint_cuda_elapsed_seconds": 1.0754808349609375,
+          "total_unet_calls": 4
+        }
+      },
+      {
+        "scene": "ghibli-tea-valley",
+        "teacher_indices": [
+          0,
+          6
+        ],
+        "panorama_sha256": "d45d9ca5cd51ab8d429186fe52848643ed381a4fe74f25d54f874339bfd805d1",
+        "depth_scale": 1.5691018104553223,
+        "outside_psnr_db": 22.554053734337348,
+        "blend_gradient_mae_8bit": 3.5257642563198117,
+        "return": {
+          "rgb_psnr_db": 27.236431492972354,
+          "depth_absrel": 0.10429508984088898,
+          "shared_rgb_fraction": 1.0,
+          "shared_stable_depth_fraction": 0.989945987654321,
+          "coverage": 1.0
+        },
+        "schedule": {
+          "nominal_steps": 2,
+          "effective_steps": 2,
+          "unet_calls": 4,
+          "seed": 483123,
+          "anchor_unet_calls": 0,
+          "solver": "euler",
+          "solver_orders": [
+            1,
+            1
+          ],
+          "teacher_indices": [
+            0,
+            6
+          ],
+          "strength": 0.84,
+          "guidance": 5.45,
+          "tile_px": 1152,
+          "guide_sha256": "3be214c2fb6ead7da4f15581c602fa377810875d0a6041c99df08ef191fc4cef",
+          "protected_mask_sha256": "7b7716d1bbd596520b53e291acddcf4c0a699ca0c772c1eea573d79eb1d2a794",
+          "protected_pixels": 331748,
+          "initial_noise_sha256": "efbfb9ad7bb4251d8050c67b858611cda2e898e960f6a684f6b872cc2faaf33c",
+          "first_crop_unet_inputs_sha256": [
+            "e4786e6ea089ce64e1ab1152eb1d64c234f0fa2d869516ff0c18e7d6d0a9d1e0",
+            "2106851b9c574b3a88275d3d172f441a52db2ac7b36b51d4254f074e86f4818a"
+          ],
+          "start_sigma": 5.695816993713379,
+          "terminal_sigma": 0.0,
+          "last_denoise_sigma": 1.5662671327590942,
+          "start_timestep": 823.343505859375,
+          "active_sigmas": [
+            5.695816993713379,
+            1.5662671327590942,
+            0.0
+          ],
+          "active_timesteps": [
+            823.343505859375,
+            490.1929626464844
+          ],
+          "outpaint_seconds": 1.0925796730443835,
+          "outpaint_cuda_elapsed_seconds": 1.0924903564453126,
+          "total_unet_calls": 4
+        }
+      },
+      {
+        "scene": "ghibli-tea-valley",
+        "teacher_indices": [
+          0,
+          8
+        ],
+        "panorama_sha256": "add4457f19c40c2e60aac127f9395cd05e0c2cf59a6d9932cbf68c6458a3c2d6",
+        "depth_scale": 1.5201194286346436,
+        "outside_psnr_db": 21.53350882605642,
+        "blend_gradient_mae_8bit": 3.4845532039976486,
+        "return": {
+          "rgb_psnr_db": 25.26766401149171,
+          "depth_absrel": 0.12192684412002563,
+          "shared_rgb_fraction": 1.0,
+          "shared_stable_depth_fraction": 0.989945987654321,
+          "coverage": 1.0
+        },
+        "schedule": {
+          "nominal_steps": 2,
+          "effective_steps": 2,
+          "unet_calls": 4,
+          "seed": 483123,
+          "anchor_unet_calls": 0,
+          "solver": "euler",
+          "solver_orders": [
+            1,
+            1
+          ],
+          "teacher_indices": [
+            0,
+            8
+          ],
+          "strength": 0.84,
+          "guidance": 5.45,
+          "tile_px": 1152,
+          "guide_sha256": "3be214c2fb6ead7da4f15581c602fa377810875d0a6041c99df08ef191fc4cef",
+          "protected_mask_sha256": "7b7716d1bbd596520b53e291acddcf4c0a699ca0c772c1eea573d79eb1d2a794",
+          "protected_pixels": 331748,
+          "initial_noise_sha256": "efbfb9ad7bb4251d8050c67b858611cda2e898e960f6a684f6b872cc2faaf33c",
+          "first_crop_unet_inputs_sha256": [
+            "e4786e6ea089ce64e1ab1152eb1d64c234f0fa2d869516ff0c18e7d6d0a9d1e0",
+            "2106851b9c574b3a88275d3d172f441a52db2ac7b36b51d4254f074e86f4818a"
+          ],
+          "start_sigma": 5.695816993713379,
+          "terminal_sigma": 0.0,
+          "last_denoise_sigma": 0.9602118730545044,
+          "start_timestep": 823.343505859375,
+          "active_sigmas": [
+            5.695816993713379,
+            0.9602118730545044,
+            0.0
+          ],
+          "active_timesteps": [
+            823.343505859375,
+            341.7462463378906
+          ],
+          "outpaint_seconds": 1.1208896934986115,
+          "outpaint_cuda_elapsed_seconds": 1.1207939453125,
+          "total_unet_calls": 4
+        }
+      },
+      {
+        "scene": "ghibli-tea-valley",
+        "teacher_indices": [
+          0,
+          10
+        ],
+        "panorama_sha256": "ca422f7642adbd8cb4c26aaf4462dab69df7febe38b3fd8323a3bcbd0acf84e8",
+        "depth_scale": 1.4827603101730347,
+        "outside_psnr_db": 20.75932384659734,
+        "blend_gradient_mae_8bit": 3.72929747207525,
+        "return": {
+          "rgb_psnr_db": 24.569697938904635,
+          "depth_absrel": 0.12854908406734467,
+          "shared_rgb_fraction": 1.0,
+          "shared_stable_depth_fraction": 0.989945987654321,
+          "coverage": 1.0
+        },
+        "schedule": {
+          "nominal_steps": 2,
+          "effective_steps": 2,
+          "unet_calls": 4,
+          "seed": 483123,
+          "anchor_unet_calls": 0,
+          "solver": "euler",
+          "solver_orders": [
+            1,
+            1
+          ],
+          "teacher_indices": [
+            0,
+            10
+          ],
+          "strength": 0.84,
+          "guidance": 5.45,
+          "tile_px": 1152,
+          "guide_sha256": "3be214c2fb6ead7da4f15581c602fa377810875d0a6041c99df08ef191fc4cef",
+          "protected_mask_sha256": "7b7716d1bbd596520b53e291acddcf4c0a699ca0c772c1eea573d79eb1d2a794",
+          "protected_pixels": 331748,
+          "initial_noise_sha256": "efbfb9ad7bb4251d8050c67b858611cda2e898e960f6a684f6b872cc2faaf33c",
+          "first_crop_unet_inputs_sha256": [
+            "e4786e6ea089ce64e1ab1152eb1d64c234f0fa2d869516ff0c18e7d6d0a9d1e0",
+            "2106851b9c574b3a88275d3d172f441a52db2ac7b36b51d4254f074e86f4818a"
+          ],
+          "start_sigma": 5.695816993713379,
+          "terminal_sigma": 0.0,
+          "last_denoise_sigma": 0.5674021244049072,
+          "start_timestep": 823.343505859375,
+          "active_sigmas": [
+            5.695816993713379,
+            0.5674021244049072,
+            0.0
+          ],
+          "active_timesteps": [
+            823.343505859375,
+            198.20826721191406
+          ],
+          "outpaint_seconds": 1.0986775187775493,
+          "outpaint_cuda_elapsed_seconds": 1.0985826416015625,
+          "total_unet_calls": 4
+        }
+      },
+      {
+        "scene": "ghibli-tea-valley",
+        "teacher_indices": [
+          0,
+          12
+        ],
+        "panorama_sha256": "275064c031add5d8e40bae086fb0c84f323d5f4154c008fa3b5de7dfa379092d",
+        "depth_scale": 1.5163295269012451,
+        "outside_psnr_db": 20.18595547847743,
+        "blend_gradient_mae_8bit": 3.8137683715461494,
+        "return": {
+          "rgb_psnr_db": 24.123951837936577,
+          "depth_absrel": 0.1296105831861496,
+          "shared_rgb_fraction": 1.0,
+          "shared_stable_depth_fraction": 0.989945987654321,
+          "coverage": 1.0
+        },
+        "schedule": {
+          "nominal_steps": 2,
+          "effective_steps": 2,
+          "unet_calls": 4,
+          "seed": 483123,
+          "anchor_unet_calls": 0,
+          "solver": "euler",
+          "solver_orders": [
+            1,
+            1
+          ],
+          "teacher_indices": [
+            0,
+            12
+          ],
+          "strength": 0.84,
+          "guidance": 5.45,
+          "tile_px": 1152,
+          "guide_sha256": "3be214c2fb6ead7da4f15581c602fa377810875d0a6041c99df08ef191fc4cef",
+          "protected_mask_sha256": "7b7716d1bbd596520b53e291acddcf4c0a699ca0c772c1eea573d79eb1d2a794",
+          "protected_pixels": 331748,
+          "initial_noise_sha256": "efbfb9ad7bb4251d8050c67b858611cda2e898e960f6a684f6b872cc2faaf33c",
+          "first_crop_unet_inputs_sha256": [
+            "e4786e6ea089ce64e1ab1152eb1d64c234f0fa2d869516ff0c18e7d6d0a9d1e0",
+            "2106851b9c574b3a88275d3d172f441a52db2ac7b36b51d4254f074e86f4818a"
+          ],
+          "start_sigma": 5.695816993713379,
+          "terminal_sigma": 0.0,
+          "last_denoise_sigma": 0.32124626636505127,
+          "start_timestep": 823.343505859375,
+          "active_sigmas": [
+            5.695816993713379,
+            0.32124626636505127,
+            0.0
+          ],
+          "active_timesteps": [
+            823.343505859375,
+            89.99684143066406
+          ],
+          "outpaint_seconds": 1.1011395370587707,
+          "outpaint_cuda_elapsed_seconds": 1.10104052734375,
+          "total_unet_calls": 4
+        }
+      },
+      {
+        "scene": "ghibli-tea-valley",
+        "teacher_indices": [
+          0,
+          14
+        ],
+        "panorama_sha256": "ee6b5f4310e3505f4c123cd7b8b3d343b2c18bdb730c73240a16586119285c47",
+        "depth_scale": 1.6010301113128662,
+        "outside_psnr_db": 19.873963001466066,
+        "blend_gradient_mae_8bit": 3.750358612580835,
+        "return": {
+          "rgb_psnr_db": 23.87916802733557,
+          "depth_absrel": 0.13220377266407013,
+          "shared_rgb_fraction": 1.0,
+          "shared_stable_depth_fraction": 0.989945987654321,
+          "coverage": 1.0
+        },
+        "schedule": {
+          "nominal_steps": 2,
+          "effective_steps": 2,
+          "unet_calls": 4,
+          "seed": 483123,
+          "anchor_unet_calls": 0,
+          "solver": "euler",
+          "solver_orders": [
+            1,
+            1
+          ],
+          "teacher_indices": [
+            0,
+            14
+          ],
+          "strength": 0.84,
+          "guidance": 5.45,
+          "tile_px": 1152,
+          "guide_sha256": "3be214c2fb6ead7da4f15581c602fa377810875d0a6041c99df08ef191fc4cef",
+          "protected_mask_sha256": "7b7716d1bbd596520b53e291acddcf4c0a699ca0c772c1eea573d79eb1d2a794",
+          "protected_pixels": 331748,
+          "initial_noise_sha256": "efbfb9ad7bb4251d8050c67b858611cda2e898e960f6a684f6b872cc2faaf33c",
+          "first_crop_unet_inputs_sha256": [
+            "e4786e6ea089ce64e1ab1152eb1d64c234f0fa2d869516ff0c18e7d6d0a9d1e0",
+            "2106851b9c574b3a88275d3d172f441a52db2ac7b36b51d4254f074e86f4818a"
+          ],
+          "start_sigma": 5.695816993713379,
+          "terminal_sigma": 0.0,
+          "last_denoise_sigma": 0.17294903099536896,
+          "start_timestep": 823.343505859375,
+          "active_sigmas": [
+            5.695816993713379,
+            0.17294903099536896,
+            0.0
+          ],
+          "active_timesteps": [
+            823.343505859375,
+            30.866405487060547
+          ],
+          "outpaint_seconds": 1.0769469710066915,
+          "outpaint_cuda_elapsed_seconds": 1.076861328125,
+          "total_unet_calls": 4
+        }
+      },
+      {
+        "scene": "ghibli-tea-valley",
+        "teacher_indices": [
+          0,
+          16
+        ],
+        "panorama_sha256": "9a98787acc301a251c6ebbf60e2901b4946e2f0d608d1f4fa5833bf5484d6ae2",
+        "depth_scale": 1.5855400562286377,
+        "outside_psnr_db": 19.631017684235893,
+        "blend_gradient_mae_8bit": 3.6685243974132864,
+        "return": {
+          "rgb_psnr_db": 23.699547073565764,
+          "depth_absrel": 0.13497628271579742,
+          "shared_rgb_fraction": 1.0,
+          "shared_stable_depth_fraction": 0.989945987654321,
+          "coverage": 1.0
+        },
+        "schedule": {
+          "nominal_steps": 2,
+          "effective_steps": 2,
+          "unet_calls": 4,
+          "seed": 483123,
+          "anchor_unet_calls": 0,
+          "solver": "euler",
+          "solver_orders": [
+            1,
+            1
+          ],
+          "teacher_indices": [
+            0,
+            16
+          ],
+          "strength": 0.84,
+          "guidance": 5.45,
+          "tile_px": 1152,
+          "guide_sha256": "3be214c2fb6ead7da4f15581c602fa377810875d0a6041c99df08ef191fc4cef",
+          "protected_mask_sha256": "7b7716d1bbd596520b53e291acddcf4c0a699ca0c772c1eea573d79eb1d2a794",
+          "protected_pixels": 331748,
+          "initial_noise_sha256": "efbfb9ad7bb4251d8050c67b858611cda2e898e960f6a684f6b872cc2faaf33c",
+          "first_crop_unet_inputs_sha256": [
+            "e4786e6ea089ce64e1ab1152eb1d64c234f0fa2d869516ff0c18e7d6d0a9d1e0",
+            "2106851b9c574b3a88275d3d172f441a52db2ac7b36b51d4254f074e86f4818a"
+          ],
+          "start_sigma": 5.695816993713379,
+          "terminal_sigma": 0.0,
+          "last_denoise_sigma": 0.0876760333776474,
+          "start_timestep": 823.343505859375,
+          "active_sigmas": [
+            5.695816993713379,
+            0.0876760333776474,
+            0.0
+          ],
+          "active_timesteps": [
+            823.343505859375,
+            7.822068691253662
+          ],
+          "outpaint_seconds": 1.0874852892011404,
+          "outpaint_cuda_elapsed_seconds": 1.0873953857421874,
+          "total_unet_calls": 4
+        }
+      }
+    ],
+    "4": [
+      {
+        "scene": "anime-indigo-lane",
+        "teacher_indices": [
+          0,
+          6,
+          12,
+          18
+        ],
+        "panorama_sha256": "8c64cfe8005db256d5b5cf027ea5510f95292fa3fb4784f2359f56be8c44e82e",
+        "depth_scale": 0.8969791531562805,
+        "outside_psnr_db": 19.36085904605668,
+        "blend_gradient_mae_8bit": 4.221416813639036,
+        "return": {
+          "rgb_psnr_db": 22.17999404430655,
+          "depth_absrel": 0.19690251350402832,
+          "shared_rgb_fraction": 1.0,
+          "shared_stable_depth_fraction": 0.9080864197530865,
+          "coverage": 1.0
+        },
+        "schedule": {
+          "nominal_steps": 5,
+          "effective_steps": 4,
+          "unet_calls": 8,
+          "seed": 483123,
+          "anchor_unet_calls": 0,
+          "solver": "euler",
+          "solver_orders": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "teacher_indices": [
+            0,
+            6,
+            12,
+            18
+          ],
+          "strength": 0.84,
+          "guidance": 5.45,
+          "tile_px": 1152,
+          "guide_sha256": "13590a5afcf0dac28c1aa98ed751b9b5554ed5c322dc806dc195bf9272990b56",
+          "protected_mask_sha256": "7b7716d1bbd596520b53e291acddcf4c0a699ca0c772c1eea573d79eb1d2a794",
+          "protected_pixels": 331748,
+          "initial_noise_sha256": "efbfb9ad7bb4251d8050c67b858611cda2e898e960f6a684f6b872cc2faaf33c",
+          "first_crop_unet_inputs_sha256": [
+            "323639ac9cb3a298c4571f5ca58fe5f62c0da1ac3d85ff31df93d462bb4200d6",
+            "741c207d0014adca6fe046cc2efd0f8c4c7e8f34855d57c72a9388e468c40da0"
+          ],
+          "start_sigma": 5.695816993713379,
+          "terminal_sigma": 0.0,
+          "last_denoise_sigma": 0.04131447896361351,
+          "start_timestep": 823.343505859375,
+          "active_sigmas": [
+            5.695816993713379,
+            1.5662671327590942,
+            0.32124626636505127,
+            0.04131447896361351,
+            0.0
+          ],
+          "active_timesteps": [
+            823.343505859375,
+            490.1929626464844,
+            89.99684143066406,
+            1.0
+          ],
+          "outpaint_seconds": 1.4879885651171207,
+          "outpaint_cuda_elapsed_seconds": 1.4878897705078125,
+          "total_unet_calls": 8
+        }
+      },
+      {
+        "scene": "anime-indigo-lane",
+        "teacher_indices": [
+          0,
+          3,
+          12,
+          18
+        ],
+        "panorama_sha256": "1ffbb1c57856baea265e415ce4056fd67496467a086d42a522d898a119449c76",
+        "depth_scale": 0.9043490290641785,
+        "outside_psnr_db": 20.62418505433243,
+        "blend_gradient_mae_8bit": 4.172178130511464,
+        "return": {
+          "rgb_psnr_db": 23.29970238486213,
+          "depth_absrel": 0.2153824120759964,
+          "shared_rgb_fraction": 1.0,
+          "shared_stable_depth_fraction": 0.9008159722222222,
+          "coverage": 1.0
+        },
+        "schedule": {
+          "nominal_steps": 5,
+          "effective_steps": 4,
+          "unet_calls": 8,
+          "seed": 483123,
+          "anchor_unet_calls": 0,
+          "solver": "euler",
+          "solver_orders": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "teacher_indices": [
+            0,
+            3,
+            12,
+            18
+          ],
+          "strength": 0.84,
+          "guidance": 5.45,
+          "tile_px": 1152,
+          "guide_sha256": "13590a5afcf0dac28c1aa98ed751b9b5554ed5c322dc806dc195bf9272990b56",
+          "protected_mask_sha256": "7b7716d1bbd596520b53e291acddcf4c0a699ca0c772c1eea573d79eb1d2a794",
+          "protected_pixels": 331748,
+          "initial_noise_sha256": "efbfb9ad7bb4251d8050c67b858611cda2e898e960f6a684f6b872cc2faaf33c",
+          "first_crop_unet_inputs_sha256": [
+            "323639ac9cb3a298c4571f5ca58fe5f62c0da1ac3d85ff31df93d462bb4200d6",
+            "741c207d0014adca6fe046cc2efd0f8c4c7e8f34855d57c72a9388e468c40da0"
+          ],
+          "start_sigma": 5.695816993713379,
+          "terminal_sigma": 0.0,
+          "last_denoise_sigma": 0.04131447896361351,
+          "start_timestep": 823.343505859375,
+          "active_sigmas": [
+            5.695816993713379,
+            3.076939344406128,
+            0.32124626636505127,
+            0.04131447896361351,
+            0.0
+          ],
+          "active_timesteps": [
+            823.343505859375,
+            679.66650390625,
+            89.99684143066406,
+            1.0
+          ],
+          "outpaint_seconds": 1.4844661485403776,
+          "outpaint_cuda_elapsed_seconds": 1.48437158203125,
+          "total_unet_calls": 8
+        }
+      },
+      {
+        "scene": "anime-indigo-lane",
+        "teacher_indices": [
+          0,
+          9,
+          12,
+          18
+        ],
+        "panorama_sha256": "f9e221b6063a818437e7a07644f0d94c2d66ace1d140fbaa1a0b17acd36df04f",
+        "depth_scale": 1.150193452835083,
+        "outside_psnr_db": 17.932855083622098,
+        "blend_gradient_mae_8bit": 4.244761904761905,
+        "return": {
+          "rgb_psnr_db": 21.153182728620898,
+          "depth_absrel": 0.3149971663951874,
+          "shared_rgb_fraction": 1.0,
+          "shared_stable_depth_fraction": 0.9017978395061729,
+          "coverage": 1.0
+        },
+        "schedule": {
+          "nominal_steps": 5,
+          "effective_steps": 4,
+          "unet_calls": 8,
+          "seed": 483123,
+          "anchor_unet_calls": 0,
+          "solver": "euler",
+          "solver_orders": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "teacher_indices": [
+            0,
+            9,
+            12,
+            18
+          ],
+          "strength": 0.84,
+          "guidance": 5.45,
+          "tile_px": 1152,
+          "guide_sha256": "13590a5afcf0dac28c1aa98ed751b9b5554ed5c322dc806dc195bf9272990b56",
+          "protected_mask_sha256": "7b7716d1bbd596520b53e291acddcf4c0a699ca0c772c1eea573d79eb1d2a794",
+          "protected_pixels": 331748,
+          "initial_noise_sha256": "efbfb9ad7bb4251d8050c67b858611cda2e898e960f6a684f6b872cc2faaf33c",
+          "first_crop_unet_inputs_sha256": [
+            "323639ac9cb3a298c4571f5ca58fe5f62c0da1ac3d85ff31df93d462bb4200d6",
+            "741c207d0014adca6fe046cc2efd0f8c4c7e8f34855d57c72a9388e468c40da0"
+          ],
+          "start_sigma": 5.695816993713379,
+          "terminal_sigma": 0.0,
+          "last_denoise_sigma": 0.04131447896361351,
+          "start_timestep": 823.343505859375,
+          "active_sigmas": [
+            5.695816993713379,
+            0.741779625415802,
+            0.32124626636505127,
+            0.04131447896361351,
+            0.0
+          ],
+          "active_timesteps": [
+            823.343505859375,
+            267.3983154296875,
+            89.99684143066406,
+            1.0
+          ],
+          "outpaint_seconds": 1.4881266187876463,
+          "outpaint_cuda_elapsed_seconds": 1.4880074462890625,
+          "total_unet_calls": 8
+        }
+      },
+      {
+        "scene": "anime-indigo-lane",
+        "teacher_indices": [
+          0,
+          6,
+          9,
+          18
+        ],
+        "panorama_sha256": "e6e5b7a9c07754feb6b8648a5a68611ca28468c6dfdc412dc83888dbff99c55c",
+        "depth_scale": 1.0154147148132324,
+        "outside_psnr_db": 19.182621008025865,
+        "blend_gradient_mae_8bit": 4.208251028806584,
+        "return": {
+          "rgb_psnr_db": 22.152996707632425,
+          "depth_absrel": 0.23959703743457794,
+          "shared_rgb_fraction": 1.0,
+          "shared_stable_depth_fraction": 0.9032966820987655,
+          "coverage": 1.0
+        },
+        "schedule": {
+          "nominal_steps": 5,
+          "effective_steps": 4,
+          "unet_calls": 8,
+          "seed": 483123,
+          "anchor_unet_calls": 0,
+          "solver": "euler",
+          "solver_orders": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "teacher_indices": [
+            0,
+            6,
+            9,
+            18
+          ],
+          "strength": 0.84,
+          "guidance": 5.45,
+          "tile_px": 1152,
+          "guide_sha256": "13590a5afcf0dac28c1aa98ed751b9b5554ed5c322dc806dc195bf9272990b56",
+          "protected_mask_sha256": "7b7716d1bbd596520b53e291acddcf4c0a699ca0c772c1eea573d79eb1d2a794",
+          "protected_pixels": 331748,
+          "initial_noise_sha256": "efbfb9ad7bb4251d8050c67b858611cda2e898e960f6a684f6b872cc2faaf33c",
+          "first_crop_unet_inputs_sha256": [
+            "323639ac9cb3a298c4571f5ca58fe5f62c0da1ac3d85ff31df93d462bb4200d6",
+            "741c207d0014adca6fe046cc2efd0f8c4c7e8f34855d57c72a9388e468c40da0"
+          ],
+          "start_sigma": 5.695816993713379,
+          "terminal_sigma": 0.0,
+          "last_denoise_sigma": 0.04131447896361351,
+          "start_timestep": 823.343505859375,
+          "active_sigmas": [
+            5.695816993713379,
+            1.5662671327590942,
+            0.741779625415802,
+            0.04131447896361351,
+            0.0
+          ],
+          "active_timesteps": [
+            823.343505859375,
+            490.1929626464844,
+            267.3983154296875,
+            1.0
+          ],
+          "outpaint_seconds": 1.4839458297938108,
+          "outpaint_cuda_elapsed_seconds": 1.4838446044921876,
+          "total_unet_calls": 8
+        }
+      },
+      {
+        "scene": "anime-indigo-lane",
+        "teacher_indices": [
+          0,
+          6,
+          15,
+          18
+        ],
+        "panorama_sha256": "e272c60199d24793490201650b3e4d74ef63b5db1330919319516761de77156c",
+        "depth_scale": 1.090651512145996,
+        "outside_psnr_db": 19.21104785159773,
+        "blend_gradient_mae_8bit": 4.400987654320987,
+        "return": {
+          "rgb_psnr_db": 22.048954316958934,
+          "depth_absrel": 0.27016857266426086,
+          "shared_rgb_fraction": 1.0,
+          "shared_stable_depth_fraction": 0.9002314814814815,
+          "coverage": 1.0
+        },
+        "schedule": {
+          "nominal_steps": 5,
+          "effective_steps": 4,
+          "unet_calls": 8,
+          "seed": 483123,
+          "anchor_unet_calls": 0,
+          "solver": "euler",
+          "solver_orders": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "teacher_indices": [
+            0,
+            6,
+            15,
+            18
+          ],
+          "strength": 0.84,
+          "guidance": 5.45,
+          "tile_px": 1152,
+          "guide_sha256": "13590a5afcf0dac28c1aa98ed751b9b5554ed5c322dc806dc195bf9272990b56",
+          "protected_mask_sha256": "7b7716d1bbd596520b53e291acddcf4c0a699ca0c772c1eea573d79eb1d2a794",
+          "protected_pixels": 331748,
+          "initial_noise_sha256": "efbfb9ad7bb4251d8050c67b858611cda2e898e960f6a684f6b872cc2faaf33c",
+          "first_crop_unet_inputs_sha256": [
+            "323639ac9cb3a298c4571f5ca58fe5f62c0da1ac3d85ff31df93d462bb4200d6",
+            "741c207d0014adca6fe046cc2efd0f8c4c7e8f34855d57c72a9388e468c40da0"
+          ],
+          "start_sigma": 5.695816993713379,
+          "terminal_sigma": 0.0,
+          "last_denoise_sigma": 0.04131447896361351,
+          "start_timestep": 823.343505859375,
+          "active_sigmas": [
+            5.695816993713379,
+            1.5662671327590942,
+            0.12415873259305954,
+            0.04131447896361351,
+            0.0
+          ],
+          "active_timesteps": [
+            823.343505859375,
+            490.1929626464844,
+            16.21225357055664,
+            1.0
+          ],
+          "outpaint_seconds": 1.478052775375545,
+          "outpaint_cuda_elapsed_seconds": 1.47795654296875,
+          "total_unet_calls": 8
+        }
+      },
+      {
+        "scene": "anime-indigo-lane",
+        "teacher_indices": [
+          0,
+          6,
+          12,
+          15
+        ],
+        "panorama_sha256": "d731f2c1a497fa14e3c3d6df8516a7f861a75197dddbf6a8fc3dd7bb678cc3a7",
+        "depth_scale": 0.9197967648506165,
+        "outside_psnr_db": 19.387773356762565,
+        "blend_gradient_mae_8bit": 4.131184597295708,
+        "return": {
+          "rgb_psnr_db": 22.17087916628301,
+          "depth_absrel": 0.2027115672826767,
+          "shared_rgb_fraction": 1.0,
+          "shared_stable_depth_fraction": 0.9104880401234567,
+          "coverage": 1.0
+        },
+        "schedule": {
+          "nominal_steps": 5,
+          "effective_steps": 4,
+          "unet_calls": 8,
+          "seed": 483123,
+          "anchor_unet_calls": 0,
+          "solver": "euler",
+          "solver_orders": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "teacher_indices": [
+            0,
+            6,
+            12,
+            15
+          ],
+          "strength": 0.84,
+          "guidance": 5.45,
+          "tile_px": 1152,
+          "guide_sha256": "13590a5afcf0dac28c1aa98ed751b9b5554ed5c322dc806dc195bf9272990b56",
+          "protected_mask_sha256": "7b7716d1bbd596520b53e291acddcf4c0a699ca0c772c1eea573d79eb1d2a794",
+          "protected_pixels": 331748,
+          "initial_noise_sha256": "efbfb9ad7bb4251d8050c67b858611cda2e898e960f6a684f6b872cc2faaf33c",
+          "first_crop_unet_inputs_sha256": [
+            "323639ac9cb3a298c4571f5ca58fe5f62c0da1ac3d85ff31df93d462bb4200d6",
+            "741c207d0014adca6fe046cc2efd0f8c4c7e8f34855d57c72a9388e468c40da0"
+          ],
+          "start_sigma": 5.695816993713379,
+          "terminal_sigma": 0.0,
+          "last_denoise_sigma": 0.12415873259305954,
+          "start_timestep": 823.343505859375,
+          "active_sigmas": [
+            5.695816993713379,
+            1.5662671327590942,
+            0.32124626636505127,
+            0.12415873259305954,
+            0.0
+          ],
+          "active_timesteps": [
+            823.343505859375,
+            490.1929626464844,
+            89.99684143066406,
+            16.21225357055664
+          ],
+          "outpaint_seconds": 1.4880977664142847,
+          "outpaint_cuda_elapsed_seconds": 1.488001220703125,
+          "total_unet_calls": 8
+        }
+      },
+      {
+        "scene": "anime-indigo-lane",
+        "teacher_indices": [
+          0,
+          6,
+          12,
+          17
+        ],
+        "panorama_sha256": "cc1ffedff4051ec88d66a360e2953f379acd82d23b8c9a52e4c8f2a8aa0d2ee1",
+        "depth_scale": 0.8993532657623291,
+        "outside_psnr_db": 19.37118573823366,
+        "blend_gradient_mae_8bit": 4.217569077013521,
+        "return": {
+          "rgb_psnr_db": 22.185888074879404,
+          "depth_absrel": 0.19251957535743713,
+          "shared_rgb_fraction": 1.0,
+          "shared_stable_depth_fraction": 0.9097376543209876,
+          "coverage": 1.0
+        },
+        "schedule": {
+          "nominal_steps": 5,
+          "effective_steps": 4,
+          "unet_calls": 8,
+          "seed": 483123,
+          "anchor_unet_calls": 0,
+          "solver": "euler",
+          "solver_orders": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "teacher_indices": [
+            0,
+            6,
+            12,
+            17
+          ],
+          "strength": 0.84,
+          "guidance": 5.45,
+          "tile_px": 1152,
+          "guide_sha256": "13590a5afcf0dac28c1aa98ed751b9b5554ed5c322dc806dc195bf9272990b56",
+          "protected_mask_sha256": "7b7716d1bbd596520b53e291acddcf4c0a699ca0c772c1eea573d79eb1d2a794",
+          "protected_pixels": 331748,
+          "initial_noise_sha256": "efbfb9ad7bb4251d8050c67b858611cda2e898e960f6a684f6b872cc2faaf33c",
+          "first_crop_unet_inputs_sha256": [
+            "323639ac9cb3a298c4571f5ca58fe5f62c0da1ac3d85ff31df93d462bb4200d6",
+            "741c207d0014adca6fe046cc2efd0f8c4c7e8f34855d57c72a9388e468c40da0"
+          ],
+          "start_sigma": 5.695816993713379,
+          "terminal_sigma": 0.0,
+          "last_denoise_sigma": 0.060796722769737244,
+          "start_timestep": 823.343505859375,
+          "active_sigmas": [
+            5.695816993713379,
+            1.5662671327590942,
+            0.32124626636505127,
+            0.060796722769737244,
+            0.0
+          ],
+          "active_timesteps": [
+            823.343505859375,
+            490.1929626464844,
+            89.99684143066406,
+            3.3230559825897217
+          ],
+          "outpaint_seconds": 1.482877416536212,
+          "outpaint_cuda_elapsed_seconds": 1.4827886962890624,
+          "total_unet_calls": 8
+        }
+      },
+      {
+        "scene": "ghibli-tea-valley",
+        "teacher_indices": [
+          0,
+          6,
+          12,
+          18
+        ],
+        "panorama_sha256": "a9bf479978c560bb8036e4e0bf799895abd6201b09144afb159bbc638fffdf0c",
+        "depth_scale": 1.3264117240905762,
+        "outside_psnr_db": 22.926598823334633,
+        "blend_gradient_mae_8bit": 3.0941064079952967,
+        "return": {
+          "rgb_psnr_db": 27.87577267824965,
+          "depth_absrel": 0.08440078794956207,
+          "shared_rgb_fraction": 1.0,
+          "shared_stable_depth_fraction": 0.989945987654321,
+          "coverage": 1.0
+        },
+        "schedule": {
+          "nominal_steps": 5,
+          "effective_steps": 4,
+          "unet_calls": 8,
+          "seed": 483123,
+          "anchor_unet_calls": 0,
+          "solver": "euler",
+          "solver_orders": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "teacher_indices": [
+            0,
+            6,
+            12,
+            18
+          ],
+          "strength": 0.84,
+          "guidance": 5.45,
+          "tile_px": 1152,
+          "guide_sha256": "3be214c2fb6ead7da4f15581c602fa377810875d0a6041c99df08ef191fc4cef",
+          "protected_mask_sha256": "7b7716d1bbd596520b53e291acddcf4c0a699ca0c772c1eea573d79eb1d2a794",
+          "protected_pixels": 331748,
+          "initial_noise_sha256": "efbfb9ad7bb4251d8050c67b858611cda2e898e960f6a684f6b872cc2faaf33c",
+          "first_crop_unet_inputs_sha256": [
+            "e4786e6ea089ce64e1ab1152eb1d64c234f0fa2d869516ff0c18e7d6d0a9d1e0",
+            "2106851b9c574b3a88275d3d172f441a52db2ac7b36b51d4254f074e86f4818a"
+          ],
+          "start_sigma": 5.695816993713379,
+          "terminal_sigma": 0.0,
+          "last_denoise_sigma": 0.04131447896361351,
+          "start_timestep": 823.343505859375,
+          "active_sigmas": [
+            5.695816993713379,
+            1.5662671327590942,
+            0.32124626636505127,
+            0.04131447896361351,
+            0.0
+          ],
+          "active_timesteps": [
+            823.343505859375,
+            490.1929626464844,
+            89.99684143066406,
+            1.0
+          ],
+          "outpaint_seconds": 1.4852156890556216,
+          "outpaint_cuda_elapsed_seconds": 1.4851199951171874,
+          "total_unet_calls": 8
+        }
+      },
+      {
+        "scene": "ghibli-tea-valley",
+        "teacher_indices": [
+          0,
+          3,
+          12,
+          18
+        ],
+        "panorama_sha256": "883dccd06a393098d9e87dbe73e77e6a491f47e60c73fef43e06dc72634a5e76",
+        "depth_scale": 1.7087585926055908,
+        "outside_psnr_db": 24.55900666975081,
+        "blend_gradient_mae_8bit": 3.777883597883598,
+        "return": {
+          "rgb_psnr_db": 28.15902224161067,
+          "depth_absrel": 0.10754876583814621,
+          "shared_rgb_fraction": 1.0,
+          "shared_stable_depth_fraction": 0.989945987654321,
+          "coverage": 1.0
+        },
+        "schedule": {
+          "nominal_steps": 5,
+          "effective_steps": 4,
+          "unet_calls": 8,
+          "seed": 483123,
+          "anchor_unet_calls": 0,
+          "solver": "euler",
+          "solver_orders": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "teacher_indices": [
+            0,
+            3,
+            12,
+            18
+          ],
+          "strength": 0.84,
+          "guidance": 5.45,
+          "tile_px": 1152,
+          "guide_sha256": "3be214c2fb6ead7da4f15581c602fa377810875d0a6041c99df08ef191fc4cef",
+          "protected_mask_sha256": "7b7716d1bbd596520b53e291acddcf4c0a699ca0c772c1eea573d79eb1d2a794",
+          "protected_pixels": 331748,
+          "initial_noise_sha256": "efbfb9ad7bb4251d8050c67b858611cda2e898e960f6a684f6b872cc2faaf33c",
+          "first_crop_unet_inputs_sha256": [
+            "e4786e6ea089ce64e1ab1152eb1d64c234f0fa2d869516ff0c18e7d6d0a9d1e0",
+            "2106851b9c574b3a88275d3d172f441a52db2ac7b36b51d4254f074e86f4818a"
+          ],
+          "start_sigma": 5.695816993713379,
+          "terminal_sigma": 0.0,
+          "last_denoise_sigma": 0.04131447896361351,
+          "start_timestep": 823.343505859375,
+          "active_sigmas": [
+            5.695816993713379,
+            3.076939344406128,
+            0.32124626636505127,
+            0.04131447896361351,
+            0.0
+          ],
+          "active_timesteps": [
+            823.343505859375,
+            679.66650390625,
+            89.99684143066406,
+            1.0
+          ],
+          "outpaint_seconds": 1.5174112664535642,
+          "outpaint_cuda_elapsed_seconds": 1.5173082275390626,
+          "total_unet_calls": 8
+        }
+      },
+      {
+        "scene": "ghibli-tea-valley",
+        "teacher_indices": [
+          0,
+          9,
+          12,
+          18
+        ],
+        "panorama_sha256": "259d1a2e240a1f7cf1fcd609ea9e459db333a4e791972201f47b402c095e940e",
+        "depth_scale": 1.4899362325668335,
+        "outside_psnr_db": 21.282662449251685,
+        "blend_gradient_mae_8bit": 3.690726043503821,
+        "return": {
+          "rgb_psnr_db": 24.969733710021778,
+          "depth_absrel": 0.1325489729642868,
+          "shared_rgb_fraction": 1.0,
+          "shared_stable_depth_fraction": 0.989945987654321,
+          "coverage": 1.0
+        },
+        "schedule": {
+          "nominal_steps": 5,
+          "effective_steps": 4,
+          "unet_calls": 8,
+          "seed": 483123,
+          "anchor_unet_calls": 0,
+          "solver": "euler",
+          "solver_orders": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "teacher_indices": [
+            0,
+            9,
+            12,
+            18
+          ],
+          "strength": 0.84,
+          "guidance": 5.45,
+          "tile_px": 1152,
+          "guide_sha256": "3be214c2fb6ead7da4f15581c602fa377810875d0a6041c99df08ef191fc4cef",
+          "protected_mask_sha256": "7b7716d1bbd596520b53e291acddcf4c0a699ca0c772c1eea573d79eb1d2a794",
+          "protected_pixels": 331748,
+          "initial_noise_sha256": "efbfb9ad7bb4251d8050c67b858611cda2e898e960f6a684f6b872cc2faaf33c",
+          "first_crop_unet_inputs_sha256": [
+            "e4786e6ea089ce64e1ab1152eb1d64c234f0fa2d869516ff0c18e7d6d0a9d1e0",
+            "2106851b9c574b3a88275d3d172f441a52db2ac7b36b51d4254f074e86f4818a"
+          ],
+          "start_sigma": 5.695816993713379,
+          "terminal_sigma": 0.0,
+          "last_denoise_sigma": 0.04131447896361351,
+          "start_timestep": 823.343505859375,
+          "active_sigmas": [
+            5.695816993713379,
+            0.741779625415802,
+            0.32124626636505127,
+            0.04131447896361351,
+            0.0
+          ],
+          "active_timesteps": [
+            823.343505859375,
+            267.3983154296875,
+            89.99684143066406,
+            1.0
+          ],
+          "outpaint_seconds": 1.5442910883575678,
+          "outpaint_cuda_elapsed_seconds": 1.544190185546875,
+          "total_unet_calls": 8
+        }
+      },
+      {
+        "scene": "ghibli-tea-valley",
+        "teacher_indices": [
+          0,
+          6,
+          9,
+          18
+        ],
+        "panorama_sha256": "5bd051c2c2a6c319d20286ee95a5a52c685726115de992364a33a6ecd277fdd7",
+        "depth_scale": 1.3843724727630615,
+        "outside_psnr_db": 22.840207959966563,
+        "blend_gradient_mae_8bit": 3.2191651969429746,
+        "return": {
+          "rgb_psnr_db": 27.74214221821657,
+          "depth_absrel": 0.09016864746809006,
+          "shared_rgb_fraction": 1.0,
+          "shared_stable_depth_fraction": 0.989945987654321,
+          "coverage": 1.0
+        },
+        "schedule": {
+          "nominal_steps": 5,
+          "effective_steps": 4,
+          "unet_calls": 8,
+          "seed": 483123,
+          "anchor_unet_calls": 0,
+          "solver": "euler",
+          "solver_orders": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "teacher_indices": [
+            0,
+            6,
+            9,
+            18
+          ],
+          "strength": 0.84,
+          "guidance": 5.45,
+          "tile_px": 1152,
+          "guide_sha256": "3be214c2fb6ead7da4f15581c602fa377810875d0a6041c99df08ef191fc4cef",
+          "protected_mask_sha256": "7b7716d1bbd596520b53e291acddcf4c0a699ca0c772c1eea573d79eb1d2a794",
+          "protected_pixels": 331748,
+          "initial_noise_sha256": "efbfb9ad7bb4251d8050c67b858611cda2e898e960f6a684f6b872cc2faaf33c",
+          "first_crop_unet_inputs_sha256": [
+            "e4786e6ea089ce64e1ab1152eb1d64c234f0fa2d869516ff0c18e7d6d0a9d1e0",
+            "2106851b9c574b3a88275d3d172f441a52db2ac7b36b51d4254f074e86f4818a"
+          ],
+          "start_sigma": 5.695816993713379,
+          "terminal_sigma": 0.0,
+          "last_denoise_sigma": 0.04131447896361351,
+          "start_timestep": 823.343505859375,
+          "active_sigmas": [
+            5.695816993713379,
+            1.5662671327590942,
+            0.741779625415802,
+            0.04131447896361351,
+            0.0
+          ],
+          "active_timesteps": [
+            823.343505859375,
+            490.1929626464844,
+            267.3983154296875,
+            1.0
+          ],
+          "outpaint_seconds": 1.483602805994451,
+          "outpaint_cuda_elapsed_seconds": 1.483512451171875,
+          "total_unet_calls": 8
+        }
+      },
+      {
+        "scene": "ghibli-tea-valley",
+        "teacher_indices": [
+          0,
+          6,
+          15,
+          18
+        ],
+        "panorama_sha256": "94d3c7aee32613e1893b5aea52200ea08ca34a8a1739481481c79a0a1a8a95ee",
+        "depth_scale": 1.4646741151809692,
+        "outside_psnr_db": 22.88370346531085,
+        "blend_gradient_mae_8bit": 3.3727689594356263,
+        "return": {
+          "rgb_psnr_db": 27.707979447395058,
+          "depth_absrel": 0.09247380495071411,
+          "shared_rgb_fraction": 1.0,
+          "shared_stable_depth_fraction": 0.989945987654321,
+          "coverage": 1.0
+        },
+        "schedule": {
+          "nominal_steps": 5,
+          "effective_steps": 4,
+          "unet_calls": 8,
+          "seed": 483123,
+          "anchor_unet_calls": 0,
+          "solver": "euler",
+          "solver_orders": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "teacher_indices": [
+            0,
+            6,
+            15,
+            18
+          ],
+          "strength": 0.84,
+          "guidance": 5.45,
+          "tile_px": 1152,
+          "guide_sha256": "3be214c2fb6ead7da4f15581c602fa377810875d0a6041c99df08ef191fc4cef",
+          "protected_mask_sha256": "7b7716d1bbd596520b53e291acddcf4c0a699ca0c772c1eea573d79eb1d2a794",
+          "protected_pixels": 331748,
+          "initial_noise_sha256": "efbfb9ad7bb4251d8050c67b858611cda2e898e960f6a684f6b872cc2faaf33c",
+          "first_crop_unet_inputs_sha256": [
+            "e4786e6ea089ce64e1ab1152eb1d64c234f0fa2d869516ff0c18e7d6d0a9d1e0",
+            "2106851b9c574b3a88275d3d172f441a52db2ac7b36b51d4254f074e86f4818a"
+          ],
+          "start_sigma": 5.695816993713379,
+          "terminal_sigma": 0.0,
+          "last_denoise_sigma": 0.04131447896361351,
+          "start_timestep": 823.343505859375,
+          "active_sigmas": [
+            5.695816993713379,
+            1.5662671327590942,
+            0.12415873259305954,
+            0.04131447896361351,
+            0.0
+          ],
+          "active_timesteps": [
+            823.343505859375,
+            490.1929626464844,
+            16.21225357055664,
+            1.0
+          ],
+          "outpaint_seconds": 1.4862352851778269,
+          "outpaint_cuda_elapsed_seconds": 1.4861463623046876,
+          "total_unet_calls": 8
+        }
+      },
+      {
+        "scene": "ghibli-tea-valley",
+        "teacher_indices": [
+          0,
+          6,
+          12,
+          15
+        ],
+        "panorama_sha256": "9842fbf1b5466c4798488fb662e1be62ce882db359d2a20087ead8d5c15737d6",
+        "depth_scale": 1.2343878746032715,
+        "outside_psnr_db": 22.96603573115683,
+        "blend_gradient_mae_8bit": 3.0060699588477364,
+        "return": {
+          "rgb_psnr_db": 27.9629078445477,
+          "depth_absrel": 0.08593262732028961,
+          "shared_rgb_fraction": 1.0,
+          "shared_stable_depth_fraction": 0.9899016203703703,
+          "coverage": 1.0
+        },
+        "schedule": {
+          "nominal_steps": 5,
+          "effective_steps": 4,
+          "unet_calls": 8,
+          "seed": 483123,
+          "anchor_unet_calls": 0,
+          "solver": "euler",
+          "solver_orders": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "teacher_indices": [
+            0,
+            6,
+            12,
+            15
+          ],
+          "strength": 0.84,
+          "guidance": 5.45,
+          "tile_px": 1152,
+          "guide_sha256": "3be214c2fb6ead7da4f15581c602fa377810875d0a6041c99df08ef191fc4cef",
+          "protected_mask_sha256": "7b7716d1bbd596520b53e291acddcf4c0a699ca0c772c1eea573d79eb1d2a794",
+          "protected_pixels": 331748,
+          "initial_noise_sha256": "efbfb9ad7bb4251d8050c67b858611cda2e898e960f6a684f6b872cc2faaf33c",
+          "first_crop_unet_inputs_sha256": [
+            "e4786e6ea089ce64e1ab1152eb1d64c234f0fa2d869516ff0c18e7d6d0a9d1e0",
+            "2106851b9c574b3a88275d3d172f441a52db2ac7b36b51d4254f074e86f4818a"
+          ],
+          "start_sigma": 5.695816993713379,
+          "terminal_sigma": 0.0,
+          "last_denoise_sigma": 0.12415873259305954,
+          "start_timestep": 823.343505859375,
+          "active_sigmas": [
+            5.695816993713379,
+            1.5662671327590942,
+            0.32124626636505127,
+            0.12415873259305954,
+            0.0
+          ],
+          "active_timesteps": [
+            823.343505859375,
+            490.1929626464844,
+            89.99684143066406,
+            16.21225357055664
+          ],
+          "outpaint_seconds": 1.4839526265859604,
+          "outpaint_cuda_elapsed_seconds": 1.4838548583984374,
+          "total_unet_calls": 8
+        }
+      },
+      {
+        "scene": "ghibli-tea-valley",
+        "teacher_indices": [
+          0,
+          6,
+          12,
+          17
+        ],
+        "panorama_sha256": "7e5c86aa8e1fbf4e93bf4a0db3f1c9eefac7ec6336ae08c83729584c0440a62a",
+        "depth_scale": 1.302647590637207,
+        "outside_psnr_db": 22.947632617046807,
+        "blend_gradient_mae_8bit": 3.0667813051146386,
+        "return": {
+          "rgb_psnr_db": 27.890232543979256,
+          "depth_absrel": 0.0838804692029953,
+          "shared_rgb_fraction": 1.0,
+          "shared_stable_depth_fraction": 0.9899440586419753,
+          "coverage": 1.0
+        },
+        "schedule": {
+          "nominal_steps": 5,
+          "effective_steps": 4,
+          "unet_calls": 8,
+          "seed": 483123,
+          "anchor_unet_calls": 0,
+          "solver": "euler",
+          "solver_orders": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "teacher_indices": [
+            0,
+            6,
+            12,
+            17
+          ],
+          "strength": 0.84,
+          "guidance": 5.45,
+          "tile_px": 1152,
+          "guide_sha256": "3be214c2fb6ead7da4f15581c602fa377810875d0a6041c99df08ef191fc4cef",
+          "protected_mask_sha256": "7b7716d1bbd596520b53e291acddcf4c0a699ca0c772c1eea573d79eb1d2a794",
+          "protected_pixels": 331748,
+          "initial_noise_sha256": "efbfb9ad7bb4251d8050c67b858611cda2e898e960f6a684f6b872cc2faaf33c",
+          "first_crop_unet_inputs_sha256": [
+            "e4786e6ea089ce64e1ab1152eb1d64c234f0fa2d869516ff0c18e7d6d0a9d1e0",
+            "2106851b9c574b3a88275d3d172f441a52db2ac7b36b51d4254f074e86f4818a"
+          ],
+          "start_sigma": 5.695816993713379,
+          "terminal_sigma": 0.0,
+          "last_denoise_sigma": 0.060796722769737244,
+          "start_timestep": 823.343505859375,
+          "active_sigmas": [
+            5.695816993713379,
+            1.5662671327590942,
+            0.32124626636505127,
+            0.060796722769737244,
+            0.0
+          ],
+          "active_timesteps": [
+            823.343505859375,
+            490.1929626464844,
+            89.99684143066406,
+            3.3230559825897217
+          ],
+          "outpaint_seconds": 1.4874328561127186,
+          "outpaint_cuda_elapsed_seconds": 1.4873433837890624,
+          "total_unet_calls": 8
+        }
+      }
+    ]
+  },
+  "selected": {
+    "2": {
+      "teacher_indices": [
+        0,
+        2
+      ],
+      "development_worst_absrel": 0.2978116273880005
+    },
+    "4": {
+      "teacher_indices": [
+        0,
+        6,
+        12,
+        17
+      ],
+      "development_worst_absrel": 0.19251957535743713
+    }
+  },
+  "memory": {
+    "gpu": "GRID A100D-20C",
+    "visible_devices": 1,
+    "nvidia_smi_start": "GRID A100D-20C, 20480, 415, 550.90.07",
+    "device_total_bytes": 21470511104,
+    "budget_bytes": 20000000000,
+    "allocator_limit_bytes": 17400776704,
+    "device_used_at_start_bytes": 2062352384,
+    "device_used_peak_bytes": 15826878464,
+    "sample_count": 1280,
+    "sample_interval_s": 0.075,
+    "torch_version": "2.6.0+cu124",
+    "cuda_version": "12.4",
+    "stages": {
+      "cached_anchor_panorama_probes": {
+        "sampled_device_peak_bytes": 15826878464,
+        "allocated_peak_bytes": 10280798720,
+        "reserved_peak_bytes": 13662945280,
+        "seconds": 64.12136006820947
+      },
+      "probe_depth_and_return_render": {
+        "sampled_device_peak_bytes": 2795831296,
+        "allocated_peak_bytes": 364622336,
+        "reserved_peak_bytes": 631242752,
+        "seconds": 33.10359188821167
+      }
+    },
+    "measurement_error": null
+  }
+}

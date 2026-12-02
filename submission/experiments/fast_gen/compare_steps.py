@@ -50,6 +50,19 @@ def gradient_error(candidate, reference, band):
                  (horizontal.size + vertical.size))
 
 
+def view_metrics(view, reference, valid_reference_depth):
+    common = reference.supported & view.supported
+    common_depth = valid_reference_depth & stable(view)
+    depth_error = abs(view.depth[common_depth] / reference.depth[common_depth] - 1)
+    return {
+        "rgb_psnr_db": psnr(view.rgb, reference.rgb, common),
+        "depth_absrel": float(depth_error.mean()) if depth_error.size else None,
+        "shared_rgb_fraction": float(common.mean()),
+        "shared_stable_depth_fraction": float(common_depth.mean()),
+        "coverage": float(view.supported.mean()),
+    }
+
+
 def compare_panoramas(directories, cfg, output):
     panoramas = {step: rgb(directory / "panorama.png") for step, directory in directories.items()}
     reference = panoramas[REFERENCE]
@@ -95,16 +108,7 @@ def compare_renders(renderer, recipe, directories, output, crops):
         valid_reference_depth = stable(reference)
         conditions = {}
         for step, view in views.items():
-            common = reference.supported & view.supported
-            common_depth = valid_reference_depth & stable(view)
-            depth_error = abs(view.depth[common_depth] / reference.depth[common_depth] - 1)
-            conditions[step] = {
-                "rgb_psnr_db": psnr(view.rgb, reference.rgb, common),
-                "depth_absrel": float(depth_error.mean()) if depth_error.size else None,
-                "shared_rgb_fraction": float(common.mean()),
-                "shared_stable_depth_fraction": float(common_depth.mean()),
-                "coverage": float(view.supported.mean()),
-            }
+            conditions[step] = view_metrics(view, reference, valid_reference_depth)
             panels.append((f"{name.title()} | {step}", view.rgb))
             if name in ("left", "right"):
                 view_slice = slice(0, 440) if name == "left" else slice(camera.width - 440, camera.width)
@@ -113,6 +117,20 @@ def compare_renders(renderer, recipe, directories, output, crops):
     sheet(panels, output / "matched-views.jpg", columns=len(STEPS), cell=(480, 270))
     sheet(crops, output / "blend-and-turn-details.jpg", columns=len(STEPS), cell=(320, 320))
     return scores
+
+
+def write_tour(directories, output):
+    directories = tuple(directories)
+    count = len(directories)
+    width = 1920 // count // 2 * 2
+    inputs = [arg for directory in directories for arg in ("-i", str(directory / "tour.mp4"))]
+    filters = [f"[{i}:v]scale={width}:-2[v{i}]" for i in range(count)]
+    filters.append("".join(f"[v{i}]" for i in range(count)) + f"hstack=inputs={count}")
+    subprocess.run([
+        "ffmpeg", "-hide_banner", "-v", "error", "-y", "-filter_complex_threads", "2", *inputs,
+        "-filter_complex", ";".join(filters), "-an", "-c:v", "libx264", "-threads", "4",
+        "-preset", "fast", "-crf", "23", "-movflags", "+faststart", str(output),
+    ], check=True)
 
 
 def scene_report(args, scene, data, renderer):
@@ -149,14 +167,7 @@ def scene_report(args, scene, data, renderer):
         "matched_inputs": list(CHECKS), "route": reference["route"],
         "masks": masks, "conditions": conditions, "views": views,
     })
-    video_inputs = [arg for directory in directories.values() for arg in ("-i", str(directory / "tour.mp4"))]
-    filters = [f"[{i}:v]scale=384:-2[v{i}]" for i in range(len(STEPS))]
-    filters.append("".join(f"[v{i}]" for i in range(len(STEPS))) + f"hstack=inputs={len(STEPS)}")
-    subprocess.run([
-        "ffmpeg", "-hide_banner", "-v", "error", "-y", *video_inputs, "-filter_complex", ";".join(filters),
-        "-an", "-c:v", "libx264", "-threads", "4", "-preset", "fast", "-crf", "23",
-        "-movflags", "+faststart", str(output / "matched-tour.mp4"),
-    ], check=True)
+    write_tour(directories.values(), output / "matched-tour.mp4")
     print(f"Saved {scene} at {output}", flush=True)
 
 

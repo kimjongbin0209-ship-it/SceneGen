@@ -1,0 +1,127 @@
+{
+  "selection": {
+    "2": {
+      "teacher_indices": [
+        0,
+        2
+      ],
+      "development_worst_absrel": 0.2978116273880005
+    },
+    "4": {
+      "teacher_indices": [
+        0,
+        6,
+        12,
+        17
+      ],
+      "development_worst_absrel": 0.19251957535743713
+    }
+  },
+  "conditions": {
+    "karras2": {
+      "return_depth_absrel_by_scene": {
+        "anime-indigo-lane": 0.35019630193710327,
+        "ghibli-tea-valley": 0.1359054446220398,
+        "meadow": 0.2829919159412384
+      },
+      "mean_return_depth_absrel": 0.2563645541667938,
+      "worst_return_depth_absrel": 0.35019630193710327,
+      "all_scenes_within_5_percent": false,
+      "all_scenes_below_1_percent": false,
+      "mean_outside_psnr_db": 18.484354342353136,
+      "mean_blend_gradient_mae_8bit": 4.347876739173035,
+      "mean_panorama_cuda_seconds": 1.2379876708984374,
+      "mean_wall_seconds": 40.58683389797807
+    },
+    "euler2": {
+      "return_depth_absrel_by_scene": {
+        "anime-indigo-lane": 0.2978116273880005,
+        "ghibli-tea-valley": 0.1278529018163681,
+        "meadow": 0.3249534070491791
+      },
+      "mean_return_depth_absrel": 0.25020597875118256,
+      "worst_return_depth_absrel": 0.3249534070491791,
+      "all_scenes_within_5_percent": false,
+      "all_scenes_below_1_percent": false,
+      "mean_outside_psnr_db": 21.50403632588079,
+      "mean_blend_gradient_mae_8bit": 4.174920634920635,
+      "mean_panorama_cuda_seconds": 1.1564665120442708,
+      "mean_wall_seconds": 39.570860811819635
+    },
+    "karras4": {
+      "return_depth_absrel_by_scene": {
+        "anime-indigo-lane": 0.19690251350402832,
+        "ghibli-tea-valley": 0.08440078794956207,
+        "meadow": 0.2604468762874603
+      },
+      "mean_return_depth_absrel": 0.18058339258035025,
+      "worst_return_depth_absrel": 0.2604468762874603,
+      "all_scenes_within_5_percent": false,
+      "all_scenes_below_1_percent": false,
+      "mean_outside_psnr_db": 21.63752840913397,
+      "mean_blend_gradient_mae_8bit": 3.594126984126984,
+      "mean_panorama_cuda_seconds": 1.667439737955729,
+      "mean_wall_seconds": 41.289972052909434
+    },
+    "euler4": {
+      "return_depth_absrel_by_scene": {
+        "anime-indigo-lane": 0.19251957535743713,
+        "ghibli-tea-valley": 0.0838804692029953,
+        "meadow": 0.2623148262500763
+      },
+      "mean_return_depth_absrel": 0.1795716236035029,
+      "worst_return_depth_absrel": 0.2623148262500763,
+      "all_scenes_within_5_percent": false,
+      "all_scenes_below_1_percent": false,
+      "mean_outside_psnr_db": 21.692030880109787,
+      "mean_blend_gradient_mae_8bit": 3.592542621987066,
+      "mean_panorama_cuda_seconds": 1.6081777750651043,
+      "mean_wall_seconds": 39.6386402376617
+    },
+    "dpm4": {
+      "return_depth_absrel_by_scene": {
+        "anime-indigo-lane": 0.17619240283966064,
+        "ghibli-tea-valley": 0.085819311439991,
+        "meadow": 0.2366349697113037
+      },
+      "mean_return_depth_absrel": 0.16621556133031845,
+      "worst_return_depth_absrel": 0.2366349697113037,
+      "all_scenes_within_5_percent": false,
+      "all_scenes_below_1_percent": false,
+      "mean_outside_psnr_db": 22.31181494409991,
+      "mean_blend_gradient_mae_8bit": 3.3760679992161475,
+      "mean_panorama_cuda_seconds": 1.5667049153645833,
+      "mean_wall_seconds": 40.75618146266788
+    },
+    "karras12": {
+      "return_depth_absrel_by_scene": {
+        "anime-indigo-lane": 0.03867937996983528,
+        "ghibli-tea-valley": 0.03055267035961151,
+        "meadow": 0.036992717534303665
+      },
+      "mean_return_depth_absrel": 0.03540825595458349,
+      "worst_return_depth_absrel": 0.03867937996983528,
+      "all_scenes_within_5_percent": true,
+      "all_scenes_below_1_percent": false,
+      "mean_outside_psnr_db": 31.11767218595485,
+      "mean_blend_gradient_mae_8bit": 2.048126592200666,
+      "mean_panorama_cuda_seconds": 3.1811932779947916,
+      "mean_wall_seconds": 41.654192368499935
+    },
+    "reference": {
+      "return_depth_absrel_by_scene": {
+        "anime-indigo-lane": 0.0,
+        "ghibli-tea-valley": 0.0,
+        "meadow": 0.0
+      },
+      "mean_return_depth_absrel": 0.0,
+      "worst_return_depth_absrel": 0.0,
+      "all_scenes_within_5_percent": true,
+      "all_scenes_below_1_percent": true,
+      "mean_outside_psnr_db": "inf",
+      "mean_blend_gradient_mae_8bit": 0.0,
+      "mean_panorama_cuda_seconds": 4.577959147135417,
+      "mean_wall_seconds": 43.687600888622306
+    }
+  }
+}
