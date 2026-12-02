@@ -17,7 +17,8 @@ def run_scene(args, scene, steps):
     path = [str(Path(__file__).resolve().parent), str(args.source), str(args.source / "src")]
     if env.get("PYTHONPATH"):
         path.append(env["PYTHONPATH"])
-    env.update(PYTHONPATH=os.pathsep.join(path), CREATIVEGEN_SYNC_STEPS=str(steps))
+    env.update(PYTHONPATH=os.pathsep.join(path), CREATIVEGEN_SYNC_STEPS=str(steps),
+               CREATIVEGEN_DEPTH_BACKEND=args.depth_backend)
     if args.cuda_bootstrap:
         env["CREATIVEGEN_CUDA_BOOTSTRAP"] = str(args.cuda_bootstrap)
     command = [sys.executable, "-u", str(args.source / "run_unified_scene.py"), "--mode", "synchronized",
@@ -29,7 +30,8 @@ def run_scene(args, scene, steps):
         started = perf_counter()
         result = subprocess.run(command, env=env, stdout=log, stderr=subprocess.STDOUT)
         elapsed = perf_counter() - started
-    report = {"scene": scene, "steps": steps, "wall_seconds": elapsed, "exit_code": result.returncode}
+    report = {"scene": scene, "steps": steps, "depth_backend": args.depth_backend,
+              "wall_seconds": elapsed, "exit_code": result.returncode}
     (directory / "timing.json").write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
     print(json.dumps(report), flush=True)
     return result.returncode == 0
@@ -41,6 +43,7 @@ def main():
         parser.add_argument("--" + name, required=name != "cuda-bootstrap", type=lambda value: Path(value).resolve())
     parser.add_argument("--scene", action="append")
     parser.add_argument("--steps", action="append", type=int, choices=(19, 25, 40))
+    parser.add_argument("--depth-backend", choices=("da2", "da3"), default="da2")
     args = parser.parse_args()
     if not shutil.which("ffmpeg"):
         parser.error("ffmpeg must be on PATH for the native scene exports.")

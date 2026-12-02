@@ -60,5 +60,47 @@
 | --- | --- | --- |
 | 2026-12-02 | 기준 확정 | 공유 파노라마 19·40 비교에서 19스텝을 교사와 기준 출력으로 선택했다. [KCLOUD 결과와 화면](README.md#결과와-기준-선택) |
 | 2026-12-02 | 설계 | 4스텝을 주력, 2스텝을 최저 예산으로 두었다. PDD·PTD를 토대로 같은 스케줄에서 도착점 지도, 중간 방향 지도, 접합부 지도를 순서대로 검증한다. [강연](https://generative-models.kaist.ac.kr/guest-lecture-julius-berner/) |
+| 2026-12-02 | 깊이 비교 | 동일한 19스텝 Indigo Lane 파노라마에서 DA3에 K를 전달했다. DA2에서 처마 경계가 더 매끈했고 평균 커버리지도 높았다. [실행 기록](#da3-깊이-단독-교체) |
 
 후속 기록은 이 표에 연구 질문의 변경, 시행한 대조, 결론, 코드 커밋, 서버 기록과 결과 화면의 링크를 추가한다.
+
+## DA3 깊이 단독 교체
+
+KCLOUD에서 Indigo Lane의 기존 19스텝 결과와 DA3 + K를 비교했다. 앵커, 파노라마 PNG, 생성 설정, 경로가 일치했고 두 조건에서 파노라마 U-Net 호출은 38회였다. DA3에는 1,024 × 576 앵커와 1,792 × 768 파노라마 각각의 K를 전달했다. 공식 전처리가 보정한 K를 카메라 인코더에서 확인했다. 두 깊이 호출은 각 카메라의 로컬 좌표계에서 수행했고, 깊이 스케일 정합과 3DGS 리프팅은 제출 코드로 실행했다. [DA3 체크포인트](https://huggingface.co/depth-anything/DA3NESTED-GIANT-LARGE-1.1/tree/b2359bdf726fb44ef62acca04d629dcf158053e7) · [어댑터](da3_depth.py)
+
+| 지표 | DA2 | DA3 + K |
+| --- | ---: | ---: |
+| 97프레임 평균 커버리지 | 99.852% | 99.519% |
+| 경로 최저 커버리지 | 99.129% | 98.409% |
+| 깊이 및 3DGS 리프팅 단계 | 3.52초 | 23.45초 |
+| 전체 실행 시간 | 42.34초 | 64.26초 |
+
+전진과 후진 화면에서 DA3 + K의 왼쪽 처마 끝 주변에 흩어진 점이 눈에 띈다. 오른쪽 지붕 윤곽도 DA2 쪽이 매끈하다. DA2가 Indigo Lane의 이 설정에서 더 자연스럽고 커버리지가 높았다. 커버리지는 알파 0.8 이상이고 깊이가 유효한 픽셀의 비율이다. 시간은 모델 로딩과 체크섬 계산을 포함한 조건별 한 번의 실행에서 얻었다. [동일 카메라 화면](results/da3-depth/anime-indigo-lane/matched-views.jpg) · [전체 투어](results/da3-depth/anime-indigo-lane/matched-tour.mp4) · [K·타이밍·해시](results/da3-depth/anime-indigo-lane/measurements.json)
+
+### 지붕 경계에서 본 깊이와 포인트 좌표
+
+저장된 두 `world.npz`의 포인트를 원래 파노라마 카메라로 다시 투영했다. 오른쪽 지붕의 x=1313~1433 구간에서 8픽셀 간격으로 16개 열을 골랐다. 각 열에서 y=226~247 사이 밝기가 가장 크게 떨어지는 곳을 RGB 경계로 잡고, 경계에서 떨어진 위치의 카메라 깊이 중앙값을 비교했다. 표의 값은 리프팅에 사용된 장면 좌표 단위다.
+
+| 지붕 위에서 아래로 | DA2 | DA3 + K |
+| --- | ---: | ---: |
+| 약 18픽셀 위, 하늘 | 21.60 | 43.56 |
+| 약 2픽셀 아래, 지붕 경계 부근 | 26.52 | 33.18 |
+| 약 18픽셀 아래, 지붕 안쪽 | 26.57 | 11.67 |
+
+이 구간에서 DA3의 하늘과 지붕 순서는 그림의 가림 관계와 맞는다. 지붕 윤곽 부근에는 내부보다 멀리 배치된 포인트가 남는다. 제출 리프팅은 깊이로 각 Gaussian의 중심을 정하고, 깊이가 급변할 때 footprint가 경계를 가로질러 늘어나는 것을 제한한다. 중간 깊이로 이미 배치된 중심은 남기 때문에 카메라를 이동하면 흩어진 점으로 보일 수 있다. DA3의 파노라마 깊이는 504 × 210에서 1,792 × 768로 bicubic 보간했고, 공식 모델은 하늘 깊이를 별도로 처리한다. 두 단계가 경계에 미친 영향은 현재 기록에서 각각 추정할 수 없다. [제출 리프팅](../../src/reconstruction/geometry.py#L173) · [DA3 하늘 처리](https://github.com/ByteDance-Seed/Depth-Anything-3/blob/3d835ec1a5802d64a8b8b15f817a1ab54809bfe4/src/depth_anything_3/model/da3.py#L418)
+
+생성한 RGB에는 정답 3D나 촬영 거리 정보가 없다. K는 픽셀의 시선 방향을 정하고, 단일 시점에서 그 방향을 따라 얼마나 떨어져 있는지는 깊이 모델이 추정한다. 여기서는 가까운 면과 먼 면의 순서, RGB 윤곽과 깊이 변화 위치, 시점 이동에서의 렌더 품질을 관찰했다.
+
+
+KCLOUD 재현에는 [DA3 소스 `3d835ec`](https://github.com/ByteDance-Seed/Depth-Anything-3/tree/3d835ec1a5802d64a8b8b15f817a1ab54809bfe4)와 위 체크포인트의 로컬 폴더 `$da3`를 사용한다. `$da2_runs`는 [기존 19스텝 실행](README.md#kcloud-재현) 결과가 있는 디렉터리다. 제출 코드와 `gsplat`·FFmpeg 설정은 그 실행과 같다.
+
+```bash
+export PYTHONPATH="$da3_source/src:$submission:$submission/src:${PYTHONPATH:-}"
+python "$study/run.py" --source "$submission" --sdxl "$sdxl" --depth "$da3" \
+  --depth-backend da3 --scene anime-indigo-lane --steps 19 \
+  --cuda-bootstrap "$bootstrap" --output "$da3_runs"
+python "$study/compare_depth.py" --da2 "$da2_runs" --da3 "$da3_runs" \
+  --scene anime-indigo-lane --output "$evidence"
+```
+
+서버의 DA3 전체 출력과 로그는 `/root/creativegen-fast-gen.keAeG6/da3_depth_runs/anime-indigo-lane/19`에 있다.

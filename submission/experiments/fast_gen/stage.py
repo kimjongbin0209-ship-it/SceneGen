@@ -101,6 +101,25 @@ def instrument(stage, steps, output):
     stage.outpaint = outpaint
 
 
+def use_da3_depth(stage):
+    from da3_depth import CameraConditionedDA3
+
+    input_file = Path(sys.argv[sys.argv.index("--input") + 1])
+    recipe = json.loads(input_file.read_text(encoding="utf-8"))
+    anchor_size = recipe["build"]["size_px"]
+    pano_camera_config = {
+        "reference_size_px": anchor_size,
+        "size_px": recipe["synchronization"]["size_px"],
+    }
+    cameras = (stage.camera_at(0, 0, 0, size=tuple(anchor_size)),
+               stage.panorama_camera((0, 0, 0), pano_camera_config))
+
+    def load_depth(_domain, device, folder, *, size):
+        return CameraConditionedDA3(folder, device, cameras)
+
+    stage.MetricDepth = load_depth
+
+
 def main():
     bootstrap = os.environ.get("CREATIVEGEN_CUDA_BOOTSTRAP")
     if bootstrap and sys.argv[1] != "--dispatch":
@@ -117,6 +136,8 @@ def main():
         raise RuntimeError(f"Imported a different synchronized scene generator than {target}.")
     output = Path(sys.argv[sys.argv.index("--output") + 1])
     instrument(stage, int(os.environ["CREATIVEGEN_SYNC_STEPS"]), output)
+    if os.environ.get("CREATIVEGEN_DEPTH_BACKEND", "da2") == "da3":
+        use_da3_depth(stage)
     stage.main()
 
 
