@@ -21,7 +21,7 @@ def digest(array):
     return hashlib.sha256(array.tobytes()).hexdigest()
 
 
-def fixed_start_scheduler(native, original_steps, strength, stats, teacher_indices, solver):
+def fixed_start_scheduler(native, original_steps, strength, stats, teacher_indices, solver, trace_step=None):
     """Keep the original strength slice and replace its active Karras tail."""
 
     import torch
@@ -74,7 +74,11 @@ def fixed_start_scheduler(native, original_steps, strength, stats, teacher_indic
         def step(self, model_output, timestep, sample, *, return_dict=True, **kwargs):
             if self.dpm is None:
                 stats["solver_orders"].append(1)
-                return super().step(model_output, timestep, sample, return_dict=return_dict, **kwargs)
+                result = super().step(model_output, timestep, sample, return_dict=return_dict, **kwargs)
+                if trace_step is not None:
+                    previous = result.prev_sample if return_dict else result[0]
+                    trace_step(self.step_index - self.begin_index - 1, sample, model_output, previous)
+                return result
             # The fused latent uses Euler coordinates. DPM-Solver++ expects VP coordinates.
             vp_sample = self.scale_model_input(sample, timestep)
             output = self.dpm.step(model_output, timestep, vp_sample, **kwargs)
@@ -110,7 +114,7 @@ def dpm_on_euler_grid(euler, device, stats):
 
 
 @contextmanager
-def instrument(stage, steps, output, *, teacher_indices=None, solver="euler"):
+def instrument(stage, steps, output, *, teacher_indices=None, solver="euler", trace_step=None, adapter=None):
     import torch
 
     if teacher_indices is not None and (len(teacher_indices) != steps or teacher_indices[0] != 0
@@ -137,6 +141,13 @@ def instrument(stage, steps, output, *, teacher_indices=None, solver="euler"):
 
     @wraps(native)
     def outpaint(pipe, scene, settings, guide, exact):
+        adapter_sha256 = None
+        if adapter is not None:
+            from distill_lora import load_for_inference
+            from reconstruction.scene_io import checksum
+
+            load_for_inference(pipe.unet, adapter)
+            adapter_sha256 = checksum(Path(adapter))
         strength = settings["strength"]
         nominal = round(steps / strength)
         if round(nominal * strength) != steps:
@@ -149,6 +160,7 @@ def instrument(stage, steps, output, *, teacher_indices=None, solver="euler"):
         stats = {
             "nominal_steps": nominal, "effective_steps": steps, "unet_calls": 0, "seed": settings["seed"],
             "anchor_unet_calls": anchor_calls,
+            "adapter_sha256": adapter_sha256,
             "solver": solver, "solver_orders": [], "teacher_indices": teacher_indices,
             "strength": strength, "guidance": settings["guidance"], "tile_px": settings["tile_px"],
             "guide_sha256": digest(guide), "protected_mask_sha256": digest(exact),
@@ -163,7 +175,7 @@ def instrument(stage, steps, output, *, teacher_indices=None, solver="euler"):
 
         hook = pipe.unet.register_forward_pre_hook(count)
         stage.EulerDiscreteScheduler = fixed_start_scheduler(
-            native_scheduler, settings["steps"], strength, stats, teacher_indices, solver,
+            native_scheduler, settings["steps"], strength, stats, teacher_indices, solver, trace_step,
         )
         gpu_start = torch.cuda.Event(enable_timing=True)
         gpu_end = torch.cuda.Event(enable_timing=True)
@@ -235,8 +247,9 @@ def main():
         use_da3_depth(stage)
     teacher_indices = json.loads(os.environ.get("CREATIVEGEN_SYNC_TEACHER_INDICES", "null"))
     solver = os.environ.get("CREATIVEGEN_SYNC_SOLVER", "euler")
+    adapter = os.environ.get("CREATIVEGEN_SYNC_ADAPTER") or None
     with instrument(stage, int(os.environ["CREATIVEGEN_SYNC_STEPS"]), output,
-                    teacher_indices=teacher_indices, solver=solver):
+                    teacher_indices=teacher_indices, solver=solver, adapter=adapter):
         stage.main()
 
 

@@ -1,0 +1,443 @@
+{
+  "source_revision": "b3ee82c0f94499b1a2557aeabd71c466f5e2c323",
+  "server_run": "/root/creativegen-fast-gen.keAeG6/da2-distillation.yjlKf0",
+  "replay": {
+    "anime-indigo-lane": {
+      "scene": "anime-indigo-lane",
+      "steps": 19,
+      "depth_backend": "da2",
+      "solver": "euler",
+      "wall_seconds": 43.69875175971538,
+      "exit_code": 0,
+      "verified_19_steps": true,
+      "memory": {
+        "gpu": "GRID A100D-20C",
+        "visible_devices": 1,
+        "nvidia_smi_start": "GRID A100D-20C, 20480, 415, 550.90.07",
+        "device_total_bytes": 21470511104,
+        "budget_bytes": 20000000000,
+        "allocator_limit_bytes": 17400776704,
+        "device_used_at_start_bytes": 2062352384,
+        "device_used_peak_bytes": 17408131072,
+        "sample_count": 427,
+        "sample_interval_s": 0.075,
+        "torch_version": "2.6.0+cu124",
+        "cuda_version": "12.4",
+        "stages": {
+          "synchronized_panorama": {
+            "sampled_device_peak_bytes": 17408131072,
+            "allocated_peak_bytes": 10282388480,
+            "reserved_peak_bytes": 15244197888,
+            "seconds": 13.165793570689857
+          },
+          "single_rgbd_lift": {
+            "sampled_device_peak_bytes": 2797273088,
+            "allocated_peak_bytes": 364622336,
+            "reserved_peak_bytes": 631242752,
+            "seconds": 4.132632725872099
+          },
+          "matched_route": {
+            "sampled_device_peak_bytes": 2262499328,
+            "allocated_peak_bytes": 68965376,
+            "reserved_peak_bytes": 96468992,
+            "seconds": 15.154839945957065
+          }
+        },
+        "measurement_error": null
+      }
+    },
+    "ghibli-tea-valley": {
+      "scene": "ghibli-tea-valley",
+      "steps": 19,
+      "depth_backend": "da2",
+      "solver": "euler",
+      "wall_seconds": 43.67950399778783,
+      "exit_code": 0,
+      "verified_19_steps": true,
+      "memory": {
+        "gpu": "GRID A100D-20C",
+        "visible_devices": 1,
+        "nvidia_smi_start": "GRID A100D-20C, 20480, 415, 550.90.07",
+        "device_total_bytes": 21470511104,
+        "budget_bytes": 20000000000,
+        "allocator_limit_bytes": 17400776704,
+        "device_used_at_start_bytes": 2062352384,
+        "device_used_peak_bytes": 17408131072,
+        "sample_count": 425,
+        "sample_interval_s": 0.075,
+        "torch_version": "2.6.0+cu124",
+        "cuda_version": "12.4",
+        "stages": {
+          "synchronized_panorama": {
+            "sampled_device_peak_bytes": 17408131072,
+            "allocated_peak_bytes": 10282388480,
+            "reserved_peak_bytes": 15244197888,
+            "seconds": 12.850756398402154
+          },
+          "single_rgbd_lift": {
+            "sampled_device_peak_bytes": 2797273088,
+            "allocated_peak_bytes": 364622336,
+            "reserved_peak_bytes": 631242752,
+            "seconds": 3.7845758572220802
+          },
+          "matched_route": {
+            "sampled_device_peak_bytes": 2262499328,
+            "allocated_peak_bytes": 69228032,
+            "reserved_peak_bytes": 96468992,
+            "seconds": 15.804598471149802
+          }
+        },
+        "measurement_error": null
+      }
+    },
+    "meadow": {
+      "scene": "meadow",
+      "steps": 19,
+      "depth_backend": "da2",
+      "solver": "euler",
+      "wall_seconds": 43.028221542946994,
+      "exit_code": 0,
+      "verified_19_steps": true,
+      "memory": {
+        "gpu": "GRID A100D-20C",
+        "visible_devices": 1,
+        "nvidia_smi_start": "GRID A100D-20C, 20480, 415, 550.90.07",
+        "device_total_bytes": 21470511104,
+        "budget_bytes": 20000000000,
+        "allocator_limit_bytes": 17400776704,
+        "device_used_at_start_bytes": 2062352384,
+        "device_used_peak_bytes": 17408131072,
+        "sample_count": 418,
+        "sample_interval_s": 0.075,
+        "torch_version": "2.6.0+cu124",
+        "cuda_version": "12.4",
+        "stages": {
+          "synchronized_panorama": {
+            "sampled_device_peak_bytes": 17408131072,
+            "allocated_peak_bytes": 10282388480,
+            "reserved_peak_bytes": 15244197888,
+            "seconds": 12.823772549629211
+          },
+          "single_rgbd_lift": {
+            "sampled_device_peak_bytes": 2667249664,
+            "allocated_peak_bytes": 364622336,
+            "reserved_peak_bytes": 631242752,
+            "seconds": 4.091801284812391
+          },
+          "matched_route": {
+            "sampled_device_peak_bytes": 2262499328,
+            "allocated_peak_bytes": 68865024,
+            "reserved_peak_bytes": 96468992,
+            "seconds": 15.050096223130822
+          }
+        },
+        "measurement_error": null
+      }
+    }
+  },
+  "optimizer_smoke": {
+    "consistency-joint-uncheckpointed": {
+      "status": "failed",
+      "settings": {
+        "objective": "consistency",
+        "updates": 1,
+        "accumulation": 4,
+        "memory_mode": "joint-uncheckpointed",
+        "rank": 4,
+        "seed": 378130,
+        "learning_rate": 0.0001,
+        "ema_decay": 0.99,
+        "direction_weight": 0.25,
+        "manifest_sha256": "8f255c98c001e25f0291236a55f5d911486b2efa3055f663c608600bfc954ee5",
+        "phase_start": null
+      },
+      "terminal_error": "torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 34.00 MiB. GPU 0 has a total capacity of 20.00 GiB of which 1.80 GiB is free. Including non-PyTorch memory, this process has 16.68 GiB memory in use. 16.21 GiB allowed; Of the allocated memory 15.30 GiB is allocated by PyTorch, and 900.98 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)"
+    },
+    "consistency-joint": {
+      "status": "completed",
+      "settings": {
+        "objective": "consistency",
+        "updates": 1,
+        "accumulation": 4,
+        "memory_mode": "joint",
+        "rank": 4,
+        "seed": 378130,
+        "learning_rate": 0.0001,
+        "ema_decay": 0.99,
+        "direction_weight": 0.25,
+        "manifest_sha256": "8f255c98c001e25f0291236a55f5d911486b2efa3055f663c608600bfc954ee5",
+        "phase_start": null
+      },
+      "updates": [
+        {
+          "step": 1,
+          "loss": 0.052951708177261025,
+          "gradient_l2": 0.30726033449172974,
+          "seconds": 9.343242764472961,
+          "unet_calls": {
+            "student": 8,
+            "replay": 0,
+            "ema_target": 6,
+            "middle_teacher": 0
+          }
+        }
+      ],
+      "development": [],
+      "trainable_parameters": 5806080,
+      "start_step": 0,
+      "vram": {
+        "gpu": "GRID A100D-20C",
+        "visible_devices": 1,
+        "nvidia_smi_start": "GRID A100D-20C, 20480, 415, 550.90.07",
+        "device_total_bytes": 21470511104,
+        "budget_bytes": 20000000000,
+        "allocator_limit_bytes": 17400776704,
+        "device_used_at_start_bytes": 2062352384,
+        "device_used_peak_bytes": 9807331328,
+        "sample_count": 157,
+        "sample_interval_s": 0.075,
+        "torch_version": "2.6.0+cu124",
+        "cuda_version": "12.4",
+        "stages": {
+          "load_frozen_unet": {
+            "sampled_device_peak_bytes": 7580155904,
+            "allocated_peak_bytes": 5287443456,
+            "reserved_peak_bytes": 5437915136,
+            "seconds": 2.0706716775894165
+          },
+          "training": {
+            "sampled_device_peak_bytes": 9807331328,
+            "allocated_peak_bytes": 7194998272,
+            "reserved_peak_bytes": 7631536128,
+            "seconds": 9.903644606471062
+          }
+        },
+        "measurement_error": null
+      },
+      "seconds": 12.290788850747049,
+      "optimizer_seconds": 9.343242764472961,
+      "adapter_sha256": "46db573f9244e8eb79e6809de50f2fee67f40dea73c2213e1378162528e4cbbd"
+    },
+    "consistency-paired": {
+      "status": "completed",
+      "settings": {
+        "objective": "consistency",
+        "updates": 1,
+        "accumulation": 4,
+        "memory_mode": "paired",
+        "rank": 4,
+        "seed": 378130,
+        "learning_rate": 0.0001,
+        "ema_decay": 0.99,
+        "direction_weight": 0.25,
+        "manifest_sha256": "8f255c98c001e25f0291236a55f5d911486b2efa3055f663c608600bfc954ee5",
+        "phase_start": null
+      },
+      "updates": [
+        {
+          "step": 1,
+          "loss": 0.052951708177261025,
+          "gradient_l2": 0.3072819411754608,
+          "seconds": 10.304075763560832,
+          "unet_calls": {
+            "student": 8,
+            "replay": 8,
+            "ema_target": 6,
+            "middle_teacher": 0
+          }
+        }
+      ],
+      "development": [],
+      "trainable_parameters": 5806080,
+      "start_step": 0,
+      "vram": {
+        "gpu": "GRID A100D-20C",
+        "visible_devices": 1,
+        "nvidia_smi_start": "GRID A100D-20C, 20480, 415, 550.90.07",
+        "device_total_bytes": 21470511104,
+        "budget_bytes": 20000000000,
+        "allocator_limit_bytes": 17400776704,
+        "device_used_at_start_bytes": 2062352384,
+        "device_used_peak_bytes": 8957984768,
+        "sample_count": 163,
+        "sample_interval_s": 0.075,
+        "torch_version": "2.6.0+cu124",
+        "cuda_version": "12.4",
+        "stages": {
+          "load_frozen_unet": {
+            "sampled_device_peak_bytes": 7580155904,
+            "allocated_peak_bytes": 5287443456,
+            "reserved_peak_bytes": 5437915136,
+            "seconds": 1.553585261106491
+          },
+          "training": {
+            "sampled_device_peak_bytes": 8957984768,
+            "allocated_peak_bytes": 6303359488,
+            "reserved_peak_bytes": 6782189568,
+            "seconds": 10.738635389134288
+          }
+        },
+        "measurement_error": null
+      },
+      "seconds": 12.56573629938066,
+      "optimizer_seconds": 10.304075763560832,
+      "adapter_sha256": "865f39969f4d83b8d298db91b37685b2e7616dc692ab67756588589516793d2d"
+    },
+    "endpoint-joint-uncheckpointed": {
+      "status": "failed",
+      "settings": {
+        "objective": "endpoint",
+        "updates": 1,
+        "accumulation": 4,
+        "memory_mode": "joint-uncheckpointed",
+        "rank": 4,
+        "seed": 378130,
+        "learning_rate": 0.0001,
+        "ema_decay": 0.99,
+        "direction_weight": 0.25,
+        "manifest_sha256": "8f255c98c001e25f0291236a55f5d911486b2efa3055f663c608600bfc954ee5",
+        "phase_start": null
+      },
+      "terminal_error": "torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 18.00 MiB. GPU 0 has a total capacity of 20.00 GiB of which 1.79 GiB is free. Including non-PyTorch memory, this process has 16.69 GiB memory in use. 16.21 GiB allowed; Of the allocated memory 15.31 GiB is allocated by PyTorch, and 901.13 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)"
+    },
+    "endpoint-joint": {
+      "status": "completed",
+      "settings": {
+        "objective": "endpoint",
+        "updates": 1,
+        "accumulation": 4,
+        "memory_mode": "joint",
+        "rank": 4,
+        "seed": 378130,
+        "learning_rate": 0.0001,
+        "ema_decay": 0.99,
+        "direction_weight": 0.25,
+        "manifest_sha256": "8f255c98c001e25f0291236a55f5d911486b2efa3055f663c608600bfc954ee5",
+        "phase_start": null
+      },
+      "updates": [
+        {
+          "step": 1,
+          "loss": 0.015622934569364588,
+          "gradient_l2": 0.1353399157524109,
+          "seconds": 7.6778700007125735,
+          "unet_calls": {
+            "student": 8,
+            "replay": 0,
+            "ema_target": 0,
+            "middle_teacher": 0
+          }
+        }
+      ],
+      "development": [],
+      "trainable_parameters": 5806080,
+      "start_step": 0,
+      "vram": {
+        "gpu": "GRID A100D-20C",
+        "visible_devices": 1,
+        "nvidia_smi_start": "GRID A100D-20C, 20480, 415, 550.90.07",
+        "device_total_bytes": 21470511104,
+        "budget_bytes": 20000000000,
+        "allocator_limit_bytes": 17400776704,
+        "device_used_at_start_bytes": 2062352384,
+        "device_used_peak_bytes": 9782165504,
+        "sample_count": 130,
+        "sample_interval_s": 0.075,
+        "torch_version": "2.6.0+cu124",
+        "cuda_version": "12.4",
+        "stages": {
+          "load_frozen_unet": {
+            "sampled_device_peak_bytes": 7557087232,
+            "allocated_peak_bytes": 5264219136,
+            "reserved_peak_bytes": 5414846464,
+            "seconds": 1.8530517723411322
+          },
+          "training": {
+            "sampled_device_peak_bytes": 9782165504,
+            "allocated_peak_bytes": 7063719424,
+            "reserved_peak_bytes": 7608467456,
+            "seconds": 8.006992556154728
+          }
+        },
+        "measurement_error": null
+      },
+      "seconds": 10.213001798838377,
+      "optimizer_seconds": 7.6778700007125735,
+      "adapter_sha256": "e9bcf85fe100aa2c506c52cbe4611086526663a6b6d6937f6a146dd0ec34570b"
+    },
+    "endpoint-paired": {
+      "status": "completed",
+      "settings": {
+        "objective": "endpoint",
+        "updates": 1,
+        "accumulation": 4,
+        "memory_mode": "paired",
+        "rank": 4,
+        "seed": 378130,
+        "learning_rate": 0.0001,
+        "ema_decay": 0.99,
+        "direction_weight": 0.25,
+        "manifest_sha256": "8f255c98c001e25f0291236a55f5d911486b2efa3055f663c608600bfc954ee5",
+        "phase_start": null
+      },
+      "updates": [
+        {
+          "step": 1,
+          "loss": 0.015622934569364588,
+          "gradient_l2": 0.13544544577598572,
+          "seconds": 9.700848734937608,
+          "unet_calls": {
+            "student": 8,
+            "replay": 8,
+            "ema_target": 0,
+            "middle_teacher": 0
+          }
+        }
+      ],
+      "development": [],
+      "trainable_parameters": 5806080,
+      "start_step": 0,
+      "vram": {
+        "gpu": "GRID A100D-20C",
+        "visible_devices": 1,
+        "nvidia_smi_start": "GRID A100D-20C, 20480, 415, 550.90.07",
+        "device_total_bytes": 21470511104,
+        "budget_bytes": 20000000000,
+        "allocator_limit_bytes": 17400776704,
+        "device_used_at_start_bytes": 2062352384,
+        "device_used_peak_bytes": 8932818944,
+        "sample_count": 156,
+        "sample_interval_s": 0.075,
+        "torch_version": "2.6.0+cu124",
+        "cuda_version": "12.4",
+        "stages": {
+          "load_frozen_unet": {
+            "sampled_device_peak_bytes": 7557087232,
+            "allocated_peak_bytes": 5264219136,
+            "reserved_peak_bytes": 5414846464,
+            "seconds": 1.6464771535247564
+          },
+          "training": {
+            "sampled_device_peak_bytes": 8932818944,
+            "allocated_peak_bytes": 6280135168,
+            "reserved_peak_bytes": 6759120896,
+            "seconds": 10.131735607981682
+          }
+        },
+        "measurement_error": null
+      },
+      "seconds": 12.096590034663677,
+      "optimizer_seconds": 9.700848734937608,
+      "adapter_sha256": "c027d38a2e53b0ea173bd27c8d06234191fdc0526096306c361d10f610fc9f2f"
+    }
+  },
+  "selected_training_mode": "joint",
+  "teacher_cache": {
+    "manifest_sha256": "8f255c98c001e25f0291236a55f5d911486b2efa3055f663c608600bfc954ee5",
+    "train_rows": 32,
+    "development_rows": 8,
+    "rollout_seconds": 304.68796145170927,
+    "active_cache_process_seconds": 348.0681450739503,
+    "device_used_peak_bytes": 17410228224
+  }
+}

@@ -19,7 +19,8 @@ def run_scene(args, scene, steps):
         path.append(env["PYTHONPATH"])
     env.update(PYTHONPATH=os.pathsep.join(path), CREATIVEGEN_SYNC_STEPS=str(steps),
                CREATIVEGEN_DEPTH_BACKEND=args.depth_backend, CREATIVEGEN_SYNC_SOLVER=args.solver,
-               CREATIVEGEN_SYNC_TEACHER_INDICES=json.dumps(args.teacher_indices))
+               CREATIVEGEN_SYNC_TEACHER_INDICES=json.dumps(args.teacher_indices),
+               CREATIVEGEN_SYNC_ADAPTER=str(args.adapter) if args.adapter else "")
     if args.cuda_bootstrap:
         env["CREATIVEGEN_CUDA_BOOTSTRAP"] = str(args.cuda_bootstrap)
     command = [sys.executable, "-u", str(args.source / "run_unified_scene.py"), "--mode", "synchronized",
@@ -47,7 +48,10 @@ def main():
     parser.add_argument("--depth-backend", choices=("da2", "da3"), default="da2")
     parser.add_argument("--teacher-indices", type=int, nargs="+")
     parser.add_argument("--solver", choices=("euler", "dpmpp-2m"), default="euler")
+    parser.add_argument("--adapter", type=lambda value: Path(value).resolve())
     args = parser.parse_args()
+    if args.adapter is not None and not args.adapter.is_file():
+        parser.error("The team-trained adapter file does not exist.")
     if args.teacher_indices is not None and args.steps != [len(args.teacher_indices)]:
         parser.error("Pass one --steps count matching the number of teacher indices.")
     if args.solver != "euler" and args.teacher_indices is None:
