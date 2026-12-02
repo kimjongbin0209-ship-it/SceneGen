@@ -1,0 +1,384 @@
+{
+  "status": "completed",
+  "settings": {
+    "objective": "lcm-mse",
+    "updates": 10,
+    "rank": 4,
+    "seed": 378130,
+    "accumulation": 4,
+    "teacher_guidance": 5.45,
+    "learning_rate": 0.0001,
+    "manifest_sha256": "8f255c98c001e25f0291236a55f5d911486b2efa3055f663c608600bfc954ee5",
+    "phase_start_sha256": null,
+    "training_timesteps": [
+      19,
+      39,
+      59,
+      79,
+      99,
+      119,
+      139,
+      159,
+      179,
+      199,
+      219,
+      239,
+      259,
+      279,
+      299,
+      319,
+      339,
+      359,
+      379,
+      399,
+      419,
+      439,
+      459,
+      479,
+      499,
+      519,
+      539,
+      559,
+      579,
+      599,
+      619,
+      639,
+      659,
+      679,
+      699,
+      719,
+      739,
+      759,
+      779,
+      799,
+      819,
+      823.343505859375
+    ]
+  },
+  "updates": [
+    {
+      "step": 1,
+      "loss": 0.00048428621812490746,
+      "gradient_l2": 0.0029712123796343803,
+      "seconds": 10.399119252339005,
+      "time_pairs": [
+        [
+          579,
+          559
+        ],
+        [
+          59,
+          39
+        ],
+        [
+          239,
+          219
+        ],
+        [
+          379,
+          359
+        ]
+      ],
+      "unet_calls": {
+        "student": 8,
+        "base_teacher": 8,
+        "stop_gradient_target": 8
+      }
+    },
+    {
+      "step": 2,
+      "loss": 0.0004355520650278777,
+      "gradient_l2": 0.001603999873623252,
+      "seconds": 8.722426588647068,
+      "time_pairs": [
+        [
+          99,
+          79
+        ],
+        [
+          679,
+          659
+        ],
+        [
+          19,
+          0
+        ],
+        [
+          399,
+          379
+        ]
+      ],
+      "unet_calls": {
+        "student": 8,
+        "base_teacher": 8,
+        "stop_gradient_target": 6
+      }
+    },
+    {
+      "step": 3,
+      "loss": 0.000760727321903687,
+      "gradient_l2": 0.010606982745230198,
+      "seconds": 8.5288858814165,
+      "time_pairs": [
+        [
+          519,
+          499
+        ],
+        [
+          399,
+          379
+        ],
+        [
+          59,
+          39
+        ],
+        [
+          699,
+          679
+        ]
+      ],
+      "unet_calls": {
+        "student": 8,
+        "base_teacher": 8,
+        "stop_gradient_target": 8
+      }
+    },
+    {
+      "step": 4,
+      "loss": 0.00030303494349936955,
+      "gradient_l2": 0.002556695370003581,
+      "seconds": 9.116259987466037,
+      "time_pairs": [
+        [
+          499,
+          479
+        ],
+        [
+          679,
+          659
+        ],
+        [
+          639,
+          619
+        ],
+        [
+          339,
+          319
+        ]
+      ],
+      "unet_calls": {
+        "student": 8,
+        "base_teacher": 8,
+        "stop_gradient_target": 8
+      }
+    },
+    {
+      "step": 5,
+      "loss": 0.00023685548876528628,
+      "gradient_l2": 0.0010351692326366901,
+      "seconds": 10.602801121771336,
+      "time_pairs": [
+        [
+          179,
+          159
+        ],
+        [
+          419,
+          399
+        ],
+        [
+          199,
+          179
+        ],
+        [
+          339,
+          319
+        ]
+      ],
+      "unet_calls": {
+        "student": 8,
+        "base_teacher": 8,
+        "stop_gradient_target": 8
+      }
+    },
+    {
+      "step": 6,
+      "loss": 0.0004123838371015154,
+      "gradient_l2": 0.0049959514290094376,
+      "seconds": 9.529547614045441,
+      "time_pairs": [
+        [
+          279,
+          259
+        ],
+        [
+          579,
+          559
+        ],
+        [
+          779,
+          759
+        ],
+        [
+          699,
+          679
+        ]
+      ],
+      "unet_calls": {
+        "student": 8,
+        "base_teacher": 8,
+        "stop_gradient_target": 8
+      }
+    },
+    {
+      "step": 7,
+      "loss": 0.0005899752977711614,
+      "gradient_l2": 0.006816238630563021,
+      "seconds": 8.088147733360529,
+      "time_pairs": [
+        [
+          659,
+          639
+        ],
+        [
+          219,
+          199
+        ],
+        [
+          699,
+          679
+        ],
+        [
+          119,
+          99
+        ]
+      ],
+      "unet_calls": {
+        "student": 8,
+        "base_teacher": 8,
+        "stop_gradient_target": 8
+      }
+    },
+    {
+      "step": 8,
+      "loss": 0.0006212101725395769,
+      "gradient_l2": 0.009418911300599575,
+      "seconds": 9.974659989587963,
+      "time_pairs": [
+        [
+          339,
+          319
+        ],
+        [
+          759,
+          739
+        ],
+        [
+          579,
+          559
+        ],
+        [
+          759,
+          739
+        ]
+      ],
+      "unet_calls": {
+        "student": 8,
+        "base_teacher": 8,
+        "stop_gradient_target": 8
+      }
+    },
+    {
+      "step": 9,
+      "loss": 0.000457330905192066,
+      "gradient_l2": 0.000798536988440901,
+      "seconds": 8.344603425823152,
+      "time_pairs": [
+        [
+          79,
+          59
+        ],
+        [
+          339,
+          319
+        ],
+        [
+          199,
+          179
+        ],
+        [
+          39,
+          19
+        ]
+      ],
+      "unet_calls": {
+        "student": 8,
+        "base_teacher": 8,
+        "stop_gradient_target": 8
+      }
+    },
+    {
+      "step": 10,
+      "loss": 0.0006175290454848437,
+      "gradient_l2": 0.004650049842894077,
+      "seconds": 8.102834864519536,
+      "time_pairs": [
+        [
+          39,
+          19
+        ],
+        [
+          719,
+          699
+        ],
+        [
+          159,
+          139
+        ],
+        [
+          379,
+          359
+        ]
+      ],
+      "unet_calls": {
+        "student": 8,
+        "base_teacher": 8,
+        "stop_gradient_target": 8
+      }
+    }
+  ],
+  "start_step": 0,
+  "trainable_parameters": 5806080,
+  "vram": {
+    "gpu": "GRID A100D-20C",
+    "visible_devices": 1,
+    "nvidia_smi_start": "GRID A100D-20C, 20480, 415, 550.90.07",
+    "device_total_bytes": 21470511104,
+    "budget_bytes": 20000000000,
+    "allocator_limit_bytes": 17400776704,
+    "device_used_at_start_bytes": 2062352384,
+    "device_used_peak_bytes": 8777629696,
+    "sample_count": 1228,
+    "sample_interval_s": 0.075,
+    "torch_version": "2.6.0+cu124",
+    "cuda_version": "12.4",
+    "stages": {
+      "load_frozen_unet": {
+        "sampled_device_peak_bytes": 7557087232,
+        "allocated_peak_bytes": 5264219136,
+        "reserved_peak_bytes": 5414846464,
+        "seconds": 2.105306933633983
+      },
+      "training": {
+        "sampled_device_peak_bytes": 8777629696,
+        "allocated_peak_bytes": 6234724352,
+        "reserved_peak_bytes": 6601834496,
+        "seconds": 92.48340250272304
+      }
+    },
+    "measurement_error": null
+  },
+  "seconds": 95.11480791773647,
+  "optimizer_seconds": 91.40928645897657,
+  "adapter_sha256": "ace2eb0ec62590f21d257420c4cb01d898eae10a4934e06afb98a6d722f0a28d"
+}

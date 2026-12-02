@@ -1,6 +1,6 @@
 # 공유 파노라마 FastGen 연구 기록
 
-실험 설계와 근거는 [3차 도착점과 PF-ODE 일관성 증류](#3차-도착점과-pf-ode-일관성-증류-비교-설계)와 [4차 중간 방향 비교](#4차-같은-중간-sigma에서-교사-질의-위치-비교)에 있다. 앞선 무학습 결과는 [2차 노이즈 배치와 solver 비교](#2차-동일-호출-수-노이즈-배치와-solver-비교)에 있다.
+최신 검토안은 [4차 보완의 LCM-LoRA 학습과 다단계 추론](#4차-보완-lcm-lora-학습과-다단계-추론)이다. 근거가 된 실측은 [3차 도착점과 PF-ODE 일관성 증류](#3차-실측-결과)와 [4차 중간 방향 비교](#4차-실측-결과)에 있다. [5·6차 초안](#5차-접합부-손실과-6차-2스텝-증류-검토안)의 출발 모델은 4차 보완의 개발 결과를 보고 확정한다.
 
 ## 연구 질문
 
@@ -42,8 +42,9 @@
 | 2 | **학습 없는 스케줄과 solver 대조.** 2·4에서 시작·종료 sigma를 고정하고, 19스텝 격자의 중간 sigma 후보를 검증 장면에서 고른다. 선정 시간표에서 Euler와 DPM-Solver++(2M) 또는 UniPC를 한 번에 하나씩 바꾼다. solver별 latent 스케일·이력·보호 복원을 점검한다. | 스텝 배치와 수치 적분으로 회복되는 양. 기존 코드의 2스텝 sigma는 약 \(5.696\to0.041\to0\)이므로 중간 sigma를 풀어 준 대조가 중요하다. [현재 sigma 구성](stage.py#L20) · [Align Your Steps](https://proceedings.mlr.press/v235/sabour24a.html) · [DPM-Solver++](https://arxiv.org/abs/2211.01095) · [UniPC](https://arxiv.org/abs/2302.04867) |
 | 3 | **도착점 증류.** 19스텝 공유 latent를 캐시하고, 고른 Euler 시간표의 구간 끝점을 맞추는 팀 학습 LoRA를 붙인다. 4스텝을 먼저 검증한 뒤 2스텝에 같은 비교를 적용한다. | 같은 시간표에서 모델 학습만으로 회복되는 양. |
 | 4 | **중간 방향 증류.** 우선 같은 중간 sigma의 캐시된 교사 경로에서 방향을 얻는다. 이어서 같은 지점 선택과 손실로 질의 위치만 학생 중간 상태로 바꾼다. 학생의 이전 예측에서 다음 구간을 시작하는 방식도 질의 위치 효과를 확인한 뒤 한 변수로 추가한다. | 구간 중간 감독의 효과와 학생 상태에서 질의하는 효과. 같은 LoRA·스케줄·학습 입력을 사용하고 교사 호출 수와 학습 시간을 함께 기록한다. [PDD](https://arxiv.org/html/2607.26004#S3) · [PTD](https://arxiv.org/html/2610.11498#S3) |
-| 5 | **접합부 손실.** 채택된 방향 증류에서 \(\lambda_{\mathrm{seam}}=0\)과 개발 장면에서 선정한 값을 비교한다. | 처마·담장 경계와 같은 좌우 회전 렌더에서의 개선이 새 영역의 질감·커버리지와 함께 유지되는지. |
-| 6 | **2스텝 확장.** 긴 구간에서 오차가 남으면 직선 학생 구간에 PTD 방식의 학습용 곡률 항 하나를 추가한다. 필요하면 PDD 방식의 소구간 방향 헤드 또는 4스텝 예산 안에서 학생 3회+마지막 보정 1회를 별개 대조로 검토한다. | 동일한 추론 예산에서 구간 표현 또는 마지막 보정이 주는 개선. 추가 U-Net 평가를 쓰는 보정은 다른 조건에서도 같은 총 호출 예산을 적용한다. [PTD 추론](https://arxiv.org/html/2610.11498#S3.SS3) · [FastGen 구현](https://github.com/NVlabs/FastGen) |
+| 4 보완 | **LCM-LoRA 학습과 추론.** 같은 일관성 LoRA로 Euler와 LCM 다단계 추론을 대조하고, DDIM 교사 쌍·CFG 증류·LCM 추론을 갖춘 팀 LoRA에서 손실을 비교한다. | 재노이즈 샘플러의 영향과 MSE·Pseudo-Huber의 후반 학습 효과. [4차 보완안](#4차-보완-lcm-lora-학습과-다단계-추론) |
+| 5 | **접합부 손실.** 4스텝 도착점 LoRA에서 최종 VAE 디코딩과 RGB 혼합 뒤의 접합부 기울기를 감독한다. | 23픽셀 전이 띠의 개선이 실제 좌우 3DGS 회전에서도 나타나는지. [5차 검토안](#5차-4스텝-접합부-감독) |
+| 6 | **2스텝 확장.** 같은 종점과 시간표에서 교사 시작 상태와 학생 시작 상태를 대조한다. 개발 오차가 남는 양상에 따라 학습용 곡률을 검토한다. | 자체 첫 스텝 결과에 대한 학습 효과와, 필요시 같은 교사 질의수에서 곡률의 추가 효과. [6차 검토안](#6차-2스텝-도착점-증류) |
 | 7 | **시스템 시간.** 선택된 품질 설정에서 프롬프트·VAE·교사 latent 캐시, 두 crop 배치 처리, 커널 최적화와 비동기 내보내기를 한 항씩 확인한다. | 논리적인 crop 평가 수, GPU 순전파·파노라마 시간, 3DGS 준비 시간과 영상 포함 벽시계 시간. 배치 처리 전후의 픽셀과 VRAM, 캐시 전후의 첫 실행과 반복 실행을 기록한다. |
 
 2·4스텝에서 도착점·방향·접합부를 같은 스케줄로 비교하는 것이 본문 실험이다. CFG의 시간별 조절, 구간마다 다른 교사 질의 수, DMD2나 TurboFill 같은 분포 손실은 어떤 품질이 남아 있는지 본 뒤 한 요인씩 추가할 후속 대조다. [DMD2](https://arxiv.org/abs/2405.14867) · [TurboFill](https://arxiv.org/abs/2504.00996)
@@ -68,6 +69,8 @@
 | 2026-12-02 | 1차 완료 | 19스텝 참조 3건을 정확히 재현하고, 같은 고정 Karras의 2·4·8·12스텝을 비교했다. 2·4스텝에서 새 영역의 질감과 경계 품질이 감소했다. [결과와 재현](#1차-고정-karras-스텝-비교-결과) |
 | 2026-12-02 | 2차 완료 | 복귀 깊이 오차 5% 이하는 동일 예산의 미학습 기준을 넘기 위한 성능 기준, 1% 미만은 목표로 삼았다. 동일 격자의 4스텝 DPM-Solver++는 평균 오차를 낮췄고 12스텝만 단축 조건에서 세 장면 5%를 통과했다. [결과와 재현](#2차-동일-호출-수-노이즈-배치와-solver-비교) |
 | 2026-12-02 | 3차 설계 검토 | 같은 4스텝 Euler에서 미학습, 도착점 LoRA, PF-ODE 일관성 LoRA를 비교하는 안을 작성했다. 학습 후보 원문과 CreativeGen 규정을 확인했다. [검토안](#3차-도착점과-pf-ode-일관성-증류-비교-설계) |
+| 2026-12-03 | 5·6차 설계 검토 | 4스텝은 최종 RGB 접합부를, 2스텝은 학생의 첫 업데이트 결과를 후속 스텝에 넣는 효과를 직접 검증하도록 설계했다. [손실과 대조군](#5차-접합부-손실과-6차-2스텝-증류-검토안) |
+| 2026-12-03 | 4차 보완 설계 | 기존 일관성 LoRA의 추론을 LCM으로 교차 검증하고, SDXL LoRA의 CFG 증류·DDIM 구간 학습·다단계 추론을 연결해 손실을 대조하는 안을 작성했다. [4차 보완안](#4차-보완-lcm-lora-학습과-다단계-추론) |
 
 후속 기록은 이 표에 연구 질문의 변경, 시행한 대조, 결론, 코드 커밋, 서버 기록과 결과 화면의 링크를 추가한다.
 
@@ -471,3 +474,163 @@ bash "$study/run_distillation.sh" "$submission" "$sdxl" "$depth" "$bootstrap" "$
 ```
 
 학습용 캐시와 가중치, 원본 출력은 KCLOUD의 `/root/creativegen-fast-gen.keAeG6/da2-distillation.yjlKf0`에 보존한다. 전체 생성 경과는 Python 프로세스 시작부터 PLY·투어·뷰어 내보내기 완료까지다. 파노라마 CUDA 시간, DA2·리프팅, 경로 렌더 시간과 학습 경과는 개별 필드에 기록한다.
+
+## 4차 보완 LCM-LoRA 학습과 다단계 추론
+
+2026-12-03 실행 전 검토. **19스텝으로 만든 장면을 같은 프롬프트·앵커·초기 노이즈에서 재현할 때, LCM의 학습과 다단계 추론을 연결하면 4스텝에서 장면 충실도와 실제 생성 시간을 함께 개선할 수 있는가?** 앞선 3차 비교는 세 조건에서 Euler와 시간표를 통제하기 위해 일관성 LoRA도 noise 예측을 Euler에 넘겼다. 그 결과인 복귀 평균 AbsRel 7.90%, 편집 영역 PSNR 22.34 dB는 **일관성 목적식 + Euler**의 기준값이다. 기존 4차의 결과는 도착점에 중간 방향 지도를 더한 실험이다. [기존 일관성 목적식과 추론](#두-손실의-타깃) · [3차 실측](#3차-실측-결과) · [4차 실측](#4차-실측-결과)
+
+LCM-LoRA의 기술 보고서는 노이즈를 섞은 학습 latent, 건너뛴 시간 구간의 교사 PF-ODE 해와 경계 계수를 쓴 일관성 함수를 제시한다. 보고서의 일반 LCD 알고리즘은 EMA 타깃을 쓴다. 저자들이 공개한 **SDXL LoRA** 구현은 DDIM으로 교사 구간을 만들고, 현재 학생을 stop-gradient 타깃으로 쓰며, 교사 CFG를 양성 프롬프트 분기 하나의 학생에 흡수한다. 다단계 추론은 매 스텝의 clean 예측에서 다음 노이즈 수준으로 다시 노이즈를 섞는다. 여기서는 공개 SDXL LoRA 구현의 학습과 LCM 다단계 추론을 기준으로 삼고, 팀 앵커에서 시작하는 마스크 복원과 rank-4 attention LoRA를 적용한다. [LCM-LoRA 3.1절](https://arxiv.org/html/2311.05556v1#S3.SS1) · [저자 SDXL LoRA 학습 구현](https://github.com/luosiallen/latent-consistency-model/blob/main/LCM_Training_Script/consistency_distillation/train_lcm_distill_lora_sdxl_wds.py#L1108-L1215) · [LCM 다단계 샘플링](https://arxiv.org/html/2310.04378#A2)
+
+### 먼저 같은 체크포인트로 추론 대조
+
+기존 일관성 LoRA와 외부 CFG 5.45를 두 조건에서 사용한다. 양수 sigma `[5.6958, 1.5663, 0.3212, 0.0608]`와 fractional timestep은 3차 경로의 실제 값을 사용한다. 하나는 Euler, 다른 하나는 같은 스텝에서 LCM의 clean 예측과 재노이즈를 적용한다. 첫 U-Net 입력, 앵커, 가이드, 보호 마스크와 시작 노이즈의 해시를 일치시킨다. 이 대조의 변수는 추론 업데이트 한 가지다. [현재 Euler 적용 지점](stage.py#L77) · [기존 스케줄 원본](results/distillation/stage-3/anime-indigo-lane/measurements.json) · [LCMScheduler 업데이트](https://github.com/huggingface/diffusers/blob/v0.36.0/src/diffusers/schedulers/scheduling_lcm.py#L521-L561)
+
+Euler 좌표의 노이즈 비율을 \(s_t\), VP 계수를 \(a_t=1/\sqrt{1+s_t^2}\) 및 \(b_t=s_ta_t\)로 놓는다. U-Net에는 VP latent \(x_t\)가 들어간다. 좌우에서 얻은 예측을 현재 overlap 가중치로 먼저 융합해 \(\hat z_0\)를 얻고 \(F_\theta(x_t,t)=c_{\rm skip}(t)x_t+c_{\rm out}(t)\hat z_0\)를 계산한다. \(M\)은 편집 가능 latent 셀, \(g\)는 기존 가이드 latent, \(\epsilon_0\)는 원시 시작 노이즈다. 다음 시점이 \(t'\)일 때 편집 영역에 새로 뽑은 표준 정규 노이즈 \(\eta_k\)를 사용한다.
+
+$$
+x_{t'}=M\odot(a_{t'}F_\theta+b_{t'}\eta_k)
+          +(1-M)\odot(a_{t'}g+b_{t'}\epsilon_0),\qquad
+z_{\rm out}=M\odot F_{\theta,\rm last}+(1-M)\odot g.
+$$
+
+4스텝은 재노이즈 3회와 마지막 clean 출력 1회다. 두 crop에 같은 파노라마 상태를 넘긴다. 각 재노이즈 텐서는 확장 시드·시드 묶음 번호 `[0,1,2]`·스텝 번호에서 해시로 결정한 시드로 생성한다. 텐서 해시를 저장하고 LCM 조건 간에 같은 시드 묶음을 재사용한다. [기존 crop 융합과 보호 복원](../../synchronized_scene.py#L83)
+
+### 팀 학습 LCM-LoRA
+
+새 LoRA는 기존 rank 4와 학습 32개·개발 8개 분할을 사용한다. 기존 19스텝 교사 캐시의 최종 latent \(T_{19}\)에 새 노이즈를 섞은 값을 편집 영역 \(x_a\)의 입력으로 사용한다. 보호 영역은 항상 가이드와 원시 노이즈로 채운다. SDXL의 1,000 학습 timestep에서 간격 20의 50노드 격자를 만들고 기존 시작점보다 낮은 `[19,39,…,819]` 및 실제 시작점 \(t_*=823.3435\)를 학습에 사용한다. 교사 목표는 고정 SDXL Base가 같은 \(x_a\)에서 현재 양성과 음성 프롬프트의 CFG 5.45를 계산하고 DDIM으로 한 번 건너뛴 다음 상태다. 종점 보호 복원도 같은 규칙을 적용한다. [SDXL Base의 noise schedule](https://huggingface.co/stabilityai/stable-diffusion-xl-base-1.0/raw/main/scheduler/scheduler_config.json) · [기존 교사·프롬프트 캐시](cache_teacher.py)
+
+$$
+x_a=M\odot(a_aT_{19}+b_a\xi)+(1-M)\odot(a_ag+b_a\epsilon_0),\qquad
+x_b^T=M\odot(a_b\hat z_{0,T}+b_b\hat\epsilon_T)+(1-M)\odot(a_bg+b_b\epsilon_0).
+$$
+
+\(t_b=\max(0,t_a-20)\)로 두며, 같은 가이드 시작 sigma를 유지하기 위해 넣은 \(t_*\)의 다음 학습 노드는 799로 둔다. 교사의 CFG는 현재 규약 \(\hat\epsilon_T=\epsilon^-+5.45(\epsilon^+-\epsilon^-)\)을 따른다. 학생과 타깃 예측은 양성 프롬프트로만 평가한다. 타깃은 같은 학생을 gradient 없이 평가한 \(F_\theta(x_b^T,t_b)\)다. 4스텝 추론은 잘린 50노드 부분에서 고른 `[819,619,419,219]`의 첫 노드에 기존 시작점을 적용해 `[823.3435,619,419,219]`로 구성한다. 실제 sigma는 약 `[5.6958,2.4473,1.2392,0.6176]`이다. 첫 입력은 기존 SDEdit 가이드 시작 상태이고, 학생 추론의 외부 CFG는 표준 규약에서 1.0이다. 각 스텝은 두 crop에 한 번씩, 파노라마 전체는 U-Net 8회와 조건 샘플 8개다. 기존 CFG 배치 경로는 호출 8회 안에 조건 샘플 16개를 평가한다. 앵커 33회의 비용과 파노라마 벽시계 시간을 따로 잰다. [저자 구현의 단일 조건 학생·stop-gradient 타깃](https://github.com/luosiallen/latent-consistency-model/blob/main/LCM_Training_Script/consistency_distillation/train_lcm_distill_lora_sdxl_wds.py#L1124-L1215) · [LCM-LoRA 추론 설정](https://huggingface.co/docs/diffusers/v0.26.1/using-diffusers/inference_with_lcm_lora)
+
+### 손실 대조
+
+**기준 일관성 MSE.** \(e=F_\theta(x_a,t_a)-\operatorname{sg}(F_\theta(x_b^T,t_b))\)의 편집 영역 평균 제곱 오차를 사용한다. 보호 latent가 점수를 낮추는 효과를 줄이기 위해 편집 셀과 채널 수로 정규화한다. 기본 학습은 AdamW, 학습률 \(10^{-4}\), 4개 구간 예제 누적, 500업데이트다. `400`업데이트에서 LoRA·옵티마이저·scaler를 저장한다.
+
+**Pseudo-Huber 대조.** 같은 400회에서 MSE와 아래 거리 함수의 100회 학습을 비교한다. 데이터와 교사 노이즈, 타깃 평가, 격자, 샘플러는 두 분기에 공통으로 적용한다. 작은 오차에서는 MSE에 가까운 기울기를 유지하고 큰 잔차에서 기울기를 제한한다. \(\delta\)는 400회 시점의 사전에 고른 학습 쌍 16개에서 편집 잔차 절댓값의 75분위수와 \(10^{-3}\) 중 큰 값으로 한 번 정한다. FP32로 손실을 계산한다. 이 비교는 **후반 100회에서 바꾼 거리 함수의 효과**를 측정한다. [공개 SDXL LoRA의 MSE와 Pseudo-Huber 옵션](https://github.com/luosiallen/latent-consistency-model/blob/main/LCM_Training_Script/consistency_distillation/train_lcm_distill_lora_sdxl_wds.py#L1208-L1215)
+
+$$
+\rho_\delta(e)=2\delta^2\!\left(\sqrt{1+(e/\delta)^2}-1\right),\qquad
+L_{\rm LCD}=\operatorname{mean}_{M}[\rho_\delta(e)].
+$$
+
+**동일 시드 최종 출력 지도 후보.** 개발에서 접합부와 지원율이 양호해도 19스텝과의 복귀 깊이·편집 RGB 오차가 남으면, 선정한 일관성 거리 함수에서 \(L_{\rm LCD}+\lambda_{\rm ref}L_{\rm ref}\)를 한 번 더 대조한다. 두 조건은 같은 체크포인트에서 100회씩 추가한다. \(L_{\rm ref}\)는 같은 가이드 시작 상태와 재노이즈 시드로 현재 학생의 처음 세 LCM 스텝을 순전파한 뒤, 그 상태를 떼어 내 마지막 스텝에서 계산한 편집 영역 MSE다. 최종 타깃은 같은 시드의 \(T_{19}\)다. 학습 쌍 4개에서 LoRA gradient norm을 한 번 재어 참조 항의 초기 크기를 LCD 항의 약 20%로 맞춘 뒤 고정한다. 이 항은 LCM에 대한 팀의 추가 대조이며 두 조건의 추론 호출수는 8회다.
+
+기존 4차에서는 도착점 손실에 `0.25`로 가중한 중간 방향 항을 더했다. 학생 상태 질의가 평균 복귀 오차를 0.04%p 낮춘 실측은 이 가중치에서 나온 값이다. 방향 항을 재검토할 때는 도착점과 방향의 LoRA gradient norm 및 내적을 먼저 측정하고, 도착점 단독과 같은 출발점에서 상대 gradient 크기를 보정한 방향 항을 대조한다. LCM 두 분기의 공통 목적식은 LCD다. [기존 방향 대조](#4차-실측-결과) · [현재 손실 합산 코드](train_distillation.py#L106)
+
+### 확인할 실험과 판정
+
+| 순서 | 입력과 학습 | 추론과 대조 |
+| --- | --- | --- |
+| 1 | 기존 일관성 LoRA, 같은 시작 sigma·4스텝 격자·CFG 5.45 | Euler ↔ LCM 다단계 적용. 재노이즈와 보호 복원을 검증 |
+| 2 | 팀 SDXL LoRA, DDIM 시간 쌍과 양성 분기 학습 | 팀 LCM-LoRA의 4스텝 추론 및 혼합 전후 파노라마 검증 |
+| 3 | 같은 400회에서 MSE ↔ Pseudo-Huber, 각 100회 | 같은 LCM 시간표·재노이즈로 손실 차이 확인 |
+| 조건부 | 선정한 LCD 손실 ↔ 동일 시드 최종 출력 지도 추가 | 개발에서 19스텝 참조 충실도가 부족할 때 검토 |
+
+기존 학습 32개와 개발 8개에서 먼저 확인한 뒤 세 제출 장면으로 고정 비교한다. 19스텝 교사, 12스텝 무학습, 기존 4스텝 도착점 LoRA를 참조한다. 데이터 분할과 재노이즈 시드는 실험 전에 기록한다. **복귀 깊이 AbsRel 5% 성능 기준과 1% 미만 목표**는 각 장면의 세 시드 중 최악값에 적용하는 안이다. 편집 PSNR, 접합부 기울기, 좌·우·전진·복귀 렌더와 안정 깊이 지원율을 함께 확인한다. 같은 초기 노이즈를 쓰는 경우에도 LCM의 재노이즈가 참조와 다른 질감을 만들 수 있어, 참조 오차와 실제 화면을 함께 본다. 첫 실행에서 4회 출력과 3회 재노이즈, 보호 코어 RGB 동일성, timestep 0에서의 경계 함수 항등식을 확인한다. KCLOUD에서 첫 1·10회 업데이트의 VRAM과 시간을 재고, 전체 생성 시간에는 DA2·3DGS·투어 내보내기를 포함한다. [기존 지표와 계측](compare_distillation.py) · [현재 4스텝 참조값](results/distillation/stage-3/summary.json)
+
+**규정과 교사의 출처.** 교사 가중치는 허용 체크포인트인 SDXL Base 원본이다. 팀이 작성한 프롬프트·시드와 공유 파노라마 경로를 19스텝으로 실행해 같은 모델의 latent를 얻고, 이 latent를 DDIM 교사 쌍의 시작 데이터로 사용한다. 학습하는 가중치는 팀 LoRA다. 데이터 조항의 “다른 모델이 생성한 데이터”를 허용 모델의 내부 지도 신호까지 넓게 적용했던 초기 우려를 재검토했다. 공개 FAQ의 자체 가속 및 팀 학습 조항에 부합하는 연구로 해석한다. [CreativeGen 모델 규정](https://generative-models.kaist.ac.kr/creativegen/#1-generative-models) · [데이터·입력 규정](https://generative-models.kaist.ac.kr/creativegen/#4-data-and-inputs) · [자체 가속 FAQ](https://generative-models.kaist.ac.kr/creativegen/#faq)
+
+### KCLOUD 사전 검증
+
+Indigo Lane의 기존 일관성 LoRA에서 Euler와 LCM의 가이드·보호 마스크·시작 노이즈·첫 두 U-Net 입력·실제 sigma와 timestep·가중치 해시·CFG가 일치했다. LCM은 파노라마 8회, 전체 U-Net 41회, 재노이즈 3회를 사용했다. 전체 실행은 39.94초였다. 이 검증으로 설정을 확인한 다음 실제 화면과 평가 결과를 집계한다. [동일 입력과 세 재노이즈 해시](results/lcm-revision/preflight/matched.json)
+
+기존 시작점 \(823.3435\)을 사용한 최종 LCM의 시간표는 `[823.3435,619,419,219]`였다. 619·419·219의 VP 업데이트를 Diffusers v0.36.0과 대조한 최대 절대차는 \(9.54\times10^{-7}\)이었다. MSE는 첫 업데이트 10.40초, 첫 10회 평균 9.14초였고 Pseudo-Huber의 점검 업데이트는 8.36초였다. 두 조건의 장치 사용량 최대는 약 8.17 GiB였다. [스케줄러 대조](results/lcm-revision/preflight/scheduler-parity.json) · [MSE 로그](results/lcm-revision/preflight/mse.json) · [Pseudo-Huber 로그](results/lcm-revision/preflight/huber.json)
+
+실험 코드는 [LCM 공유 파노라마 구현](lcm_sampling.py), [팀 LCM-LoRA 학습](train_lcm.py), [개발 비교](evaluate_lcm_dev.py), [최종 카메라 비교](compare_lcm.py)에 있다. [KCLOUD 실행 스크립트](run_lcm_study.sh)로 3·4차와 동일한 모델 경로와 이전 출력을 전달한다. 원본 실행 디렉터리는 `/root/creativegen-fast-gen.keAeG6/da2-lcm.peTZXy`다.
+
+## 5차 접합부 손실과 6차 2스텝 증류 검토안
+
+2026-12-03 설계 검토. 여기의 4스텝 도착점 체크포인트는 [4차 LCM 보완](#4차-보완-lcm-lora-학습과-다단계-추론)을 비교하기 전의 시작 조건이다. **5차 연구 질문**은 “4스텝에서 실제 RGB 혼합 경계를 직접 감독하면 앵커 바깥의 디테일을 유지하면서 최종 회전 경계가 19스텝에 가까워지는가?”다. **6차 연구 질문**은 “2스텝의 두 번째 업데이트를 학생이 만든 상태에서 학습하면, 같은 교사 도착점과 호출 예산에서 긴 구간의 오차 전달을 줄일 수 있는가?”다. 4차 학생 상태 질의는 도착점 단독 대비 복귀 평균 오차를 0.04%p 낮췄고, Indigo Lane의 접합부 번짐이 남았다. 2차의 무학습 2스텝 선택 Euler는 복귀 평균 오차 25.02%였고 Alpine Pasture의 전진 프레임 커버리지는 82.65%까지 내려갔다. [4차 확대와 실측](#4차-실측-결과) · [2차 시간표와 전체 경로 결과](#2차-동일-호출-수-노이즈-배치와-solver-비교)
+
+### 공통 생성 경로와 실험 입력
+
+```mermaid
+flowchart LR
+    A["팀 프롬프트와 시드"] --> B["SDXL Base 정면 앵커"]
+    B --> C["가이드 · 보호 마스크 · 고정 노이즈"]
+    C --> D["공유 Euler 4회 또는 2회 · 좌우 crop 예측 융합"]
+    D --> E["기존 tiled VAE와 앵커 혼합"]
+    E --> F["DA2 · 3DGS · 같은 97프레임"]
+    T["19스텝 교사의 latent와 RGB"] -.-> L["학습 시 도착점과 5차 RGB 접합 손실"]
+    D -.-> L
+    E -.-> L
+    L -.-> D
+```
+
+3차에서 검증한 SDXL Base, attention rank-4 LoRA, CFG 5.45, 1,792×768 파노라마, 좌우 1,152px crop과 512px overlap을 사용한다. 공유 스텝마다 두 crop의 clean 예측을 합치고 보호 latent를 가이드와 같은 노이즈로 복원한다. 출력은 기존 DA2와 Gaussian 리프팅으로 평가한다. 학습 32개, 개발 8개는 기존 매니페스트의 장면 계열과 시드를 사용한다. 5차 가중치는 학습 예제에서 계산하고, 5차의 평가와 6차의 중간 sigma 선택은 Paris와 Times Square의 개발 8개와 기존 기본 카메라 경로로 진행한다. Indigo Lane, Tea Terraces, Alpine Pasture는 최종 평가에 쓰고, 2차에서 앞의 두 장면으로 선정한 격자의 기록은 선행 결과로 인용한다. [고정 입력 매니페스트](distillation_inputs.json) · [제출 생성 경로](../../synchronized_scene.py#L59)
+
+교사와 학생의 출발 latent는 같은 앵커와 원시 노이즈에서 얻는다. \(T_i\)와 \(S_i\)는 인덱스 \(i\)의 교사와 학생 latent다. \(\Pi_i\)는 같은 sigma에서 가이드와 노이즈로 보호 영역을 복원하는 연산, \(M\)은 편집 가능한 latent 셀, \(\operatorname{sg}\)는 stop-gradient다. 모델의 좌우 clean 예측을 합친 값을 \(\hat z_{0,\theta}\)라 두고 다음 연산을 공통으로 쓴다.
+
+$$
+F_\theta(z,i,j)=\Pi_j\left[z+(\sigma_j-\sigma_i)\frac{z-\hat z_{0,\theta}(z,i)}{\sigma_i}\right],\qquad
+\ell_M(x,y)=\frac{\lVert M\odot (x-y)\rVert_2^2}{4\,\sum M}.
+$$
+
+인덱스 19는 \(\sigma=0\)의 종점으로 사용한다. U-Net은 출발 인덱스의 양수 sigma와 실제 fractional timestep에서 평가한다. [현재 융합·보호 복원·도착점 구현](train_distillation.py#L29) · [교사 캐시](cache_teacher.py)
+
+### 5차 4스텝 접합부 감독
+
+**비교 조건.** 3차 도착점 LoRA의 500번째 체크포인트를 같은 옵티마이저 상태와 함께 복원한다. 5A는 도착점만, 5B는 도착점과 RGB 접합 기울기를 사용한다. 두 조건 모두 `[0,6,12,17,19]`, 추가 100업데이트, 누적 4, AdamW 및 학습률 \(10^{-4}\), 같은 예제와 구간 순서를 쓴다. 처음 세 구간은 기존 교사 쌍을 사용한다. 네 번째 구간의 예제는 현재 학생으로 처음 세 스텝을 순전파해 \(\operatorname{sg}(S_{17})\)을 만들고, 두 조건 모두 그 상태에서 마지막 한 스텝을 학습한다. 이때 최종 타깃은 같은 \(T_{19}\)다. 마지막 입력에 실제 추론 경로의 오차가 들어가므로 5B의 경계 감독이 묻는 조건이 최종 렌더와 맞는다. 원래 500업데이트 모델은 비교 화면에 포함한다. [3차 도착점 체크포인트와 성능](#3차-실측-결과)
+
+**RGB 손실의 위치.** \(d\)는 앵커 안쪽으로의 픽셀 거리다. 제출 코드의 혼합 비율 \(r=\mathrm{smoothstep}((d-74)/23)\)을 그대로 사용한다. 학습하는 픽셀 쌍은 \(74<d<97\)인 전이 띠 \(B\)에 한쪽이라도 닿는 가로·세로 이웃이다. \(G\)는 기존 가이드 RGB를 \([0,1]\)로 바꾼 값이다. \(D\)는 SDXL VAE의 원래 scaling factor, FP32 tiled decode, \([0,1]\) 변환을 포함한다. \(P(z)=rG+(1-r)D(z)\)로 학생과 교사의 최종 합성 RGB를 얻는다. 차분은 부호를 가진 RGB 차분이며, 교사 차분을 빼고 절댓값을 취한다.
+
+$$
+L_B=\frac{1}{3|E_B|}\sum_{(p,q)\in E_B}
+\left\|(P(S_{19})_q-P(S_{19})_p)-(P(T_{19})_q-P(T_{19})_p)\right\|_1,\qquad
+L_5=\frac14\left(\sum_{k=0}^{3}\ell_{M,k}+\lambda_B L_B\right).
+$$
+
+\(L_B\)는 마지막 구간에 한 번 계산하고 VAE 가중치는 고정한다. 교사 float RGB는 기존 최종 latent에서 한 번 계산해 캐시한다. 양자화 검사에서는 VAE 출력의 uint8 변환과 최종 혼합 후 반올림을 제출 코드 순서로 적용해 저장된 교사 PNG를 확인한다. 학습의 RGB 차분은 float에서 계산한다. 가중치는 학습 계열별 첫 예제 한 개씩 사용해 마지막 편집 latent에 대한 두 손실의 gradient norm 중앙값 \(m_E,m_B\)를 한 번 잰 뒤, \(\lambda_B=\mathrm{clip}(0.2\,m_E/(m_B+10^{-8}),0.01,1.0)\)로 고정한다. 비교 조건 5A의 값은 0이다. 초기 norm, 고정 가중치와 업데이트별 손실을 기록한다. [기존 RGB 혼합](../../synchronized_scene.py#L180) · [기존 접합부 기울기 지표](compare_steps.py#L46)
+
+**20 GB 검토.** 최종 스텝과 VAE를 연결한 1회 업데이트에서 유한한 RGB gradient와 VRAM을 계측한다. U-Net과 VAE 그래프를 동시에 유지하기 어려우면, 같은 tiled decoder의 RGB 손실에서 최종 latent에 대한 벡터-야코비안 곱을 먼저 계산하고 마지막 U-Net 스텝을 재계산해 그 gradient를 전달한다. VAE만으로도 예산이 부족하거나 overlap 블렌딩의 in-place 연산이 역전파를 막으면, native 분할에 따라 각 타일을 위 이웃과 먼저, 왼쪽 이웃과 다음으로 혼합한다. 타일 RGB의 gradient를 얻은 뒤 decoder를 타일별로 재계산해 overlap 좌표의 latent gradient를 합산한다. 순전파 일치, 작은 입력에서의 gradient 비교, 보호 코어 RGB와 4스텝 추론 호출수 8회를 각각 검증한다. 두 조건 모두 4스텝 추론을 사용하고, 학습에서 발생한 prefix·VAE·재계산 시간은 각각 잰다. [Diffusers v0.36.0 tiled VAE 구현](https://github.com/huggingface/diffusers/blob/v0.36.0/src/diffusers/models/autoencoders/autoencoder_kl.py)
+
+**회전에서의 판정.** 같은 좌·우 카메라의 19스텝 렌더에서 안정적인 픽셀의 깊이로 월드 점을 복원하고, 원래 파노라마 카메라에 투영해 \(B\)에 떨어지는 영역을 한 번 정한다. 고정 영역의 RGB 이웃 쌍 중 두 조건에서 공통으로 지원되는 쌍에 기울기 오차를 계산한다. 장면별 ROI 크기와 지원 비율도 저장한다. 5차 개발 기준으로 5A 대비 파노라마 접합 기울기 오차 10% 감소와 좌우 렌더 접합 오차 5% 감소를 제안한다. 앵커 바깥 PSNR 평균 하락 0.25 dB 이하, 각 장면의 ROI 지원율·경로 커버리지 감소 1%p 이하와 복귀 AbsRel 증가 1%p 이하를 함께 본다. 전체 경로, 공통 유효 깊이와 DA2 정합 배율도 기록한다. [카메라의 좌표 투영](../../src/reconstruction/geometry.py#L46) · [안정적인 깊이 평가](compare_steps.py#L55)
+
+### 6차 2스텝 도착점 증류
+
+**시간표.** `[0,2,19]`는 실제 sigma \(5.6958\to3.8011\to0\)인 기존 2스텝 대조다. 두 번째 검토 후보 `[0,6,19]`는 \(5.6958\to1.5663\to0\)이다. 두 경계 상태 \(T_2,T_6\)가 현재 캐시에 있다. 후보별로 같은 초기화에서 6B의 50업데이트 개발 파일럿을 수행한다. 개발 8개의 19스텝 대비 전진 커버리지 최악 하락폭이 1%p 이내인 후보끼리 복귀 깊이 AbsRel 최악값이 작은 쪽을 고른다. 동률은 개발 평균 편집 PSNR, 어느 후보도 커버리지 조건에 들지 못하면 전진 커버리지 하락폭이 작은 후보를 진단용으로 고른다. 고른 격자는 평가 장면을 생성하기 전에 잠그고, 6A/B/C에 공통 적용한다. [기존 2스텝 격자 선택과 Alpine Pasture 실패 사례](#2차-동일-호출-수-노이즈-배치와-solver-비교) · [저장 인덱스](cache_teacher.py#L22)
+
+| 조건 | 첫 업데이트 입력 및 타깃 | 두 번째 업데이트 입력 및 타깃 |
+| --- | --- | --- |
+| 6A 무학습 | 공통 초기 latent에서 첫 스텝 실행 | 첫 스텝 출력에서 이어서 실행 |
+| 6B 교사 상태 학습 | \(T_0 \mapsto T_j\) | \(T_j \mapsto T_{19}\) |
+| 6C 학생 상태 학습 | \(T_0 \mapsto T_j\) | \(\operatorname{sg}(S_j) \mapsto T_{19}\) |
+
+6B/C는 접합부 손실 전의 3차 도착점 LoRA 가중치에서 시작하고 두 조건에 AdamW 상태를 새로 만든다. 학습률 \(10^{-4}\), 업데이트 300회, 업데이트마다 예제 2개와 각 예제의 두 구간을 사용한다. 선정된 6B 파일럿의 50회는 그 조건의 300회에 포함한다. \(S_j=F_\theta(T_0,0,j)\)를 계산한 같은 순전파에서 첫 단계 손실을 얻고, 그 출력을 떼어 내 두 번째 단계에 재사용한다. Stop-gradient로 구간별 지도 구조를 통제하므로 오차를 가진 상태에 노출되는 효과를 단독으로 비교할 수 있다. 손실과 호출수는 두 조건에서 같다.
+
+$$
+L_6=\tfrac12\left[
+ \ell_M(S_j,T_j)+\ell_M(F_\theta(z_{\mathrm{last}},j,19),T_{19})
+\right],\qquad
+z_{\mathrm{last}}=T_j\text{ (6B)}\;\;\text{또는}\;\;\operatorname{sg}(S_j)\text{ (6C)}.
+$$
+
+최종 추론에서는 6A/B/C가 모두 실제 첫 스텝 출력에서 두 번째를 시작한다. 파노라마 U-Net 호출은 4회, 앵커 33회를 포함하면 37회다. 내부 증류 지도는 모두 같은 19스텝 종점에 맞춘다. 두 번째 입력만 교사 상태로 바꾼 개발 진단에서 최종 latent MSE를 한 번 더 계산해, 자체 rollout 입력과 긴 최종 구간에서 발생한 오차를 가늠한다. [Progressive Distillation의 다중 구간 종점 지도](https://arxiv.org/abs/2202.00512) · [PTD의 detached rollout](https://arxiv.org/html/2610.11498#S3.SS3)
+
+#### 6차 조건부 곡률 대조
+
+6C에서 개발 복귀 오차가 5%를 넘는 예제를 찾는다. 이 예제들에서 두 번째 스텝을 교사 상태로 시작한 최종 latent MSE를 실제 rollout의 최종 latent MSE와 \(10^{-8}\) 중 큰 값으로 나눈다. 비율의 중앙값이 0.75 이상이면 여러 교사 업데이트를 하나로 합친 종점 구간에 오차가 남고, 다음 곡률 대조를 검토할 근거가 된다. 곡률 대조는 6C의 같은 체크포인트에서 두 조건을 각각 100업데이트 이어서 비교한다. 6D는 직선과 국소 속도 감독, 6E는 곡률과 같은 국소 속도 감독이다. 두 조건 모두 두 번째 구간의 19스텝 격자 내에서 상대 위치 0.25와 0.75에 가장 가까운 양수 sigma를 질의한다. 이에 해당하는 실제 인덱스는 \(j=2\)에서 `[3,8]`, \(j=6\)에서 `[7,11]`이다. 질의는 각 위치의 실제 sigma 및 fractional timestep을 사용한다.
+
+최종 구간의 시작 \(z=\operatorname{sg}(S_j)\)와 \(h=0-\sigma_j\)에 대해 Euler 이동량을 \(A=h(z-\hat z_{0,\theta})/\sigma_j\)로 둔다. 6E의 1×1 convolution은 U-Net의 원래 출력층에 들어가는 특징에서 4채널 곡률 \(K\)를 예측한다. 가중치와 bias는 0에서 시작하고 LoRA와 함께 학습한다. 좌우와 CFG 출력은 본 샘플러의 가중치로 합친다. 6D는 \(K=0\)이다. 두 곡선 질의점은 모델 입력에 넣기 전에 보호 latent를 복원하고 stop-gradient를 건다. 고정 SDXL Base로 거기서 두 crop을 평가해 교사 속도 \(v^T\)를 계산한다.
+
+$$
+X(u)=\Pi_{\sigma_j+hu}\big[z+uA+u(1-u)K\big],\qquad
+L_{\mathrm{traj}}=\sum_{u\in\{u_-,u_+\}} w(u)\,
+\ell_M\!\left(A+(1-2u)K,\ h\,\operatorname{sg}\!\left[v^T(X(u),\sigma_j+hu)\right]\right).
+$$
+
+여기서 \(w_-=(u_+-.5)/(u_+-u_-)\), \(w_+=1-w_-\)를 쓰면 비대칭 격자에서도 가중 평균 위치가 0.5다. 총 손실은 \(L_6+0.25 L_{\mathrm{traj}}\)다. 두 학습 조건의 교사 타일 호출은 예제당 4회다. \(u(1-u)=0\)이 양 끝에서 성립하므로 곡률 헤드는 훈련에만 사용하고, 배포된 Euler의 두 번째 업데이트는 이동량 \(A\)로 계산한다. 이 대조는 공동 파노라마의 긴 종점 구간에 PTD의 끝점 보존 곡선만 적용하는 설계다. [PTD 곡선과 교사 질의](https://arxiv.org/html/2610.11498#S3.SS1) · [PTD 추론](https://arxiv.org/html/2610.11498#S3.SS3)
+
+### 실행 전 검토와 기록할 값
+
+- **동일성.** 5차는 파노라마 U-Net 8회와 전체 41회, 6차는 각각 4회와 37회를 계측한다. 양쪽 모두 CFG의 양·음 조건은 한 crop 호출에 배치한다. 가이드·마스크·원시 노이즈·첫 crop 입력·카메라를 해시로 확인한다. 6차의 저장 인덱스와 곡률 질의 인덱스는 실제 19스텝 sigma 격자에 대조했다.
+- **판정.** 5차의 개발 기준과 함께, 최종 복귀 깊이 AbsRel의 장면별 **5% 성능 기준**과 **1% 미만 목표**를 적용한다. 공통 지지 픽셀만 보고 품질을 과대평가하는 일을 줄이기 위해 경로 최저·전진 시점·복귀 안정 깊이 지원율을 기록한다. 12스텝 무학습, 19스텝 참조, 4스텝 도착점 LoRA를 함께 보여 준다. 한 장면의 접합부 개선과 세 장면의 품질 기준 달성은 각각 실제 화면과 수치로 판단한다. [비교 코드](compare_distillation.py) · [12스텝 기존 대조](results/distillation/stage-3/summary.json)
+- **시간.** KCLOUD에서 1·10회 업데이트의 VRAM과 시간을 먼저 잰다. 이전 도착점 학습의 업데이트당 약 7.2초는 U-Net 학습량 기준으로 100회 약 12분, 300회 약 36분에 해당한다. 5차 학생 prefix와 VAE 역전파, 6차 개발 격자 파일럿과 조건부 교사 질의는 별도로 계측한다. 최종 2·4스텝 후보와 12·19 대조의 생성 시간은 같은 GPU에서 실행 순서를 교대해 3회 측정한다. 장면별 중앙값과 파노라마, DA2·3DGS, 영상 내보내기 시간을 기록한다. [기존 시간 원본](results/distillation/run-timing.json)
+- **구현 위치.** 학습은 `train_distillation.py`의 `SharedPrediction`과 마스크 복원을 재사용한다. 가이드와 접합 띠는 `probe_schedules.py`가 쓰는 함수에서 얻는다. 평가에는 `compare_distillation.py`의 고정 4스텝 검증을 2스텝 선택 격자까지 다룰 수 있게 확장한다. 수치와 파노라마 확대, 같은 카메라 렌더 및 투어를 연구 기록에 붙인다. [현재 격자 검사](probe_schedules.py#L50)
+- **과제.** 데이터와 가중치 출처는 기존 팀 작성 프롬프트·시드, 허용 SDXL Base와 DA2, 팀 학습 LoRA 및 자체 계산 교사 신호다. 추론 입력은 팀 입력에서 생성한 앵커·가이드·마스크다. 자체 교사 latent와 RGB를 과제 결과에 반영하는 해석은 수업 측 확인 대상이다. [CreativeGen 모델 규정](https://generative-models.kaist.ac.kr/creativegen/#1-generative-models) · [데이터·입력 규정](https://generative-models.kaist.ac.kr/creativegen/#4-data-and-inputs)
+
+우선 검토할 실행안은 5A/B와 6A/B/C다. 6D/E의 판단 근거는 개발 예제의 교사 시작점 진단에서 확보한다.

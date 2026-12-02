@@ -15,6 +15,7 @@ import numpy as np
 
 
 TEACHER_STEPS = 19
+LCM_SOLVERS = ("lcm-matched", "lcm-distilled")
 
 
 def digest(array):
@@ -114,14 +115,18 @@ def dpm_on_euler_grid(euler, device, stats):
 
 
 @contextmanager
-def instrument(stage, steps, output, *, teacher_indices=None, solver="euler", trace_step=None, adapter=None):
+def instrument(stage, steps, output, *, teacher_indices=None, solver="euler", trace_step=None,
+               adapter=None, renoise_bank=0):
     import torch
 
     if teacher_indices is not None and (len(teacher_indices) != steps or teacher_indices[0] != 0
             or list(teacher_indices) != sorted(set(teacher_indices)) or teacher_indices[-1] >= TEACHER_STEPS):
         raise ValueError("Teacher indices must be increasing, start at zero, and match the active step count.")
-    if solver not in {"euler", "dpmpp-2m"} or (solver != "euler" and teacher_indices is None):
-        raise ValueError("Use Euler or test DPM-Solver++ against an explicit teacher grid.")
+    if solver not in {"euler", "dpmpp-2m", *LCM_SOLVERS} or (solver != "euler" and teacher_indices is None):
+        raise ValueError("An alternative solver requires an explicit teacher grid.")
+    is_lcm = solver in LCM_SOLVERS
+    if is_lcm and (steps != 4 or adapter is None or trace_step is not None):
+        raise ValueError("The LCM study uses a team-trained adapter and four shared updates.")
     native = stage.outpaint
     native_sample = stage.sample
     native_scheduler = stage.EulerDiscreteScheduler
@@ -159,6 +164,7 @@ def instrument(stage, steps, output, *, teacher_indices=None, solver="euler", tr
                             dtype=torch.float32)
         stats = {
             "nominal_steps": nominal, "effective_steps": steps, "unet_calls": 0, "seed": settings["seed"],
+            "condition_samples": 0,
             "anchor_unet_calls": anchor_calls,
             "adapter_sha256": adapter_sha256,
             "solver": solver, "solver_orders": [], "teacher_indices": teacher_indices,
@@ -170,12 +176,13 @@ def instrument(stage, steps, output, *, teacher_indices=None, solver="euler", tr
 
         def count(_module, args):
             stats["unet_calls"] += 1
+            stats["condition_samples"] += args[0].shape[0]
             if stats["unet_calls"] <= 2:
                 stats["first_crop_unet_inputs_sha256"].append(digest(args[0].detach().cpu().numpy()))
 
         hook = pipe.unet.register_forward_pre_hook(count)
         stage.EulerDiscreteScheduler = fixed_start_scheduler(
-            native_scheduler, settings["steps"], strength, stats, teacher_indices, solver, trace_step,
+            native_scheduler, settings["steps"], strength, stats, teacher_indices, "euler" if is_lcm else solver, trace_step,
         )
         gpu_start = torch.cuda.Event(enable_timing=True)
         gpu_end = torch.cuda.Event(enable_timing=True)
@@ -183,7 +190,16 @@ def instrument(stage, steps, output, *, teacher_indices=None, solver="euler", tr
         start = perf_counter()
         try:
             gpu_start.record()
-            rgb, summary = native(pipe, scene, settings | {"steps": nominal}, guide, exact)
+            active_settings = settings | {"steps": nominal}
+            if is_lcm:
+                from lcm_sampling import outpaint as outpaint_lcm
+
+                rgb, summary = outpaint_lcm(
+                    pipe, scene, active_settings, guide, exact, stage.EulerDiscreteScheduler,
+                    stats, noise, renoise_bank, distilled=solver == "lcm-distilled",
+                )
+            else:
+                rgb, summary = native(pipe, scene, active_settings, guide, exact)
             gpu_end.record()
             torch.cuda.synchronize()
             stats["outpaint_seconds"] = perf_counter() - start
@@ -191,8 +207,11 @@ def instrument(stage, steps, output, *, teacher_indices=None, solver="euler", tr
         finally:
             hook.remove()
             stage.EulerDiscreteScheduler = native_scheduler
-        if summary["steps"] != steps or stats["unet_calls"] != steps * 2 or len(stats["solver_orders"]) != steps:
+        measured_updates = stats["lcm_updates"] if is_lcm else len(stats["solver_orders"])
+        if summary["steps"] != steps or stats["unet_calls"] != steps * 2 or measured_updates != steps:
             raise RuntimeError(f"The native shared denoiser did not run {steps} updates and {steps * 2} calls.")
+        if is_lcm and len(stats["renoise_sha256"]) != steps - 1:
+            raise RuntimeError("LCM must re-noise once per nonfinal update.")
         stats["total_unet_calls"] = anchor_calls + stats["unet_calls"]
         np.save(output / "protected-mask.npy", exact, allow_pickle=False)
         (output / "schedule.json").write_text(json.dumps(stats, indent=2) + "\n", encoding="utf-8")
@@ -248,8 +267,9 @@ def main():
     teacher_indices = json.loads(os.environ.get("CREATIVEGEN_SYNC_TEACHER_INDICES", "null"))
     solver = os.environ.get("CREATIVEGEN_SYNC_SOLVER", "euler")
     adapter = os.environ.get("CREATIVEGEN_SYNC_ADAPTER") or None
+    renoise_bank = int(os.environ.get("CREATIVEGEN_LCM_RENOISE_BANK", "0"))
     with instrument(stage, int(os.environ["CREATIVEGEN_SYNC_STEPS"]), output,
-                    teacher_indices=teacher_indices, solver=solver, adapter=adapter):
+                    teacher_indices=teacher_indices, solver=solver, adapter=adapter, renoise_bank=renoise_bank):
         stage.main()
 
 

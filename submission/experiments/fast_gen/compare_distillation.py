@@ -83,7 +83,7 @@ def check_conditions(scene, captures, adapters):
             raise ValueError(f"{scene} {case} did not use the recorded adapter.")
 
 
-def capture_views(recipe, dirs, renderer, output):
+def capture_views(recipe, dirs, renderer, output, labels=LABELS, *, pictures=True):
     worlds = {case: layers(path / "world.npz") for case, path in dirs.items()}
     poses = [pose for pose in recipe["route"] if pose.get("id") in {"left", "forward", "right"}]
     poses.append(recipe["route"][-1] | {"id": "return"})
@@ -95,8 +95,10 @@ def capture_views(recipe, dirs, renderer, output):
         teacher = views["teacher"]
         valid = stable(teacher)
         scores[name] = {case: view_metrics(view, teacher, valid) for case, view in views.items()}
-        panels.extend((f"{name.title()} | {LABELS[case]}", view.rgb) for case, view in views.items())
-    sheet(panels, output / "matched-views.jpg", columns=len(dirs), cell=(440, 247))
+        if pictures:
+            panels.extend((f"{name.title()} | {labels[case]}", view.rgb) for case, view in views.items())
+    if pictures:
+        sheet(panels, output / "matched-views.jpg", columns=len(dirs), cell=(440, 247))
     return scores
 
 
@@ -107,16 +109,22 @@ def score_scene(args, scene, data, renderer, cases, adapters):
     captures = {case: (read(path / "report.json"), read(path / "schedule.json"),
                        read(path.parent / "timing.json")) for case, path in dirs.items()}
     check_conditions(scene, captures, adapters)
+    conditions, panels = measure_scene(scene, data, dirs, captures, renderer, args.output / scene, args.revision)
+    print(f"Saved stage {args.phase} full-pipeline evidence for {scene}", flush=True)
+    return conditions, panels
+
+
+def measure_scene(scene, data, dirs, captures, renderer, output, revision, labels=LABELS, *,
+                  pictures=True, paired_inputs=PAIRED_INPUTS):
     cfg = data["synchronization"]
     recipe = data["build"] | data["scenes"][scene]
-    output = args.output / scene
     output.mkdir(parents=True, exist_ok=True)
     anchor = rgb(dirs["teacher"] / "anchor.png")
     guide, exact, distance, (_, left), outside, band = masks(anchor, cfg)
     core = distance >= cfg["context_rim_px"] + 5
     panoramas = {case: rgb(path / "panorama.png") for case, path in dirs.items()}
     teacher = panoramas["teacher"]
-    views = capture_views(recipe, dirs, renderer, output)
+    views = capture_views(recipe, dirs, renderer, output, labels, pictures=pictures)
     conditions = {}
     for case, image in panoramas.items():
         if not np.array_equal(image[core], guide[core]) or not np.array_equal(
@@ -134,20 +142,21 @@ def score_scene(args, scene, data, renderer, cases, adapters):
             "device_used_peak_bytes": report["memory"]["device_used_peak_bytes"],
             "views": {pose: row[case] for pose, row in views.items()},
         }
-    panels = [(f"{recipe['title']} | {LABELS[case]}", image) for case, image in panoramas.items()]
-    sheet(panels, output / "panoramas.jpg", columns=3, cell=(600, 257))
-    center, w, rim = teacher.shape[0] // 2, anchor.shape[1], cfg["context_rim_px"]
-    crops = [(f"{label} | {LABELS[case]}", image[center-180:center+180, edge-180:edge+180])
-             for label, edge in (("Left blend", left + rim), ("Right blend", left + w - rim))
-             for case, image in panoramas.items()]
-    sheet(crops, output / "blend-details.jpg", columns=len(dirs), cell=(320, 320))
-    write_tour(dirs.values(), output / "matched-tour.mp4")
+    panels = []
+    if pictures:
+        panels = [(f"{recipe['title']} | {labels[case]}", image) for case, image in panoramas.items()]
+        sheet(panels, output / "panoramas.jpg", columns=3, cell=(600, 257))
+        center, w, rim = teacher.shape[0] // 2, anchor.shape[1], cfg["context_rim_px"]
+        crops = [(f"{label} | {labels[case]}", image[center-180:center+180, edge-180:edge+180])
+                 for label, edge in (("Left blend", left + rim), ("Right blend", left + w - rim))
+                 for case, image in panoramas.items()]
+        sheet(crops, output / "blend-details.jpg", columns=len(dirs), cell=(320, 320))
+        write_tour(dirs.values(), output / "matched-tour.mp4")
     original = captures["teacher"][0]
     write_record(output / "measurements.json", {
-        "scene": scene, "source_revision": args.revision, "device": torch.cuda.get_device_name(),
-        **{key: original[key] for key in REPORT_KEYS}, "paired_inputs": PAIRED_INPUTS, "conditions": conditions,
+        "scene": scene, "source_revision": revision, "device": torch.cuda.get_device_name(),
+        **{key: original[key] for key in REPORT_KEYS}, "paired_inputs": paired_inputs, "conditions": conditions,
     })
-    print(f"Saved stage {args.phase} full-pipeline evidence for {scene}", flush=True)
     return conditions, panels
 
 

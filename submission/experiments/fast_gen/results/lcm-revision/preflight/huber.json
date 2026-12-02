@@ -1,0 +1,130 @@
+{
+  "status": "completed",
+  "settings": {
+    "objective": "lcm-huber",
+    "updates": 2,
+    "rank": 4,
+    "seed": 378130,
+    "accumulation": 4,
+    "teacher_guidance": 5.45,
+    "learning_rate": 0.0001,
+    "manifest_sha256": "8f255c98c001e25f0291236a55f5d911486b2efa3055f663c608600bfc954ee5",
+    "phase_start_sha256": "e1e4509cf1d0af444b8f4873828766ec4c9c7ecf90292c714934f9caefc2cb5e",
+    "training_timesteps": [
+      19,
+      39,
+      59,
+      79,
+      99,
+      119,
+      139,
+      159,
+      179,
+      199,
+      219,
+      239,
+      259,
+      279,
+      299,
+      319,
+      339,
+      359,
+      379,
+      399,
+      419,
+      439,
+      459,
+      479,
+      499,
+      519,
+      539,
+      559,
+      579,
+      599,
+      619,
+      639,
+      659,
+      679,
+      699,
+      719,
+      739,
+      759,
+      779,
+      799,
+      819,
+      823.343505859375
+    ]
+  },
+  "updates": [
+    {
+      "step": 2,
+      "loss": 0.000244659047893947,
+      "gradient_l2": 0.0005923857097513974,
+      "seconds": 8.361493908800185,
+      "time_pairs": [
+        [
+          99,
+          79
+        ],
+        [
+          679,
+          659
+        ],
+        [
+          19,
+          0
+        ],
+        [
+          399,
+          379
+        ]
+      ],
+      "unet_calls": {
+        "student": 8,
+        "base_teacher": 8,
+        "stop_gradient_target": 6
+      }
+    }
+  ],
+  "start_step": 1,
+  "trainable_parameters": 5806080,
+  "huber_delta": 0.015715092420578003,
+  "vram": {
+    "gpu": "GRID A100D-20C",
+    "visible_devices": 1,
+    "nvidia_smi_start": "GRID A100D-20C, 20480, 415, 550.90.07",
+    "device_total_bytes": 21470511104,
+    "budget_bytes": 20000000000,
+    "allocator_limit_bytes": 17400776704,
+    "device_used_at_start_bytes": 2062352384,
+    "device_used_peak_bytes": 8777629696,
+    "sample_count": 320,
+    "sample_interval_s": 0.075,
+    "torch_version": "2.6.0+cu124",
+    "cuda_version": "12.4",
+    "stages": {
+      "load_frozen_unet": {
+        "sampled_device_peak_bytes": 7603224576,
+        "allocated_peak_bytes": 5311241216,
+        "reserved_peak_bytes": 5460983808,
+        "seconds": 2.437057794071734
+      },
+      "huber_calibration": {
+        "sampled_device_peak_bytes": 8196718592,
+        "allocated_peak_bytes": 5614548992,
+        "reserved_peak_bytes": 6033506304,
+        "seconds": 12.858854330144823
+      },
+      "training": {
+        "sampled_device_peak_bytes": 8777629696,
+        "allocated_peak_bytes": 6234724352,
+        "reserved_peak_bytes": 6601834496,
+        "seconds": 8.848044402897358
+      }
+    },
+    "measurement_error": null
+  },
+  "seconds": 24.86017165798694,
+  "optimizer_seconds": 8.361493908800185,
+  "adapter_sha256": "9f9500964e5742b96a263f59638bcf8bb0be2b1b0db2c3767820573452341295"
+}

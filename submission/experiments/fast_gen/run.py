@@ -20,7 +20,8 @@ def run_scene(args, scene, steps):
     env.update(PYTHONPATH=os.pathsep.join(path), CREATIVEGEN_SYNC_STEPS=str(steps),
                CREATIVEGEN_DEPTH_BACKEND=args.depth_backend, CREATIVEGEN_SYNC_SOLVER=args.solver,
                CREATIVEGEN_SYNC_TEACHER_INDICES=json.dumps(args.teacher_indices),
-               CREATIVEGEN_SYNC_ADAPTER=str(args.adapter) if args.adapter else "")
+               CREATIVEGEN_SYNC_ADAPTER=str(args.adapter) if args.adapter else "",
+               CREATIVEGEN_LCM_RENOISE_BANK=str(args.renoise_bank))
     if args.cuda_bootstrap:
         env["CREATIVEGEN_CUDA_BOOTSTRAP"] = str(args.cuda_bootstrap)
     command = [sys.executable, "-u", str(args.source / "run_unified_scene.py"), "--mode", "synchronized",
@@ -47,7 +48,8 @@ def main():
     parser.add_argument("--steps", action="append", type=int, choices=(2, 4, 8, 12, 19, 25, 40))
     parser.add_argument("--depth-backend", choices=("da2", "da3"), default="da2")
     parser.add_argument("--teacher-indices", type=int, nargs="+")
-    parser.add_argument("--solver", choices=("euler", "dpmpp-2m"), default="euler")
+    parser.add_argument("--solver", choices=("euler", "dpmpp-2m", "lcm-matched", "lcm-distilled"), default="euler")
+    parser.add_argument("--renoise-bank", type=int, choices=range(3), default=0)
     parser.add_argument("--adapter", type=lambda value: Path(value).resolve())
     args = parser.parse_args()
     if args.adapter is not None and not args.adapter.is_file():
@@ -56,6 +58,8 @@ def main():
         parser.error("Pass one --steps count matching the number of teacher indices.")
     if args.solver != "euler" and args.teacher_indices is None:
         parser.error("Pass --teacher-indices to compare solvers on an identical noise grid.")
+    if args.solver.startswith("lcm-") and (args.steps != [4] or args.adapter is None):
+        parser.error("The LCM comparisons use four steps and a team-trained adapter.")
     if not shutil.which("ffmpeg"):
         parser.error("ffmpeg must be on PATH for the native scene exports.")
     success = True
