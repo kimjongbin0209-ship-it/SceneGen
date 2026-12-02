@@ -1,44 +1,36 @@
-# Wider camera motion (branch `joohyung/wider-motion`)
+# 카메라 이동 폭 넓히기 (브랜치 `joohyung/wider-motion`)
 
-The submitted Shared Latent Panorama holds up only for a small camera move: about
-±15° of yaw and 1–2 m backward before empty pixels appear. This branch widens
-that range without changing the submitted result. With no canvas file, the
-pipeline still reproduces `candidates/ghibli-tea-valley/world.npz` array for
-array. This was checked three times on the KCLOUD A100D-20C.
+제출한 Shared Latent Panorama는 카메라를 조금만 움직여도 빈 픽셀이 생깁니다.
+좌우 회전은 약 ±15°, 뒤로는 1~2 m가 한계입니다. 이 브랜치는 제출 결과를 바꾸지 않고
+이 범위를 넓힙니다. 캔버스 설정 파일 없이 돌리면 지금도
+`candidates/ghibli-tea-valley/world.npz`와 모든 배열이 똑같이 재현됩니다
+(KCLOUD A100D-20C에서 세 번 확인).
 
-## What changed
+## 바뀐 점
 
-1. **Motion envelope** (`submission/motion_envelope.py`). The script sweeps
-   yaw, backward, lateral and forward motion from the generating camera on its
-   own and renders each stop with the submission's gsplat renderer. It records
-   the hole fraction (the complement of the benchmark's `alpha >= .8` coverage).
-   The envelope of an axis is the largest amplitude, in both directions, that
-   stays under a hole threshold.
-2. **N × M synchronized crops** (`tiles`, `tile_px` in a `--canvas` JSON). The
-   two-crop MultiDiffusion loop now takes any grid of SDXL crops, so the canvas
-   can grow without changing the denoiser.
-3. **Soft per-pixel strength** (`far_strength`, `far_ramp_px`). On a wider
-   canvas, the reflected and blurred guide is a poor starting point far from
-   the anchor: constant strength 0.84 left flat colour blocks and mirror
-   streaks. The start step now ramps with distance outside the anchor, in the
-   style of Differential Diffusion, so far pixels start from pure noise.
-4. **Cylindrical canvas** (`"projection": "cylinder"`). On a pinhole canvas,
-   vertical extent shrinks toward the sides. Even a 2432 px canvas therefore
-   opened holes in the far corners at 20° of yaw. On the cylinder, every column
-   has the same vertical extent:
-   - the anchor is resampled onto a cylinder with the same focal length;
-   - depth is read as horizontal distance (`r = z / cos θ`);
-   - splat footprints use each column's tangent.
+1. **이동 범위 측정** (`submission/motion_envelope.py`).
+   - 생성 카메라 위치에서 회전·뒤·옆·앞 이동을 축마다 따로 늘려 갑니다.
+   - 단계마다 제출과 같은 gsplat 렌더러로 그리고, 구멍 비율(벤치마크의 `alpha >= .8` 커버리지의 반대)을 기록합니다.
+   - 축의 한계는 양방향 모두 구멍이 기준치 이하로 유지되는 가장 큰 이동량입니다.
+2. **N × M 동기화 타일** (`--canvas` JSON의 `tiles`, `tile_px`). 2장 타일이던 MultiDiffusion 루프가
+   임의 개수의 SDXL 타일 격자를 받습니다. 디노이저를 건드리지 않고 캔버스만 키울 수 있습니다.
+3. **픽셀별 강도 조절** (`far_strength`, `far_ramp_px`). 캔버스를 넓히면 앵커에서 먼 곳의
+   반사·블러 가이드가 나쁜 초기값이 됩니다. 강도를 0.84로 고정하면 단색 덩어리와
+   거울 줄무늬가 남았습니다. 그래서 앵커 바깥 거리에 따라 시작 스텝을 바꿉니다
+   (Differential Diffusion 방식). 먼 픽셀은 순수 노이즈에서 시작합니다.
+4. **원통형 캔버스** (`"projection": "cylinder"`).
+   - **문제:** 평면(핀홀) 캔버스는 가장자리로 갈수록 세로 범위가 줄어듭니다. 2432 px로 넓혀도 20° 회전에서 모서리에 구멍이 생겼습니다.
+   - **해결:** 원통 캔버스는 모든 열의 세로 범위가 같습니다.
+   - **구현:** 앵커를 같은 초점거리의 원통으로 다시 샘플링합니다. 깊이는 수평 거리(`r = z / cos θ`)로 해석하고, 스플랫 모양은 열마다의 접선 방향을 씁니다.
+   - **검증:** 들어올렸다가 다시 투영한 오차는 3e-5 px입니다.
 
-   Lifting a pixel and projecting it back gives an error of 3e-5 px.
+캔버스 설정은 `submission/inputs/canvas/`에 있습니다.
 
-Canvas files are in `submission/inputs/canvas/`:
-
-| file | canvas | crops | note |
+| 파일 | 캔버스 | 타일 | 비고 |
 |---|---|---|---|
-| `cyl-2x1-soft.json` | 1792 × 768 cylinder | 2 × (1152 × 768) | same compute as the submission, ±84° of azimuth |
-| `cyl-3x1-tall-soft.json` | 2048 × 1024 cylinder | 3 × (1024 × 1024) | adds vertical extent for backward motion; peak 17.4 GiB |
-| `wide-3x1-soft.json`, `wide-3x2-soft.json` | pinhole | 3 × 1 / 3 × 2 | superseded by the cylinder |
+| `cyl-2x1-soft.json` | 1792 × 768 원통 | 2 × (1152 × 768) | 제출과 같은 계산량, 방위각 ±84° |
+| `cyl-3x1-tall-soft.json` | 2048 × 1024 원통 | 3 × (1024 × 1024) | 뒤 이동용으로 세로를 늘림, 최대 17.4 GiB |
+| `wide-3x1-soft.json`, `wide-3x2-soft.json` | 평면 | 3 × 1 / 3 × 2 | 원통으로 대체됨 |
 
 ```bash
 python synchronized_scene.py --input inputs/unified-scene.json --scene ghibli-tea-valley \
@@ -47,64 +39,57 @@ python synchronized_scene.py --input inputs/unified-scene.json --scene ghibli-te
 python motion_envelope.py --world tea=runs/cyltall-tea/world.npz --output runs/envelope
 ```
 
-## Motion envelope
+## 이동 범위
 
-Each cell is the largest move with at most 1% hole pixels at 960 × 540 and 80°
-horizontal FOV. Yaw is in degrees and the other axes are in metres. Yaw was
-swept in 5° steps up to 40°, then at 50° and 60°.
+960 × 540, 수평 화각 80°에서 구멍이 1% 이하로 유지되는 최대 이동량입니다. 회전은 도(°),
+나머지는 미터입니다. 회전은 40°까지 5° 간격으로 재고, 그 다음은 50°와 60°만 쟀습니다.
 
-| scene | canvas | yaw | backward | lateral | forward |
+| 장면 | 캔버스 | 회전 | 뒤 | 옆 | 앞 |
 |---|---|---|---|---|---|
-| Tea Terraces | submitted | 15 | 2 | 2 | 2 |
-| | cylinder 1792 × 768 | **40** | 2 | 4 | 8 |
-| | tall cylinder 2048 × 1024 | **50** | **5** | 2 | 8 |
-| Indigo Lane | submitted | 15 | 1 | 1 | 1 |
-| | cylinder 1792 × 768 | **40** | 1 | 0 | 1 |
-| | tall cylinder 2048 × 1024 | **50** | **3** | 1 | 2 |
-| Alpine Pasture | submitted | 15 | 2 | 4 | 3 |
-| | cylinder 1792 × 768 | **40** | 2 | 2 | 1 |
-| | tall cylinder 2048 × 1024 | **50** | **4** | 2 | 0 |
+| Tea Terraces | 제출본 | 15 | 2 | 2 | 2 |
+| | 원통 1792 × 768 | **40** | 2 | 4 | 8 |
+| | 큰 원통 2048 × 1024 | **50** | **5** | 2 | 8 |
+| Indigo Lane | 제출본 | 15 | 1 | 1 | 1 |
+| | 원통 1792 × 768 | **40** | 1 | 0 | 1 |
+| | 큰 원통 2048 × 1024 | **50** | **3** | 1 | 2 |
+| Alpine Pasture | 제출본 | 15 | 2 | 4 | 3 |
+| | 원통 1792 × 768 | **40** | 2 | 2 | 1 |
+| | 큰 원통 2048 × 1024 | **50** | **4** | 2 | 0 |
 
-- **Yaw.** Rotation does not depend on depth, so the yaw gain does not depend
-  on the depth scale. On all three scenes it is free of holes up to the listed
-  angle.
-- **Backward.** Backward motion needs vertical extent. The holes open first at
-  the ground below the original frustum.
-- **Lateral and forward.** These are bounded by disocclusion behind nearby
-  objects, which a single RGB-D layer cannot fill. They do not improve, and on
-  Pasture they get worse, because the new canvas places different near
-  geometry at the sides.
+- **회전:** 회전은 깊이와 무관합니다. 그래서 회전 범위가 늘어난 것은 깊이 스케일 차이 때문이 아닙니다.
+  세 장면 모두 표의 각도까지 구멍이 없습니다.
+- **뒤 이동:** 세로 범위가 필요합니다. 구멍은 원래 시야 아래쪽 땅에서 먼저 생깁니다.
+- **옆·앞 이동:** 가까운 물체 뒤에 가려졌던 부분이 문제라, RGB-D 한 겹으로는 메울 수 없습니다.
+  그래서 나아지지 않고, Pasture에서는 오히려 줄었습니다. 새 캔버스가 옆쪽에 다른 근경을
+  만들었기 때문입니다.
 
-## Wide tour
+## 넓은 투어
 
-`submission/inputs/wide-tour.json` is a 15 s route. It starts 2–4 m behind the
-generating camera, yaws to ±35° and sways up to 1.2 m sideways (0.4 m in the
-narrow lane), then moves forward. Coverage is the share of supported pixels
-per frame:
+`submission/inputs/wide-tour.json`은 15초짜리 경로입니다.
+1. 생성 카메라보다 2~4 m 뒤에서 출발합니다.
+2. ±35° 돌면서 옆으로 최대 1.2 m 흔듭니다(좁은 골목은 0.4 m).
+3. 앞으로 나아갑니다.
 
-| scene | submitted, mean / worst frame | cylinder 1792 × 768 | tall cylinder 2048 × 1024 |
+아래 표는 프레임마다 채워진 픽셀 비율입니다.
+
+| 장면 | 제출본 평균 / 최저 프레임 | 원통 1792 × 768 | 큰 원통 2048 × 1024 |
 |---|---|---|---|
 | Tea Terraces | 83.1% / 51.8% | 98.8% / 95.5% | 98.0% / 83.1% |
 | Indigo Lane | 88.3% / 63.4% | 98.9% / 97.0% | 99.6% / 98.4% |
 | Alpine Pasture | 88.1% / 63.5% | 98.3% / 91.8% | 98.7% / 94.7% |
 
-The animations below show, left to right, the submitted world, the 1792 × 768
-cylinder and the 2048 × 1024 cylinder:
+아래 애니메이션은 왼쪽부터 제출본, 1792 × 768 원통, 2048 × 1024 원통입니다.
 
-![Tea Terraces wide tour](media/wider-motion/tour-compare-tea.webp)
-![Indigo Lane wide tour](media/wider-motion/tour-compare-indigo.webp)
-![Alpine Pasture wide tour](media/wider-motion/tour-compare-pasture.webp)
+![Tea Terraces 넓은 투어](media/wider-motion/tour-compare-tea.webp)
+![Indigo Lane 넓은 투어](media/wider-motion/tour-compare-indigo.webp)
+![Alpine Pasture 넓은 투어](media/wider-motion/tour-compare-pasture.webp)
 
-## Known weaknesses
+## 남은 약점
 
-- The generated region far from the anchor can still turn flat: the right edge
-  of the tall Tea canvas and the bottom-left corners. It shows only past about
-  60° of yaw or at the lowest rows.
-- On the tall Pasture canvas, the anchor boundary shows as a vertical
-  light/dark band on the left.
-- Near objects (a stone wall in Tea, a tree in Pasture) stretch when the
-  camera moves sideways past them. Thin cracks open behind roof edges and
-  along the ground on long forward moves.
-- The next step is to render the moved pose, inpaint its holes with SDXL and
-  lift a second layer. That fills lateral disocclusion, which a wider canvas
-  cannot.
+- 앵커에서 먼 생성 영역이 아직 단색으로 뭉개질 때가 있습니다(큰 원통 Tea의 오른쪽 끝, 왼쪽 아래 모서리).
+  60° 넘게 돌리거나 맨 아래 줄을 볼 때만 보입니다.
+- 큰 원통 Pasture는 왼쪽에 앵커 경계가 세로 밝기 띠로 보입니다.
+- 가까운 물체(Tea의 돌담, Pasture의 나무)는 카메라가 옆을 지나갈 때 늘어납니다.
+  또 지붕 모서리 뒤, 그리고 앞으로 오래 갈 때 땅에 얇은 틈이 생깁니다.
+- 다음 단계: 옮긴 위치에서 렌더링한 뒤 구멍을 SDXL로 인페인팅하고 두 번째 층을 올립니다.
+  캔버스를 넓혀서는 해결할 수 없는 옆 이동 가림을 이렇게 메웁니다.
