@@ -55,21 +55,76 @@ def window_weights(size, overlap, device):
     return edge_a[None, None, None, :], edge_b[None, None, None, :]
 
 
+def axis_windows(length, tile, count, device):
+    """Crop starts and 1-D cosine weights for `count` evenly spaced crops along one latent axis.
+
+    Neighbouring crops share a cosine cross-fade over their overlap, so the weights of the
+    (at most two) crops covering any position sum to one. Two crops reproduce window_weights.
+    """
+    if count == 1:
+        if tile != length:
+            raise ValueError("A single crop must span the whole axis.")
+        return [0], [torch.ones(tile, device=device, dtype=torch.float32)]
+    if tile > length:
+        raise ValueError("A crop is larger than the canvas.")
+    starts = [round(k*(length-tile)/(count-1)) for k in range(count)]
+    weights = [torch.ones(tile, device=device, dtype=torch.float32) for _ in starts]
+    for k in range(count-1):
+        overlap = starts[k]+tile-starts[k+1]
+        if k+2 < count and starts[k+2] < starts[k]+tile:
+            raise ValueError("Three crops may not overlap at one position.")
+        right, left = window_weights(tile, overlap, device)
+        weights[k] = weights[k]*right.flatten()
+        weights[k+1] = weights[k+1]*left.flatten()
+    return starts, weights
+
+
+def tile_grid(settings, latent_shape, scale, device):
+    """Return (row slice, column slice, top px, left px, weight) for every crop of the canvas."""
+    height, width = latent_shape[-2:]
+    tile = settings["tile_px"]
+    tile_w, tile_h = (tile, height*scale) if isinstance(tile, int) else tile
+    count_x, count_y = settings.get("tiles", (2, 1))
+    tw, th = tile_w//scale, tile_h//scale
+    xs, wx = axis_windows(width, tw, count_x, device)
+    ys, wy = axis_windows(height, th, count_y, device)
+    grid = []
+    for y0, row_weight in zip(ys, wy):
+        for x0, column_weight in zip(xs, wx):
+            weight = row_weight[None, None, :, None]*column_weight[None, None, None, :]
+            if count_y == 1:
+                weight = column_weight[None, None, None, :]
+            grid.append((slice(y0, y0+th), slice(x0, x0+tw), y0*scale, x0*scale, weight))
+    return grid, (tile_w, tile_h)
+
+
+def overlap_disagreement(grid, estimates):
+    """Mean absolute difference of clean predictions over every overlapping crop pair."""
+    values = []
+    for a in range(len(grid)):
+        for b in range(a+1, len(grid)):
+            ra, ca = grid[a][:2]
+            rb, cb = grid[b][:2]
+            top, bottom = max(ra.start, rb.start), min(ra.stop, rb.stop)
+            left, right = max(ca.start, cb.start), min(ca.stop, cb.stop)
+            if top >= bottom or left >= right:
+                continue
+            pa = estimates[a][..., top-ra.start:bottom-ra.start, left-ca.start:right-ca.start]
+            pb = estimates[b][..., top-rb.start:bottom-rb.start, left-cb.start:right-cb.start]
+            values.append((pa-pb).abs().mean())
+    return torch.stack(values).mean()
+
+
 @torch.inference_mode()
 def outpaint(pipe, scene, settings, guide, exact):
     h, w = guide.shape[:2]
-    tile = settings["tile_px"]
     device = torch.device("cuda")
     pipe.vae.enable_tiling()
     pipe.vae.to(torch.float32)
     image = torch.from_numpy(guide).to(device=device, dtype=torch.float32).permute(2,0,1)[None]/127.5-1.
     clean = pipe.vae.encode(image).latent_dist.mode()*pipe.vae.config.scaling_factor
     scale = pipe.vae_scale_factor
-    latent_tile = tile//scale
-    advance = (w-tile)//scale
-    assert latent_tile+advance == clean.shape[-1]
-    windows = [(slice(0,latent_tile), 0), (slice(advance,advance+latent_tile), advance*scale)]
-    weight = window_weights(latent_tile, latent_tile-advance, device)
+    grid, (tile_w, tile_h) = tile_grid(settings, clean.shape, scale, device)
     edit = torch.from_numpy((~exact).astype("f4")).to(device)[None,None]
     edit = torch.nn.functional.max_pool2d(edit, scale, scale) > 0
     noise = torch.randn(clean.shape, generator=torch.Generator("cpu").manual_seed(settings["seed"]),
@@ -81,8 +136,8 @@ def outpaint(pipe, scene, settings, guide, exact):
     )
     embedding = torch.cat([n,p])
     text = torch.cat([pooled_n,pooled])
-    conditions = [torch.tensor([[h,w,0,start,h,tile]],device=device,dtype=embedding.dtype).repeat(2,1)
-                  for _, start in windows]
+    conditions = [torch.tensor([[h,w,top,left,tile_h,tile_w]],device=device,dtype=embedding.dtype).repeat(2,1)
+                  for _, _, top, left, _ in grid]
     scheduler = EulerDiscreteScheduler.from_config(pipe.scheduler.config, use_karras_sigmas=True)
     scheduler.set_timesteps(settings["steps"], device=device)
     begin = settings["steps"]-max(1, round(settings["steps"]*settings["strength"]))
@@ -95,19 +150,18 @@ def outpaint(pipe, scene, settings, guide, exact):
         normalized = scheduler.scale_model_input(latent,t)
         estimates = []
         fusion = torch.zeros_like(latent)
-        for k, ((crop, _), gain) in enumerate(zip(windows,weight,strict=True)):
-            local = normalized[...,crop]
+        for k, (rows, crop, _, _, gain) in enumerate(grid):
+            local = normalized[...,rows,crop]
             model_in = torch.cat([local,local]).to(pipe.unet.dtype)
             raw = pipe.unet(model_in, t, encoder_hidden_states=embedding,
                             added_cond_kwargs={"text_embeds":text,"time_ids":conditions[k]},
                             return_dict=False)[0].float()
             no, yes = raw.chunk(2)
             epsilon = no+settings["guidance"]*(yes-no)
-            predicted_clean = latent[...,crop]-sigma*epsilon
+            predicted_clean = latent[...,rows,crop]-sigma*epsilon
             estimates.append(predicted_clean)
-            fusion[...,crop] += gain*predicted_clean
-        shared = latent_tile-advance
-        disagreement = (estimates[0][...,-shared:]-estimates[1][...,:shared]).abs().mean()
+            fusion[...,rows,crop] += gain*predicted_clean
+        disagreement = overlap_disagreement(grid, estimates)
         overlaps.append(float(disagreement))
         joint_epsilon = (latent-fusion)/sigma
         latent = scheduler.step(joint_epsilon,t,latent,return_dict=False)[0]
@@ -118,7 +172,10 @@ def outpaint(pipe, scene, settings, guide, exact):
     pixels = pipe.vae.decode(latent.float()/pipe.vae.config.scaling_factor,return_dict=False)[0]
     image = pipe.image_processor.postprocess(pixels,output_type="pil")[0]
     return np.array(image), {"steps":len(timesteps), "first_overlap_x0_difference":overlaps[0],
-                            "last_overlap_x0_difference":overlaps[-1], "tile_overlap_px":shared*scale}
+                            "last_overlap_x0_difference":overlaps[-1],
+                            "tile_overlap_px":(grid[0][1].stop-grid[1][1].start)*scale,
+                            "tiles":[len({g[3] for g in grid}),len({g[2] for g in grid})],
+                            "tile_px":[tile_w,tile_h]}
 
 
 def cut_scores(renderer, before, new, route, size):
@@ -159,10 +216,14 @@ def main():
         parser.add_argument("--"+key,type=Path,required=True)
     parser.add_argument("--scene",required=True)
     parser.add_argument("--baseline",type=Path)
+    parser.add_argument("--canvas",type=Path,
+                        help="JSON whose keys replace the synchronization settings (canvas size, tiles)")
     args = parser.parse_args()
     set_all = json.loads(args.input.read_text(encoding="utf-8"))
     scene = set_all["build"] | set_all["scenes"][args.scene] | {"id":args.scene}
     cfg = set_all["synchronization"]
+    if args.canvas:
+        cfg = cfg | json.loads(args.canvas.read_text(encoding="utf-8"))
     output = args.output
     output.mkdir(parents=True,exist_ok=True)
     torch.set_num_threads(4)
@@ -240,6 +301,7 @@ def main():
     export_viewer(scene,path,checkpoint,output)
     write_record(output/"report.json",{
         "scene":args.scene,"references":METHODS,"settings_sha256":checksum(args.input),
+        "canvas_settings":cfg,
         "source_code_sha256":checksum(Path(__file__)),"anchor_sha256":checksum(output/"anchor.png"),
         "world_sha256":checksum(checkpoint),"baseline_sha256":checksum(args.baseline) if args.baseline else None,
         "synchronization":sync,"depth":info,"depth_scale":gain,"gaussians":len(cloud),
