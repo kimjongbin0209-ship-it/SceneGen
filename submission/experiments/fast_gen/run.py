@@ -1,0 +1,56 @@
+"""Compare sampling budgets in the submitted synchronized scene generator."""
+
+import argparse
+import json
+import os
+from pathlib import Path
+import shutil
+import subprocess
+import sys
+from time import perf_counter
+
+
+def run_scene(args, scene, steps):
+    directory = args.output / scene / str(steps)
+    directory.mkdir(parents=True)
+    env = os.environ.copy()
+    path = [str(Path(__file__).resolve().parent), str(args.source), str(args.source / "src")]
+    if env.get("PYTHONPATH"):
+        path.append(env["PYTHONPATH"])
+    env.update(PYTHONPATH=os.pathsep.join(path), CREATIVEGEN_SYNC_STEPS=str(steps))
+    if args.cuda_bootstrap:
+        env["CREATIVEGEN_CUDA_BOOTSTRAP"] = str(args.cuda_bootstrap)
+    command = [sys.executable, "-u", str(args.source / "run_unified_scene.py"), "--mode", "synchronized",
+               "--input", str(args.source / "inputs" / "unified-scene.json"), "--scene", scene,
+               "--sdxl", str(args.sdxl), "--depth", str(args.depth), "--output", str(directory),
+               "--python-bootstrap", str(Path(__file__).with_name("stage.py"))]
+    print(f"{scene} · {steps} shared updates · {directory}", flush=True)
+    with (directory / "pipeline.log").open("w", encoding="utf-8") as log:
+        started = perf_counter()
+        result = subprocess.run(command, env=env, stdout=log, stderr=subprocess.STDOUT)
+        elapsed = perf_counter() - started
+    report = {"scene": scene, "steps": steps, "wall_seconds": elapsed, "exit_code": result.returncode}
+    (directory / "timing.json").write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
+    print(json.dumps(report), flush=True)
+    return result.returncode == 0
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    for name in ("source", "sdxl", "depth", "output", "cuda-bootstrap"):
+        parser.add_argument("--" + name, required=name != "cuda-bootstrap", type=lambda value: Path(value).resolve())
+    parser.add_argument("--scene", action="append")
+    parser.add_argument("--steps", action="append", type=int, choices=(19, 25, 40))
+    args = parser.parse_args()
+    if not shutil.which("ffmpeg"):
+        parser.error("ffmpeg must be on PATH for the native scene exports.")
+    success = True
+    for index, scene in enumerate(args.scene or ["anime-indigo-lane", "ghibli-tea-valley"]):
+        order = [19, 40] if index % 2 == 0 else [40, 19]
+        for steps in args.steps or order:
+            success = run_scene(args, scene, steps) and success
+    return 0 if success else 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())
