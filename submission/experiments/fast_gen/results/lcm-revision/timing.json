@@ -1,0 +1,136 @@
+{
+  "gpu": "GRID A100D-20C",
+  "utc": {
+    "training.started": "2026-12-02T16:10:19Z",
+    "training.done": "2026-12-02T17:38:18Z",
+    "evaluation.started": "2026-12-02T17:38:31Z",
+    "experiment.done": "2026-12-02T18:04:05Z"
+  },
+  "post_preflight_wall_seconds": 6826.0,
+  "training_phase_wall_seconds": 5279.0,
+  "train_to_evaluation_handoff_seconds": 13.0,
+  "evaluation_phase_wall_seconds": 1534.0,
+  "training": {
+    "mse": {
+      "start_step": 0,
+      "optimizer_updates": 500,
+      "process_wall_seconds": 4376.0814135978,
+      "optimizer_seconds": 4368.2420336594805,
+      "peak_device_memory_bytes": 8777629696
+    },
+    "huber": {
+      "start_step": 400,
+      "optimizer_updates": 100,
+      "process_wall_seconds": 890.1533339964226,
+      "optimizer_seconds": 873.7193689774722,
+      "peak_device_memory_bytes": 8777629696
+    }
+  },
+  "development_gpu_stages": {
+    "cached_development_sampling": {
+      "sampled_device_peak_bytes": 15646523392,
+      "allocated_peak_bytes": 10283905024,
+      "reserved_peak_bytes": 13482590208,
+      "seconds": 173.9913564035669
+    },
+    "development_depth_and_cameras": {
+      "sampled_device_peak_bytes": 2801467392,
+      "allocated_peak_bytes": 364622336,
+      "reserved_peak_bytes": 635437056,
+      "seconds": 120.90231938753277
+    }
+  },
+  "final_inference": {
+    "teacher": {
+      "runs": 3,
+      "mean_wall_seconds": 43.468825766816735,
+      "min_wall_seconds": 43.028221542946994,
+      "max_wall_seconds": 43.69875175971538,
+      "mean_outpaint_cuda_seconds": 4.5740029296874996,
+      "peak_device_memory_bytes": 17408131072,
+      "mean_stage_seconds": {
+        "synchronized_panorama": 12.946774172907075,
+        "single_rgbd_lift": 4.00300328930219,
+        "matched_route": 15.336511546745896
+      }
+    },
+    "karras12": {
+      "runs": 3,
+      "mean_wall_seconds": 41.653500181001924,
+      "min_wall_seconds": 40.705956537276506,
+      "max_wall_seconds": 42.6772201359272,
+      "mean_outpaint_cuda_seconds": 3.1758333333333333,
+      "peak_device_memory_bytes": 17408131072,
+      "mean_stage_seconds": {
+        "synchronized_panorama": 11.179957297630608,
+        "single_rgbd_lift": 3.9998664629335203,
+        "matched_route": 14.90731490806987
+      }
+    },
+    "endpoint": {
+      "runs": 3,
+      "mean_wall_seconds": 39.4908337717255,
+      "min_wall_seconds": 38.105358051136136,
+      "max_wall_seconds": 40.607035307213664,
+      "mean_outpaint_cuda_seconds": 2.1265116780598956,
+      "peak_device_memory_bytes": 17427005440,
+      "mean_stage_seconds": {
+        "synchronized_panorama": 10.262908083076278,
+        "single_rgbd_lift": 4.169189039307336,
+        "matched_route": 14.62587237575402
+      }
+    },
+    "consistency": {
+      "runs": 3,
+      "mean_wall_seconds": 39.87236508447677,
+      "min_wall_seconds": 38.84883988182992,
+      "max_wall_seconds": 40.9947502752766,
+      "mean_outpaint_cuda_seconds": 1.9737375081380208,
+      "peak_device_memory_bytes": 17427005440,
+      "mean_stage_seconds": {
+        "synchronized_panorama": 10.01699896963934,
+        "single_rgbd_lift": 4.149914181170364,
+        "matched_route": 14.655175254059335
+      }
+    },
+    "lcm-matched": {
+      "runs": 9,
+      "mean_wall_seconds": 40.576820813222895,
+      "min_wall_seconds": 39.32001066301018,
+      "max_wall_seconds": 41.90372359659523,
+      "mean_outpaint_cuda_seconds": 1.9235244954427084,
+      "peak_device_memory_bytes": 17427005440,
+      "mean_stage_seconds": {
+        "synchronized_panorama": 10.191735946883759,
+        "single_rgbd_lift": 4.006433569101824,
+        "matched_route": 15.020503548387852
+      }
+    },
+    "lcm-mse": {
+      "runs": 9,
+      "mean_wall_seconds": 40.538751434224345,
+      "min_wall_seconds": 39.02375635225326,
+      "max_wall_seconds": 43.42809956613928,
+      "mean_outpaint_cuda_seconds": 1.8910862358940972,
+      "peak_device_memory_bytes": 17427005440,
+      "mean_stage_seconds": {
+        "synchronized_panorama": 10.22916859967841,
+        "single_rgbd_lift": 4.1078685530357895,
+        "matched_route": 15.451279209305843
+      }
+    },
+    "lcm-huber": {
+      "runs": 9,
+      "mean_wall_seconds": 39.40610788069252,
+      "min_wall_seconds": 38.229938017204404,
+      "max_wall_seconds": 40.83362587355077,
+      "mean_outpaint_cuda_seconds": 1.8386012505425346,
+      "peak_device_memory_bytes": 17427005440,
+      "mean_stage_seconds": {
+        "synchronized_panorama": 10.096274006180465,
+        "single_rgbd_lift": 4.062213889737096,
+        "matched_route": 14.708888031438821
+      }
+    }
+  }
+}

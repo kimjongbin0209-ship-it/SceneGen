@@ -1,6 +1,6 @@
 # 공유 파노라마 FastGen 연구 기록
 
-최신 검토안은 [4차 보완의 LCM-LoRA 학습과 다단계 추론](#4차-보완-lcm-lora-학습과-다단계-추론)이다. 근거가 된 실측은 [3차 도착점과 PF-ODE 일관성 증류](#3차-실측-결과)와 [4차 중간 방향 비교](#4차-실측-결과)에 있다. [5·6차 초안](#5차-접합부-손실과-6차-2스텝-증류-검토안)의 출발 모델은 4차 보완의 개발 결과를 보고 확정한다.
+최신 [4차 보완 실측](#4차-보완-최종-실측)에서는 두 LCM 학습 손실과 기존 LoRA에서의 샘플러 교체를 비교했다. 19스텝을 참조로 썼고 5% 복귀 깊이 성능 기준을 통과한 가속 대조는 12스텝 무학습 Euler Karras였다. [3차 도착점·일관성 증류](#3차-실측-결과)와 [4차 중간 방향 비교](#4차-실측-결과)에서 출발해 [5·6차 검토안](#5차-접합부-손실과-6차-2스텝-증류-검토안)을 작성했다.
 
 ## 연구 질문
 
@@ -71,6 +71,7 @@
 | 2026-12-02 | 3차 설계 검토 | 같은 4스텝 Euler에서 미학습, 도착점 LoRA, PF-ODE 일관성 LoRA를 비교하는 안을 작성했다. 학습 후보 원문과 CreativeGen 규정을 확인했다. [검토안](#3차-도착점과-pf-ode-일관성-증류-비교-설계) |
 | 2026-12-03 | 5·6차 설계 검토 | 4스텝은 최종 RGB 접합부를, 2스텝은 학생의 첫 업데이트 결과를 후속 스텝에 넣는 효과를 직접 검증하도록 설계했다. [손실과 대조군](#5차-접합부-손실과-6차-2스텝-증류-검토안) |
 | 2026-12-03 | 4차 보완 설계 | 기존 일관성 LoRA의 추론을 LCM으로 교차 검증하고, SDXL LoRA의 CFG 증류·DDIM 구간 학습·다단계 추론을 연결해 손실을 대조하는 안을 작성했다. [4차 보완안](#4차-보완-lcm-lora-학습과-다단계-추론) |
+| 2026-12-03 | 4차 보완 완료 | 후반 Pseudo-Huber는 새 LCM LoRA의 9개 최종 비교에서 MSE보다 복귀 오차를 줄였다. 4스텝 조건이 모두 5% 성능 기준에 미달해 12스텝 무학습을 가속 대조로 채택했다. [화면과 시드별 실측](#4차-보완-최종-실측) |
 
 후속 기록은 이 표에 연구 질문의 변경, 시행한 대조, 결론, 코드 커밋, 서버 기록과 결과 화면의 링크를 추가한다.
 
@@ -541,6 +542,64 @@ Indigo Lane의 기존 일관성 LoRA에서 Euler와 LCM의 가이드·보호 마
 기존 시작점 \(823.3435\)을 사용한 최종 LCM의 시간표는 `[823.3435,619,419,219]`였다. 619·419·219의 VP 업데이트를 Diffusers v0.36.0과 대조한 최대 절대차는 \(9.54\times10^{-7}\)이었다. MSE는 첫 업데이트 10.40초, 첫 10회 평균 9.14초였고 Pseudo-Huber의 점검 업데이트는 8.36초였다. 두 조건의 장치 사용량 최대는 약 8.17 GiB였다. [스케줄러 대조](results/lcm-revision/preflight/scheduler-parity.json) · [MSE 로그](results/lcm-revision/preflight/mse.json) · [Pseudo-Huber 로그](results/lcm-revision/preflight/huber.json)
 
 실험 코드는 [LCM 공유 파노라마 구현](lcm_sampling.py), [팀 LCM-LoRA 학습](train_lcm.py), [개발 비교](evaluate_lcm_dev.py), [최종 카메라 비교](compare_lcm.py)에 있다. [KCLOUD 실행 스크립트](run_lcm_study.sh)로 3·4차와 동일한 모델 경로와 이전 출력을 전달한다. 원본 실행 디렉터리는 `/root/creativegen-fast-gen.keAeG6/da2-lcm.peTZXy`다.
+
+### 4차 보완 학습과 개발 비교
+
+KCLOUD GRID A100D-20C 한 장에서 MSE 500회는 **1시간 12분 56초**, 같은 400회 체크포인트에서 Pseudo-Huber를 적용한 100회는 **14분 50초**였다. 학습 중 장치 전체 VRAM 최대는 두 분기 모두 **8.17 GiB**였다. Pseudo-Huber 전이점 \(\delta\)는 학습 잔차로 산출한 `0.01633585`로 고정했다. 앞선 400회의 모델과 옵티마이저 상태를 공유하므로 Pseudo-Huber의 14분 50초는 추가 학습 시간이다. [MSE 500회 로그](results/lcm-revision/mse-training.json) · [Pseudo-Huber 100회 로그](results/lcm-revision/huber-training.json)
+
+Paris Boulevard와 Times Square 개발 입력은 각각 사진풍·회화풍 프롬프트와 두 입력 시드로 총 8개다. Euler는 입력당 한 번, LCM은 동일한 재노이즈 묶음 세 개로 비교했다. 개발 비교는 캐시의 앵커에서 시작하며 깊이와 카메라 평가까지 4분 55초의 GPU 단계 시간이 걸렸다. 이 단계의 최대 장치 VRAM은 14.57 GiB였다. [개발 80조건 집계](results/lcm-revision/dev/summary.json) · [입력 매니페스트와 어댑터 해시](results/lcm-revision/dev/sources.json)
+
+| 4스텝 조건 | 복귀 깊이 AbsRel 평균 | 최악 | 편집 PSNR | 접합부 기울기 MAE | 전진 최저 커버리지 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 기존 LoRA + Euler | 18.32% | 27.87% | 19.55 dB | 3.46 | 89.20% |
+| 기존 LoRA + LCM | 8.57% | 26.65% | 21.17 dB | 2.74 | 97.52% |
+| 팀 LCM LoRA + MSE | 11.85% | 33.32% | 19.44 dB | 2.64 | 97.19% |
+| 팀 LCM LoRA + 후반 Pseudo-Huber | 9.27% | 18.75% | 19.34 dB | 2.77 | 97.08% |
+
+같은 기존 LoRA에서는 LCM 업데이트가 평균 복귀 오차를 9.75%p 낮췄다. Paris Boulevard 회화의 Euler 예제에 나타나는 도로·벽의 날카로운 격자 무늬가 줄었고, 세 LCM 조건에서는 창틀과 벽 재질의 디테일이 흐려졌다. Times Square 사진 예제에서는 LCM의 재노이즈 뒤 오른쪽 보행자와 차량이 19스텝 참조와 달라졌다. 후반 Pseudo-Huber는 MSE 대비 복귀 오차의 평균과 최악값을 줄였고, 편집 PSNR과 접합부 기울기 오차에서는 MSE의 점수가 조금 앞섰다. [Paris Boulevard 화면](results/lcm-revision/dev/paris-boulevard-painted-0/panoramas.jpg) · [Times Square 화면](results/lcm-revision/dev/times-square-photo-0/panoramas.jpg)
+
+### 4차 보완 최종 실측
+
+Indigo Lane, Tea Terraces, Alpine Pasture에서 DA2를 고정하고 기존 LoRA Euler 3건과 LCM 27건을 생성했다. LCM은 장면마다 동일한 세 재노이즈 묶음으로 짝지었다. 19·12스텝과 4스텝 도착점 LoRA의 기존 실행을 참조했다. 이 세 조건과 기존 LoRA Euler는 결정적이므로 장면당 한 실행을 재노이즈 묶음의 대조로 사용했다. 장면별 앵커·가이드·보호 마스크·시작 노이즈와 97프레임 카메라 경로가 일치했고, 전 조건에서 보호 코어 RGB가 같았다. 두 LCM 학습 손실은 400회 체크포인트와 그 뒤의 시간 쌍·교사 호출 수가 일치했다. [고정 입력 목록](distillation_inputs.json) · [검증 코드](compare_lcm.py) · [전체 수치와 해시](results/lcm-revision/final/summary.json)
+
+복귀 깊이 AbsRel은 마지막 정면 카메라에서 19스텝 참조와 공통으로 안정적인 픽셀의 평균 상대 깊이 오차다. 편집 PSNR은 편집 가능 파노라마 영역에서, 기울기 MAE는 기존 이미지와 새 영역이 만나는 파노라마 접합 띠에서 계산했다. 최악값은 LCM에 대해 세 장면 × 세 재노이즈 묶음, 결정적 조건에 대해 세 장면을 대상으로 한다. [평가 구현](compare_steps.py#L46) · [카메라별 결과](results/lcm-revision/final/anime-indigo-lane/measurements.json)
+
+| 조건 | 복귀 깊이 평균 / 최악 ↓ | 편집 PSNR ↑ | 접합 기울기 MAE ↓ | 경로 최저 커버리지 ↑ | 파노라마 CUDA / 전체 시간 ↓ |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 19 Euler Karras 참조 | 0.00% / 0.00% | 참조 | 0.00 | 99.13% | 4.57초 / 43.47초 |
+| **12 Euler Karras 무학습** | **3.54% / 3.87%** | **30.95 dB** | **2.05** | 99.37% | 3.18초 / 41.65초 |
+| 4 기존 도착점 LoRA + Euler | 7.75% / 14.62% | 24.28 dB | 2.91 | 99.57% | 2.13초 / 39.49초 |
+| 4 기존 일관성 LoRA + Euler | 7.90% / 10.76% | 22.34 dB | 3.26 | 98.98% | 1.97초 / 39.87초 |
+| 4 기존 일관성 LoRA + LCM | 14.21% / 22.60% | 20.60 dB | 3.76 | 98.99% | 1.92초 / 40.58초 |
+| 4 팀 LCM LoRA MSE | 16.90% / 26.84% | 18.88 dB | 3.09 | 99.18% | 1.89초 / 40.54초 |
+| 4 팀 LCM LoRA Pseudo-Huber | 12.35% / 22.59% | 19.45 dB | 3.15 | 99.44% | 1.84초 / 39.41초 |
+
+같은 기존 LoRA를 LCM으로 실행한 효과는 개발에서 평균 복귀 오차 **−9.75%p**, 최종에서 **+6.31%p**였다. 최종 9개 비교 모두에서 복귀 오차가 증가했다. 새 LCM LoRA에서는 후반 Pseudo-Huber가 MSE의 평균을 **4.55%p**, 최악값을 **4.24%p** 줄였다. 9개에서 오차가 줄었고 편집 PSNR도 평균 0.57 dB 올랐다. 접합 기울기 MAE는 3.09에서 3.15로 조금 늘었다. 이 결과는 400회부터 바꾼 거리 함수의 효과이며, 기존 LoRA에서 새 LoRA로 바꾼 비교에는 학습과 시간표, CFG 방식이 함께 바뀐다. [시드별 집계](results/lcm-revision/final/summary.json)
+
+| 장면 | 12스텝 무학습 | 기존 LoRA Euler | 기존 LoRA LCM 최악 | MSE 최악 | Pseudo-Huber 최악 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Indigo Lane | 3.87% | 6.39% | 21.20% | 26.84% | 22.59% |
+| Tea Terraces | 3.06% | 6.56% | 8.30% | 9.81% | 7.23% |
+| Alpine Pasture | 3.70% | 10.76% | 22.60% | 21.73% | 12.65% |
+
+**화면과 판단.** 아래 화면과 영상은 사전에 지정한 재노이즈 묶음 0의 결과다. Indigo Lane의 19·12스텝 오른쪽 회전에는 분홍 관목과 지붕·벽의 수직 경계가 이어진다. 팀 LCM 두 조건에서는 새 영역의 관목이 바닥 질감으로 바뀌고 벽 기둥이 희미해진다. Tea Terraces에서는 왼쪽 회전의 돌집 일부가 번진 면으로 바뀌며, Alpine Pasture에서는 오른쪽 오두막 옆 나무의 윤곽이 달라진다. 97프레임 경로의 최저 커버리지는 새 팀 LoRA에서도 99%를 넘었으므로, 이런 차이는 높은 커버리지에서도 발생했다. 12스텝 무학습만 가속 조건에서 5% 성능 기준을 충족했다. [전체 파노라마 비교](results/lcm-revision/final/panorama-overview.jpg)
+
+| 장면 | 동일 3DGS 카메라 | 파노라마 접합부 | 97프레임 투어 | 측정 원본 |
+| --- | --- | --- | --- | --- |
+| Indigo Lane | [좌회전·전진·우회전·복귀](results/lcm-revision/final/anime-indigo-lane/matched-views.jpg) | [확대](results/lcm-revision/final/anime-indigo-lane/blend-details.jpg) | [MP4](results/lcm-revision/final/anime-indigo-lane/matched-tour.mp4) | [0](results/lcm-revision/final/anime-indigo-lane/measurements.json) · [1](results/lcm-revision/final/anime-indigo-lane/bank-1/measurements.json) · [2](results/lcm-revision/final/anime-indigo-lane/bank-2/measurements.json) |
+| Tea Terraces | [좌회전·전진·우회전·복귀](results/lcm-revision/final/ghibli-tea-valley/matched-views.jpg) | [확대](results/lcm-revision/final/ghibli-tea-valley/blend-details.jpg) | [MP4](results/lcm-revision/final/ghibli-tea-valley/matched-tour.mp4) | [0](results/lcm-revision/final/ghibli-tea-valley/measurements.json) · [1](results/lcm-revision/final/ghibli-tea-valley/bank-1/measurements.json) · [2](results/lcm-revision/final/ghibli-tea-valley/bank-2/measurements.json) |
+| Alpine Pasture | [좌회전·전진·우회전·복귀](results/lcm-revision/final/meadow/matched-views.jpg) | [확대](results/lcm-revision/final/meadow/blend-details.jpg) | [MP4](results/lcm-revision/final/meadow/matched-tour.mp4) | [0](results/lcm-revision/final/meadow/measurements.json) · [1](results/lcm-revision/final/meadow/bank-1/measurements.json) · [2](results/lcm-revision/final/meadow/bank-2/measurements.json) |
+
+**전체 시간.** 4스텝은 정면 33회와 파노라마 8회로 총 41회, 12스텝은 57회, 19스텝은 71회였다. 4스텝 팀 LCM의 파노라마 호출은 양성 조건 표본 8개, 기존 CFG 호출은 양·음 조건 표본 16개를 평가했다. Pseudo-Huber는 19스텝 대비 파노라마 구간에서 평균 2.74초, 전체에서 4.06초 절약했고 12스텝 대비 전체는 2.25초 짧았다. 전체 시간에는 정면 앵커, DA2·3DGS, 97프레임 렌더와 내보내기가 포함된다. 19·12스텝 대조 시간은 앞선 실행의 장면별 한 번씩 측정한 값이다. 4스텝의 추론 중 장치 VRAM 최대는 16.23 GiB였다. 사전 검증 뒤 학습과 평가 전체의 경과는 **1시간 53분 46초**였고, 개발과 최종 평가 구간은 **25분 34초**였다. [타이밍과 최대 메모리](results/lcm-revision/timing.json)
+
+### 4차 보완 KCLOUD 재현
+
+`previous`는 [3·4차 KCLOUD 재현](#34차-kcloud-재현)의 `$batch` 디렉터리다. 그 실행의 `cache`, `teacher-replay`, `inference`, `train`을 재사용한다. 새 `lcm_batch`에는 검증, 훈련 체크포인트와 세 재노이즈 묶음의 각 장면 출력이 기록된다. 같은 모델과 CUDA 런타임을 로드한 뒤 아래 순서로 호출한다. 전체 실행 대신 `train`과 `evaluate`를 차례로 지정할 수 있다.
+
+```bash
+bash "$study/run_lcm_study.sh" "$submission" "$sdxl" "$depth" "$bootstrap" \
+    "$lcm_batch" "$previous" "$python" all
+```
 
 ## 5차 접합부 손실과 6차 2스텝 증류 검토안
 

@@ -1,0 +1,4675 @@
+{
+  "conditions": {
+    "euler": {
+      "cases": 8,
+      "mean_editable_psnr_db": 19.554898159772655,
+      "mean_return_depth_absrel": 0.1832055812701583,
+      "worst_return_depth_absrel": 0.27870211005210876,
+      "mean_blend_gradient_mae_8bit": 3.4591240446796,
+      "worst_forward_coverage": 0.8920408950617283
+    },
+    "lcm-matched": {
+      "cases": 24,
+      "mean_editable_psnr_db": 21.169232904937335,
+      "mean_return_depth_absrel": 0.08566103576837729,
+      "worst_return_depth_absrel": 0.2664833962917328,
+      "mean_blend_gradient_mae_8bit": 2.742968474426808,
+      "worst_forward_coverage": 0.9752237654320988
+    },
+    "lcm-mse": {
+      "cases": 24,
+      "mean_editable_psnr_db": 19.44087730039788,
+      "mean_return_depth_absrel": 0.118496688005204,
+      "worst_return_depth_absrel": 0.3331930935382843,
+      "mean_blend_gradient_mae_8bit": 2.6410830638839897,
+      "worst_forward_coverage": 0.9718904320987655
+    },
+    "lcm-huber": {
+      "cases": 24,
+      "mean_editable_psnr_db": 19.335406901304136,
+      "mean_return_depth_absrel": 0.09271813133576264,
+      "worst_return_depth_absrel": 0.18748733401298523,
+      "mean_blend_gradient_mae_8bit": 2.771625024495395,
+      "worst_forward_coverage": 0.9707851080246913
+    }
+  },
+  "measurements": [
+    {
+      "case": "euler",
+      "bank": null,
+      "renoise_sha256": [],
+      "timesteps": [
+        823.343505859375,
+        490.1929626464844,
+        89.99684143066406,
+        3.3230559825897217
+      ],
+      "sigmas": [
+        5.695816993713379,
+        1.5662671327590942,
+        0.32124626636505127,
+        0.060796722769737244
+      ],
+      "sampling_decode_seconds": 2.5169327901676297,
+      "scene": "paris-boulevard-photo-0",
+      "family": "paris-boulevard",
+      "depth_scale": 0.7718638181686401,
+      "editable_psnr_db": 17.024073559857012,
+      "outside_psnr_db": 17.210345687957087,
+      "blend_gradient_mae_8bit": 4.80592886537331,
+      "views": {
+        "left": {
+          "rgb_psnr_db": 19.699616130618708,
+          "depth_absrel": 0.17777353525161743,
+          "shared_rgb_fraction": 0.966574074074074,
+          "shared_stable_depth_fraction": 0.9314409722222222,
+          "coverage": 0.968755787037037
+        },
+        "forward": {
+          "rgb_psnr_db": 21.34692981760879,
+          "depth_absrel": 0.09929177910089493,
+          "shared_rgb_fraction": 0.8907503858024691,
+          "shared_stable_depth_fraction": 0.8439467592592592,
+          "coverage": 0.8920408950617283
+        },
+        "right": {
+          "rgb_psnr_db": 15.907435058090675,
+          "depth_absrel": 0.29138556122779846,
+          "shared_rgb_fraction": 0.9784452160493827,
+          "shared_stable_depth_fraction": 0.936255787037037,
+          "coverage": 0.9831751543209877
+        },
+        "return": {
+          "rgb_psnr_db": 21.069361434472533,
+          "depth_absrel": 0.1823377162218094,
+          "shared_rgb_fraction": 1.0,
+          "shared_stable_depth_fraction": 0.9463599537037037,
+          "coverage": 1.0
+        }
+      }
+    },
+    {
+      "case": "lcm-huber",
+      "bank": 0,
+      "renoise_sha256": [
+        "afe3ae6d2a026577783417945e9b168fccce37915400402cb10172b5ff27b0a0",
+        "130b889087eaa6ee3da9a194772b41aa2d7b67463ee7fe5188096867395362ff",
+        "03f18e13d3624ead39e6d998cb11bd9fc45d8e85f3b894ee9d3f1e0de7236d45"
+      ],
+      "timesteps": [
+        823.343505859375,
+        619,
+        419,
+        219
+      ],
+      "sigmas": [
+        5.695816993713379,
+        2.447300672531128,
+        1.2391762733459473,
+        0.617596447467804
+      ],
+      "sampling_decode_seconds": 2.0030344258993864,
+      "scene": "paris-boulevard-photo-0",
+      "family": "paris-boulevard",
+      "depth_scale": 0.7863175868988037,
+      "editable_psnr_db": 18.49897088491236,
+      "outside_psnr_db": 19.054630929729683,
+      "blend_gradient_mae_8bit": 3.553077601410935,
+      "views": {
+        "left": {
+          "rgb_psnr_db": 22.549898777419482,
+          "depth_absrel": 0.0499345101416111,
+          "shared_rgb_fraction": 0.9926369598765432,
+          "shared_stable_depth_fraction": 0.9781114969135802,
+          "coverage": 0.9962403549382716
+        },
+        "forward": {
+          "rgb_psnr_db": 23.01208540883199,
+          "depth_absrel": 0.04906320571899414,
+          "shared_rgb_fraction": 0.9969618055555556,
+          "shared_stable_depth_fraction": 0.9799903549382716,
+          "coverage": 0.9998591820987655
+        },
+        "right": {
+          "rgb_psnr_db": 20.450049656663477,
+          "depth_absrel": 0.05302668735384941,
+          "shared_rgb_fraction": 0.9903722993827161,
+          "shared_stable_depth_fraction": 0.967235725308642,
+          "coverage": 0.9967901234567901
+        },
+        "return": {
+          "rgb_psnr_db": 21.070445161446337,
+          "depth_absrel": 0.0521143414080143,
+          "shared_rgb_fraction": 1.0,
+          "shared_stable_depth_fraction": 0.9838368055555555,
+          "coverage": 1.0
+        }
+      }
+    },
+    {
+      "case": "lcm-huber",
+      "bank": 1,
+      "renoise_sha256": [
+        "e3682f237da4619dba92376f6a16d58a01ec208c19cfeb47484e670df804fe92",
+        "0eaf850e5bdaada5d755bb52d904c311967499094f0ab98aec0e14e7fe04335d",
+        "2d9badbc634ba936049bd5551d119b505c1a7ee7ca7e8038bc45898e7ae2180f"
+      ],
+      "timesteps": [
+        823.343505859375,
+        619,
+        419,
+        219
+      ],
+      "sigmas": [
+        5.695816993713379,
+        2.447300672531128,
+        1.2391762733459473,
+        0.617596447467804
+      ],
+      "sampling_decode_seconds": 2.038264754228294,
+      "scene": "paris-boulevard-photo-0",
+      "family": "paris-boulevard",
+      "depth_scale": 0.7947636246681213,
+      "editable_psnr_db": 18.41741901804493,
+      "outside_psnr_db": 18.58138800137468,
+      "blend_gradient_mae_8bit": 3.6032921810699587,
+      "views": {
+        "left": {
+          "rgb_psnr_db": 22.059106950076753,
+          "depth_absrel": 0.06554299592971802,
+          "shared_rgb_fraction": 0.9854783950617284,
+          "shared_stable_depth_fraction": 0.9636824845679013,
+          "coverage": 0.9870871913580247
+        },
+        "forward": {
+          "rgb_psnr_db": 22.295653109451624,
+          "depth_absrel": 0.06811582297086716,
+          "shared_rgb_fraction": 0.9884162808641975,
+          "shared_stable_depth_fraction": 0.9635551697530864,
+          "coverage": 0.9899016203703703
+        },
+        "right": {
+          "rgb_psnr_db": 20.157370675390062,
+          "depth_absrel": 0.07785670459270477,
+          "shared_rgb_fraction": 0.9843287037037037,
+          "shared_stable_depth_fraction": 0.953744212962963,
+          "coverage": 0.9886574074074074
+        },
+        "return": {
+          "rgb_psnr_db": 21.93302396458342,
+          "depth_absrel": 0.07054485380649567,
+          "shared_rgb_fraction": 1.0,
+          "shared_stable_depth_fraction": 0.9771489197530864,
+          "coverage": 1.0
+        }
+      }
+    },
+    {
+      "case": "lcm-huber",
+      "bank": 2,
+      "renoise_sha256": [
+        "ed5c1b83dafb97cff518b0b5374bde8c577f2440077daabe18a53eef7511957b",
+        "eb3feb3d041c1c91e93ad8c600929bb994045795e1a2d94cdf282a7b8fd741dd",
+        "f8c02ebe5da1f4323cb70cbd9b497d6afb26b12bede4d6474644f11b1cfef2a9"
+      ],
+      "timesteps": [
+        823.343505859375,
+        619,
+        419,
+        219
+      ],
+      "sigmas": [
+        5.695816993713379,
+        2.447300672531128,
+        1.2391762733459473,
+        0.617596447467804
+      ],
+      "sampling_decode_seconds": 2.014515098184347,
+      "scene": "paris-boulevard-photo-0",
+      "family": "paris-boulevard",
+      "depth_scale": 0.7673382759094238,
+      "editable_psnr_db": 18.856948018686115,
+      "outside_psnr_db": 19.367423378913898,
+      "blend_gradient_mae_8bit": 3.6861875367430925,
+      "views": {
+        "left": {
+          "rgb_psnr_db": 23.101603861106316,
+          "depth_absrel": 0.057975493371486664,
+          "shared_rgb_fraction": 0.9887133487654322,
+          "shared_stable_depth_fraction": 0.9692206790123457,
+          "coverage": 0.9905555555555555
+        },
+        "forward": {
+          "rgb_psnr_db": 22.091625472259654,
+          "depth_absrel": 0.06332375854253769,
+          "shared_rgb_fraction": 0.9922569444444445,
+          "shared_stable_depth_fraction": 0.9682677469135802,
+          "coverage": 0.9937847222222222
+        },
+        "right": {
+          "rgb_psnr_db": 20.18168788012867,
+          "depth_absrel": 0.0760234072804451,
+          "shared_rgb_fraction": 0.9844926697530865,
+          "shared_stable_depth_fraction": 0.955324074074074,
+          "coverage": 0.9886439043209877
+        },
+        "return": {
+          "rgb_psnr_db": 21.639804161835734,
+          "depth_absrel": 0.06427958607673645,
+          "shared_rgb_fraction": 1.0,
+          "shared_stable_depth_fraction": 0.9767746913580246,
+          "coverage": 1.0
+        }
+      }
+    },
+    {
+      "case": "lcm-matched",
+      "bank": 0,
+      "renoise_sha256": [
+        "afe3ae6d2a026577783417945e9b168fccce37915400402cb10172b5ff27b0a0",
+        "130b889087eaa6ee3da9a194772b41aa2d7b67463ee7fe5188096867395362ff",
+        "03f18e13d3624ead39e6d998cb11bd9fc45d8e85f3b894ee9d3f1e0de7236d45"
+      ],
+      "timesteps": [
+        823.343505859375,
+        490.1929626464844,
+        89.99684143066406,
+        3.3230559825897217
+      ],
+      "sigmas": [
+        5.695816993713379,
+        1.5662671327590942,
+        0.32124626636505127,
+        0.060796722769737244
+      ],
+      "sampling_decode_seconds": 2.0218323953449726,
+      "scene": "paris-boulevard-photo-0",
+      "family": "paris-boulevard",
+      "depth_scale": 0.7775447368621826,
+      "editable_psnr_db": 19.18497076619361,
+      "outside_psnr_db": 19.259668526812835,
+      "blend_gradient_mae_8bit": 3.92798353909465,
+      "views": {
+        "left": {
+          "rgb_psnr_db": 23.658647747796103,
+          "depth_absrel": 0.05414494872093201,
+          "shared_rgb_fraction": 0.9934259259259259,
+          "shared_stable_depth_fraction": 0.9790798611111111,
+          "coverage": 0.997559799382716
+        },
+        "forward": {
+          "rgb_psnr_db": 23.793738462536464,
+          "depth_absrel": 0.04667367786169052,
+          "shared_rgb_fraction": 0.996934799382716,
+          "shared_stable_depth_fraction": 0.9780381944444444,
+          "coverage": 0.9998148148148148
+        },
+        "right": {
+          "rgb_psnr_db": 21.32466831882156,
+          "depth_absrel": 0.0642128586769104,
+          "shared_rgb_fraction": 0.9901929012345679,
+          "shared_stable_depth_fraction": 0.9676138117283951,
+          "coverage": 0.9966820987654321
+        },
+        "return": {
+          "rgb_psnr_db": 23.203740976962173,
+          "depth_absrel": 0.05150999128818512,
+          "shared_rgb_fraction": 1.0,
+          "shared_stable_depth_fraction": 0.9819926697530864,
+          "coverage": 1.0
+        }
+      }
+    },
+    {
+      "case": "lcm-matched",
+      "bank": 1,
+      "renoise_sha256": [
+        "e3682f237da4619dba92376f6a16d58a01ec208c19cfeb47484e670df804fe92",
+        "0eaf850e5bdaada5d755bb52d904c311967499094f0ab98aec0e14e7fe04335d",
+        "2d9badbc634ba936049bd5551d119b505c1a7ee7ca7e8038bc45898e7ae2180f"
+      ],
+      "timesteps": [
+        823.343505859375,
+        490.1929626464844,
+        89.99684143066406,
+        3.3230559825897217
+      ],
+      "sigmas": [
+        5.695816993713379,
+        1.5662671327590942,
+        0.32124626636505127,
+        0.060796722769737244
+      ],
+      "sampling_decode_seconds": 2.052050876431167,
+      "scene": "paris-boulevard-photo-0",
+      "family": "paris-boulevard",
+      "depth_scale": 0.7494635581970215,
+      "editable_psnr_db": 19.188820752331377,
+      "outside_psnr_db": 19.26619793021487,
+      "blend_gradient_mae_8bit": 3.678259847148736,
+      "views": {
+        "left": {
+          "rgb_psnr_db": 24.094464739416654,
+          "depth_absrel": 0.057678475975990295,
+          "shared_rgb_fraction": 0.9914197530864197,
+          "shared_stable_depth_fraction": 0.9724864969135802,
+          "coverage": 0.993082561728395
+        },
+        "forward": {
+          "rgb_psnr_db": 23.285278203561365,
+          "depth_absrel": 0.06745357066392899,
+          "shared_rgb_fraction": 0.9941975308641975,
+          "shared_stable_depth_fraction": 0.9633159722222222,
+          "coverage": 0.9953742283950617
+        },
+        "right": {
+          "rgb_psnr_db": 21.200302222296607,
+          "depth_absrel": 0.10819113999605179,
+          "shared_rgb_fraction": 0.9868653549382717,
+          "shared_stable_depth_fraction": 0.9483275462962963,
+          "coverage": 0.9905787037037037
+        },
+        "return": {
+          "rgb_psnr_db": 22.988375889619274,
+          "depth_absrel": 0.07264837622642517,
+          "shared_rgb_fraction": 1.0,
+          "shared_stable_depth_fraction": 0.9656037808641975,
+          "coverage": 1.0
+        }
+      }
+    },
+    {
+      "case": "lcm-matched",
+      "bank": 2,
+      "renoise_sha256": [
+        "ed5c1b83dafb97cff518b0b5374bde8c577f2440077daabe18a53eef7511957b",
+        "eb3feb3d041c1c91e93ad8c600929bb994045795e1a2d94cdf282a7b8fd741dd",
+        "f8c02ebe5da1f4323cb70cbd9b497d6afb26b12bede4d6474644f11b1cfef2a9"
+      ],
+      "timesteps": [
+        823.343505859375,
+        490.1929626464844,
+        89.99684143066406,
+        3.3230559825897217
+      ],
+      "sigmas": [
+        5.695816993713379,
+        1.5662671327590942,
+        0.32124626636505127,
+        0.060796722769737244
+      ],
+      "sampling_decode_seconds": 2.0895441845059395,
+      "scene": "paris-boulevard-photo-0",
+      "family": "paris-boulevard",
+      "depth_scale": 0.7588543891906738,
+      "editable_psnr_db": 19.748517518853898,
+      "outside_psnr_db": 19.92758652997154,
+      "blend_gradient_mae_8bit": 3.7852910052910054,
+      "views": {
+        "left": {
+          "rgb_psnr_db": 24.221963047362646,
+          "depth_absrel": 0.05326997488737106,
+          "shared_rgb_fraction": 0.9933950617283951,
+          "shared_stable_depth_fraction": 0.9783217592592592,
+          "coverage": 0.9963715277777778
+        },
+        "forward": {
+          "rgb_psnr_db": 23.219587520893022,
+          "depth_absrel": 0.06359069794416428,
+          "shared_rgb_fraction": 0.9959741512345679,
+          "shared_stable_depth_fraction": 0.9727777777777777,
+          "coverage": 0.9983198302469136
+        },
+        "right": {
+          "rgb_psnr_db": 21.467242816952794,
+          "depth_absrel": 0.09428643435239792,
+          "shared_rgb_fraction": 0.9903761574074074,
+          "shared_stable_depth_fraction": 0.9584567901234567,
+          "coverage": 0.9953568672839506
+        },
+        "return": {
+          "rgb_psnr_db": 23.31690487584939,
+          "depth_absrel": 0.06882379204034805,
+          "shared_rgb_fraction": 1.0,
+          "shared_stable_depth_fraction": 0.9758969907407408,
+          "coverage": 1.0
+        }
+      }
+    },
+    {
+      "case": "lcm-mse",
+      "bank": 0,
+      "renoise_sha256": [
+        "afe3ae6d2a026577783417945e9b168fccce37915400402cb10172b5ff27b0a0",
+        "130b889087eaa6ee3da9a194772b41aa2d7b67463ee7fe5188096867395362ff",
+        "03f18e13d3624ead39e6d998cb11bd9fc45d8e85f3b894ee9d3f1e0de7236d45"
+      ],
+      "timesteps": [
+        823.343505859375,
+        619,
+        419,
+        219
+      ],
+      "sigmas": [
+        5.695816993713379,
+        2.447300672531128,
+        1.2391762733459473,
+        0.617596447467804
+      ],
+      "sampling_decode_seconds": 2.016375405713916,
+      "scene": "paris-boulevard-photo-0",
+      "family": "paris-boulevard",
+      "depth_scale": 0.8043506145477295,
+      "editable_psnr_db": 18.532967307282007,
+      "outside_psnr_db": 19.062770250703352,
+      "blend_gradient_mae_8bit": 3.542883597883598,
+      "views": {
+        "left": {
+          "rgb_psnr_db": 22.257014110760004,
+          "depth_absrel": 0.05035252124071121,
+          "shared_rgb_fraction": 0.9935821759259259,
+          "shared_stable_depth_fraction": 0.9794945987654321,
+          "coverage": 0.9975733024691358
+        },
+        "forward": {
+          "rgb_psnr_db": 22.959838965605822,
+          "depth_absrel": 0.051977287977933884,
+          "shared_rgb_fraction": 0.9969579475308642,
+          "shared_stable_depth_fraction": 0.9797781635802469,
+          "coverage": 0.9998649691358025
+        },
+        "right": {
+          "rgb_psnr_db": 20.649573287765847,
+          "depth_absrel": 0.05046119913458824,
+          "shared_rgb_fraction": 0.9904513888888888,
+          "shared_stable_depth_fraction": 0.9670717592592593,
+          "coverage": 0.9971354166666667
+        },
+        "return": {
+          "rgb_psnr_db": 21.18083486754175,
+          "depth_absrel": 0.05290041118860245,
+          "shared_rgb_fraction": 1.0,
+          "shared_stable_depth_fraction": 0.9835898919753087,
+          "coverage": 1.0
+        }
+      }
+    },
+    {
+      "case": "lcm-mse",
+      "bank": 1,
+      "renoise_sha256": [
+        "e3682f237da4619dba92376f6a16d58a01ec208c19cfeb47484e670df804fe92",
+        "0eaf850e5bdaada5d755bb52d904c311967499094f0ab98aec0e14e7fe04335d",
+        "2d9badbc634ba936049bd5551d119b505c1a7ee7ca7e8038bc45898e7ae2180f"
+      ],
+      "timesteps": [
+        823.343505859375,
+        619,
+        419,
+        219
+      ],
+      "sigmas": [
+        5.695816993713379,
+        2.447300672531128,
+        1.2391762733459473,
+        0.617596447467804
+      ],
+      "sampling_decode_seconds": 1.9684611950069666,
+      "scene": "paris-boulevard-photo-0",
+      "family": "paris-boulevard",
+      "depth_scale": 0.7703246474266052,
+      "editable_psnr_db": 18.607014442333476,
+      "outside_psnr_db": 18.672580693075226,
+      "blend_gradient_mae_8bit": 3.4592034097589655,
+      "views": {
+        "left": {
+          "rgb_psnr_db": 21.91474500323643,
+          "depth_absrel": 0.07313866913318634,
+          "shared_rgb_fraction": 0.9859934413580247,
+          "shared_stable_depth_fraction": 0.9617129629629629,
+          "coverage": 0.9878317901234568
+        },
+        "forward": {
+          "rgb_psnr_db": 22.176458030079928,
+          "depth_absrel": 0.08408057689666748,
+          "shared_rgb_fraction": 0.987818287037037,
+          "shared_stable_depth_fraction": 0.9597974537037037,
+          "coverage": 0.9893827160493828
+        },
+        "right": {
+          "rgb_psnr_db": 20.069562627523595,
+          "depth_absrel": 0.09186570346355438,
+          "shared_rgb_fraction": 0.9834722222222222,
+          "shared_stable_depth_fraction": 0.9489718364197531,
+          "coverage": 0.9876793981481482
+        },
+        "return": {
+          "rgb_psnr_db": 22.363509621169328,
+          "depth_absrel": 0.08506438136100769,
+          "shared_rgb_fraction": 1.0,
+          "shared_stable_depth_fraction": 0.9741068672839506,
+          "coverage": 1.0
+        }
+      }
+    },
+    {
+      "case": "lcm-mse",
+      "bank": 2,
+      "renoise_sha256": [
+        "ed5c1b83dafb97cff518b0b5374bde8c577f2440077daabe18a53eef7511957b",
+        "eb3feb3d041c1c91e93ad8c600929bb994045795e1a2d94cdf282a7b8fd741dd",
+        "f8c02ebe5da1f4323cb70cbd9b497d6afb26b12bede4d6474644f11b1cfef2a9"
+      ],
+      "timesteps": [
+        823.343505859375,
+        619,
+        419,
+        219
+      ],
+      "sigmas": [
+        5.695816993713379,
+        2.447300672531128,
+        1.2391762733459473,
+        0.617596447467804
+      ],
+      "sampling_decode_seconds": 1.9922371413558722,
+      "scene": "paris-boulevard-photo-0",
+      "family": "paris-boulevard",
+      "depth_scale": 0.7516360878944397,
+      "editable_psnr_db": 19.0916648275591,
+      "outside_psnr_db": 19.50311019314168,
+      "blend_gradient_mae_8bit": 3.5813198118753675,
+      "views": {
+        "left": {
+          "rgb_psnr_db": 21.892119370189114,
+          "depth_absrel": 0.08417864143848419,
+          "shared_rgb_fraction": 0.9843672839506172,
+          "shared_stable_depth_fraction": 0.9586535493827161,
+          "coverage": 0.9863753858024691
+        },
+        "forward": {
+          "rgb_psnr_db": 21.509681718364398,
+          "depth_absrel": 0.09795065224170685,
+          "shared_rgb_fraction": 0.9866415895061729,
+          "shared_stable_depth_fraction": 0.950570987654321,
+          "coverage": 0.9884278549382716
+        },
+        "right": {
+          "rgb_psnr_db": 19.77801988569139,
+          "depth_absrel": 0.13432185351848602,
+          "shared_rgb_fraction": 0.9813213734567902,
+          "shared_stable_depth_fraction": 0.9404938271604938,
+          "coverage": 0.9858564814814815
+        },
+        "return": {
+          "rgb_psnr_db": 22.04006182587337,
+          "depth_absrel": 0.0981842577457428,
+          "shared_rgb_fraction": 1.0,
+          "shared_stable_depth_fraction": 0.9671836419753086,
+          "coverage": 1.0
+        }
+      }
+    },
+    {
+      "case": "euler",
+      "bank": null,
+      "renoise_sha256": [],
+      "timesteps": [
+        823.343505859375,
+        490.1929626464844,
+        89.99684143066406,
+        3.3230559825897217
+      ],
+      "sigmas": [
+        5.695816993713379,
+        1.5662671327590942,
+        0.32124626636505127,
+        0.060796722769737244
+      ],
+      "sampling_decode_seconds": 2.0442989645525813,
+      "scene": "paris-boulevard-photo-1",
+      "family": "paris-boulevard",
+      "depth_scale": 0.9658617973327637,
+      "editable_psnr_db": 18.829623008363146,
+      "outside_psnr_db": 18.91446744338154,
+      "blend_gradient_mae_8bit": 4.4338330393885945,
+      "views": {
+        "left": {
+          "rgb_psnr_db": 20.776427271905348,
+          "depth_absrel": 0.23585325479507446,
+          "shared_rgb_fraction": 0.9988888888888889,
+          "shared_stable_depth_fraction": 0.9042245370370371,
+          "coverage": 0.9991801697530864
+        },
+        "forward": {
+          "rgb_psnr_db": 20.871023160952582,
+          "depth_absrel": 0.2203996330499649,
+          "shared_rgb_fraction": 0.9493402777777777,
+          "shared_stable_depth_fraction": 0.8446662808641975,
+          "coverage": 0.9573861882716049
+        },
+        "right": {
+          "rgb_psnr_db": 21.216478572973898,
+          "depth_absrel": 0.30483534932136536,
+          "shared_rgb_fraction": 0.998755787037037,
+          "shared_stable_depth_fraction": 0.8892939814814815,
+          "coverage": 0.998755787037037
+        },
+        "return": {
+          "rgb_psnr_db": 23.64805020833209,
+          "depth_absrel": 0.24111133813858032,
+          "shared_rgb_fraction": 1.0,
+          "shared_stable_depth_fraction": 0.8822299382716049,
+          "coverage": 1.0
+        }
+      }
+    },
+    {
+      "case": "lcm-huber",
+      "bank": 0,
+      "renoise_sha256": [
+        "7f77c77262ff1fa12d31e2d31b0a8fececb29c0edba5a7503311aad218d71f7a",
+        "4282f957f70271028b084c30075cf64ca218ec29a700bdc3a4f0351a10f96ca0",
+        "ed20f7b8dcb81cab1abf425bb44f5847d7b738b31341b518078beb5cb8e84cd3"
+      ],
+      "timesteps": [
+        823.343505859375,
+        619,
+        419,
+        219
+      ],
+      "sigmas": [
+        5.695816993713379,
+        2.447300672531128,
+        1.2391762733459473,
+        0.617596447467804
+      ],
+      "sampling_decode_seconds": 2.1096807783469558,
+      "scene": "paris-boulevard-photo-1",
+      "family": "paris-boulevard",
+      "depth_scale": 0.9272618293762207,
+      "editable_psnr_db": 17.906625624960725,
+      "outside_psnr_db": 17.956310573010864,
+      "blend_gradient_mae_8bit": 3.803251028806584,
+      "views": {
+        "left": {
+          "rgb_psnr_db": 20.954889297369586,
+          "depth_absrel": 0.061725106090307236,
+          "shared_rgb_fraction": 0.9994675925925925,
+          "shared_stable_depth_fraction": 0.9457310956790124,
+          "coverage": 0.9997492283950618
+        },
+        "forward": {
+          "rgb_psnr_db": 21.33172743230169,
+          "depth_absrel": 0.07032327353954315,
+          "shared_rgb_fraction": 0.9799961419753086,
+          "shared_stable_depth_fraction": 0.927746913580247,
+          "coverage": 0.9895293209876543
+        },
+        "right": {
+          "rgb_psnr_db": 22.55394473838047,
+          "depth_absrel": 0.06882871687412262,
+          "shared_rgb_fraction": 0.9997337962962963,
+          "shared_stable_depth_fraction": 0.9406153549382716,
+          "coverage": 0.9997337962962963
+        },
+        "return": {
+          "rgb_psnr_db": 22.218253513217775,
+          "depth_absrel": 0.06807322800159454,
+          "shared_rgb_fraction": 1.0,
+          "shared_stable_depth_fraction": 0.9395061728395062,
+          "coverage": 1.0
+        }
+      }
+    },
+    {
+      "case": "lcm-huber",
+      "bank": 1,
+      "renoise_sha256": [
+        "bd92087efad48cc91975bdf1750083999e75e9e8b635c37098983d3e24075597",
+        "4ebe446a4188f06bd0fcea0adb085a3be5835ae7ab8782a9880f2daf09670e4d",
+        "546af8fefbd7dc8f94d05270586e047e15a73585957a47e4e58414f97c57edb0"
+      ],
+      "timesteps": [
+        823.343505859375,
+        619,
+        419,
+        219
+      ],
+      "sigmas": [
+        5.695816993713379,
+        2.447300672531128,
+        1.2391762733459473,
+        0.617596447467804
+      ],
+      "sampling_decode_seconds": 2.0551430648192763,
+      "scene": "paris-boulevard-photo-1",
+      "family": "paris-boulevard",
+      "depth_scale": 0.9565499424934387,
+      "editable_psnr_db": 18.04326526325714,
+      "outside_psnr_db": 18.02918217100957,
+      "blend_gradient_mae_8bit": 3.7322721928277485,
+      "views": {
+        "left": {
+          "rgb_psnr_db": 21.33258057196162,
+          "depth_absrel": 0.13137853145599365,
+          "shared_rgb_fraction": 0.9995447530864198,
+          "shared_stable_depth_fraction": 0.935162037037037,
+          "coverage": 0.9998360339506173
+        },
+        "forward": {
+          "rgb_psnr_db": 22.072727575113113,
+          "depth_absrel": 0.10202940553426743,
+          "shared_rgb_fraction": 0.9638252314814815,
+          "shared_stable_depth_fraction": 0.8980034722222222,
+          "coverage": 0.9709162808641976
+        },
+        "right": {
+          "rgb_psnr_db": 22.742313949688935,
+          "depth_absrel": 0.13481077551841736,
+          "shared_rgb_fraction": 0.9996412037037037,
+          "shared_stable_depth_fraction": 0.9285011574074075,
+          "coverage": 0.9996412037037037
+        },
+        "return": {
+          "rgb_psnr_db": 22.51306731128555,
+          "depth_absrel": 0.11770946532487869,
+          "shared_rgb_fraction": 1.0,
+          "shared_stable_depth_fraction": 0.9257079475308642,
+          "coverage": 1.0
+        }
+      }
+    },
+    {
+      "case": "lcm-huber",
+      "bank": 2,
+      "renoise_sha256": [
+        "8c762b4e9f9ff047597236e436036fe16ff28810999980e6168450cc94639464",
+        "457e8d348fdd6030a722e05bbc1f4d8c6c079f558b41263647c983f1307b1ed3",
+        "4700129a3198668deb37cb9476d7d74e861af3611cf545badabd6bbab2ce90ea"
+      ],
+      "timesteps": [
+        823.343505859375,
+        619,
+        419,
+        219
+      ],
+      "sigmas": [
+        5.695816993713379,
+        2.447300672531128,
+        1.2391762733459473,
+        0.617596447467804
+      ],
+      "sampling_decode_seconds": 2.081941820681095,
+      "scene": "paris-boulevard-photo-1",
+      "family": "paris-boulevard",
+      "depth_scale": 0.8960980176925659,
+      "editable_psnr_db": 18.1281732975611,
+      "outside_psnr_db": 18.280178763843608,
+      "blend_gradient_mae_8bit": 4.161992945326278,
+      "views": {
+        "left": {
+          "rgb_psnr_db": 20.820618507965186,
+          "depth_absrel": 0.09437928348779678,
+          "shared_rgb_fraction": 0.9996412037037037,
+          "shared_stable_depth_fraction": 0.940625,
+          "coverage": 0.9999324845679012
+        },
+        "forward": {
+          "rgb_psnr_db": 22.408605883831743,
+          "depth_absrel": 0.07389724254608154,
+          "shared_rgb_fraction": 0.9652218364197531,
+          "shared_stable_depth_fraction": 0.9096778549382716,
+          "coverage": 0.9707851080246913
+        },
+        "right": {
+          "rgb_psnr_db": 23.36545842275106,
+          "depth_absrel": 0.10725586861371994,
+          "shared_rgb_fraction": 0.9997993827160494,
+          "shared_stable_depth_fraction": 0.940769675925926,
+          "coverage": 0.9997993827160494
+        },
+        "return": {
+          "rgb_psnr_db": 22.164353199970627,
+          "depth_absrel": 0.09048645198345184,
+          "shared_rgb_fraction": 1.0,
+          "shared_stable_depth_fraction": 0.9349826388888889,
+          "coverage": 1.0
+        }
+      }
+    },
+    {
+      "case": "lcm-matched",
+      "bank": 0,
+      "renoise_sha256": [
+        "7f77c77262ff1fa12d31e2d31b0a8fececb29c0edba5a7503311aad218d71f7a",
+        "4282f957f70271028b084c30075cf64ca218ec29a700bdc3a4f0351a10f96ca0",
+        "ed20f7b8dcb81cab1abf425bb44f5847d7b738b31341b518078beb5cb8e84cd3"
+      ],
+      "timesteps": [
+        823.343505859375,
+        490.1929626464844,
+        89.99684143066406,
+        3.3230559825897217
+      ],
+      "sigmas": [
+        5.695816993713379,
+        1.5662671327590942,
+        0.32124626636505127,
+        0.060796722769737244
+      ],
+      "sampling_decode_seconds": 2.0400357814505696,
+      "scene": "paris-boulevard-photo-1",
+      "family": "paris-boulevard",
+      "depth_scale": 0.8992549180984497,
+      "editable_psnr_db": 19.41769690943406,
+      "outside_psnr_db": 19.42498014989622,
+      "blend_gradient_mae_8bit": 4.039238683127572,
+      "views": {
+        "left": {
+          "rgb_psnr_db": 22.393748654690494,
+          "depth_absrel": 0.10055406391620636,
+          "shared_rgb_fraction": 0.9997087191358025,
+          "shared_stable_depth_fraction": 0.9549980709876543,
+          "coverage": 1.0
+        },
+        "forward": {
+          "rgb_psnr_db": 23.16610780885749,
+          "depth_absrel": 0.09010892361402512,
+          "shared_rgb_fraction": 0.9899633487654321,
+          "shared_stable_depth_fraction": 0.9472511574074074,
+          "coverage": 1.0
+        },
+        "right": {
+          "rgb_psnr_db": 24.461293188522866,
+          "depth_absrel": 0.08537160605192184,
+          "shared_rgb_fraction": 1.0,
+          "shared_stable_depth_fraction": 0.9513560956790124,
+          "coverage": 1.0
+        },
+        "return": {
+          "rgb_psnr_db": 24.093602003243817,
+          "depth_absrel": 0.09560853987932205,
+          "shared_rgb_fraction": 1.0,
+          "shared_stable_depth_fraction": 0.9502044753086419,
+          "coverage": 1.0
+        }
+      }
+    },
+    {
+      "case": "lcm-matched",
+      "bank": 1,
+      "renoise_sha256": [
+        "bd92087efad48cc91975bdf1750083999e75e9e8b635c37098983d3e24075597",
+        "4ebe446a4188f06bd0fcea0adb085a3be5835ae7ab8782a9880f2daf09670e4d",
+        "546af8fefbd7dc8f94d05270586e047e15a73585957a47e4e58414f97c57edb0"
+      ],
+      "timesteps": [
+        823.343505859375,
+        490.1929626464844,
+        89.99684143066406,
+        3.3230559825897217
+      ],
+      "sigmas": [
+        5.695816993713379,
+        1.5662671327590942,
+        0.32124626636505127,
+        0.060796722769737244
+      ],
+      "sampling_decode_seconds": 2.0516716968268156,
+      "scene": "paris-boulevard-photo-1",
+      "family": "paris-boulevard",
+      "depth_scale": 0.9211187362670898,
+      "editable_psnr_db": 19.377370814320752,
+      "outside_psnr_db": 19.388587033789364,
+      "blend_gradient_mae_8bit": 4.3905291005291005,
+      "views": {
+        "left": {
+          "rgb_psnr_db": 22.383377271635204,
+          "depth_absrel": 0.10130701214075089,
+          "shared_rgb_fraction": 0.9997087191358025,
+          "shared_stable_depth_fraction": 0.9373051697530864,
+          "coverage": 1.0
+        },
+        "forward": {
+          "rgb_psnr_db": 23.20696478023183,
+          "depth_absrel": 0.10057993233203888,
+          "shared_rgb_fraction": 0.9803761574074074,
+          "shared_stable_depth_fraction": 0.9151793981481482,
+          "coverage": 0.9859413580246914
+        },
+        "right": {
+          "rgb_psnr_db": 24.360334888961198,
+          "depth_absrel": 0.129555344581604,
+          "shared_rgb_fraction": 1.0,
+          "shared_stable_depth_fraction": 0.932860725308642,
+          "coverage": 1.0
+        },
+        "return": {
+          "rgb_psnr_db": 23.83880649810973,
+          "depth_absrel": 0.10813241451978683,
+          "shared_rgb_fraction": 1.0,
+          "shared_stable_depth_fraction": 0.9282773919753087,
+          "coverage": 1.0
+        }
+      }
+    },
+    {
+      "case": "lcm-matched",
+      "bank": 2,
+      "renoise_sha256": [
+        "8c762b4e9f9ff047597236e436036fe16ff28810999980e6168450cc94639464",
+        "457e8d348fdd6030a722e05bbc1f4d8c6c079f558b41263647c983f1307b1ed3",
+        "4700129a3198668deb37cb9476d7d74e861af3611cf545badabd6bbab2ce90ea"
+      ],
+      "timesteps": [
+        823.343505859375,
+        490.1929626464844,
+        89.99684143066406,
+        3.3230559825897217
+      ],
+      "sigmas": [
+        5.695816993713379,
+        1.5662671327590942,
+        0.32124626636505127,
+        0.060796722769737244
+      ],
+      "sampling_decode_seconds": 2.055733896791935,
+      "scene": "paris-boulevard-photo-1",
+      "family": "paris-boulevard",
+      "depth_scale": 0.8441741466522217,
+      "editable_psnr_db": 19.21994475391534,
+      "outside_psnr_db": 19.30244726262992,
+      "blend_gradient_mae_8bit": 4.401928277483833,
+      "views": {
+        "left": {
+          "rgb_psnr_db": 22.28021625670735,
+          "depth_absrel": 0.0752970427274704,
+          "shared_rgb_fraction": 0.9997087191358025,
+          "shared_stable_depth_fraction": 0.9483738425925926,
+          "coverage": 1.0
+        },
+        "forward": {
+          "rgb_psnr_db": 23.10167463398512,
+          "depth_absrel": 0.07846623659133911,
+          "shared_rgb_fraction": 0.9899633487654321,
+          "shared_stable_depth_fraction": 0.9414930555555555,
+          "coverage": 1.0
+        },
+        "right": {
+          "rgb_psnr_db": 23.881643957392058,
+          "depth_absrel": 0.07960992306470871,
+          "shared_rgb_fraction": 0.9997550154320988,
+          "shared_stable_depth_fraction": 0.9412982253086419,
+          "coverage": 0.9997550154320988
+        },
+        "return": {
+          "rgb_psnr_db": 23.540927111966678,
+          "depth_absrel": 0.07942407578229904,
+          "shared_rgb_fraction": 1.0,
+          "shared_stable_depth_fraction": 0.9421296296296297,
+          "coverage": 1.0
+        }
+      }
+    },
+    {
+      "case": "lcm-mse",
+      "bank": 0,
+      "renoise_sha256": [
+        "7f77c77262ff1fa12d31e2d31b0a8fececb29c0edba5a7503311aad218d71f7a",
+        "4282f957f70271028b084c30075cf64ca218ec29a700bdc3a4f0351a10f96ca0",
+        "ed20f7b8dcb81cab1abf425bb44f5847d7b738b31341b518078beb5cb8e84cd3"
+      ],
+      "timesteps": [
+        823.343505859375,
+        619,
+        419,
+        219
+      ],
+      "sigmas": [
+        5.695816993713379,
+        2.447300672531128,
+        1.2391762733459473,
+        0.617596447467804
+      ],
+      "sampling_decode_seconds": 2.1259515518322587,
+      "scene": "paris-boulevard-photo-1",
+      "family": "paris-boulevard",
+      "depth_scale": 0.9614214897155762,
+      "editable_psnr_db": 17.885210403778874,
+      "outside_psnr_db": 17.881302883294282,
+      "blend_gradient_mae_8bit": 3.626275720164609,
+      "views": {
+        "left": {
+          "rgb_psnr_db": 21.080702056747892,
+          "depth_absrel": 0.052793245762586594,
+          "shared_rgb_fraction": 0.9997087191358025,
+          "shared_stable_depth_fraction": 0.9448649691358024,
+          "coverage": 1.0
+        },
+        "forward": {
+          "rgb_psnr_db": 22.264579664341642,
+          "depth_absrel": 0.05359476059675217,
+          "shared_rgb_fraction": 0.9840625,
+          "shared_stable_depth_fraction": 0.9301678240740741,
+          "coverage": 0.9933796296296297
+        },
+        "right": {
+          "rgb_psnr_db": 22.531481056286612,
+          "depth_absrel": 0.050901949405670166,
+          "shared_rgb_fraction": 0.9999170524691358,
+          "shared_stable_depth_fraction": 0.9405516975308642,
+          "coverage": 0.9999170524691358
+        },
+        "return": {
+          "rgb_psnr_db": 22.2043713020349,
+          "depth_absrel": 0.05032780021429062,
+          "shared_rgb_fraction": 1.0,
+          "shared_stable_depth_fraction": 0.9396006944444445,
+          "coverage": 1.0
+        }
+      }
+    },
+    {
+      "case": "lcm-mse",
+      "bank": 1,
+      "renoise_sha256": [
+        "bd92087efad48cc91975bdf1750083999e75e9e8b635c37098983d3e24075597",
+        "4ebe446a4188f06bd0fcea0adb085a3be5835ae7ab8782a9880f2daf09670e4d",
+        "546af8fefbd7dc8f94d05270586e047e15a73585957a47e4e58414f97c57edb0"
+      ],
+      "timesteps": [
+        823.343505859375,
+        619,
+        419,
+        219
+      ],
+      "sigmas": [
+        5.695816993713379,
+        2.447300672531128,
+        1.2391762733459473,
+        0.617596447467804
+      ],
+      "sampling_decode_seconds": 2.0724855568259954,
+      "scene": "paris-boulevard-photo-1",
+      "family": "paris-boulevard",
+      "depth_scale": 0.9826101064682007,
+      "editable_psnr_db": 18.291283469027253,
+      "outside_psnr_db": 18.31486584362378,
+      "blend_gradient_mae_8bit": 3.449412110523222,
+      "views": {
+        "left": {
+          "rgb_psnr_db": 21.420488659550507,
+          "depth_absrel": 0.1195027232170105,
+          "shared_rgb_fraction": 0.9996855709876543,
+          "shared_stable_depth_fraction": 0.9374074074074074,
+          "coverage": 0.9999768518518518
+        },
+        "forward": {
+          "rgb_psnr_db": 22.14478283273014,
+          "depth_absrel": 0.11343544721603394,
+          "shared_rgb_fraction": 0.9695698302469136,
+          "shared_stable_depth_fraction": 0.906917438271605,
+          "coverage": 0.9760262345679013
+        },
+        "right": {
+          "rgb_psnr_db": 22.585275807745184,
+          "depth_absrel": 0.12965872883796692,
+          "shared_rgb_fraction": 1.0,
+          "shared_stable_depth_fraction": 0.9350675154320988,
+          "coverage": 1.0
+        },
+        "return": {
+          "rgb_psnr_db": 22.487318855610702,
+          "depth_absrel": 0.12248320132493973,
+          "shared_rgb_fraction": 1.0,
+          "shared_stable_depth_fraction": 0.9289197530864197,
+          "coverage": 1.0
+        }
+      }
+    },
+    {
+      "case": "lcm-mse",
+      "bank": 2,
+      "renoise_sha256": [
+        "8c762b4e9f9ff047597236e436036fe16ff28810999980e6168450cc94639464",
+        "457e8d348fdd6030a722e05bbc1f4d8c6c079f558b41263647c983f1307b1ed3",
+        "4700129a3198668deb37cb9476d7d74e861af3611cf545badabd6bbab2ce90ea"
+      ],
+      "timesteps": [
+        823.343505859375,
+        619,
+        419,
+        219
+      ],
+      "sigmas": [
+        5.695816993713379,
+        2.447300672531128,
+        1.2391762733459473,
+        0.617596447467804
+      ],
+      "sampling_decode_seconds": 2.1061144955456257,
+      "scene": "paris-boulevard-photo-1",
+      "family": "paris-boulevard",
+      "depth_scale": 0.946285605430603,
+      "editable_psnr_db": 18.11763756357251,
+      "outside_psnr_db": 18.1446701843838,
+      "blend_gradient_mae_8bit": 3.6502763080540856,
+      "views": {
+        "left": {
+          "rgb_psnr_db": 20.70835021337009,
+          "depth_absrel": 0.0981929823756218,
+          "shared_rgb_fraction": 0.9997087191358025,
+          "shared_stable_depth_fraction": 0.9397087191358025,
+          "coverage": 1.0
+        },
+        "forward": {
+          "rgb_psnr_db": 22.372737733632064,
+          "depth_absrel": 0.07700345665216446,
+          "shared_rgb_fraction": 0.9658680555555555,
+          "shared_stable_depth_fraction": 0.9095717592592593,
+          "coverage": 0.9718904320987655
+        },
+        "right": {
+          "rgb_psnr_db": 23.21032586435463,
+          "depth_absrel": 0.10140881687402725,
+          "shared_rgb_fraction": 1.0,
+          "shared_stable_depth_fraction": 0.9405941358024691,
+          "coverage": 1.0
+        },
+        "return": {
+          "rgb_psnr_db": 22.265514996466635,
+          "depth_absrel": 0.09156444668769836,
+          "shared_rgb_fraction": 1.0,
+          "shared_stable_depth_fraction": 0.9330979938271605,
+          "coverage": 1.0
+        }
+      }
+    },
+    {
+      "case": "euler",
+      "bank": null,
+      "renoise_sha256": [],
+      "timesteps": [
+        823.343505859375,
+        490.1929626464844,
+        89.99684143066406,
+        3.3230559825897217
+      ],
+      "sigmas": [
+        5.695816993713379,
+        1.5662671327590942,
+        0.32124626636505127,
+        0.060796722769737244
+      ],
+      "sampling_decode_seconds": 2.0321066454052925,
+      "scene": "paris-boulevard-painted-0",
+      "family": "paris-boulevard",
+      "depth_scale": 1.417008638381958,
+      "editable_psnr_db": 18.983377772462088,
+      "outside_psnr_db": 19.320531937514055,
+      "blend_gradient_mae_8bit": 3.2069870664315108,
+      "views": {
+        "left": {
+          "rgb_psnr_db": 20.058454388705943,
+          "depth_absrel": 0.28284773230552673,
+          "shared_rgb_fraction": 0.9944077932098765,
+          "shared_stable_depth_fraction": 0.9170138888888889,
+          "coverage": 0.9953742283950617
+        },
+        "forward": {
+          "rgb_psnr_db": 17.9113734564676,
+          "depth_absrel": 0.2882550358772278,
+          "shared_rgb_fraction": 0.9702064043209877,
+          "shared_stable_depth_fraction": 0.8915509259259259,
+          "coverage": 0.9730324074074074
+        },
+        "right": {
+          "rgb_psnr_db": 19.858612819825105,
+          "depth_absrel": 0.294079452753067,
+          "shared_rgb_fraction": 0.9981944444444445,
+          "shared_stable_depth_fraction": 0.9265354938271605,
+          "coverage": 0.9984702932098766
+        },
+        "return": {
+          "rgb_psnr_db": 22.345939615467103,
+          "depth_absrel": 0.27870211005210876,
+          "shared_rgb_fraction": 1.0,
+          "shared_stable_depth_fraction": 0.9212635030864198,
+          "coverage": 1.0
+        }
+      }
+    },
+    {
+      "case": "lcm-huber",
+      "bank": 0,
+      "renoise_sha256": [
+        "6fa5b31ba9f2fb7c688bfb5ac6e6ce80835392fe1f5c01c863d1878b66c0dfe5",
+        "ddc2adb3212aaad8065a0f445b45a2f0a0efb425fc502c65d967e2ef00264219",
+        "aa1073259bd13f22bc147db65816c08bc75f76bfbe0cea085131ee3c6652dd9b"
+      ],
+      "timesteps": [
+        823.343505859375,
+        619,
+        419,
+        219
+      ],
+      "sigmas": [
+        5.695816993713379,
+        2.447300672531128,
+        1.2391762733459473,
+        0.617596447467804
+      ],
+      "sampling_decode_seconds": 2.0104182744398713,
+      "scene": "paris-boulevard-painted-0",
+      "family": "paris-boulevard",
+      "depth_scale": 0.8900600075721741,
+      "editable_psnr_db": 18.594995339484996,
+      "outside_psnr_db": 18.838964151530543,
+      "blend_gradient_mae_8bit": 2.40950911228689,
+      "views": {
+        "left": {
+          "rgb_psnr_db": 21.344399378997537,
+          "depth_absrel": 0.11313071846961975,
+          "shared_rgb_fraction": 0.9977449845679013,
+          "shared_stable_depth_fraction": 0.9548013117283951,
+          "coverage": 0.9990277777777777
+        },
+        "forward": {
+          "rgb_psnr_db": 21.27433238793936,
+          "depth_absrel": 0.12270387262105942,
+          "shared_rgb_fraction": 0.992824074074074,
+          "shared_stable_depth_fraction": 0.9461651234567902,
+          "coverage": 0.996724537037037
+        },
+        "right": {
+          "rgb_psnr_db": 21.714611202896297,
+          "depth_absrel": 0.14498481154441833,
+          "shared_rgb_fraction": 0.9992881944444445,
+          "shared_stable_depth_fraction": 0.9582696759259259,
+          "coverage": 0.999542824074074
+        },
+        "return": {
+          "rgb_psnr_db": 22.36869035087613,
+          "depth_absrel": 0.12146487087011337,
+          "shared_rgb_fraction": 1.0,
+          "shared_stable_depth_fraction": 0.9552893518518518,
+          "coverage": 1.0
+        }
+      }
+    },
+    {
+      "case": "lcm-huber",
+      "bank": 1,
+      "renoise_sha256": [
+        "19261fdfcf4bd35ed8937e8da22b4d77410e5e9a6065189eb213dd097d9a0a94",
+        "8d75c6cb083b763dc457b16a5f06ec3fa9ff4c99f2c345a32eb99fb8519798f5",
+        "6ec6b357633cf494d617c7c60c04185e3f46fbe5d984994cc06e254cc921ee87"
+      ],
+      "timesteps": [
+        823.343505859375,
+        619,
+        419,
+        219
+      ],
+      "sigmas": [
+        5.695816993713379,
+        2.447300672531128,
+        1.2391762733459473,
+        0.617596447467804
+      ],
+      "sampling_decode_seconds": 1.920969434082508,
+      "scene": "paris-boulevard-painted-0",
+      "family": "paris-boulevard",
+      "depth_scale": 1.0195549726486206,
+      "editable_psnr_db": 17.660818747224766,
+      "outside_psnr_db": 18.143792471107595,
+      "blend_gradient_mae_8bit": 2.6618106995884774,
+      "views": {
+        "left": {
+          "rgb_psnr_db": 19.778525773799753,
+          "depth_absrel": 0.12696664035320282,
+          "shared_rgb_fraction": 0.9977816358024691,
+          "shared_stable_depth_fraction": 0.9546489197530864,
+          "coverage": 0.9994309413580247
+        },
+        "forward": {
+          "rgb_psnr_db": 20.077811953154836,
+          "depth_absrel": 0.1443299800157547,
+          "shared_rgb_fraction": 0.9927932098765432,
+          "shared_stable_depth_fraction": 0.9471913580246913,
+          "coverage": 0.9979668209876543
+        },
+        "right": {
+          "rgb_psnr_db": 20.86129265725413,
+          "depth_absrel": 0.16536247730255127,
+          "shared_rgb_fraction": 0.999320987654321,
+          "shared_stable_depth_fraction": 0.9573784722222223,
+          "coverage": 0.999591049382716
+        },
+        "return": {
+          "rgb_psnr_db": 20.658128255979875,
+          "depth_absrel": 0.1399211287498474,
+          "shared_rgb_fraction": 1.0,
+          "shared_stable_depth_fraction": 0.9557947530864197,
+          "coverage": 1.0
+        }
+      }
+    },
+    {
+      "case": "lcm-huber",
+      "bank": 2,
+      "renoise_sha256": [
+        "a1d453ba6def82cb45a317ff9906218d809054badfb31168f17aef137a0f870e",
+        "de6cf39dcfea1cec83b7a22667d71b4622bd2b019f7ed19f9dbd1f36c69fdc23",
+        "8eb21a9457d70e3f947d004b8f48753e079a4dec0a1292ede6b8a87660d72e79"
+      ],
+      "timesteps": [
+        823.343505859375,
+        619,
+        419,
+        219
+      ],
+      "sigmas": [
+        5.695816993713379,
+        2.447300672531128,
+        1.2391762733459473,
+        0.617596447467804
+      ],
+      "sampling_decode_seconds": 1.9370359797030687,
+      "scene": "paris-boulevard-painted-0",
+      "family": "paris-boulevard",
+      "depth_scale": 1.1858386993408203,
+      "editable_psnr_db": 18.00135061870663,
+      "outside_psnr_db": 18.217820724974526,
+      "blend_gradient_mae_8bit": 2.5347942386831277,
+      "views": {
+        "left": {
+          "rgb_psnr_db": 20.312317170644747,
+          "depth_absrel": 0.13196773827075958,
+          "shared_rgb_fraction": 0.9975636574074074,
+          "shared_stable_depth_fraction": 0.9461670524691358,
+          "coverage": 0.9988792438271605
+        },
+        "forward": {
+          "rgb_psnr_db": 20.945927114305093,
+          "depth_absrel": 0.13146860897541046,
+          "shared_rgb_fraction": 0.9922820216049383,
+          "shared_stable_depth_fraction": 0.939909336419753,
+          "coverage": 0.9966068672839506
+        },
+        "right": {
+          "rgb_psnr_db": 20.84870286679417,
+          "depth_absrel": 0.16447551548480988,
+          "shared_rgb_fraction": 0.9989583333333333,
+          "shared_stable_depth_fraction": 0.9531500771604938,
+          "coverage": 0.9992013888888889
+        },
+        "return": {
+          "rgb_psnr_db": 21.499678804983688,
+          "depth_absrel": 0.13493704795837402,
+          "shared_rgb_fraction": 1.0,
+          "shared_stable_depth_fraction": 0.9489583333333333,
+          "coverage": 1.0
+        }
+      }
+    },
+    {
+      "case": "lcm-matched",
+      "bank": 0,
+      "renoise_sha256": [
+        "6fa5b31ba9f2fb7c688bfb5ac6e6ce80835392fe1f5c01c863d1878b66c0dfe5",
+        "ddc2adb3212aaad8065a0f445b45a2f0a0efb425fc502c65d967e2ef00264219",
+        "aa1073259bd13f22bc147db65816c08bc75f76bfbe0cea085131ee3c6652dd9b"
+      ],
+      "timesteps": [
+        823.343505859375,
+        490.1929626464844,
+        89.99684143066406,
+        3.3230559825897217
+      ],
+      "sigmas": [
+        5.695816993713379,
+        1.5662671327590942,
+        0.32124626636505127,
+        0.060796722769737244
+      ],
+      "sampling_decode_seconds": 2.0434693368151784,
+      "scene": "paris-boulevard-painted-0",
+      "family": "paris-boulevard",
+      "depth_scale": 1.0053590536117554,
+      "editable_psnr_db": 20.27358178836607,
+      "outside_psnr_db": 20.640534806250088,
+      "blend_gradient_mae_8bit": 2.4535949441505,
+      "views": {
+        "left": {
+          "rgb_psnr_db": 22.57801471465701,
+          "depth_absrel": 0.10486537218093872,
+          "shared_rgb_fraction": 0.9976890432098765,
+          "shared_stable_depth_fraction": 0.9582793209876543,
+          "coverage": 0.9990239197530865
+        },
+        "forward": {
+          "rgb_psnr_db": 21.711654736689567,
+          "depth_absrel": 0.09781109541654587,
+          "shared_rgb_fraction": 0.9930401234567902,
+          "shared_stable_depth_fraction": 0.9492013888888889,
+          "coverage": 0.9975077160493827
+        },
+        "right": {
+          "rgb_psnr_db": 23.392352676489455,
+          "depth_absrel": 0.10595104843378067,
+          "shared_rgb_fraction": 0.9992168209876543,
+          "shared_stable_depth_fraction": 0.9613368055555556,
+          "coverage": 0.9995756172839506
+        },
+        "return": {
+          "rgb_psnr_db": 23.583126111956886,
+          "depth_absrel": 0.09970762580633163,
+          "shared_rgb_fraction": 1.0,
+          "shared_stable_depth_fraction": 0.9584934413580247,
+          "coverage": 1.0
+        }
+      }
+    },
+    {
+      "case": "lcm-matched",
+      "bank": 1,
+      "renoise_sha256": [
+        "19261fdfcf4bd35ed8937e8da22b4d77410e5e9a6065189eb213dd097d9a0a94",
+        "8d75c6cb083b763dc457b16a5f06ec3fa9ff4c99f2c345a32eb99fb8519798f5",
+        "6ec6b357633cf494d617c7c60c04185e3f46fbe5d984994cc06e254cc921ee87"
+      ],
+      "timesteps": [
+        823.343505859375,
+        490.1929626464844,
+        89.99684143066406,
+        3.3230559825897217
+      ],
+      "sigmas": [
+        5.695816993713379,
+        1.5662671327590942,
+        0.32124626636505127,
+        0.060796722769737244
+      ],
+      "sampling_decode_seconds": 2.0444867284968495,
+      "scene": "paris-boulevard-painted-0",
+      "family": "paris-boulevard",
+      "depth_scale": 0.8826761245727539,
+      "editable_psnr_db": 19.854836269863164,
+      "outside_psnr_db": 20.24592078091787,
+      "blend_gradient_mae_8bit": 2.4347354497354496,
+      "views": {
+        "left": {
+          "rgb_psnr_db": 22.485467446279138,
+          "depth_absrel": 0.0676838755607605,
+          "shared_rgb_fraction": 0.9976369598765432,
+          "shared_stable_depth_fraction": 0.9534201388888889,
+          "coverage": 0.9986496913580247
+        },
+        "forward": {
+          "rgb_psnr_db": 23.026908630490468,
+          "depth_absrel": 0.0650564506649971,
+          "shared_rgb_fraction": 0.9927527006172839,
+          "shared_stable_depth_fraction": 0.9455632716049382,
+          "coverage": 0.9964699074074074
+        },
+        "right": {
+          "rgb_psnr_db": 23.554655581185123,
+          "depth_absrel": 0.07085350900888443,
+          "shared_rgb_fraction": 0.999176311728395,
+          "shared_stable_depth_fraction": 0.9570081018518518,
+          "coverage": 0.9992766203703703
+        },
+        "return": {
+          "rgb_psnr_db": 23.273315617680073,
+          "depth_absrel": 0.06556139886379242,
+          "shared_rgb_fraction": 1.0,
+          "shared_stable_depth_fraction": 0.9545235339506173,
+          "coverage": 1.0
+        }
+      }
+    },
+    {
+      "case": "lcm-matched",
+      "bank": 2,
+      "renoise_sha256": [
+        "a1d453ba6def82cb45a317ff9906218d809054badfb31168f17aef137a0f870e",
+        "de6cf39dcfea1cec83b7a22667d71b4622bd2b019f7ed19f9dbd1f36c69fdc23",
+        "8eb21a9457d70e3f947d004b8f48753e079a4dec0a1292ede6b8a87660d72e79"
+      ],
+      "timesteps": [
+        823.343505859375,
+        490.1929626464844,
+        89.99684143066406,
+        3.3230559825897217
+      ],
+      "sigmas": [
+        5.695816993713379,
+        1.5662671327590942,
+        0.32124626636505127,
+        0.060796722769737244
+      ],
+      "sampling_decode_seconds": 2.0030170856043696,
+      "scene": "paris-boulevard-painted-0",
+      "family": "paris-boulevard",
+      "depth_scale": 1.0417808294296265,
+      "editable_psnr_db": 20.269323105581655,
+      "outside_psnr_db": 20.59519602282024,
+      "blend_gradient_mae_8bit": 2.315326278659612,
+      "views": {
+        "left": {
+          "rgb_psnr_db": 22.60361583484217,
+          "depth_absrel": 0.14560337364673615,
+          "shared_rgb_fraction": 0.9977623456790123,
+          "shared_stable_depth_fraction": 0.9619965277777778,
+          "coverage": 0.9993190586419753
+        },
+        "forward": {
+          "rgb_psnr_db": 21.485271534463596,
+          "depth_absrel": 0.1485070139169693,
+          "shared_rgb_fraction": 0.9926060956790124,
+          "shared_stable_depth_fraction": 0.95265625,
+          "coverage": 0.9969926697530864
+        },
+        "right": {
+          "rgb_psnr_db": 22.950772264524826,
+          "depth_absrel": 0.16242259740829468,
+          "shared_rgb_fraction": 0.9993016975308642,
+          "shared_stable_depth_fraction": 0.9657889660493827,
+          "coverage": 0.9997318672839506
+        },
+        "return": {
+          "rgb_psnr_db": 23.544223207161092,
+          "depth_absrel": 0.14873144030570984,
+          "shared_rgb_fraction": 1.0,
+          "shared_stable_depth_fraction": 0.9621836419753086,
+          "coverage": 1.0
+        }
+      }
+    },
+    {
+      "case": "lcm-mse",
+      "bank": 0,
+      "renoise_sha256": [
+        "6fa5b31ba9f2fb7c688bfb5ac6e6ce80835392fe1f5c01c863d1878b66c0dfe5",
+        "ddc2adb3212aaad8065a0f445b45a2f0a0efb425fc502c65d967e2ef00264219",
+        "aa1073259bd13f22bc147db65816c08bc75f76bfbe0cea085131ee3c6652dd9b"
+      ],
+      "timesteps": [
+        823.343505859375,
+        619,
+        419,
+        219
+      ],
+      "sigmas": [
+        5.695816993713379,
+        2.447300672531128,
+        1.2391762733459473,
+        0.617596447467804
+      ],
+      "sampling_decode_seconds": 1.964308445341885,
+      "scene": "paris-boulevard-painted-0",
+      "family": "paris-boulevard",
+      "depth_scale": 0.8614202737808228,
+      "editable_psnr_db": 18.312164532939942,
+      "outside_psnr_db": 18.36553404484183,
+      "blend_gradient_mae_8bit": 2.3400617283950615,
+      "views": {
+        "left": {
+          "rgb_psnr_db": 21.082885389143158,
+          "depth_absrel": 0.09645918011665344,
+          "shared_rgb_fraction": 0.9975887345679012,
+          "shared_stable_depth_fraction": 0.9510590277777777,
+          "coverage": 0.9986496913580247
+        },
+        "forward": {
+          "rgb_psnr_db": 21.902464227610658,
+          "depth_absrel": 0.09955893456935883,
+          "shared_rgb_fraction": 0.9926292438271604,
+          "shared_stable_depth_fraction": 0.9427488425925926,
+          "coverage": 0.9961902006172839
+        },
+        "right": {
+          "rgb_psnr_db": 22.030110025598017,
+          "depth_absrel": 0.1152571439743042,
+          "shared_rgb_fraction": 0.9992418981481481,
+          "shared_stable_depth_fraction": 0.9558506944444445,
+          "coverage": 0.9994347993827161
+        },
+        "return": {
+          "rgb_psnr_db": 22.52342037691371,
+          "depth_absrel": 0.09830554574728012,
+          "shared_rgb_fraction": 1.0,
+          "shared_stable_depth_fraction": 0.9523418209876543,
+          "coverage": 1.0
+        }
+      }
+    },
+    {
+      "case": "lcm-mse",
+      "bank": 1,
+      "renoise_sha256": [
+        "19261fdfcf4bd35ed8937e8da22b4d77410e5e9a6065189eb213dd097d9a0a94",
+        "8d75c6cb083b763dc457b16a5f06ec3fa9ff4c99f2c345a32eb99fb8519798f5",
+        "6ec6b357633cf494d617c7c60c04185e3f46fbe5d984994cc06e254cc921ee87"
+      ],
+      "timesteps": [
+        823.343505859375,
+        619,
+        419,
+        219
+      ],
+      "sigmas": [
+        5.695816993713379,
+        2.447300672531128,
+        1.2391762733459473,
+        0.617596447467804
+      ],
+      "sampling_decode_seconds": 1.959289581514895,
+      "scene": "paris-boulevard-painted-0",
+      "family": "paris-boulevard",
+      "depth_scale": 1.0013453960418701,
+      "editable_psnr_db": 17.625627794327663,
+      "outside_psnr_db": 17.94250645977616,
+      "blend_gradient_mae_8bit": 2.59847442680776,
+      "views": {
+        "left": {
+          "rgb_psnr_db": 19.79719803375658,
+          "depth_absrel": 0.12850528955459595,
+          "shared_rgb_fraction": 0.9976851851851852,
+          "shared_stable_depth_fraction": 0.954116512345679,
+          "coverage": 0.999110725308642
+        },
+        "forward": {
+          "rgb_psnr_db": 20.664933359635327,
+          "depth_absrel": 0.13215909898281097,
+          "shared_rgb_fraction": 0.9931500771604939,
+          "shared_stable_depth_fraction": 0.9459606481481482,
+          "coverage": 0.9979726080246913
+        },
+        "right": {
+          "rgb_psnr_db": 21.05550519214861,
+          "depth_absrel": 0.14749781787395477,
+          "shared_rgb_fraction": 0.9992708333333333,
+          "shared_stable_depth_fraction": 0.9562789351851851,
+          "coverage": 0.9995023148148148
+        },
+        "return": {
+          "rgb_psnr_db": 20.98534247527603,
+          "depth_absrel": 0.13130010664463043,
+          "shared_rgb_fraction": 1.0,
+          "shared_stable_depth_fraction": 0.955054012345679,
+          "coverage": 1.0
+        }
+      }
+    },
+    {
+      "case": "lcm-mse",
+      "bank": 2,
+      "renoise_sha256": [
+        "a1d453ba6def82cb45a317ff9906218d809054badfb31168f17aef137a0f870e",
+        "de6cf39dcfea1cec83b7a22667d71b4622bd2b019f7ed19f9dbd1f36c69fdc23",
+        "8eb21a9457d70e3f947d004b8f48753e079a4dec0a1292ede6b8a87660d72e79"
+      ],
+      "timesteps": [
+        823.343505859375,
+        619,
+        419,
+        219
+      ],
+      "sigmas": [
+        5.695816993713379,
+        2.447300672531128,
+        1.2391762733459473,
+        0.617596447467804
+      ],
+      "sampling_decode_seconds": 2.0008132560178638,
+      "scene": "paris-boulevard-painted-0",
+      "family": "paris-boulevard",
+      "depth_scale": 1.1389985084533691,
+      "editable_psnr_db": 17.993156021874746,
+      "outside_psnr_db": 18.178942541707357,
+      "blend_gradient_mae_8bit": 2.444700176366843,
+      "views": {
+        "left": {
+          "rgb_psnr_db": 20.2982049475635,
+          "depth_absrel": 0.13361519575119019,
+          "shared_rgb_fraction": 0.997380401234568,
+          "shared_stable_depth_fraction": 0.945925925925926,
+          "coverage": 0.9986458333333333
+        },
+        "forward": {
+          "rgb_psnr_db": 21.338300934826016,
+          "depth_absrel": 0.12635140120983124,
+          "shared_rgb_fraction": 0.9925771604938272,
+          "shared_stable_depth_fraction": 0.9393441358024691,
+          "coverage": 0.9968904320987654
+        },
+        "right": {
+          "rgb_psnr_db": 21.106834331056593,
+          "depth_absrel": 0.14828741550445557,
+          "shared_rgb_fraction": 0.9989737654320988,
+          "shared_stable_depth_fraction": 0.9519212962962963,
+          "coverage": 0.9991820987654321
+        },
+        "return": {
+          "rgb_psnr_db": 21.642745424860696,
+          "depth_absrel": 0.13084949553012848,
+          "shared_rgb_fraction": 1.0,
+          "shared_stable_depth_fraction": 0.9487056327160494,
+          "coverage": 1.0
+        }
+      }
+    },
+    {
+      "case": "euler",
+      "bank": null,
+      "renoise_sha256": [],
+      "timesteps": [
+        823.343505859375,
+        490.1929626464844,
+        89.99684143066406,
+        3.3230559825897217
+      ],
+      "sigmas": [
+        5.695816993713379,
+        1.5662671327590942,
+        0.32124626636505127,
+        0.060796722769737244
+      ],
+      "sampling_decode_seconds": 2.343127374537289,
+      "scene": "paris-boulevard-painted-1",
+      "family": "paris-boulevard",
+      "depth_scale": 0.9379752278327942,
+      "editable_psnr_db": 20.160103797751333,
+      "outside_psnr_db": 20.24977787904545,
+      "blend_gradient_mae_8bit": 3.119994121105232,
+      "views": {
+        "left": {
+          "rgb_psnr_db": 20.642310088651662,
+          "depth_absrel": 0.2591572105884552,
+          "shared_rgb_fraction": 0.9994328703703703,
+          "shared_stable_depth_fraction": 0.947602237654321,
+          "coverage": 0.9997241512345679
+        },
+        "forward": {
+          "rgb_psnr_db": 20.86334005388813,
+          "depth_absrel": 0.17087924480438232,
+          "shared_rgb_fraction": 0.9629861111111111,
+          "shared_stable_depth_fraction": 0.8993557098765432,
+          "coverage": 0.9642592592592593
+        },
+        "right": {
+          "rgb_psnr_db": 21.48549563526406,
+          "depth_absrel": 0.2585166096687317,
+          "shared_rgb_fraction": 0.9999074074074074,
+          "shared_stable_depth_fraction": 0.9403742283950617,
+          "coverage": 0.9999074074074074
+        },
+        "return": {
+          "rgb_psnr_db": 23.97556470360535,
+          "depth_absrel": 0.2162569761276245,
+          "shared_rgb_fraction": 1.0,
+          "shared_stable_depth_fraction": 0.9261496913580247,
+          "coverage": 1.0
+        }
+      }
+    },
+    {
+      "case": "lcm-huber",
+      "bank": 0,
+      "renoise_sha256": [
+        "a9be4a978bfa670e72a6a81690a98868a101b887cf2d70b7ecd273cab9967e0d",
+        "50a590634420fffff791d83084c302f4b5d62cd4d22a7098ffb87ac3c350d3ec",
+        "e2e0e6f382dda26edd29d7c8b8bb324af67fb0ebce466364f32cb00891590ee7"
+      ],
+      "timesteps": [
+        823.343505859375,
+        619,
+        419,
+        219
+      ],
+      "sigmas": [
+        5.695816993713379,
+        2.447300672531128,
+        1.2391762733459473,
+        0.617596447467804
+      ],
+      "sampling_decode_seconds": 1.9069064408540726,
+      "scene": "paris-boulevard-painted-1",
+      "family": "paris-boulevard",
+      "depth_scale": 0.9700814485549927,
+      "editable_psnr_db": 20.318269419703057,
+      "outside_psnr_db": 20.4489935470189,
+      "blend_gradient_mae_8bit": 2.2771604938271603,
+      "views": {
+        "left": {
+          "rgb_psnr_db": 22.900859136818337,
+          "depth_absrel": 0.0480218380689621,
+          "shared_rgb_fraction": 0.9996103395061728,
+          "shared_stable_depth_fraction": 0.9918518518518519,
+          "coverage": 0.9997800925925926
+        },
+        "forward": {
+          "rgb_psnr_db": 24.214845036011162,
+          "depth_absrel": 0.061286307871341705,
+          "shared_rgb_fraction": 0.9955787037037037,
+          "shared_stable_depth_fraction": 0.9832735339506172,
+          "coverage": 0.9971604938271605
+        },
+        "right": {
+          "rgb_psnr_db": 24.3752569134099,
+          "depth_absrel": 0.08870559930801392,
+          "shared_rgb_fraction": 1.0,
+          "shared_stable_depth_fraction": 0.9803472222222223,
+          "coverage": 1.0
+        },
+        "return": {
+          "rgb_psnr_db": 23.972902372400515,
+          "depth_absrel": 0.06465894728899002,
+          "shared_rgb_fraction": 1.0,
+          "shared_stable_depth_fraction": 0.9857658179012345,
+          "coverage": 1.0
+        }
+      }
+    },
+    {
+      "case": "lcm-huber",
+      "bank": 1,
+      "renoise_sha256": [
+        "c35fe8068caa1243d4aea39e1eb761ff5c6ccbda846abdc0af878b210f8d94c7",
+        "f64e0a2f8e3149a8038bc3a4cb3b7686587d73cb5a72234538adc4bcf112a752",
+        "50aed383dbf3155d1e245bea78cf5d1ab0d4de9b8d06c9d37b127eb493e432d4"
+      ],
+      "timesteps": [
+        823.343505859375,
+        619,
+        419,
+        219
+      ],
+      "sigmas": [
+        5.695816993713379,
+        2.447300672531128,
+        1.2391762733459473,
+        0.617596447467804
+      ],
+      "sampling_decode_seconds": 1.9811560362577438,
+      "scene": "paris-boulevard-painted-1",
+      "family": "paris-boulevard",
+      "depth_scale": 0.9288981556892395,
+      "editable_psnr_db": 20.15101343646776,
+      "outside_psnr_db": 20.526028416109558,
+      "blend_gradient_mae_8bit": 2.3144150499706053,
+      "views": {
+        "left": {
+          "rgb_psnr_db": 21.826752690025014,
+          "depth_absrel": 0.12641502916812897,
+          "shared_rgb_fraction": 0.9996219135802469,
+          "shared_stable_depth_fraction": 0.9854224537037037,
+          "coverage": 0.999747299382716
+        },
+        "forward": {
+          "rgb_psnr_db": 23.045594366330434,
+          "depth_absrel": 0.0849907398223877,
+          "shared_rgb_fraction": 0.9963560956790124,
+          "shared_stable_depth_fraction": 0.9800733024691358,
+          "coverage": 0.9974826388888889
+        },
+        "right": {
+          "rgb_psnr_db": 23.805029375403628,
+          "depth_absrel": 0.11304697394371033,
+          "shared_rgb_fraction": 1.0,
+          "shared_stable_depth_fraction": 0.9730150462962963,
+          "coverage": 1.0
+        },
+        "return": {
+          "rgb_psnr_db": 23.0682246928875,
+          "depth_absrel": 0.08589477092027664,
+          "shared_rgb_fraction": 1.0,
+          "shared_stable_depth_fraction": 0.9818885030864197,
+          "coverage": 1.0
+        }
+      }
+    },
+    {
+      "case": "lcm-huber",
+      "bank": 2,
+      "renoise_sha256": [
+        "35f0d23e36df4f9e15f8992b7a01258eaeb9d4a769af4795607c667f60f95ec3",
+        "cfe61d19769c64d81356d0e6156a9dc8b615108d0074057e4626339d03ae1bdf",
+        "3a8e655a2f2f58187084f8ffb420c8b7e353dcd8bff423094d6710a1bb938cbd"
+      ],
+      "timesteps": [
+        823.343505859375,
+        619,
+        419,
+        219
+      ],
+      "sigmas": [
+        5.695816993713379,
+        2.447300672531128,
+        1.2391762733459473,
+        0.617596447467804
+      ],
+      "sampling_decode_seconds": 1.9722536280751228,
+      "scene": "paris-boulevard-painted-1",
+      "family": "paris-boulevard",
+      "depth_scale": 0.8933897614479065,
+      "editable_psnr_db": 20.82946468770468,
+      "outside_psnr_db": 21.19517476547099,
+      "blend_gradient_mae_8bit": 2.212854203409759,
+      "views": {
+        "left": {
+          "rgb_psnr_db": 22.835721210766593,
+          "depth_absrel": 0.07071081548929214,
+          "shared_rgb_fraction": 0.9996373456790123,
+          "shared_stable_depth_fraction": 0.9925077160493827,
+          "coverage": 0.9998070987654321
+        },
+        "forward": {
+          "rgb_psnr_db": 23.70852770786631,
+          "depth_absrel": 0.06075020134449005,
+          "shared_rgb_fraction": 0.9966222993827161,
+          "shared_stable_depth_fraction": 0.9872125771604938,
+          "coverage": 0.9980208333333334
+        },
+        "right": {
+          "rgb_psnr_db": 24.70893568091009,
+          "depth_absrel": 0.07594878226518631,
+          "shared_rgb_fraction": 0.9998726851851852,
+          "shared_stable_depth_fraction": 0.9821604938271605,
+          "coverage": 0.9998726851851852
+        },
+        "return": {
+          "rgb_psnr_db": 23.908716570339227,
+          "depth_absrel": 0.06181619316339493,
+          "shared_rgb_fraction": 1.0,
+          "shared_stable_depth_fraction": 0.9886728395061728,
+          "coverage": 1.0
+        }
+      }
+    },
+    {
+      "case": "lcm-matched",
+      "bank": 0,
+      "renoise_sha256": [
+        "a9be4a978bfa670e72a6a81690a98868a101b887cf2d70b7ecd273cab9967e0d",
+        "50a590634420fffff791d83084c302f4b5d62cd4d22a7098ffb87ac3c350d3ec",
+        "e2e0e6f382dda26edd29d7c8b8bb324af67fb0ebce466364f32cb00891590ee7"
+      ],
+      "timesteps": [
+        823.343505859375,
+        490.1929626464844,
+        89.99684143066406,
+        3.3230559825897217
+      ],
+      "sigmas": [
+        5.695816993713379,
+        1.5662671327590942,
+        0.32124626636505127,
+        0.060796722769737244
+      ],
+      "sampling_decode_seconds": 2.029406984336674,
+      "scene": "paris-boulevard-painted-1",
+      "family": "paris-boulevard",
+      "depth_scale": 0.9510524272918701,
+      "editable_psnr_db": 23.178880430961087,
+      "outside_psnr_db": 23.678561182317715,
+      "blend_gradient_mae_8bit": 2.234003527336861,
+      "views": {
+        "left": {
+          "rgb_psnr_db": 25.360098430962733,
+          "depth_absrel": 0.045952100306749344,
+          "shared_rgb_fraction": 0.9996045524691358,
+          "shared_stable_depth_fraction": 0.9938252314814815,
+          "coverage": 0.9998090277777778
+        },
+        "forward": {
+          "rgb_psnr_db": 25.425302424459776,
+          "depth_absrel": 0.05248541757464409,
+          "shared_rgb_fraction": 0.9965547839506173,
+          "shared_stable_depth_fraction": 0.9876755401234568,
+          "coverage": 0.9983371913580247
+        },
+        "right": {
+          "rgb_psnr_db": 26.473837992689525,
+          "depth_absrel": 0.06337291747331619,
+          "shared_rgb_fraction": 1.0,
+          "shared_stable_depth_fraction": 0.983971836419753,
+          "coverage": 1.0
+        },
+        "return": {
+          "rgb_psnr_db": 26.032921378129615,
+          "depth_absrel": 0.053208913654088974,
+          "shared_rgb_fraction": 1.0,
+          "shared_stable_depth_fraction": 0.9898611111111111,
+          "coverage": 1.0
+        }
+      }
+    },
+    {
+      "case": "lcm-matched",
+      "bank": 1,
+      "renoise_sha256": [
+        "c35fe8068caa1243d4aea39e1eb761ff5c6ccbda846abdc0af878b210f8d94c7",
+        "f64e0a2f8e3149a8038bc3a4cb3b7686587d73cb5a72234538adc4bcf112a752",
+        "50aed383dbf3155d1e245bea78cf5d1ab0d4de9b8d06c9d37b127eb493e432d4"
+      ],
+      "timesteps": [
+        823.343505859375,
+        490.1929626464844,
+        89.99684143066406,
+        3.3230559825897217
+      ],
+      "sigmas": [
+        5.695816993713379,
+        1.5662671327590942,
+        0.32124626636505127,
+        0.060796722769737244
+      ],
+      "sampling_decode_seconds": 2.4272021455690265,
+      "scene": "paris-boulevard-painted-1",
+      "family": "paris-boulevard",
+      "depth_scale": 0.9180836081504822,
+      "editable_psnr_db": 22.933862452403723,
+      "outside_psnr_db": 23.519094602486497,
+      "blend_gradient_mae_8bit": 2.27603468547913,
+      "views": {
+        "left": {
+          "rgb_psnr_db": 24.99749889629556,
+          "depth_absrel": 0.07505500316619873,
+          "shared_rgb_fraction": 0.9996296296296296,
+          "shared_stable_depth_fraction": 0.9930131172839506,
+          "coverage": 0.9997453703703704
+        },
+        "forward": {
+          "rgb_psnr_db": 25.365353964649326,
+          "depth_absrel": 0.055629074573516846,
+          "shared_rgb_fraction": 0.9965721450617284,
+          "shared_stable_depth_fraction": 0.9867071759259259,
+          "coverage": 0.997818287037037
+        },
+        "right": {
+          "rgb_psnr_db": 26.01222189008675,
+          "depth_absrel": 0.06171158701181412,
+          "shared_rgb_fraction": 1.0,
+          "shared_stable_depth_fraction": 0.9835976080246913,
+          "coverage": 1.0
+        },
+        "return": {
+          "rgb_psnr_db": 25.611052876997704,
+          "depth_absrel": 0.05640343204140663,
+          "shared_rgb_fraction": 1.0,
+          "shared_stable_depth_fraction": 0.9891242283950618,
+          "coverage": 1.0
+        }
+      }
+    },
+    {
+      "case": "lcm-matched",
+      "bank": 2,
+      "renoise_sha256": [
+        "35f0d23e36df4f9e15f8992b7a01258eaeb9d4a769af4795607c667f60f95ec3",
+        "cfe61d19769c64d81356d0e6156a9dc8b615108d0074057e4626339d03ae1bdf",
+        "3a8e655a2f2f58187084f8ffb420c8b7e353dcd8bff423094d6710a1bb938cbd"
+      ],
+      "timesteps": [
+        823.343505859375,
+        490.1929626464844,
+        89.99684143066406,
+        3.3230559825897217
+      ],
+      "sigmas": [
+        5.695816993713379,
+        1.5662671327590942,
+        0.32124626636505127,
+        0.060796722769737244
+      ],
+      "sampling_decode_seconds": 2.703370268456638,
+      "scene": "paris-boulevard-painted-1",
+      "family": "paris-boulevard",
+      "depth_scale": 0.902395486831665,
+      "editable_psnr_db": 23.221778268072846,
+      "outside_psnr_db": 24.049215297589903,
+      "blend_gradient_mae_8bit": 2.1688183421516753,
+      "views": {
+        "left": {
+          "rgb_psnr_db": 25.2145121180544,
+          "depth_absrel": 0.04155728220939636,
+          "shared_rgb_fraction": 0.9996199845679012,
+          "shared_stable_depth_fraction": 0.9934066358024691,
+          "coverage": 0.9998148148148148
+        },
+        "forward": {
+          "rgb_psnr_db": 24.975252376941842,
+          "depth_absrel": 0.060431066900491714,
+          "shared_rgb_fraction": 0.9965663580246914,
+          "shared_stable_depth_fraction": 0.9877276234567901,
+          "coverage": 0.9983159722222222
+        },
+        "right": {
+          "rgb_psnr_db": 26.123651658778435,
+          "depth_absrel": 0.070721834897995,
+          "shared_rgb_fraction": 0.999994212962963,
+          "shared_stable_depth_fraction": 0.9816685956790123,
+          "coverage": 0.999994212962963
+        },
+        "return": {
+          "rgb_psnr_db": 25.31205199207349,
+          "depth_absrel": 0.06170806661248207,
+          "shared_rgb_fraction": 1.0,
+          "shared_stable_depth_fraction": 0.9894675925925925,
+          "coverage": 1.0
+        }
+      }
+    },
+    {
+      "case": "lcm-mse",
+      "bank": 0,
+      "renoise_sha256": [
+        "a9be4a978bfa670e72a6a81690a98868a101b887cf2d70b7ecd273cab9967e0d",
+        "50a590634420fffff791d83084c302f4b5d62cd4d22a7098ffb87ac3c350d3ec",
+        "e2e0e6f382dda26edd29d7c8b8bb324af67fb0ebce466364f32cb00891590ee7"
+      ],
+      "timesteps": [
+        823.343505859375,
+        619,
+        419,
+        219
+      ],
+      "sigmas": [
+        5.695816993713379,
+        2.447300672531128,
+        1.2391762733459473,
+        0.617596447467804
+      ],
+      "sampling_decode_seconds": 2.226332754828036,
+      "scene": "paris-boulevard-painted-1",
+      "family": "paris-boulevard",
+      "depth_scale": 0.9883840084075928,
+      "editable_psnr_db": 20.96751864666441,
+      "outside_psnr_db": 21.102400760787425,
+      "blend_gradient_mae_8bit": 2.1335097001763668,
+      "views": {
+        "left": {
+          "rgb_psnr_db": 23.724365281442484,
+          "depth_absrel": 0.03328939899802208,
+          "shared_rgb_fraction": 0.999537037037037,
+          "shared_stable_depth_fraction": 0.991346450617284,
+          "coverage": 0.9995679012345678
+        },
+        "forward": {
+          "rgb_psnr_db": 25.197747363595482,
+          "depth_absrel": 0.049157507717609406,
+          "shared_rgb_fraction": 0.9959104938271605,
+          "shared_stable_depth_fraction": 0.9829726080246913,
+          "coverage": 0.9967901234567901
+        },
+        "right": {
+          "rgb_psnr_db": 24.890428524588284,
+          "depth_absrel": 0.08252772688865662,
+          "shared_rgb_fraction": 1.0,
+          "shared_stable_depth_fraction": 0.9785532407407408,
+          "coverage": 1.0
+        },
+        "return": {
+          "rgb_psnr_db": 24.545226629312626,
+          "depth_absrel": 0.054457880556583405,
+          "shared_rgb_fraction": 1.0,
+          "shared_stable_depth_fraction": 0.9851813271604938,
+          "coverage": 1.0
+        }
+      }
+    },
+    {
+      "case": "lcm-mse",
+      "bank": 1,
+      "renoise_sha256": [
+        "c35fe8068caa1243d4aea39e1eb761ff5c6ccbda846abdc0af878b210f8d94c7",
+        "f64e0a2f8e3149a8038bc3a4cb3b7686587d73cb5a72234538adc4bcf112a752",
+        "50aed383dbf3155d1e245bea78cf5d1ab0d4de9b8d06c9d37b127eb493e432d4"
+      ],
+      "timesteps": [
+        823.343505859375,
+        619,
+        419,
+        219
+      ],
+      "sigmas": [
+        5.695816993713379,
+        2.447300672531128,
+        1.2391762733459473,
+        0.617596447467804
+      ],
+      "sampling_decode_seconds": 1.997394459322095,
+      "scene": "paris-boulevard-painted-1",
+      "family": "paris-boulevard",
+      "depth_scale": 0.8971374034881592,
+      "editable_psnr_db": 20.809815204787174,
+      "outside_psnr_db": 21.411669365431845,
+      "blend_gradient_mae_8bit": 2.1548030570252794,
+      "views": {
+        "left": {
+          "rgb_psnr_db": 22.596049445578718,
+          "depth_absrel": 0.14353737235069275,
+          "shared_rgb_fraction": 0.9996045524691358,
+          "shared_stable_depth_fraction": 0.9882542438271605,
+          "coverage": 0.9997318672839506
+        },
+        "forward": {
+          "rgb_psnr_db": 22.85159528513173,
+          "depth_absrel": 0.11852669715881348,
+          "shared_rgb_fraction": 0.9947993827160494,
+          "shared_stable_depth_fraction": 0.9775231481481481,
+          "coverage": 0.9958449074074074
+        },
+        "right": {
+          "rgb_psnr_db": 24.02363969709038,
+          "depth_absrel": 0.13449440896511078,
+          "shared_rgb_fraction": 1.0,
+          "shared_stable_depth_fraction": 0.9735744598765432,
+          "coverage": 1.0
+        },
+        "return": {
+          "rgb_psnr_db": 23.197990465239403,
+          "depth_absrel": 0.12333957105875015,
+          "shared_rgb_fraction": 1.0,
+          "shared_stable_depth_fraction": 0.980065586419753,
+          "coverage": 1.0
+        }
+      }
+    },
+    {
+      "case": "lcm-mse",
+      "bank": 2,
+      "renoise_sha256": [
+        "35f0d23e36df4f9e15f8992b7a01258eaeb9d4a769af4795607c667f60f95ec3",
+        "cfe61d19769c64d81356d0e6156a9dc8b615108d0074057e4626339d03ae1bdf",
+        "3a8e655a2f2f58187084f8ffb420c8b7e353dcd8bff423094d6710a1bb938cbd"
+      ],
+      "timesteps": [
+        823.343505859375,
+        619,
+        419,
+        219
+      ],
+      "sigmas": [
+        5.695816993713379,
+        2.447300672531128,
+        1.2391762733459473,
+        0.617596447467804
+      ],
+      "sampling_decode_seconds": 1.9819007562473416,
+      "scene": "paris-boulevard-painted-1",
+      "family": "paris-boulevard",
+      "depth_scale": 0.9144092798233032,
+      "editable_psnr_db": 21.170941377280545,
+      "outside_psnr_db": 21.653768551491986,
+      "blend_gradient_mae_8bit": 2.151810699588477,
+      "views": {
+        "left": {
+          "rgb_psnr_db": 23.406209029945494,
+          "depth_absrel": 0.05649763345718384,
+          "shared_rgb_fraction": 0.999639274691358,
+          "shared_stable_depth_fraction": 0.9907426697530864,
+          "coverage": 0.9997762345679012
+        },
+        "forward": {
+          "rgb_psnr_db": 23.95163240167365,
+          "depth_absrel": 0.05951262637972832,
+          "shared_rgb_fraction": 0.9965895061728395,
+          "shared_stable_depth_fraction": 0.9852719907407408,
+          "coverage": 0.9978587962962963
+        },
+        "right": {
+          "rgb_psnr_db": 24.77149413833545,
+          "depth_absrel": 0.07145791500806808,
+          "shared_rgb_fraction": 0.9998804012345679,
+          "shared_stable_depth_fraction": 0.9796547067901235,
+          "coverage": 0.9998804012345679
+        },
+        "return": {
+          "rgb_psnr_db": 23.925208588574193,
+          "depth_absrel": 0.0594639889895916,
+          "shared_rgb_fraction": 1.0,
+          "shared_stable_depth_fraction": 0.9871431327160494,
+          "coverage": 1.0
+        }
+      }
+    },
+    {
+      "case": "euler",
+      "bank": null,
+      "renoise_sha256": [],
+      "timesteps": [
+        823.343505859375,
+        490.1929626464844,
+        89.99684143066406,
+        3.3230559825897217
+      ],
+      "sigmas": [
+        5.695816993713379,
+        1.5662671327590942,
+        0.32124626636505127,
+        0.060796722769737244
+      ],
+      "sampling_decode_seconds": 2.143488150089979,
+      "scene": "times-square-photo-0",
+      "family": "times-square",
+      "depth_scale": 0.8949768543243408,
+      "editable_psnr_db": 20.1345228211633,
+      "outside_psnr_db": 20.440877403097968,
+      "blend_gradient_mae_8bit": 2.6779805996472663,
+      "views": {
+        "left": {
+          "rgb_psnr_db": 17.60843175089694,
+          "depth_absrel": 0.26270100474357605,
+          "shared_rgb_fraction": 0.958996913580247,
+          "shared_stable_depth_fraction": 0.8471431327160494,
+          "coverage": 0.9680748456790124
+        },
+        "forward": {
+          "rgb_psnr_db": 20.28245102049794,
+          "depth_absrel": 0.13820962607860565,
+          "shared_rgb_fraction": 0.977037037037037,
+          "shared_stable_depth_fraction": 0.8466030092592592,
+          "coverage": 0.9808622685185185
+        },
+        "right": {
+          "rgb_psnr_db": 21.90712193128249,
+          "depth_absrel": 0.1447516530752182,
+          "shared_rgb_fraction": 0.964158950617284,
+          "shared_stable_depth_fraction": 0.8691261574074074,
+          "coverage": 0.9691319444444444
+        },
+        "return": {
+          "rgb_psnr_db": 23.158321941313353,
+          "depth_absrel": 0.14997221529483795,
+          "shared_rgb_fraction": 1.0,
+          "shared_stable_depth_fraction": 0.8720659722222223,
+          "coverage": 1.0
+        }
+      }
+    },
+    {
+      "case": "lcm-huber",
+      "bank": 0,
+      "renoise_sha256": [
+        "30a44491327e1e27aee5632de1c90cb1caf136b9a7e328247fd273513cdbc155",
+        "feefb55acd501e38b0492083b0c41960294b650e17719685af0e1576561bf638",
+        "7f800705f5f16643eafc17cc219c1b72345d03389468bfa1ec3a5d0e1e1574c6"
+      ],
+      "timesteps": [
+        823.343505859375,
+        619,
+        419,
+        219
+      ],
+      "sigmas": [
+        5.695816993713379,
+        2.447300672531128,
+        1.2391762733459473,
+        0.617596447467804
+      ],
+      "sampling_decode_seconds": 1.980832484550774,
+      "scene": "times-square-photo-0",
+      "family": "times-square",
+      "depth_scale": 1.0805398225784302,
+      "editable_psnr_db": 20.130636463034147,
+      "outside_psnr_db": 20.703275728080254,
+      "blend_gradient_mae_8bit": 2.0403615520282186,
+      "views": {
+        "left": {
+          "rgb_psnr_db": 18.254881152392272,
+          "depth_absrel": 0.5317089557647705,
+          "shared_rgb_fraction": 0.9621913580246914,
+          "shared_stable_depth_fraction": 0.8633950617283951,
+          "coverage": 0.9776041666666667
+        },
+        "forward": {
+          "rgb_psnr_db": 20.720655531743013,
+          "depth_absrel": 0.22884905338287354,
+          "shared_rgb_fraction": 0.9873283179012345,
+          "shared_stable_depth_fraction": 0.8750096450617284,
+          "coverage": 0.9914101080246913
+        },
+        "right": {
+          "rgb_psnr_db": 21.265246025118426,
+          "depth_absrel": 0.1641530990600586,
+          "shared_rgb_fraction": 0.9662962962962963,
+          "shared_stable_depth_fraction": 0.8915914351851851,
+          "coverage": 0.9787114197530864
+        },
+        "return": {
+          "rgb_psnr_db": 22.415676060184715,
+          "depth_absrel": 0.18113736808300018,
+          "shared_rgb_fraction": 1.0,
+          "shared_stable_depth_fraction": 0.8970216049382717,
+          "coverage": 1.0
+        }
+      }
+    },
+    {
+      "case": "lcm-huber",
+      "bank": 1,
+      "renoise_sha256": [
+        "501b0ae7a2d35d24f4bdd15a1f4b7714a33c08729ce74d271a83c9d2fd108224",
+        "bf9b21a18b2efc59c478d47d64c41cca8c91d88fbcf39d61e1f71609853eb879",
+        "649a756c4cade15547b7058a73c2474978c3379a0716ac73a4da0151a1392ba5"
+      ],
+      "timesteps": [
+        823.343505859375,
+        619,
+        419,
+        219
+      ],
+      "sigmas": [
+        5.695816993713379,
+        2.447300672531128,
+        1.2391762733459473,
+        0.617596447467804
+      ],
+      "sampling_decode_seconds": 1.9788369201123714,
+      "scene": "times-square-photo-0",
+      "family": "times-square",
+      "depth_scale": 1.0793941020965576,
+      "editable_psnr_db": 20.8123825258634,
+      "outside_psnr_db": 21.30134661368714,
+      "blend_gradient_mae_8bit": 1.987795414462081,
+      "views": {
+        "left": {
+          "rgb_psnr_db": 19.975427805578544,
+          "depth_absrel": 0.21580271422863007,
+          "shared_rgb_fraction": 0.9623013117283951,
+          "shared_stable_depth_fraction": 0.8664178240740741,
+          "coverage": 0.9759239969135802
+        },
+        "forward": {
+          "rgb_psnr_db": 20.198381949858938,
+          "depth_absrel": 0.20964820683002472,
+          "shared_rgb_fraction": 0.9849286265432099,
+          "shared_stable_depth_fraction": 0.8763329475308642,
+          "coverage": 0.9890837191358025
+        },
+        "right": {
+          "rgb_psnr_db": 21.971070758915076,
+          "depth_absrel": 0.16421860456466675,
+          "shared_rgb_fraction": 0.9649093364197531,
+          "shared_stable_depth_fraction": 0.8880015432098766,
+          "coverage": 0.9756520061728395
+        },
+        "return": {
+          "rgb_psnr_db": 23.385473263966745,
+          "depth_absrel": 0.18029354512691498,
+          "shared_rgb_fraction": 1.0,
+          "shared_stable_depth_fraction": 0.899477237654321,
+          "coverage": 1.0
+        }
+      }
+    },
+    {
+      "case": "lcm-huber",
+      "bank": 2,
+      "renoise_sha256": [
+        "037682de67d89005c6aab29074ecb5154af48b102f5fb17c34de085f6032e468",
+        "c84dc87dec52db55f83b705e66392c5ac4599a61fd248b58fbb1791a261026b1",
+        "e36b23812974bd4d922d4c8e9b09ab1bcbd10f691fcc6925e3ae16c5ed86f424"
+      ],
+      "timesteps": [
+        823.343505859375,
+        619,
+        419,
+        219
+      ],
+      "sigmas": [
+        5.695816993713379,
+        2.447300672531128,
+        1.2391762733459473,
+        0.617596447467804
+      ],
+      "sampling_decode_seconds": 1.97669973410666,
+      "scene": "times-square-photo-0",
+      "family": "times-square",
+      "depth_scale": 1.2198009490966797,
+      "editable_psnr_db": 20.527830224921146,
+      "outside_psnr_db": 20.86631343058011,
+      "blend_gradient_mae_8bit": 1.8348177542621986,
+      "views": {
+        "left": {
+          "rgb_psnr_db": 19.039674111465924,
+          "depth_absrel": 0.2593044936656952,
+          "shared_rgb_fraction": 0.9624594907407408,
+          "shared_stable_depth_fraction": 0.8621875,
+          "coverage": 0.9754475308641976
+        },
+        "forward": {
+          "rgb_psnr_db": 19.87273165822262,
+          "depth_absrel": 0.21870344877243042,
+          "shared_rgb_fraction": 0.9863715277777778,
+          "shared_stable_depth_fraction": 0.8745003858024691,
+          "coverage": 0.990264274691358
+        },
+        "right": {
+          "rgb_psnr_db": 21.670771802150387,
+          "depth_absrel": 0.1637040078639984,
+          "shared_rgb_fraction": 0.9667959104938272,
+          "shared_stable_depth_fraction": 0.8909722222222223,
+          "coverage": 0.9777449845679013
+        },
+        "return": {
+          "rgb_psnr_db": 23.39262154482899,
+          "depth_absrel": 0.18748733401298523,
+          "shared_rgb_fraction": 1.0,
+          "shared_stable_depth_fraction": 0.8970814043209877,
+          "coverage": 1.0
+        }
+      }
+    },
+    {
+      "case": "lcm-matched",
+      "bank": 0,
+      "renoise_sha256": [
+        "30a44491327e1e27aee5632de1c90cb1caf136b9a7e328247fd273513cdbc155",
+        "feefb55acd501e38b0492083b0c41960294b650e17719685af0e1576561bf638",
+        "7f800705f5f16643eafc17cc219c1b72345d03389468bfa1ec3a5d0e1e1574c6"
+      ],
+      "timesteps": [
+        823.343505859375,
+        490.1929626464844,
+        89.99684143066406,
+        3.3230559825897217
+      ],
+      "sigmas": [
+        5.695816993713379,
+        1.5662671327590942,
+        0.32124626636505127,
+        0.060796722769737244
+      ],
+      "sampling_decode_seconds": 2.146244866773486,
+      "scene": "times-square-photo-0",
+      "family": "times-square",
+      "depth_scale": 1.2004245519638062,
+      "editable_psnr_db": 21.915967230167777,
+      "outside_psnr_db": 22.601150238726973,
+      "blend_gradient_mae_8bit": 1.9076837154614932,
+      "views": {
+        "left": {
+          "rgb_psnr_db": 18.76088156535589,
+          "depth_absrel": 0.694331705570221,
+          "shared_rgb_fraction": 0.9623726851851852,
+          "shared_stable_depth_fraction": 0.8619791666666666,
+          "coverage": 0.979596836419753
+        },
+        "forward": {
+          "rgb_psnr_db": 21.867947660255595,
+          "depth_absrel": 0.2623061537742615,
+          "shared_rgb_fraction": 0.9878819444444444,
+          "shared_stable_depth_fraction": 0.8733371913580247,
+          "coverage": 0.9923649691358025
+        },
+        "right": {
+          "rgb_psnr_db": 21.988235218860773,
+          "depth_absrel": 0.23127900063991547,
+          "shared_rgb_fraction": 0.9674652777777778,
+          "shared_stable_depth_fraction": 0.8913927469135803,
+          "coverage": 0.9822222222222222
+        },
+        "return": {
+          "rgb_psnr_db": 23.96385776050577,
+          "depth_absrel": 0.20234578847885132,
+          "shared_rgb_fraction": 1.0,
+          "shared_stable_depth_fraction": 0.8970196759259259,
+          "coverage": 1.0
+        }
+      }
+    },
+    {
+      "case": "lcm-matched",
+      "bank": 1,
+      "renoise_sha256": [
+        "501b0ae7a2d35d24f4bdd15a1f4b7714a33c08729ce74d271a83c9d2fd108224",
+        "bf9b21a18b2efc59c478d47d64c41cca8c91d88fbcf39d61e1f71609853eb879",
+        "649a756c4cade15547b7058a73c2474978c3379a0716ac73a4da0151a1392ba5"
+      ],
+      "timesteps": [
+        823.343505859375,
+        490.1929626464844,
+        89.99684143066406,
+        3.3230559825897217
+      ],
+      "sigmas": [
+        5.695816993713379,
+        1.5662671327590942,
+        0.32124626636505127,
+        0.060796722769737244
+      ],
+      "sampling_decode_seconds": 2.11399311106652,
+      "scene": "times-square-photo-0",
+      "family": "times-square",
+      "depth_scale": 1.3969950675964355,
+      "editable_psnr_db": 22.335918969726617,
+      "outside_psnr_db": 23.041616324774317,
+      "blend_gradient_mae_8bit": 1.955846560846561,
+      "views": {
+        "left": {
+          "rgb_psnr_db": 18.33945406720985,
+          "depth_absrel": 0.7105069756507874,
+          "shared_rgb_fraction": 0.9613560956790124,
+          "shared_stable_depth_fraction": 0.8587480709876543,
+          "coverage": 0.9827179783950617
+        },
+        "forward": {
+          "rgb_psnr_db": 20.861520816130977,
+          "depth_absrel": 0.37298715114593506,
+          "shared_rgb_fraction": 0.9894135802469136,
+          "shared_stable_depth_fraction": 0.8716145833333333,
+          "coverage": 0.994320987654321
+        },
+        "right": {
+          "rgb_psnr_db": 21.48404191181742,
+          "depth_absrel": 0.244784414768219,
+          "shared_rgb_fraction": 0.9664158950617284,
+          "shared_stable_depth_fraction": 0.8861381172839506,
+          "coverage": 0.984423225308642
+        },
+        "return": {
+          "rgb_psnr_db": 24.364439615146466,
+          "depth_absrel": 0.2664833962917328,
+          "shared_rgb_fraction": 1.0,
+          "shared_stable_depth_fraction": 0.8939274691358025,
+          "coverage": 1.0
+        }
+      }
+    },
+    {
+      "case": "lcm-matched",
+      "bank": 2,
+      "renoise_sha256": [
+        "037682de67d89005c6aab29074ecb5154af48b102f5fb17c34de085f6032e468",
+        "c84dc87dec52db55f83b705e66392c5ac4599a61fd248b58fbb1791a261026b1",
+        "e36b23812974bd4d922d4c8e9b09ab1bcbd10f691fcc6925e3ae16c5ed86f424"
+      ],
+      "timesteps": [
+        823.343505859375,
+        490.1929626464844,
+        89.99684143066406,
+        3.3230559825897217
+      ],
+      "sigmas": [
+        5.695816993713379,
+        1.5662671327590942,
+        0.32124626636505127,
+        0.060796722769737244
+      ],
+      "sampling_decode_seconds": 2.1219601277261972,
+      "scene": "times-square-photo-0",
+      "family": "times-square",
+      "depth_scale": 1.1133424043655396,
+      "editable_psnr_db": 22.160911352971596,
+      "outside_psnr_db": 22.681428414462577,
+      "blend_gradient_mae_8bit": 1.8440417401528513,
+      "views": {
+        "left": {
+          "rgb_psnr_db": 18.911870195278322,
+          "depth_absrel": 0.5243819355964661,
+          "shared_rgb_fraction": 0.9617399691358025,
+          "shared_stable_depth_fraction": 0.8639930555555555,
+          "coverage": 0.9774151234567902
+        },
+        "forward": {
+          "rgb_psnr_db": 21.43149962101438,
+          "depth_absrel": 0.19465789198875427,
+          "shared_rgb_fraction": 0.989639274691358,
+          "shared_stable_depth_fraction": 0.8764641203703704,
+          "coverage": 0.9944174382716049
+        },
+        "right": {
+          "rgb_psnr_db": 23.088867305243017,
+          "depth_absrel": 0.1322585940361023,
+          "shared_rgb_fraction": 0.9670466820987654,
+          "shared_stable_depth_fraction": 0.8949537037037038,
+          "coverage": 0.9791396604938272
+        },
+        "return": {
+          "rgb_psnr_db": 24.54661009977887,
+          "depth_absrel": 0.15468858182430267,
+          "shared_rgb_fraction": 1.0,
+          "shared_stable_depth_fraction": 0.8990760030864198,
+          "coverage": 1.0
+        }
+      }
+    },
+    {
+      "case": "lcm-mse",
+      "bank": 0,
+      "renoise_sha256": [
+        "30a44491327e1e27aee5632de1c90cb1caf136b9a7e328247fd273513cdbc155",
+        "feefb55acd501e38b0492083b0c41960294b650e17719685af0e1576561bf638",
+        "7f800705f5f16643eafc17cc219c1b72345d03389468bfa1ec3a5d0e1e1574c6"
+      ],
+      "timesteps": [
+        823.343505859375,
+        619,
+        419,
+        219
+      ],
+      "sigmas": [
+        5.695816993713379,
+        2.447300672531128,
+        1.2391762733459473,
+        0.617596447467804
+      ],
+      "sampling_decode_seconds": 2.0447967797517776,
+      "scene": "times-square-photo-0",
+      "family": "times-square",
+      "depth_scale": 1.4361765384674072,
+      "editable_psnr_db": 20.465215215775192,
+      "outside_psnr_db": 21.02537228666295,
+      "blend_gradient_mae_8bit": 1.9006025867136978,
+      "views": {
+        "left": {
+          "rgb_psnr_db": 17.525224090248667,
+          "depth_absrel": 0.807205080986023,
+          "shared_rgb_fraction": 0.9621990740740741,
+          "shared_stable_depth_fraction": 0.8633699845679013,
+          "coverage": 0.9845698302469136
+        },
+        "forward": {
+          "rgb_psnr_db": 19.421961972790434,
+          "depth_absrel": 0.47356337308883667,
+          "shared_rgb_fraction": 0.988695987654321,
+          "shared_stable_depth_fraction": 0.8757696759259259,
+          "coverage": 0.9938078703703703
+        },
+        "right": {
+          "rgb_psnr_db": 20.28836854783433,
+          "depth_absrel": 0.342824786901474,
+          "shared_rgb_fraction": 0.9654263117283951,
+          "shared_stable_depth_fraction": 0.8889525462962963,
+          "coverage": 0.9852430555555556
+        },
+        "return": {
+          "rgb_psnr_db": 22.736396343102932,
+          "depth_absrel": 0.3331930935382843,
+          "shared_rgb_fraction": 1.0,
+          "shared_stable_depth_fraction": 0.8981693672839506,
+          "coverage": 1.0
+        }
+      }
+    },
+    {
+      "case": "lcm-mse",
+      "bank": 1,
+      "renoise_sha256": [
+        "501b0ae7a2d35d24f4bdd15a1f4b7714a33c08729ce74d271a83c9d2fd108224",
+        "bf9b21a18b2efc59c478d47d64c41cca8c91d88fbcf39d61e1f71609853eb879",
+        "649a756c4cade15547b7058a73c2474978c3379a0716ac73a4da0151a1392ba5"
+      ],
+      "timesteps": [
+        823.343505859375,
+        619,
+        419,
+        219
+      ],
+      "sigmas": [
+        5.695816993713379,
+        2.447300672531128,
+        1.2391762733459473,
+        0.617596447467804
+      ],
+      "sampling_decode_seconds": 2.054570850916207,
+      "scene": "times-square-photo-0",
+      "family": "times-square",
+      "depth_scale": 1.315021276473999,
+      "editable_psnr_db": 20.946625605384845,
+      "outside_psnr_db": 21.36929064929257,
+      "blend_gradient_mae_8bit": 1.9015961199294533,
+      "views": {
+        "left": {
+          "rgb_psnr_db": 18.56673167053901,
+          "depth_absrel": 0.5919673442840576,
+          "shared_rgb_fraction": 0.9614641203703703,
+          "shared_stable_depth_fraction": 0.8641145833333334,
+          "coverage": 0.9816685956790123
+        },
+        "forward": {
+          "rgb_psnr_db": 20.357479835254484,
+          "depth_absrel": 0.34413179755210876,
+          "shared_rgb_fraction": 0.9897260802469136,
+          "shared_stable_depth_fraction": 0.878917824074074,
+          "coverage": 0.9941743827160494
+        },
+        "right": {
+          "rgb_psnr_db": 21.243299489851157,
+          "depth_absrel": 0.25865501165390015,
+          "shared_rgb_fraction": 0.9668441358024691,
+          "shared_stable_depth_fraction": 0.8938252314814815,
+          "coverage": 0.9839621913580247
+        },
+        "return": {
+          "rgb_psnr_db": 23.602886111576392,
+          "depth_absrel": 0.25237739086151123,
+          "shared_rgb_fraction": 1.0,
+          "shared_stable_depth_fraction": 0.9019540895061728,
+          "coverage": 1.0
+        }
+      }
+    },
+    {
+      "case": "lcm-mse",
+      "bank": 2,
+      "renoise_sha256": [
+        "037682de67d89005c6aab29074ecb5154af48b102f5fb17c34de085f6032e468",
+        "c84dc87dec52db55f83b705e66392c5ac4599a61fd248b58fbb1791a261026b1",
+        "e36b23812974bd4d922d4c8e9b09ab1bcbd10f691fcc6925e3ae16c5ed86f424"
+      ],
+      "timesteps": [
+        823.343505859375,
+        619,
+        419,
+        219
+      ],
+      "sigmas": [
+        5.695816993713379,
+        2.447300672531128,
+        1.2391762733459473,
+        0.617596447467804
+      ],
+      "sampling_decode_seconds": 2.001892788335681,
+      "scene": "times-square-photo-0",
+      "family": "times-square",
+      "depth_scale": 1.3576648235321045,
+      "editable_psnr_db": 20.74980235957412,
+      "outside_psnr_db": 21.047464868315163,
+      "blend_gradient_mae_8bit": 1.7564079952968843,
+      "views": {
+        "left": {
+          "rgb_psnr_db": 18.6464157518647,
+          "depth_absrel": 0.6267824172973633,
+          "shared_rgb_fraction": 0.961778549382716,
+          "shared_stable_depth_fraction": 0.8621701388888889,
+          "coverage": 0.9804533179012346
+        },
+        "forward": {
+          "rgb_psnr_db": 21.043362550521106,
+          "depth_absrel": 0.30434927344322205,
+          "shared_rgb_fraction": 0.9894502314814815,
+          "shared_stable_depth_fraction": 0.8765509259259259,
+          "coverage": 0.9941550925925926
+        },
+        "right": {
+          "rgb_psnr_db": 21.450030843462105,
+          "depth_absrel": 0.24885545670986176,
+          "shared_rgb_fraction": 0.9666377314814815,
+          "shared_stable_depth_fraction": 0.8929205246913581,
+          "coverage": 0.9828240740740741
+        },
+        "return": {
+          "rgb_psnr_db": 23.66475736422693,
+          "depth_absrel": 0.23037679493427277,
+          "shared_rgb_fraction": 1.0,
+          "shared_stable_depth_fraction": 0.8989853395061729,
+          "coverage": 1.0
+        }
+      }
+    },
+    {
+      "case": "euler",
+      "bank": null,
+      "renoise_sha256": [],
+      "timesteps": [
+        823.343505859375,
+        490.1929626464844,
+        89.99684143066406,
+        3.3230559825897217
+      ],
+      "sigmas": [
+        5.695816993713379,
+        1.5662671327590942,
+        0.32124626636505127,
+        0.060796722769737244
+      ],
+      "sampling_decode_seconds": 2.0603972589597106,
+      "scene": "times-square-photo-1",
+      "family": "times-square",
+      "depth_scale": 0.9238418340682983,
+      "editable_psnr_db": 20.368123738586274,
+      "outside_psnr_db": 20.29061263795924,
+      "blend_gradient_mae_8bit": 2.6443062904174015,
+      "views": {
+        "left": {
+          "rgb_psnr_db": 24.072401973675635,
+          "depth_absrel": 0.06844372302293777,
+          "shared_rgb_fraction": 0.9996662808641975,
+          "shared_stable_depth_fraction": 0.979741512345679,
+          "coverage": 0.9997260802469136
+        },
+        "forward": {
+          "rgb_psnr_db": 25.031734175198757,
+          "depth_absrel": 0.05866190418601036,
+          "shared_rgb_fraction": 0.9976832561728395,
+          "shared_stable_depth_fraction": 0.9824209104938272,
+          "coverage": 0.9977430555555555
+        },
+        "right": {
+          "rgb_psnr_db": 23.318051188561974,
+          "depth_absrel": 0.061427317559719086,
+          "shared_rgb_fraction": 0.9998398919753086,
+          "shared_stable_depth_fraction": 0.9813599537037037,
+          "coverage": 0.9999363425925926
+        },
+        "return": {
+          "rgb_psnr_db": 24.805598287569683,
+          "depth_absrel": 0.06374754011631012,
+          "shared_rgb_fraction": 1.0,
+          "shared_stable_depth_fraction": 0.9819907407407408,
+          "coverage": 1.0
+        }
+      }
+    },
+    {
+      "case": "lcm-huber",
+      "bank": 0,
+      "renoise_sha256": [
+        "dc4d5f8c5d8e3e2327a046464dabfc36b5ab15a16aac3e21c07e8986073aa14e",
+        "8c4a9d46fbeb7b1605aefc959ce7c61b63f1d50bc6cda85e36851e8d64a2909b",
+        "2aa53e11d4489b4b6b1afc116d8b2ca739dda7c53bec2c3a743b32a0467d1f63"
+      ],
+      "timesteps": [
+        823.343505859375,
+        619,
+        419,
+        219
+      ],
+      "sigmas": [
+        5.695816993713379,
+        2.447300672531128,
+        1.2391762733459473,
+        0.617596447467804
+      ],
+      "sampling_decode_seconds": 1.9632236436009407,
+      "scene": "times-square-photo-1",
+      "family": "times-square",
+      "depth_scale": 0.9294224977493286,
+      "editable_psnr_db": 19.01669202362523,
+      "outside_psnr_db": 19.18271185342434,
+      "blend_gradient_mae_8bit": 2.5544326866549087,
+      "views": {
+        "left": {
+          "rgb_psnr_db": 23.50615277433453,
+          "depth_absrel": 0.022502053529024124,
+          "shared_rgb_fraction": 0.999801311728395,
+          "shared_stable_depth_fraction": 0.9926350308641976,
+          "coverage": 0.9998746141975309
+        },
+        "forward": {
+          "rgb_psnr_db": 24.304685778675555,
+          "depth_absrel": 0.020006593316793442,
+          "shared_rgb_fraction": 0.9999382716049383,
+          "shared_stable_depth_fraction": 0.9911824845679013,
+          "coverage": 1.0
+        },
+        "right": {
+          "rgb_psnr_db": 21.61241235456909,
+          "depth_absrel": 0.023538095876574516,
+          "shared_rgb_fraction": 0.9998418209876543,
+          "shared_stable_depth_fraction": 0.99109375,
+          "coverage": 0.9999440586419753
+        },
+        "return": {
+          "rgb_psnr_db": 22.791688245665753,
+          "depth_absrel": 0.020272791385650635,
+          "shared_rgb_fraction": 1.0,
+          "shared_stable_depth_fraction": 0.9919328703703704,
+          "coverage": 1.0
+        }
+      }
+    },
+    {
+      "case": "lcm-huber",
+      "bank": 1,
+      "renoise_sha256": [
+        "ddc761ca2ee17d0377c5e5f576248a787e10a01fbc3dd99c2a033114685714ec",
+        "034340fe259893d37dd58e4c45c8a7d6c97aea74d848161dfcec64452b7b5dde",
+        "1ea13d37d89a374022a9705eb45e9c8b23da1b6c8ca1d77ac4b0b61c90c43b8c"
+      ],
+      "timesteps": [
+        823.343505859375,
+        619,
+        419,
+        219
+      ],
+      "sigmas": [
+        5.695816993713379,
+        2.447300672531128,
+        1.2391762733459473,
+        0.617596447467804
+      ],
+      "sampling_decode_seconds": 1.9633517256006598,
+      "scene": "times-square-photo-1",
+      "family": "times-square",
+      "depth_scale": 0.939859926700592,
+      "editable_psnr_db": 19.19016866515787,
+      "outside_psnr_db": 19.43393707346524,
+      "blend_gradient_mae_8bit": 2.668201058201058,
+      "views": {
+        "left": {
+          "rgb_psnr_db": 23.418597147048402,
+          "depth_absrel": 0.038720570504665375,
+          "shared_rgb_fraction": 0.9997878086419754,
+          "shared_stable_depth_fraction": 0.9851195987654321,
+          "coverage": 0.9998533950617284
+        },
+        "forward": {
+          "rgb_psnr_db": 24.39974791547526,
+          "depth_absrel": 0.03494132310152054,
+          "shared_rgb_fraction": 0.9981423611111111,
+          "shared_stable_depth_fraction": 0.9855497685185185,
+          "coverage": 0.9982040895061728
+        },
+        "right": {
+          "rgb_psnr_db": 22.368360857895745,
+          "depth_absrel": 0.04767829179763794,
+          "shared_rgb_fraction": 0.9998418209876543,
+          "shared_stable_depth_fraction": 0.9838290895061729,
+          "coverage": 0.999940200617284
+        },
+        "return": {
+          "rgb_psnr_db": 22.681612086189663,
+          "depth_absrel": 0.03951810672879219,
+          "shared_rgb_fraction": 1.0,
+          "shared_stable_depth_fraction": 0.9851658950617284,
+          "coverage": 1.0
+        }
+      }
+    },
+    {
+      "case": "lcm-huber",
+      "bank": 2,
+      "renoise_sha256": [
+        "06cd646fe101f2c08316c698f097db7bce5776359c6e7dcba26a618e2073408b",
+        "92901877a13ed537ee294b996b4638045a82efacd44a24b553134fea38529580",
+        "7289676329622e6e6da1881b5d75d3795a0029b729417ddd90c7ba8c8a61411a"
+      ],
+      "timesteps": [
+        823.343505859375,
+        619,
+        419,
+        219
+      ],
+      "sigmas": [
+        5.695816993713379,
+        2.447300672531128,
+        1.2391762733459473,
+        0.617596447467804
+      ],
+      "sampling_decode_seconds": 2.024177808314562,
+      "scene": "times-square-photo-1",
+      "family": "times-square",
+      "depth_scale": 0.8962922096252441,
+      "editable_psnr_db": 19.338612419793087,
+      "outside_psnr_db": 19.559458302117836,
+      "blend_gradient_mae_8bit": 2.157125220458554,
+      "views": {
+        "left": {
+          "rgb_psnr_db": 23.152669548478954,
+          "depth_absrel": 0.012818683870136738,
+          "shared_rgb_fraction": 0.9997858796296296,
+          "shared_stable_depth_fraction": 0.9938888888888889,
+          "coverage": 0.9998206018518518
+        },
+        "forward": {
+          "rgb_psnr_db": 24.334676836986034,
+          "depth_absrel": 0.013795227743685246,
+          "shared_rgb_fraction": 0.9999382716049383,
+          "shared_stable_depth_fraction": 0.9910648148148148,
+          "coverage": 1.0
+        },
+        "right": {
+          "rgb_psnr_db": 22.24162358706296,
+          "depth_absrel": 0.019467318430542946,
+          "shared_rgb_fraction": 0.999837962962963,
+          "shared_stable_depth_fraction": 0.9906539351851852,
+          "coverage": 0.9999286265432099
+        },
+        "return": {
+          "rgb_psnr_db": 22.85937577319524,
+          "depth_absrel": 0.014182443730533123,
+          "shared_rgb_fraction": 1.0,
+          "shared_stable_depth_fraction": 0.9917168209876543,
+          "coverage": 1.0
+        }
+      }
+    },
+    {
+      "case": "lcm-matched",
+      "bank": 0,
+      "renoise_sha256": [
+        "dc4d5f8c5d8e3e2327a046464dabfc36b5ab15a16aac3e21c07e8986073aa14e",
+        "8c4a9d46fbeb7b1605aefc959ce7c61b63f1d50bc6cda85e36851e8d64a2909b",
+        "2aa53e11d4489b4b6b1afc116d8b2ca739dda7c53bec2c3a743b32a0467d1f63"
+      ],
+      "timesteps": [
+        823.343505859375,
+        490.1929626464844,
+        89.99684143066406,
+        3.3230559825897217
+      ],
+      "sigmas": [
+        5.695816993713379,
+        1.5662671327590942,
+        0.32124626636505127,
+        0.060796722769737244
+      ],
+      "sampling_decode_seconds": 1.9858340416103601,
+      "scene": "times-square-photo-1",
+      "family": "times-square",
+      "depth_scale": 0.893470823764801,
+      "editable_psnr_db": 20.779920253738304,
+      "outside_psnr_db": 21.02210697654111,
+      "blend_gradient_mae_8bit": 2.1557760141093474,
+      "views": {
+        "left": {
+          "rgb_psnr_db": 25.218121641832603,
+          "depth_absrel": 0.02212638594210148,
+          "shared_rgb_fraction": 0.999783950617284,
+          "shared_stable_depth_fraction": 0.9937943672839507,
+          "coverage": 0.9998321759259259
+        },
+        "forward": {
+          "rgb_psnr_db": 26.08331121882314,
+          "depth_absrel": 0.02254970371723175,
+          "shared_rgb_fraction": 0.9999382716049383,
+          "shared_stable_depth_fraction": 0.9914583333333333,
+          "coverage": 1.0
+        },
+        "right": {
+          "rgb_psnr_db": 23.322872075196965,
+          "depth_absrel": 0.032755304127931595,
+          "shared_rgb_fraction": 0.9998418209876543,
+          "shared_stable_depth_fraction": 0.9917554012345678,
+          "coverage": 0.9999729938271605
+        },
+        "return": {
+          "rgb_psnr_db": 24.211788965553765,
+          "depth_absrel": 0.024006400257349014,
+          "shared_rgb_fraction": 1.0,
+          "shared_stable_depth_fraction": 0.9923283179012345,
+          "coverage": 1.0
+        }
+      }
+    },
+    {
+      "case": "lcm-matched",
+      "bank": 1,
+      "renoise_sha256": [
+        "ddc761ca2ee17d0377c5e5f576248a787e10a01fbc3dd99c2a033114685714ec",
+        "034340fe259893d37dd58e4c45c8a7d6c97aea74d848161dfcec64452b7b5dde",
+        "1ea13d37d89a374022a9705eb45e9c8b23da1b6c8ca1d77ac4b0b61c90c43b8c"
+      ],
+      "timesteps": [
+        823.343505859375,
+        490.1929626464844,
+        89.99684143066406,
+        3.3230559825897217
+      ],
+      "sigmas": [
+        5.695816993713379,
+        1.5662671327590942,
+        0.32124626636505127,
+        0.060796722769737244
+      ],
+      "sampling_decode_seconds": 2.004827686585486,
+      "scene": "times-square-photo-1",
+      "family": "times-square",
+      "depth_scale": 0.9126274585723877,
+      "editable_psnr_db": 21.27919108502868,
+      "outside_psnr_db": 21.95727629377671,
+      "blend_gradient_mae_8bit": 2.8660376249265136,
+      "views": {
+        "left": {
+          "rgb_psnr_db": 25.85298756811637,
+          "depth_absrel": 0.023170433938503265,
+          "shared_rgb_fraction": 0.9997993827160494,
+          "shared_stable_depth_fraction": 0.9938097993827161,
+          "coverage": 0.9998591820987655
+        },
+        "forward": {
+          "rgb_psnr_db": 25.406297632475013,
+          "depth_absrel": 0.020990360528230667,
+          "shared_rgb_fraction": 0.9998533950617284,
+          "shared_stable_depth_fraction": 0.9911439043209876,
+          "coverage": 0.9999151234567901
+        },
+        "right": {
+          "rgb_psnr_db": 23.99856287157124,
+          "depth_absrel": 0.02780936285853386,
+          "shared_rgb_fraction": 0.9998418209876543,
+          "shared_stable_depth_fraction": 0.9911400462962963,
+          "coverage": 0.999951774691358
+        },
+        "return": {
+          "rgb_psnr_db": 24.073971830407928,
+          "depth_absrel": 0.02174384519457817,
+          "shared_rgb_fraction": 1.0,
+          "shared_stable_depth_fraction": 0.9918132716049383,
+          "coverage": 1.0
+        }
+      }
+    },
+    {
+      "case": "lcm-matched",
+      "bank": 2,
+      "renoise_sha256": [
+        "06cd646fe101f2c08316c698f097db7bce5776359c6e7dcba26a618e2073408b",
+        "92901877a13ed537ee294b996b4638045a82efacd44a24b553134fea38529580",
+        "7289676329622e6e6da1881b5d75d3795a0029b729417ddd90c7ba8c8a61411a"
+      ],
+      "timesteps": [
+        823.343505859375,
+        490.1929626464844,
+        89.99684143066406,
+        3.3230559825897217
+      ],
+      "sigmas": [
+        5.695816993713379,
+        1.5662671327590942,
+        0.32124626636505127,
+        0.060796722769737244
+      ],
+      "sampling_decode_seconds": 1.9965815069153905,
+      "scene": "times-square-photo-1",
+      "family": "times-square",
+      "depth_scale": 0.9025421738624573,
+      "editable_psnr_db": 21.434170662434372,
+      "outside_psnr_db": 21.660019724909013,
+      "blend_gradient_mae_8bit": 1.932475014697237,
+      "views": {
+        "left": {
+          "rgb_psnr_db": 26.216408347277152,
+          "depth_absrel": 0.012783484533429146,
+          "shared_rgb_fraction": 0.9997935956790124,
+          "shared_stable_depth_fraction": 0.9938329475308642,
+          "coverage": 0.9998341049382716
+        },
+        "forward": {
+          "rgb_psnr_db": 26.955856828966613,
+          "depth_absrel": 0.014936089515686035,
+          "shared_rgb_fraction": 0.9999382716049383,
+          "shared_stable_depth_fraction": 0.9915432098765432,
+          "coverage": 1.0
+        },
+        "right": {
+          "rgb_psnr_db": 23.994009111081564,
+          "depth_absrel": 0.025707615539431572,
+          "shared_rgb_fraction": 0.9998418209876543,
+          "shared_stable_depth_fraction": 0.9917650462962962,
+          "coverage": 0.9999479166666667
+        },
+        "return": {
+          "rgb_psnr_db": 24.95505741124734,
+          "depth_absrel": 0.015557455830276012,
+          "shared_rgb_fraction": 1.0,
+          "shared_stable_depth_fraction": 0.9922665895061729,
+          "coverage": 1.0
+        }
+      }
+    },
+    {
+      "case": "lcm-mse",
+      "bank": 0,
+      "renoise_sha256": [
+        "dc4d5f8c5d8e3e2327a046464dabfc36b5ab15a16aac3e21c07e8986073aa14e",
+        "8c4a9d46fbeb7b1605aefc959ce7c61b63f1d50bc6cda85e36851e8d64a2909b",
+        "2aa53e11d4489b4b6b1afc116d8b2ca739dda7c53bec2c3a743b32a0467d1f63"
+      ],
+      "timesteps": [
+        823.343505859375,
+        619,
+        419,
+        219
+      ],
+      "sigmas": [
+        5.695816993713379,
+        2.447300672531128,
+        1.2391762733459473,
+        0.617596447467804
+      ],
+      "sampling_decode_seconds": 1.9940233053639531,
+      "scene": "times-square-photo-1",
+      "family": "times-square",
+      "depth_scale": 0.9173083901405334,
+      "editable_psnr_db": 19.106243592327647,
+      "outside_psnr_db": 19.276940494292816,
+      "blend_gradient_mae_8bit": 2.439262198706643,
+      "views": {
+        "left": {
+          "rgb_psnr_db": 23.41065765535266,
+          "depth_absrel": 0.020991867408156395,
+          "shared_rgb_fraction": 0.9997858796296296,
+          "shared_stable_depth_fraction": 0.9937770061728395,
+          "coverage": 0.9998321759259259
+        },
+        "forward": {
+          "rgb_psnr_db": 24.454768157292477,
+          "depth_absrel": 0.017491426318883896,
+          "shared_rgb_fraction": 0.9999363425925926,
+          "shared_stable_depth_fraction": 0.991244212962963,
+          "coverage": 0.9999980709876544
+        },
+        "right": {
+          "rgb_psnr_db": 21.662951400014467,
+          "depth_absrel": 0.024281898513436317,
+          "shared_rgb_fraction": 0.9998398919753086,
+          "shared_stable_depth_fraction": 0.9916261574074074,
+          "coverage": 0.9999344135802469
+        },
+        "return": {
+          "rgb_psnr_db": 22.814314410092322,
+          "depth_absrel": 0.019539037719368935,
+          "shared_rgb_fraction": 1.0,
+          "shared_stable_depth_fraction": 0.992139274691358,
+          "coverage": 1.0
+        }
+      }
+    },
+    {
+      "case": "lcm-mse",
+      "bank": 1,
+      "renoise_sha256": [
+        "ddc761ca2ee17d0377c5e5f576248a787e10a01fbc3dd99c2a033114685714ec",
+        "034340fe259893d37dd58e4c45c8a7d6c97aea74d848161dfcec64452b7b5dde",
+        "1ea13d37d89a374022a9705eb45e9c8b23da1b6c8ca1d77ac4b0b61c90c43b8c"
+      ],
+      "timesteps": [
+        823.343505859375,
+        619,
+        419,
+        219
+      ],
+      "sigmas": [
+        5.695816993713379,
+        2.447300672531128,
+        1.2391762733459473,
+        0.617596447467804
+      ],
+      "sampling_decode_seconds": 1.9998515648767352,
+      "scene": "times-square-photo-1",
+      "family": "times-square",
+      "depth_scale": 0.9638144969940186,
+      "editable_psnr_db": 19.283567831904445,
+      "outside_psnr_db": 19.491353171884754,
+      "blend_gradient_mae_8bit": 2.6152674897119343,
+      "views": {
+        "left": {
+          "rgb_psnr_db": 23.69876075371955,
+          "depth_absrel": 0.05382993072271347,
+          "shared_rgb_fraction": 0.9997550154320988,
+          "shared_stable_depth_fraction": 0.9825443672839507,
+          "coverage": 0.9998090277777778
+        },
+        "forward": {
+          "rgb_psnr_db": 24.53633979847187,
+          "depth_absrel": 0.04860452935099602,
+          "shared_rgb_fraction": 0.9989621913580247,
+          "shared_stable_depth_fraction": 0.9840760030864197,
+          "coverage": 0.9990219907407407
+        },
+        "right": {
+          "rgb_psnr_db": 22.343287370204592,
+          "depth_absrel": 0.070113405585289,
+          "shared_rgb_fraction": 0.9998244598765432,
+          "shared_stable_depth_fraction": 0.9803260030864197,
+          "coverage": 0.9999054783950617
+        },
+        "return": {
+          "rgb_psnr_db": 22.815780947008225,
+          "depth_absrel": 0.055420685559511185,
+          "shared_rgb_fraction": 1.0,
+          "shared_stable_depth_fraction": 0.9819618055555556,
+          "coverage": 1.0
+        }
+      }
+    },
+    {
+      "case": "lcm-mse",
+      "bank": 2,
+      "renoise_sha256": [
+        "06cd646fe101f2c08316c698f097db7bce5776359c6e7dcba26a618e2073408b",
+        "92901877a13ed537ee294b996b4638045a82efacd44a24b553134fea38529580",
+        "7289676329622e6e6da1881b5d75d3795a0029b729417ddd90c7ba8c8a61411a"
+      ],
+      "timesteps": [
+        823.343505859375,
+        619,
+        419,
+        219
+      ],
+      "sigmas": [
+        5.695816993713379,
+        2.447300672531128,
+        1.2391762733459473,
+        0.617596447467804
+      ],
+      "sampling_decode_seconds": 1.9585524508729577,
+      "scene": "times-square-photo-1",
+      "family": "times-square",
+      "depth_scale": 0.9438992738723755,
+      "editable_psnr_db": 19.362727472732146,
+      "outside_psnr_db": 19.67531818053516,
+      "blend_gradient_mae_8bit": 2.3940329218106995,
+      "views": {
+        "left": {
+          "rgb_psnr_db": 23.13417731020174,
+          "depth_absrel": 0.01829219050705433,
+          "shared_rgb_fraction": 0.9997588734567902,
+          "shared_stable_depth_fraction": 0.9937172067901234,
+          "coverage": 0.9998167438271605
+        },
+        "forward": {
+          "rgb_psnr_db": 24.00840130562862,
+          "depth_absrel": 0.02069295197725296,
+          "shared_rgb_fraction": 0.9999382716049383,
+          "shared_stable_depth_fraction": 0.9912133487654321,
+          "coverage": 0.999994212962963
+        },
+        "right": {
+          "rgb_psnr_db": 22.141485942040575,
+          "depth_absrel": 0.029962539672851562,
+          "shared_rgb_fraction": 0.9998418209876543,
+          "shared_stable_depth_fraction": 0.9915798611111111,
+          "coverage": 0.9999247685185185
+        },
+        "return": {
+          "rgb_psnr_db": 22.647369485282685,
+          "depth_absrel": 0.021654944866895676,
+          "shared_rgb_fraction": 1.0,
+          "shared_stable_depth_fraction": 0.992133487654321,
+          "coverage": 1.0
+        }
+      }
+    },
+    {
+      "case": "euler",
+      "bank": null,
+      "renoise_sha256": [],
+      "timesteps": [
+        823.343505859375,
+        490.1929626464844,
+        89.99684143066406,
+        3.3230559825897217
+      ],
+      "sigmas": [
+        5.695816993713379,
+        1.5662671327590942,
+        0.32124626636505127,
+        0.060796722769737244
+      ],
+      "sampling_decode_seconds": 2.07685337215662,
+      "scene": "times-square-painted-0",
+      "family": "times-square",
+      "depth_scale": 1.3375924825668335,
+      "editable_psnr_db": 21.261915554894948,
+      "outside_psnr_db": 21.884214403196218,
+      "blend_gradient_mae_8bit": 3.0691446208112874,
+      "views": {
+        "left": {
+          "rgb_psnr_db": 19.8066731356855,
+          "depth_absrel": 0.2665943503379822,
+          "shared_rgb_fraction": 0.997241512345679,
+          "shared_stable_depth_fraction": 0.9178510802469135,
+          "coverage": 0.9986342592592593
+        },
+        "forward": {
+          "rgb_psnr_db": 19.512016019332112,
+          "depth_absrel": 0.2160942405462265,
+          "shared_rgb_fraction": 0.9823360339506173,
+          "shared_stable_depth_fraction": 0.8953800154320988,
+          "coverage": 0.982403549382716
+        },
+        "right": {
+          "rgb_psnr_db": 20.83121278837307,
+          "depth_absrel": 0.2557152211666107,
+          "shared_rgb_fraction": 0.998474151234568,
+          "shared_stable_depth_fraction": 0.9149884259259259,
+          "coverage": 0.9985551697530864
+        },
+        "return": {
+          "rgb_psnr_db": 23.516759202173585,
+          "depth_absrel": 0.24325792491436005,
+          "shared_rgb_fraction": 1.0,
+          "shared_stable_depth_fraction": 0.9134413580246914,
+          "coverage": 1.0
+        }
+      }
+    },
+    {
+      "case": "lcm-huber",
+      "bank": 0,
+      "renoise_sha256": [
+        "bb5cc56c8d975bd4f14b83ea5299103b3b4bdc8d0cb9f29eae7245606c384993",
+        "886e68bec9904c9b91ca4212623735627853ebdefae5adb693e24a1fcb797c96",
+        "0ec4a09749c51262551bf456018d155b2cd18296fad2d1a880c3ad02dc37f9fd"
+      ],
+      "timesteps": [
+        823.343505859375,
+        619,
+        419,
+        219
+      ],
+      "sigmas": [
+        5.695816993713379,
+        2.447300672531128,
+        1.2391762733459473,
+        0.617596447467804
+      ],
+      "sampling_decode_seconds": 1.9107136083766818,
+      "scene": "times-square-painted-0",
+      "family": "times-square",
+      "depth_scale": 0.9643994569778442,
+      "editable_psnr_db": 20.80174037789555,
+      "outside_psnr_db": 21.730745249990235,
+      "blend_gradient_mae_8bit": 2.608665490887713,
+      "views": {
+        "left": {
+          "rgb_psnr_db": 22.59376850452703,
+          "depth_absrel": 0.04695163294672966,
+          "shared_rgb_fraction": 0.9966203703703703,
+          "shared_stable_depth_fraction": 0.9531983024691358,
+          "coverage": 0.9971508487654321
+        },
+        "forward": {
+          "rgb_psnr_db": 22.792003016588893,
+          "depth_absrel": 0.04393506050109863,
+          "shared_rgb_fraction": 0.9982253086419753,
+          "shared_stable_depth_fraction": 0.9580864197530864,
+          "coverage": 0.998287037037037
+        },
+        "right": {
+          "rgb_psnr_db": 23.740282041360096,
+          "depth_absrel": 0.04217907041311264,
+          "shared_rgb_fraction": 0.999778163580247,
+          "shared_stable_depth_fraction": 0.9600675154320988,
+          "coverage": 0.9998842592592593
+        },
+        "return": {
+          "rgb_psnr_db": 22.64888723462604,
+          "depth_absrel": 0.04275979846715927,
+          "shared_rgb_fraction": 1.0,
+          "shared_stable_depth_fraction": 0.959832175925926,
+          "coverage": 1.0
+        }
+      }
+    },
+    {
+      "case": "lcm-huber",
+      "bank": 1,
+      "renoise_sha256": [
+        "4625afaf8c76e2dabe5da9e90b014b459797febb924bf4efa36a89bfc3a6cb3a",
+        "310afbbdb47e3de4240913cf78474ca30409f3ba1e7ad084da8c9fd0f8a2bd9e",
+        "039bc56fd9b5e750d60b317e34f6b0e59c41c50cb8feb26eaf7ddb54d1a88e67"
+      ],
+      "timesteps": [
+        823.343505859375,
+        619,
+        419,
+        219
+      ],
+      "sigmas": [
+        5.695816993713379,
+        2.447300672531128,
+        1.2391762733459473,
+        0.617596447467804
+      ],
+      "sampling_decode_seconds": 2.026102263480425,
+      "scene": "times-square-painted-0",
+      "family": "times-square",
+      "depth_scale": 0.934330940246582,
+      "editable_psnr_db": 20.74906700084823,
+      "outside_psnr_db": 21.28103633042788,
+      "blend_gradient_mae_8bit": 2.412848324514991,
+      "views": {
+        "left": {
+          "rgb_psnr_db": 22.46042285710205,
+          "depth_absrel": 0.10302291810512543,
+          "shared_rgb_fraction": 0.9926832561728395,
+          "shared_stable_depth_fraction": 0.9244039351851852,
+          "coverage": 0.993016975308642
+        },
+        "forward": {
+          "rgb_psnr_db": 23.349521161212902,
+          "depth_absrel": 0.09503732621669769,
+          "shared_rgb_fraction": 0.99859375,
+          "shared_stable_depth_fraction": 0.9352218364197531,
+          "coverage": 0.9986670524691358
+        },
+        "right": {
+          "rgb_psnr_db": 23.506394507952216,
+          "depth_absrel": 0.09920557588338852,
+          "shared_rgb_fraction": 0.9989351851851852,
+          "shared_stable_depth_fraction": 0.9323784722222223,
+          "coverage": 0.9990219907407407
+        },
+        "return": {
+          "rgb_psnr_db": 23.186619216440214,
+          "depth_absrel": 0.09618308395147324,
+          "shared_rgb_fraction": 1.0,
+          "shared_stable_depth_fraction": 0.9381925154320988,
+          "coverage": 1.0
+        }
+      }
+    },
+    {
+      "case": "lcm-huber",
+      "bank": 2,
+      "renoise_sha256": [
+        "6b2937a455a3a95ccdef2ede0cf839ad4fd9a8166edccaa3fbbf468e6f8d6a44",
+        "645f6bac83b30ee854ff15dd8c0f53aa1e1f0ccbdb19d68d113e040abd589bf6",
+        "ea3ced1f60219e3225efca0290b3719844c071989bd97ee3f8e192d639ec6599"
+      ],
+      "timesteps": [
+        823.343505859375,
+        619,
+        419,
+        219
+      ],
+      "sigmas": [
+        5.695816993713379,
+        2.447300672531128,
+        1.2391762733459473,
+        0.617596447467804
+      ],
+      "sampling_decode_seconds": 2.6842531207948923,
+      "scene": "times-square-painted-0",
+      "family": "times-square",
+      "depth_scale": 0.9703259468078613,
+      "editable_psnr_db": 21.125208997561195,
+      "outside_psnr_db": 21.70121752863306,
+      "blend_gradient_mae_8bit": 2.4590887713109937,
+      "views": {
+        "left": {
+          "rgb_psnr_db": 23.068983661103488,
+          "depth_absrel": 0.028750093653798103,
+          "shared_rgb_fraction": 0.9985493827160494,
+          "shared_stable_depth_fraction": 0.9679571759259259,
+          "coverage": 0.9999556327160494
+        },
+        "forward": {
+          "rgb_psnr_db": 24.006084313716155,
+          "depth_absrel": 0.02927633561193943,
+          "shared_rgb_fraction": 0.9999266975308642,
+          "shared_stable_depth_fraction": 0.9697318672839507,
+          "coverage": 1.0
+        },
+        "right": {
+          "rgb_psnr_db": 24.878443787044958,
+          "depth_absrel": 0.027555245906114578,
+          "shared_rgb_fraction": 0.9997935956790124,
+          "shared_stable_depth_fraction": 0.9688811728395061,
+          "coverage": 0.9999363425925926
+        },
+        "return": {
+          "rgb_psnr_db": 23.6770799147393,
+          "depth_absrel": 0.028825879096984863,
+          "shared_rgb_fraction": 1.0,
+          "shared_stable_depth_fraction": 0.9704668209876544,
+          "coverage": 1.0
+        }
+      }
+    },
+    {
+      "case": "lcm-matched",
+      "bank": 0,
+      "renoise_sha256": [
+        "bb5cc56c8d975bd4f14b83ea5299103b3b4bdc8d0cb9f29eae7245606c384993",
+        "886e68bec9904c9b91ca4212623735627853ebdefae5adb693e24a1fcb797c96",
+        "0ec4a09749c51262551bf456018d155b2cd18296fad2d1a880c3ad02dc37f9fd"
+      ],
+      "timesteps": [
+        823.343505859375,
+        490.1929626464844,
+        89.99684143066406,
+        3.3230559825897217
+      ],
+      "sigmas": [
+        5.695816993713379,
+        1.5662671327590942,
+        0.32124626636505127,
+        0.060796722769737244
+      ],
+      "sampling_decode_seconds": 1.9819415174424648,
+      "scene": "times-square-painted-0",
+      "family": "times-square",
+      "depth_scale": 0.9033712148666382,
+      "editable_psnr_db": 23.125164474853786,
+      "outside_psnr_db": 23.79158588493037,
+      "blend_gradient_mae_8bit": 2.2044415049970607,
+      "views": {
+        "left": {
+          "rgb_psnr_db": 25.147991647244012,
+          "depth_absrel": 0.0353410430252552,
+          "shared_rgb_fraction": 0.9966589506172839,
+          "shared_stable_depth_fraction": 0.9562905092592593,
+          "coverage": 0.9969000771604938
+        },
+        "forward": {
+          "rgb_psnr_db": 25.618192711056146,
+          "depth_absrel": 0.03312404081225395,
+          "shared_rgb_fraction": 0.9999189814814815,
+          "shared_stable_depth_fraction": 0.9615335648148148,
+          "coverage": 0.9999922839506172
+        },
+        "right": {
+          "rgb_psnr_db": 25.97012199889486,
+          "depth_absrel": 0.03738756105303764,
+          "shared_rgb_fraction": 0.9996624228395061,
+          "shared_stable_depth_fraction": 0.9607600308641975,
+          "coverage": 0.9998032407407408
+        },
+        "return": {
+          "rgb_psnr_db": 25.44486593475922,
+          "depth_absrel": 0.03279811516404152,
+          "shared_rgb_fraction": 1.0,
+          "shared_stable_depth_fraction": 0.9628240740740741,
+          "coverage": 1.0
+        }
+      }
+    },
+    {
+      "case": "lcm-matched",
+      "bank": 1,
+      "renoise_sha256": [
+        "4625afaf8c76e2dabe5da9e90b014b459797febb924bf4efa36a89bfc3a6cb3a",
+        "310afbbdb47e3de4240913cf78474ca30409f3ba1e7ad084da8c9fd0f8a2bd9e",
+        "039bc56fd9b5e750d60b317e34f6b0e59c41c50cb8feb26eaf7ddb54d1a88e67"
+      ],
+      "timesteps": [
+        823.343505859375,
+        490.1929626464844,
+        89.99684143066406,
+        3.3230559825897217
+      ],
+      "sigmas": [
+        5.695816993713379,
+        1.5662671327590942,
+        0.32124626636505127,
+        0.060796722769737244
+      ],
+      "sampling_decode_seconds": 1.9819105034694076,
+      "scene": "times-square-painted-0",
+      "family": "times-square",
+      "depth_scale": 0.9068336486816406,
+      "editable_psnr_db": 23.174450783182714,
+      "outside_psnr_db": 23.93826562716821,
+      "blend_gradient_mae_8bit": 2.1481893004115227,
+      "views": {
+        "left": {
+          "rgb_psnr_db": 24.007170858746285,
+          "depth_absrel": 0.06053770333528519,
+          "shared_rgb_fraction": 0.9944540895061729,
+          "shared_stable_depth_fraction": 0.9406655092592593,
+          "coverage": 0.9946913580246913
+        },
+        "forward": {
+          "rgb_psnr_db": 24.171712797737758,
+          "depth_absrel": 0.06609919667243958,
+          "shared_rgb_fraction": 0.9992380401234567,
+          "shared_stable_depth_fraction": 0.949002700617284,
+          "coverage": 0.9993113425925926
+        },
+        "right": {
+          "rgb_psnr_db": 24.781798062166228,
+          "depth_absrel": 0.07693735510110855,
+          "shared_rgb_fraction": 0.9988773148148148,
+          "shared_stable_depth_fraction": 0.9500289351851852,
+          "coverage": 0.9990046296296297
+        },
+        "return": {
+          "rgb_psnr_db": 25.063280105756782,
+          "depth_absrel": 0.06496935337781906,
+          "shared_rgb_fraction": 1.0,
+          "shared_stable_depth_fraction": 0.9514988425925925,
+          "coverage": 1.0
+        }
+      }
+    },
+    {
+      "case": "lcm-matched",
+      "bank": 2,
+      "renoise_sha256": [
+        "6b2937a455a3a95ccdef2ede0cf839ad4fd9a8166edccaa3fbbf468e6f8d6a44",
+        "645f6bac83b30ee854ff15dd8c0f53aa1e1f0ccbdb19d68d113e040abd589bf6",
+        "ea3ced1f60219e3225efca0290b3719844c071989bd97ee3f8e192d639ec6599"
+      ],
+      "timesteps": [
+        823.343505859375,
+        490.1929626464844,
+        89.99684143066406,
+        3.3230559825897217
+      ],
+      "sigmas": [
+        5.695816993713379,
+        1.5662671327590942,
+        0.32124626636505127,
+        0.060796722769737244
+      ],
+      "sampling_decode_seconds": 1.9855207186192274,
+      "scene": "times-square-painted-0",
+      "family": "times-square",
+      "depth_scale": 1.0681495666503906,
+      "editable_psnr_db": 23.10859971464788,
+      "outside_psnr_db": 23.614646635991402,
+      "blend_gradient_mae_8bit": 2.241360964138742,
+      "views": {
+        "left": {
+          "rgb_psnr_db": 24.05678822510792,
+          "depth_absrel": 0.10205681622028351,
+          "shared_rgb_fraction": 0.996971450617284,
+          "shared_stable_depth_fraction": 0.9328973765432099,
+          "coverage": 0.9980613425925926
+        },
+        "forward": {
+          "rgb_psnr_db": 24.626603162750463,
+          "depth_absrel": 0.0857696682214737,
+          "shared_rgb_fraction": 0.9967148919753086,
+          "shared_stable_depth_fraction": 0.9378182870370371,
+          "coverage": 0.9967881944444444
+        },
+        "right": {
+          "rgb_psnr_db": 25.624199985378997,
+          "depth_absrel": 0.09868283569812775,
+          "shared_rgb_fraction": 0.9997395833333333,
+          "shared_stable_depth_fraction": 0.9424961419753086,
+          "coverage": 0.9998958333333333
+        },
+        "return": {
+          "rgb_psnr_db": 25.48991016896936,
+          "depth_absrel": 0.08985496312379837,
+          "shared_rgb_fraction": 1.0,
+          "shared_stable_depth_fraction": 0.9407233796296296,
+          "coverage": 1.0
+        }
+      }
+    },
+    {
+      "case": "lcm-mse",
+      "bank": 0,
+      "renoise_sha256": [
+        "bb5cc56c8d975bd4f14b83ea5299103b3b4bdc8d0cb9f29eae7245606c384993",
+        "886e68bec9904c9b91ca4212623735627853ebdefae5adb693e24a1fcb797c96",
+        "0ec4a09749c51262551bf456018d155b2cd18296fad2d1a880c3ad02dc37f9fd"
+      ],
+      "timesteps": [
+        823.343505859375,
+        619,
+        419,
+        219
+      ],
+      "sigmas": [
+        5.695816993713379,
+        2.447300672531128,
+        1.2391762733459473,
+        0.617596447467804
+      ],
+      "sampling_decode_seconds": 1.9476248547434807,
+      "scene": "times-square-painted-0",
+      "family": "times-square",
+      "depth_scale": 1.195317029953003,
+      "editable_psnr_db": 20.976133040446726,
+      "outside_psnr_db": 21.876276389555315,
+      "blend_gradient_mae_8bit": 2.408609641387419,
+      "views": {
+        "left": {
+          "rgb_psnr_db": 21.787511197668216,
+          "depth_absrel": 0.1463608294725418,
+          "shared_rgb_fraction": 0.9964409722222223,
+          "shared_stable_depth_fraction": 0.939471450617284,
+          "coverage": 0.997139274691358
+        },
+        "forward": {
+          "rgb_psnr_db": 21.709030469298586,
+          "depth_absrel": 0.14059634506702423,
+          "shared_rgb_fraction": 0.9971527777777778,
+          "shared_stable_depth_fraction": 0.9462712191358025,
+          "coverage": 0.9972183641975308
+        },
+        "right": {
+          "rgb_psnr_db": 23.380280118769004,
+          "depth_absrel": 0.13030295073986053,
+          "shared_rgb_fraction": 0.9998109567901234,
+          "shared_stable_depth_fraction": 0.9510841049382716,
+          "coverage": 0.9999961419753086
+        },
+        "return": {
+          "rgb_psnr_db": 22.655089376721314,
+          "depth_absrel": 0.13930900394916534,
+          "shared_rgb_fraction": 1.0,
+          "shared_stable_depth_fraction": 0.9479282407407408,
+          "coverage": 1.0
+        }
+      }
+    },
+    {
+      "case": "lcm-mse",
+      "bank": 1,
+      "renoise_sha256": [
+        "4625afaf8c76e2dabe5da9e90b014b459797febb924bf4efa36a89bfc3a6cb3a",
+        "310afbbdb47e3de4240913cf78474ca30409f3ba1e7ad084da8c9fd0f8a2bd9e",
+        "039bc56fd9b5e750d60b317e34f6b0e59c41c50cb8feb26eaf7ddb54d1a88e67"
+      ],
+      "timesteps": [
+        823.343505859375,
+        619,
+        419,
+        219
+      ],
+      "sigmas": [
+        5.695816993713379,
+        2.447300672531128,
+        1.2391762733459473,
+        0.617596447467804
+      ],
+      "sampling_decode_seconds": 1.9679712997749448,
+      "scene": "times-square-painted-0",
+      "family": "times-square",
+      "depth_scale": 1.0678794384002686,
+      "editable_psnr_db": 20.66553629271999,
+      "outside_psnr_db": 21.141993769384225,
+      "blend_gradient_mae_8bit": 2.2534362139917694,
+      "views": {
+        "left": {
+          "rgb_psnr_db": 22.319699437410428,
+          "depth_absrel": 0.1072726920247078,
+          "shared_rgb_fraction": 0.9972723765432099,
+          "shared_stable_depth_fraction": 0.9279841820987654,
+          "coverage": 0.998233024691358
+        },
+        "forward": {
+          "rgb_psnr_db": 23.057017168055005,
+          "depth_absrel": 0.10638861358165741,
+          "shared_rgb_fraction": 0.9979301697530865,
+          "shared_stable_depth_fraction": 0.9300868055555556,
+          "coverage": 0.9980034722222222
+        },
+        "right": {
+          "rgb_psnr_db": 23.41634827648411,
+          "depth_absrel": 0.1114041730761528,
+          "shared_rgb_fraction": 0.999008487654321,
+          "shared_stable_depth_fraction": 0.9297839506172839,
+          "coverage": 0.9991685956790124
+        },
+        "return": {
+          "rgb_psnr_db": 23.127577377068604,
+          "depth_absrel": 0.10544309765100479,
+          "shared_rgb_fraction": 1.0,
+          "shared_stable_depth_fraction": 0.9335416666666667,
+          "coverage": 1.0
+        }
+      }
+    },
+    {
+      "case": "lcm-mse",
+      "bank": 2,
+      "renoise_sha256": [
+        "6b2937a455a3a95ccdef2ede0cf839ad4fd9a8166edccaa3fbbf468e6f8d6a44",
+        "645f6bac83b30ee854ff15dd8c0f53aa1e1f0ccbdb19d68d113e040abd589bf6",
+        "ea3ced1f60219e3225efca0290b3719844c071989bd97ee3f8e192d639ec6599"
+      ],
+      "timesteps": [
+        823.343505859375,
+        619,
+        419,
+        219
+      ],
+      "sigmas": [
+        5.695816993713379,
+        2.447300672531128,
+        1.2391762733459473,
+        0.617596447467804
+      ],
+      "sampling_decode_seconds": 1.9214309100061655,
+      "scene": "times-square-painted-0",
+      "family": "times-square",
+      "depth_scale": 1.0120785236358643,
+      "editable_psnr_db": 21.070100404719497,
+      "outside_psnr_db": 21.54647645402829,
+      "blend_gradient_mae_8bit": 2.2768342151675487,
+      "views": {
+        "left": {
+          "rgb_psnr_db": 23.12820353552961,
+          "depth_absrel": 0.06494025141000748,
+          "shared_rgb_fraction": 0.9985648148148148,
+          "shared_stable_depth_fraction": 0.9592091049382716,
+          "coverage": 0.9999864969135802
+        },
+        "forward": {
+          "rgb_psnr_db": 23.880349782864506,
+          "depth_absrel": 0.05685972794890404,
+          "shared_rgb_fraction": 0.9995196759259259,
+          "shared_stable_depth_fraction": 0.9635069444444444,
+          "coverage": 0.999591049382716
+        },
+        "right": {
+          "rgb_psnr_db": 24.851546041530614,
+          "depth_absrel": 0.06775809079408646,
+          "shared_rgb_fraction": 0.9998148148148148,
+          "shared_stable_depth_fraction": 0.95890625,
+          "coverage": 1.0
+        },
+        "return": {
+          "rgb_psnr_db": 23.725976205611218,
+          "depth_absrel": 0.060964956879615784,
+          "shared_rgb_fraction": 1.0,
+          "shared_stable_depth_fraction": 0.9618364197530864,
+          "coverage": 1.0
+        }
+      }
+    },
+    {
+      "case": "euler",
+      "bank": null,
+      "renoise_sha256": [],
+      "timesteps": [
+        823.343505859375,
+        490.1929626464844,
+        89.99684143066406,
+        3.3230559825897217
+      ],
+      "sigmas": [
+        5.695816993713379,
+        1.5662671327590942,
+        0.32124626636505127,
+        0.060796722769737244
+      ],
+      "sampling_decode_seconds": 2.4140724521130323,
+      "scene": "times-square-painted-1",
+      "family": "times-square",
+      "depth_scale": 1.0961647033691406,
+      "editable_psnr_db": 19.677445025103154,
+      "outside_psnr_db": 20.173029068110555,
+      "blend_gradient_mae_8bit": 3.7148177542621985,
+      "views": {
+        "left": {
+          "rgb_psnr_db": 20.891755008689024,
+          "depth_absrel": 0.1282772570848465,
+          "shared_rgb_fraction": 0.9897299382716049,
+          "shared_stable_depth_fraction": 0.8791087962962963,
+          "coverage": 0.9966512345679013
+        },
+        "forward": {
+          "rgb_psnr_db": 22.596786923308,
+          "depth_absrel": 0.07856319099664688,
+          "shared_rgb_fraction": 0.97515625,
+          "shared_stable_depth_fraction": 0.9208275462962963,
+          "coverage": 0.9863676697530864
+        },
+        "right": {
+          "rgb_psnr_db": 21.90911478456841,
+          "depth_absrel": 0.09209216386079788,
+          "shared_rgb_fraction": 1.0,
+          "shared_stable_depth_fraction": 0.9683564814814815,
+          "coverage": 1.0
+        },
+        "return": {
+          "rgb_psnr_db": 23.166620376545897,
+          "depth_absrel": 0.09025882929563522,
+          "shared_rgb_fraction": 1.0,
+          "shared_stable_depth_fraction": 0.9319386574074074,
+          "coverage": 1.0
+        }
+      }
+    },
+    {
+      "case": "lcm-huber",
+      "bank": 0,
+      "renoise_sha256": [
+        "d2427545613d637ce7a6c08ef4580f8a86bdbf5ecd299c8ae2decd2d29bd6ef9",
+        "75c4e6a86e9fab6f0b34299066a8c819ecaf95010328b3ecdfa3815241a2b3c4",
+        "7fb311da837f098caf2decb9e4f6279b42d737729997f6da3e5d65c183340273"
+      ],
+      "timesteps": [
+        823.343505859375,
+        619,
+        419,
+        219
+      ],
+      "sigmas": [
+        5.695816993713379,
+        2.447300672531128,
+        1.2391762733459473,
+        0.617596447467804
+      ],
+      "sampling_decode_seconds": 2.0730802975594997,
+      "scene": "times-square-painted-1",
+      "family": "times-square",
+      "depth_scale": 1.097764015197754,
+      "editable_psnr_db": 19.083297271099163,
+      "outside_psnr_db": 19.73785486014585,
+      "blend_gradient_mae_8bit": 3.0459024103468546,
+      "views": {
+        "left": {
+          "rgb_psnr_db": 20.457978675859593,
+          "depth_absrel": 0.1282024085521698,
+          "shared_rgb_fraction": 0.9902006172839506,
+          "shared_stable_depth_fraction": 0.8855729166666667,
+          "coverage": 0.99734375
+        },
+        "forward": {
+          "rgb_psnr_db": 21.529191975121435,
+          "depth_absrel": 0.11060479283332825,
+          "shared_rgb_fraction": 0.9762287808641975,
+          "shared_stable_depth_fraction": 0.9321103395061728,
+          "coverage": 0.9924247685185185
+        },
+        "right": {
+          "rgb_psnr_db": 21.42300019447084,
+          "depth_absrel": 0.09912712126970291,
+          "shared_rgb_fraction": 1.0,
+          "shared_stable_depth_fraction": 0.9818171296296296,
+          "coverage": 1.0
+        },
+        "return": {
+          "rgb_psnr_db": 21.68623859853327,
+          "depth_absrel": 0.11555047333240509,
+          "shared_rgb_fraction": 1.0,
+          "shared_stable_depth_fraction": 0.9430478395061729,
+          "coverage": 1.0
+        }
+      }
+    },
+    {
+      "case": "lcm-huber",
+      "bank": 1,
+      "renoise_sha256": [
+        "c246b03b49302098cc427ee8b790b066b4533076fa94ab594530914b69a983c4",
+        "605f989cfb4abed98bd3f7825707cc250e1d7f64ddbc9b2412824f1214f62f28",
+        "0073165fcbdb7678fbc1c6a71effaa15a49122cb64c3bf5aba66f734dce32743"
+      ],
+      "timesteps": [
+        823.343505859375,
+        619,
+        419,
+        219
+      ],
+      "sigmas": [
+        5.695816993713379,
+        2.447300672531128,
+        1.2391762733459473,
+        0.617596447467804
+      ],
+      "sampling_decode_seconds": 2.0242298655211926,
+      "scene": "times-square-painted-1",
+      "family": "times-square",
+      "depth_scale": 0.8778983354568481,
+      "editable_psnr_db": 18.74836300646702,
+      "outside_psnr_db": 19.43204778001977,
+      "blend_gradient_mae_8bit": 2.9471399176954733,
+      "views": {
+        "left": {
+          "rgb_psnr_db": 20.71407973973205,
+          "depth_absrel": 0.11620015650987625,
+          "shared_rgb_fraction": 0.9863213734567902,
+          "shared_stable_depth_fraction": 0.8737210648148148,
+          "coverage": 0.9923032407407407
+        },
+        "forward": {
+          "rgb_psnr_db": 21.24336082302942,
+          "depth_absrel": 0.10476944595575333,
+          "shared_rgb_fraction": 0.9715200617283951,
+          "shared_stable_depth_fraction": 0.9130999228395061,
+          "coverage": 0.9838368055555555
+        },
+        "right": {
+          "rgb_psnr_db": 21.29215476178043,
+          "depth_absrel": 0.1239839643239975,
+          "shared_rgb_fraction": 0.9995003858024691,
+          "shared_stable_depth_fraction": 0.9737094907407408,
+          "coverage": 0.9995003858024691
+        },
+        "return": {
+          "rgb_psnr_db": 21.18738841655695,
+          "depth_absrel": 0.10399932414293289,
+          "shared_rgb_fraction": 1.0,
+          "shared_stable_depth_fraction": 0.9273591820987654,
+          "coverage": 1.0
+        }
+      }
+    },
+    {
+      "case": "lcm-huber",
+      "bank": 2,
+      "renoise_sha256": [
+        "7c298c666a712d28469f5cfa038896961b1549aaffe8163bffb039eb958d1652",
+        "fe43c1269329714350a3fd8c126cf06795564c940d5e851ee48dce8fd8597b98",
+        "2e43fd254c81d8d98353746bc09818797a9cab94e9f2fb05364e340d418a7516"
+      ],
+      "timesteps": [
+        823.343505859375,
+        619,
+        419,
+        219
+      ],
+      "sigmas": [
+        5.695816993713379,
+        2.447300672531128,
+        1.2391762733459473,
+        0.617596447467804
+      ],
+      "sampling_decode_seconds": 1.9415131090208888,
+      "scene": "times-square-painted-1",
+      "family": "times-square",
+      "depth_scale": 0.9201421737670898,
+      "editable_psnr_db": 19.118452298318946,
+      "outside_psnr_db": 19.752491488144024,
+      "blend_gradient_mae_8bit": 2.8520047031158144,
+      "views": {
+        "left": {
+          "rgb_psnr_db": 20.702035464927597,
+          "depth_absrel": 0.1437145322561264,
+          "shared_rgb_fraction": 0.9781134259259259,
+          "shared_stable_depth_fraction": 0.8424151234567901,
+          "coverage": 0.9824768518518519
+        },
+        "forward": {
+          "rgb_psnr_db": 21.009101602127114,
+          "depth_absrel": 0.12709301710128784,
+          "shared_rgb_fraction": 0.9710590277777778,
+          "shared_stable_depth_fraction": 0.914332561728395,
+          "coverage": 0.9813348765432098
+        },
+        "right": {
+          "rgb_psnr_db": 21.51490531844864,
+          "depth_absrel": 0.15586689114570618,
+          "shared_rgb_fraction": 1.0,
+          "shared_stable_depth_fraction": 0.9706712962962963,
+          "coverage": 1.0
+        },
+        "return": {
+          "rgb_psnr_db": 21.55740932364431,
+          "depth_absrel": 0.14312411844730377,
+          "shared_rgb_fraction": 1.0,
+          "shared_stable_depth_fraction": 0.9246238425925926,
+          "coverage": 1.0
+        }
+      }
+    },
+    {
+      "case": "lcm-matched",
+      "bank": 0,
+      "renoise_sha256": [
+        "d2427545613d637ce7a6c08ef4580f8a86bdbf5ecd299c8ae2decd2d29bd6ef9",
+        "75c4e6a86e9fab6f0b34299066a8c819ecaf95010328b3ecdfa3815241a2b3c4",
+        "7fb311da837f098caf2decb9e4f6279b42d737729997f6da3e5d65c183340273"
+      ],
+      "timesteps": [
+        823.343505859375,
+        490.1929626464844,
+        89.99684143066406,
+        3.3230559825897217
+      ],
+      "sigmas": [
+        5.695816993713379,
+        1.5662671327590942,
+        0.32124626636505127,
+        0.060796722769737244
+      ],
+      "sampling_decode_seconds": 2.3978830380365252,
+      "scene": "times-square-painted-1",
+      "family": "times-square",
+      "depth_scale": 0.9664638042449951,
+      "editable_psnr_db": 20.960452264621622,
+      "outside_psnr_db": 21.568006544353537,
+      "blend_gradient_mae_8bit": 2.815573192239859,
+      "views": {
+        "left": {
+          "rgb_psnr_db": 21.450031697305842,
+          "depth_absrel": 0.10365544259548187,
+          "shared_rgb_fraction": 0.9886149691358025,
+          "shared_stable_depth_fraction": 0.8566145833333333,
+          "coverage": 0.9950848765432099
+        },
+        "forward": {
+          "rgb_psnr_db": 23.54575713818559,
+          "depth_absrel": 0.07773149013519287,
+          "shared_rgb_fraction": 0.9726099537037037,
+          "shared_stable_depth_fraction": 0.9160127314814814,
+          "coverage": 0.9853915895061729
+        },
+        "right": {
+          "rgb_psnr_db": 23.78076157347347,
+          "depth_absrel": 0.0719129741191864,
+          "shared_rgb_fraction": 0.9999922839506172,
+          "shared_stable_depth_fraction": 0.9764236111111111,
+          "coverage": 0.9999922839506172
+        },
+        "return": {
+          "rgb_psnr_db": 23.867165027373815,
+          "depth_absrel": 0.09109978377819061,
+          "shared_rgb_fraction": 1.0,
+          "shared_stable_depth_fraction": 0.9313213734567901,
+          "coverage": 1.0
+        }
+      }
+    },
+    {
+      "case": "lcm-matched",
+      "bank": 1,
+      "renoise_sha256": [
+        "c246b03b49302098cc427ee8b790b066b4533076fa94ab594530914b69a983c4",
+        "605f989cfb4abed98bd3f7825707cc250e1d7f64ddbc9b2412824f1214f62f28",
+        "0073165fcbdb7678fbc1c6a71effaa15a49122cb64c3bf5aba66f734dce32743"
+      ],
+      "timesteps": [
+        823.343505859375,
+        490.1929626464844,
+        89.99684143066406,
+        3.3230559825897217
+      ],
+      "sigmas": [
+        5.695816993713379,
+        1.5662671327590942,
+        0.32124626636505127,
+        0.060796722769737244
+      ],
+      "sampling_decode_seconds": 2.418947396799922,
+      "scene": "times-square-painted-1",
+      "family": "times-square",
+      "depth_scale": 0.8539993762969971,
+      "editable_psnr_db": 20.864371078111233,
+      "outside_psnr_db": 21.637360523710928,
+      "blend_gradient_mae_8bit": 2.9118283362727806,
+      "views": {
+        "left": {
+          "rgb_psnr_db": 22.890387244603186,
+          "depth_absrel": 0.06858088076114655,
+          "shared_rgb_fraction": 0.9803510802469135,
+          "shared_stable_depth_fraction": 0.8462943672839506,
+          "coverage": 0.9844907407407407
+        },
+        "forward": {
+          "rgb_psnr_db": 23.963458696659362,
+          "depth_absrel": 0.0557069405913353,
+          "shared_rgb_fraction": 0.9718344907407407,
+          "shared_stable_depth_fraction": 0.9069039351851852,
+          "coverage": 0.9793499228395062
+        },
+        "right": {
+          "rgb_psnr_db": 24.174796219544916,
+          "depth_absrel": 0.05736583098769188,
+          "shared_rgb_fraction": 0.9999961419753086,
+          "shared_stable_depth_fraction": 0.9720158179012346,
+          "coverage": 0.9999961419753086
+        },
+        "return": {
+          "rgb_psnr_db": 23.359675443656037,
+          "depth_absrel": 0.057698339223861694,
+          "shared_rgb_fraction": 1.0,
+          "shared_stable_depth_fraction": 0.9234780092592593,
+          "coverage": 1.0
+        }
+      }
+    },
+    {
+      "case": "lcm-matched",
+      "bank": 2,
+      "renoise_sha256": [
+        "7c298c666a712d28469f5cfa038896961b1549aaffe8163bffb039eb958d1652",
+        "fe43c1269329714350a3fd8c126cf06795564c940d5e851ee48dce8fd8597b98",
+        "2e43fd254c81d8d98353746bc09818797a9cab94e9f2fb05364e340d418a7516"
+      ],
+      "timesteps": [
+        823.343505859375,
+        490.1929626464844,
+        89.99684143066406,
+        3.3230559825897217
+      ],
+      "sigmas": [
+        5.695816993713379,
+        1.5662671327590942,
+        0.32124626636505127,
+        0.060796722769737244
+      ],
+      "sampling_decode_seconds": 2.1393175097182393,
+      "scene": "times-square-painted-1",
+      "family": "times-square",
+      "depth_scale": 0.8147426843643188,
+      "editable_psnr_db": 21.052888018713908,
+      "outside_psnr_db": 21.669487331270858,
+      "blend_gradient_mae_8bit": 2.7422457378012934,
+      "views": {
+        "left": {
+          "rgb_psnr_db": 21.747818760021815,
+          "depth_absrel": 0.10310710221529007,
+          "shared_rgb_fraction": 0.9882465277777778,
+          "shared_stable_depth_fraction": 0.873070987654321,
+          "coverage": 0.9954938271604938
+        },
+        "forward": {
+          "rgb_psnr_db": 23.864226394822218,
+          "depth_absrel": 0.06000656634569168,
+          "shared_rgb_fraction": 0.9699575617283951,
+          "shared_stable_depth_fraction": 0.9021180555555556,
+          "coverage": 0.9752237654320988
+        },
+        "right": {
+          "rgb_psnr_db": 23.748162098248997,
+          "depth_absrel": 0.0754711702466011,
+          "shared_rgb_fraction": 0.999994212962963,
+          "shared_stable_depth_fraction": 0.9723726851851852,
+          "coverage": 0.999994212962963
+        },
+        "return": {
+          "rgb_psnr_db": 23.772551081062765,
+          "depth_absrel": 0.07315076887607574,
+          "shared_rgb_fraction": 1.0,
+          "shared_stable_depth_fraction": 0.9227854938271605,
+          "coverage": 1.0
+        }
+      }
+    },
+    {
+      "case": "lcm-mse",
+      "bank": 0,
+      "renoise_sha256": [
+        "d2427545613d637ce7a6c08ef4580f8a86bdbf5ecd299c8ae2decd2d29bd6ef9",
+        "75c4e6a86e9fab6f0b34299066a8c819ecaf95010328b3ecdfa3815241a2b3c4",
+        "7fb311da837f098caf2decb9e4f6279b42d737729997f6da3e5d65c183340273"
+      ],
+      "timesteps": [
+        823.343505859375,
+        619,
+        419,
+        219
+      ],
+      "sigmas": [
+        5.695816993713379,
+        2.447300672531128,
+        1.2391762733459473,
+        0.617596447467804
+      ],
+      "sampling_decode_seconds": 2.3690773276612163,
+      "scene": "times-square-painted-1",
+      "family": "times-square",
+      "depth_scale": 1.3014662265777588,
+      "editable_psnr_db": 18.943403832458984,
+      "outside_psnr_db": 19.59411998596743,
+      "blend_gradient_mae_8bit": 2.82777189888301,
+      "views": {
+        "left": {
+          "rgb_psnr_db": 19.616029907173335,
+          "depth_absrel": 0.2130938321352005,
+          "shared_rgb_fraction": 0.9919791666666666,
+          "shared_stable_depth_fraction": 0.8916898148148148,
+          "coverage": 0.9999787808641976
+        },
+        "forward": {
+          "rgb_psnr_db": 19.778454109191088,
+          "depth_absrel": 0.18734170496463776,
+          "shared_rgb_fraction": 0.9767168209876543,
+          "shared_stable_depth_fraction": 0.9310165895061728,
+          "coverage": 0.9938715277777778
+        },
+        "right": {
+          "rgb_psnr_db": 20.473014263836706,
+          "depth_absrel": 0.19118466973304749,
+          "shared_rgb_fraction": 0.9999864969135802,
+          "shared_stable_depth_fraction": 0.9760513117283951,
+          "coverage": 0.9999864969135802
+        },
+        "return": {
+          "rgb_psnr_db": 21.34786017374539,
+          "depth_absrel": 0.2050057202577591,
+          "shared_rgb_fraction": 1.0,
+          "shared_stable_depth_fraction": 0.9431423611111112,
+          "coverage": 1.0
+        }
+      }
+    },
+    {
+      "case": "lcm-mse",
+      "bank": 1,
+      "renoise_sha256": [
+        "c246b03b49302098cc427ee8b790b066b4533076fa94ab594530914b69a983c4",
+        "605f989cfb4abed98bd3f7825707cc250e1d7f64ddbc9b2412824f1214f62f28",
+        "0073165fcbdb7678fbc1c6a71effaa15a49122cb64c3bf5aba66f734dce32743"
+      ],
+      "timesteps": [
+        823.343505859375,
+        619,
+        419,
+        219
+      ],
+      "sigmas": [
+        5.695816993713379,
+        2.447300672531128,
+        1.2391762733459473,
+        0.617596447467804
+      ],
+      "sampling_decode_seconds": 2.6620759526267648,
+      "scene": "times-square-painted-1",
+      "family": "times-square",
+      "depth_scale": 1.0927925109863281,
+      "editable_psnr_db": 18.697056874658745,
+      "outside_psnr_db": 19.219351763590133,
+      "blend_gradient_mae_8bit": 2.7592181069958848,
+      "views": {
+        "left": {
+          "rgb_psnr_db": 19.596525773318845,
+          "depth_absrel": 0.18227647244930267,
+          "shared_rgb_fraction": 0.9917052469135802,
+          "shared_stable_depth_fraction": 0.8959953703703704,
+          "coverage": 0.9996720679012345
+        },
+        "forward": {
+          "rgb_psnr_db": 20.36706606964458,
+          "depth_absrel": 0.15917295217514038,
+          "shared_rgb_fraction": 0.9790644290123457,
+          "shared_stable_depth_fraction": 0.9330304783950617,
+          "coverage": 0.9963695987654321
+        },
+        "right": {
+          "rgb_psnr_db": 21.15447236727979,
+          "depth_absrel": 0.16198612749576569,
+          "shared_rgb_fraction": 0.9998591820987655,
+          "shared_stable_depth_fraction": 0.9791917438271605,
+          "coverage": 0.9998591820987655
+        },
+        "return": {
+          "rgb_psnr_db": 21.334525137841656,
+          "depth_absrel": 0.15520218014717102,
+          "shared_rgb_fraction": 1.0,
+          "shared_stable_depth_fraction": 0.9469135802469136,
+          "coverage": 1.0
+        }
+      }
+    },
+    {
+      "case": "lcm-mse",
+      "bank": 2,
+      "renoise_sha256": [
+        "7c298c666a712d28469f5cfa038896961b1549aaffe8163bffb039eb958d1652",
+        "fe43c1269329714350a3fd8c126cf06795564c940d5e851ee48dce8fd8597b98",
+        "2e43fd254c81d8d98353746bc09818797a9cab94e9f2fb05364e340d418a7516"
+      ],
+      "timesteps": [
+        823.343505859375,
+        619,
+        419,
+        219
+      ],
+      "sigmas": [
+        5.695816993713379,
+        2.447300672531128,
+        1.2391762733459473,
+        0.617596447467804
+      ],
+      "sampling_decode_seconds": 2.1183070801198483,
+      "scene": "times-square-painted-1",
+      "family": "times-square",
+      "depth_scale": 1.0681898593902588,
+      "editable_psnr_db": 18.909641095419097,
+      "outside_psnr_db": 19.476185594833503,
+      "blend_gradient_mae_8bit": 2.720223398001176,
+      "views": {
+        "left": {
+          "rgb_psnr_db": 20.9953342307063,
+          "depth_absrel": 0.14870679378509521,
+          "shared_rgb_fraction": 0.9901620370370371,
+          "shared_stable_depth_fraction": 0.8813599537037037,
+          "coverage": 0.9963020833333334
+        },
+        "forward": {
+          "rgb_psnr_db": 20.3292959706519,
+          "depth_absrel": 0.16733671724796295,
+          "shared_rgb_fraction": 0.9800385802469136,
+          "shared_stable_depth_fraction": 0.9326851851851852,
+          "coverage": 0.994807098765432
+        },
+        "right": {
+          "rgb_psnr_db": 21.002947538899367,
+          "depth_absrel": 0.21682755649089813,
+          "shared_rgb_fraction": 1.0,
+          "shared_stable_depth_fraction": 0.9775925925925926,
+          "coverage": 1.0
+        },
+        "return": {
+          "rgb_psnr_db": 21.484117067747857,
+          "depth_absrel": 0.1671925187110901,
+          "shared_rgb_fraction": 1.0,
+          "shared_stable_depth_fraction": 0.9400752314814815,
+          "coverage": 1.0
+        }
+      }
+    }
+  ],
+  "vram": {
+    "gpu": "GRID A100D-20C",
+    "visible_devices": 1,
+    "nvidia_smi_start": "GRID A100D-20C, 20480, 415, 550.90.07",
+    "device_total_bytes": 21470511104,
+    "budget_bytes": 20000000000,
+    "allocator_limit_bytes": 17400776704,
+    "device_used_at_start_bytes": 2062352384,
+    "device_used_peak_bytes": 15646523392,
+    "sample_count": 3899,
+    "sample_interval_s": 0.075,
+    "torch_version": "2.6.0+cu124",
+    "cuda_version": "12.4",
+    "stages": {
+      "cached_development_sampling": {
+        "sampled_device_peak_bytes": 15646523392,
+        "allocated_peak_bytes": 10283905024,
+        "reserved_peak_bytes": 13482590208,
+        "seconds": 173.9913564035669
+      },
+      "development_depth_and_cameras": {
+        "sampled_device_peak_bytes": 2801467392,
+        "allocated_peak_bytes": 364622336,
+        "reserved_peak_bytes": 635437056,
+        "seconds": 120.90231938753277
+      }
+    },
+    "measurement_error": null
+  }
+}
