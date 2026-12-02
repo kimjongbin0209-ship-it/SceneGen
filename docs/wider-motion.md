@@ -23,6 +23,16 @@
    - **해결:** 원통 캔버스는 모든 열의 세로 범위가 같습니다.
    - **구현:** 앵커를 같은 초점거리의 원통으로 다시 샘플링합니다. 깊이는 수평 거리(`r = z / cos θ`)로 해석하고, 스플랫 모양은 열마다의 접선 방향을 씁니다.
    - **검증:** 들어올렸다가 다시 투영한 오차는 3e-5 px입니다.
+5. **가려진 부분 채우기** (`submission/fill_disocclusion.py`).
+   - **문제:** 옆으로 움직이면 가까운 물체 뒤에 가려졌던 부분이 구멍이 됩니다.
+     RGB-D 한 장으로는 이걸 볼 수 없어서, 캔버스를 넓혀도 해결이 안 됩니다.
+   - **해결:** 옮긴 카메라 위치 7곳을 차례로 돌며, 위치마다 다음을 합니다.
+     1. 렌더링해서 구멍을 찾습니다.
+     2. SDXL Base 가중치(같은 구성요소로 만든 인페인팅 파이프라인)로 구멍을 채웁니다.
+     3. DA2 깊이를 구멍 주변의 렌더링 깊이에 맞춰 스케일합니다.
+     4. 구멍 픽셀만 **배경 층**으로 올립니다.
+   - **기존 장면 보존:** 배경 층은 항상 원래 파노라마 뒤에 합성되므로, 채운 부분이 원래 보이던 걸
+     가리지 않습니다. 뒤 위치는 앞에서 채운 결과를 이어받습니다.
 
 캔버스 설정은 `submission/inputs/canvas/`에 있습니다.
 
@@ -32,11 +42,15 @@
 | `cyl-3x1-tall-soft.json` | 2048 × 1024 원통 | 3 × (1024 × 1024) | 뒤 이동용으로 세로를 늘림, 최대 17.4 GiB |
 | `wide-3x1-soft.json`, `wide-3x2-soft.json` | 평면 | 3 × 1 / 3 × 2 | 원통으로 대체됨 |
 
+구멍 채우기는 만들어진 world 위에 돌립니다(장면당 1~2분).
+
 ```bash
 python synchronized_scene.py --input inputs/unified-scene.json --scene ghibli-tea-valley \
   --sdxl models/SDXL --depth models/DA2-small --output runs/cyltall-tea \
   --canvas inputs/canvas/cyl-3x1-tall-soft.json
-python motion_envelope.py --world tea=runs/cyltall-tea/world.npz --output runs/envelope
+python fill_disocclusion.py --input inputs/unified-scene.json --scene ghibli-tea-valley \
+  --world runs/cyltall-tea/world.npz --sdxl models/SDXL --depth models/DA2-small --output runs/fill-tea
+python motion_envelope.py --world tea=runs/fill-tea/world.npz --output runs/envelope
 ```
 
 ## 이동 범위
@@ -49,19 +63,22 @@ python motion_envelope.py --world tea=runs/cyltall-tea/world.npz --output runs/e
 | Tea Terraces | 제출본 | 15 | 2 | 2 | 2 |
 | | 원통 1792 × 768 | **40** | 2 | 4 | 8 |
 | | 큰 원통 2048 × 1024 | **50** | **5** | 2 | 8 |
+| | 큰 원통 + 구멍 채움 | **50** | **6** | **5** | – |
 | Indigo Lane | 제출본 | 15 | 1 | 1 | 1 |
 | | 원통 1792 × 768 | **40** | 1 | 0 | 1 |
 | | 큰 원통 2048 × 1024 | **50** | **3** | 1 | 2 |
+| | 큰 원통 + 구멍 채움 | **50** | **4** | **5** | – |
 | Alpine Pasture | 제출본 | 15 | 2 | 4 | 3 |
 | | 원통 1792 × 768 | **40** | 2 | 2 | 1 |
 | | 큰 원통 2048 × 1024 | **50** | **4** | 2 | 0 |
+| | 큰 원통 + 구멍 채움 | **50** | **4** | **4** | – |
 
 - **회전:** 회전은 깊이와 무관합니다. 그래서 회전 범위가 늘어난 것은 깊이 스케일 차이 때문이 아닙니다.
   세 장면 모두 표의 각도까지 구멍이 없습니다.
 - **뒤 이동:** 세로 범위가 필요합니다. 구멍은 원래 시야 아래쪽 땅에서 먼저 생깁니다.
-- **옆·앞 이동:** 가까운 물체 뒤에 가려졌던 부분이 문제라, RGB-D 한 겹으로는 메울 수 없습니다.
-  그래서 나아지지 않고, Pasture에서는 오히려 줄었습니다. 새 캔버스가 옆쪽에 다른 근경을
-  만들었기 때문입니다.
+- **옆·앞 이동:** 가까운 물체 뒤에 가려졌던 부분이 문제라, 캔버스만 넓혀서는 나아지지 않습니다.
+  Pasture에서는 오히려 줄었는데, 새 캔버스가 옆쪽에 다른 근경을 만들었기 때문입니다.
+  구멍 채우기를 하면 옆 이동이 4~5 m로 늘어납니다. 앞 이동은 채운 world에서 재지 않았습니다(–).
 
 ## 넓은 투어
 
@@ -72,13 +89,16 @@ python motion_envelope.py --world tea=runs/cyltall-tea/world.npz --output runs/e
 
 아래 표는 프레임마다 채워진 픽셀 비율입니다.
 
-| 장면 | 제출본 평균 / 최저 프레임 | 원통 1792 × 768 | 큰 원통 2048 × 1024 |
-|---|---|---|---|
-| Tea Terraces | 83.1% / 51.8% | 98.8% / 95.5% | 98.0% / 83.1% |
-| Indigo Lane | 88.3% / 63.4% | 98.9% / 97.0% | 99.6% / 98.4% |
-| Alpine Pasture | 88.1% / 63.5% | 98.3% / 91.8% | 98.7% / 94.7% |
+| 장면 | 제출본 평균 / 최저 프레임 | 원통 1792 × 768 | 큰 원통 2048 × 1024 | 큰 원통 + 구멍 채움 |
+|---|---|---|---|---|
+| Tea Terraces | 83.1% / 51.8% | 98.8% / 95.5% | 98.0% / 83.1% | 98.5% / 85.0% |
+| Indigo Lane | 88.3% / 63.4% | 98.9% / 97.0% | 99.6% / 98.4% | 99.9% / 99.2% |
+| Alpine Pasture | 88.1% / 63.5% | 98.3% / 91.8% | 98.7% / 94.7% | 99.8% / 98.4% |
 
-아래 애니메이션은 왼쪽부터 제출본, 1792 × 768 원통, 2048 × 1024 원통입니다.
+Tea의 최저 프레임은 돌담 바로 옆을 지나는 순간입니다. 이 각도는 채운 위치에 없었습니다.
+
+아래 애니메이션은 2 × 2 배치입니다. 위 왼쪽이 제출본, 위 오른쪽이 1792 × 768 원통,
+아래 왼쪽이 2048 × 1024 원통, 아래 오른쪽이 큰 원통 + 구멍 채움입니다.
 
 ![Tea Terraces 넓은 투어](media/wider-motion/tour-compare-tea.webp)
 ![Indigo Lane 넓은 투어](media/wider-motion/tour-compare-indigo.webp)
@@ -91,5 +111,6 @@ python motion_envelope.py --world tea=runs/cyltall-tea/world.npz --output runs/e
 - 큰 원통 Pasture는 왼쪽에 앵커 경계가 세로 밝기 띠로 보입니다.
 - 가까운 물체(Tea의 돌담, Pasture의 나무)는 카메라가 옆을 지나갈 때 늘어납니다.
   또 지붕 모서리 뒤, 그리고 앞으로 오래 갈 때 땅에 얇은 틈이 생깁니다.
-- 다음 단계: 옮긴 위치에서 렌더링한 뒤 구멍을 SDXL로 인페인팅하고 두 번째 층을 올립니다.
-  캔버스를 넓혀서는 해결할 수 없는 옆 이동 가림을 이렇게 메웁니다.
+- 구멍 채우기는 정해 둔 7개 위치에서만 합니다. 투어 경로가 그 위치와 많이 다르면(Tea의 돌담 옆)
+  구멍이 남습니다. 투어의 핵심 위치를 채울 목록에 넣으면 해결됩니다.
+- 채운 부분이 어색할 때도 있습니다(Indigo 왼쪽 2 m 위치의 건물 옆 하얀 세로 줄).
