@@ -418,6 +418,30 @@ PSNR은 파노라마의 편집 마스크에서, 기울기 오차는 접합 띠�
 
 같은 optimizer 업데이트 수와 추론 U-Net 호출 수로 비교한다. 학생 상태에서 교사를 질의하는 분기에는 구간당 좌우 2회가 추가되므로 그 차이를 학습 시간에 반영한다. 5% 판정, 경계 기울기, 편집 영역 PSNR, 안정적으로 겹치는 깊이 비율과 경로 최저 커버리지를 3차와 같은 방식으로 계산한다. 교사와 외관이 비슷해도 DA2의 장면 스케일이 달라질 수 있어, 정면 복귀와 좌·우·전진 카메라를 따로 기록한다. [학습 구현](train_distillation.py) · [동일 카메라 평가](compare_distillation.py)
 
+### 4차 실측 결과
+
+두 중간 방향 분기는 같은 400번째 도착점 체크포인트 해시로 복원하고 각각 100회 업데이트했다. 단독 도착점 조건도 같은 500회까지 수행했다. 장면 전체에서 세 조건의 카메라, 마스크, 원시 노이즈, 시간표와 호출수 41회를 대조했다. [4차 종합 기록](results/distillation/stage-4/summary.json)
+
+| 조건 | 편집 영역 PSNR 평균 | 접합부 RGB 기울기 오차 평균 | 복귀 깊이 AbsRel 평균 / 최악 | 경로 최저 커버리지 | 파노라마 / 전체 생성 평균 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 4스텝 도착점 LoRA | 24.28 dB | 2.91 | 7.75% / 14.62% | 99.57% | 2.13 / 39.49초 |
+| 4스텝 도착점 + 교사 중간 방향 | 24.35 dB | 2.88 | 8.05% / 15.55% | 99.57% | 1.87 / 39.78초 |
+| 4스텝 도착점 + 학생 상태 질의 | 24.27 dB | 2.88 | 7.71% / 14.83% | 99.63% | 1.89 / 39.98초 |
+
+학생 상태 질의는 캐시된 교사 방향보다 평균 복귀 오차를 0.35%p 낮췄다. 도착점 단독과의 차이는 평균 0.04%p 감소, 최악 장면에서 0.21%p 증가였다. 복귀 장면별로는 Indigo Lane 14.83%, Tea Terraces 3.17%, Alpine Pasture 5.12%였다. Indigo Lane 왼쪽 처마와 벽의 번짐, 오른쪽 전경 수풀의 질감 손실은 세 조건에 모두 남았다. 이 설정에서 중간 질의 위치를 바꿔 얻은 효과는 작았고, 편집 영역 PSNR과 최악 장면에서도 동시에 개선되는 패턴은 관찰되지 않았다. [Indigo Lane 경계 확대](results/distillation/stage-4/anime-indigo-lane/blend-details.jpg) · [장면별 지표](results/distillation/stage-4/summary.json)
+
+| 장면 | 실제 좌·우·전진·복귀 렌더 | 파노라마 접합 확대 | 97프레임 투어 | 측정 원본 |
+| --- | --- | --- | --- | --- |
+| Indigo Lane | [회전 렌더](results/distillation/stage-4/anime-indigo-lane/matched-views.jpg) | [경계 확대](results/distillation/stage-4/anime-indigo-lane/blend-details.jpg) | [영상](results/distillation/stage-4/anime-indigo-lane/matched-tour.mp4) | [JSON](results/distillation/stage-4/anime-indigo-lane/measurements.json) |
+| Tea Terraces | [회전 렌더](results/distillation/stage-4/ghibli-tea-valley/matched-views.jpg) | [경계 확대](results/distillation/stage-4/ghibli-tea-valley/blend-details.jpg) | [영상](results/distillation/stage-4/ghibli-tea-valley/matched-tour.mp4) | [JSON](results/distillation/stage-4/ghibli-tea-valley/measurements.json) |
+| Alpine Pasture | [회전 렌더](results/distillation/stage-4/meadow/matched-views.jpg) | [경계 확대](results/distillation/stage-4/meadow/blend-details.jpg) | [영상](results/distillation/stage-4/meadow/matched-tour.mp4) | [JSON](results/distillation/stage-4/meadow/measurements.json) |
+
+캐시된 교사 방향의 추가 100회는 11분 51초, 학생 상태 질의는 12분 53초였다. 두 경우 최대 VRAM은 9.14 GiB였다. 학생 상태 질의는 학습 구간당 좌우 교사 호출 2회, 전체 학습에서 800회를 추가했다. 두 조건 모두 추론은 4스텝 그대로다. [교사 중간 방향 학습 로그](results/distillation/cached-direction-training.json) · [학생 상태 질의 학습 로그](results/distillation/student-direction-training.json)
+
+**3·4차 판정.** 세 장면에서 5% 성능 기준을 통과한 단축 방법은 12스텝 Euler다. 4스텝 도착점 LoRA는 무학습 4스텝보다 충실도를 높였고 19스텝 대비 파노라마 시간을 4.57초에서 2.13초로 줄였다. 장면 전체 시간의 감소는 43.47초에서 39.49초로 9.15%였다. 기준 출력에 가까운 4스텝 방법을 평가할 때는 파노라마 속도, 전체 시간, 접합부와 최악 장면의 복귀 오차를 함께 사용한다. [3차 종합 기록](results/distillation/stage-3/summary.json) · [4차 종합 기록](results/distillation/stage-4/summary.json)
+
+**경과 시간.** KCLOUD에서 사전 검증 후 시작한 본실험은 2시간 43분 12초였다. 3차는 무학습 4·12스텝과 초기 LoRA의 재확인, 두 학습, 카메라 렌더와 평가에 2시간 13분 47초가 걸렸다. 이후 4차 분기 학습과 렌더·평가는 29분 25초였다. 네 실제 학습 프로세스의 시간 합은 2시간 29분 3초다. 19스텝 재현과 교사 캐시·메모리 점검은 본실험 시작 전에 별도로 계측했다. [실행 시각과 구간별 시간](results/distillation/run-timing.json)
+
 ## 3·4차 KCLOUD 재현
 
 `study`는 이 실험 디렉터리, `submission`은 위 제출 커밋의 코드 디렉터리, `references`와 `grid_archive`는 [1·2차의 19·12스텝과 선택 4스텝 Euler 결과](#2차-동일-호출-수-노이즈-배치와-solver-비교)다. CUDA·DA2·SDXL 경로는 [기존 KCLOUD 환경](README.md#kcloud-재현)을 따른다. 모델 가중치는 SDXL Base와 Depth Anything V2 Metric Outdoor Small을 사용하고, 저장한 LoRA와 캐시는 실험에서 생성한다.

@@ -1,0 +1,154 @@
+{
+  "solver": "euler",
+  "teacher_indices": [
+    0,
+    6,
+    12,
+    17
+  ],
+  "source_revision": "b3ee82c0f94499b1a2557aeabd71c466f5e2c323",
+  "scene_order": [
+    "anime-indigo-lane",
+    "ghibli-tea-valley",
+    "meadow"
+  ],
+  "case_order": [
+    "teacher",
+    "karras12",
+    "euler4",
+    "endpoint",
+    "cached-direction",
+    "student-direction"
+  ],
+  "conditions": {
+    "teacher": {
+      "return_depth_absrel_by_scene": {
+        "anime-indigo-lane": 0.0,
+        "ghibli-tea-valley": 0.0,
+        "meadow": 0.0
+      },
+      "mean_return_depth_absrel": 0.0,
+      "worst_return_depth_absrel": 0.0,
+      "meets_5_percent_criterion": true,
+      "all_scenes_below_1_percent": true,
+      "mean_blend_gradient_mae_8bit": 0.0,
+      "worst_route_coverage": 0.9912943672839506,
+      "mean_return_shared_depth": 0.9726260288065843,
+      "mean_panorama_cuda_seconds": 4.5740029296874996,
+      "mean_wall_seconds": 43.468825766816735,
+      "total_unet_calls": 71,
+      "mean_editable_psnr_db": "inf",
+      "mean_outside_psnr_db": "inf"
+    },
+    "karras12": {
+      "return_depth_absrel_by_scene": {
+        "anime-indigo-lane": 0.03867937996983528,
+        "ghibli-tea-valley": 0.03055267035961151,
+        "meadow": 0.036992717534303665
+      },
+      "mean_return_depth_absrel": 0.03540825595458349,
+      "worst_return_depth_absrel": 0.03867937996983528,
+      "meets_5_percent_criterion": true,
+      "all_scenes_below_1_percent": false,
+      "mean_blend_gradient_mae_8bit": 2.048126592200666,
+      "worst_route_coverage": 0.993713348765432,
+      "mean_return_shared_depth": 0.9673630401234568,
+      "mean_panorama_cuda_seconds": 3.1758333333333333,
+      "mean_wall_seconds": 41.653500181001924,
+      "total_unet_calls": 57,
+      "mean_editable_psnr_db": 30.954895438164282,
+      "mean_outside_psnr_db": 31.11767218595485
+    },
+    "euler4": {
+      "return_depth_absrel_by_scene": {
+        "anime-indigo-lane": 0.19251957535743713,
+        "ghibli-tea-valley": 0.0838804692029953,
+        "meadow": 0.2623148262500763
+      },
+      "mean_return_depth_absrel": 0.1795716236035029,
+      "worst_return_depth_absrel": 0.2623148262500763,
+      "meets_5_percent_criterion": false,
+      "all_scenes_below_1_percent": false,
+      "mean_blend_gradient_mae_8bit": 3.592542621987066,
+      "worst_route_coverage": 0.9959760802469135,
+      "mean_return_shared_depth": 0.9619103652263374,
+      "mean_panorama_cuda_seconds": 1.6191546630859375,
+      "mean_wall_seconds": 41.74340739566833,
+      "total_unet_calls": 41,
+      "mean_editable_psnr_db": 21.650000855438353,
+      "mean_outside_psnr_db": 21.692030880109787
+    },
+    "endpoint": {
+      "return_depth_absrel_by_scene": {
+        "anime-indigo-lane": 0.14623022079467773,
+        "ghibli-tea-valley": 0.031397055834531784,
+        "meadow": 0.054836589843034744
+      },
+      "mean_return_depth_absrel": 0.07748795549074809,
+      "worst_return_depth_absrel": 0.14623022079467773,
+      "meets_5_percent_criterion": false,
+      "all_scenes_below_1_percent": false,
+      "mean_blend_gradient_mae_8bit": 2.9076807760141095,
+      "worst_route_coverage": 0.9957040895061728,
+      "mean_return_shared_depth": 0.9607934670781894,
+      "mean_panorama_cuda_seconds": 2.1265116780598956,
+      "mean_wall_seconds": 39.4908337717255,
+      "total_unet_calls": 41,
+      "mean_editable_psnr_db": 24.276009557201863,
+      "mean_outside_psnr_db": 24.309157296378586,
+      "training_seconds": 3611.3433652604,
+      "optimizer_seconds": 3595.9142485000193,
+      "new_optimizer_updates": 500,
+      "peak_training_vram_bytes": 9813622784,
+      "adapter_sha256": "1635bab54182b3c8a4db35c42412db0827330fef1055233f0cc7f38ae70132d7"
+    },
+    "cached-direction": {
+      "return_depth_absrel_by_scene": {
+        "anime-indigo-lane": 0.15552127361297607,
+        "ghibli-tea-valley": 0.030391698703169823,
+        "meadow": 0.055722225457429886
+      },
+      "mean_return_depth_absrel": 0.08054506592452526,
+      "worst_return_depth_absrel": 0.15552127361297607,
+      "meets_5_percent_criterion": false,
+      "all_scenes_below_1_percent": false,
+      "mean_blend_gradient_mae_8bit": 2.8802459337644524,
+      "worst_route_coverage": 0.9957426697530865,
+      "mean_return_shared_depth": 0.9603774434156379,
+      "mean_panorama_cuda_seconds": 1.8682487386067708,
+      "mean_wall_seconds": 39.777192776712276,
+      "total_unet_calls": 41,
+      "mean_editable_psnr_db": 24.346234416723604,
+      "mean_outside_psnr_db": 24.37397167094818,
+      "training_seconds": 710.6826970884576,
+      "optimizer_seconds": 703.9398856908083,
+      "new_optimizer_updates": 100,
+      "peak_training_vram_bytes": 9813622784,
+      "adapter_sha256": "2201665677052ca88e22bb72978b6e6240f0008bfe501a542bc47295dbbee49f"
+    },
+    "student-direction": {
+      "return_depth_absrel_by_scene": {
+        "anime-indigo-lane": 0.14831919968128204,
+        "ghibli-tea-valley": 0.03170197829604149,
+        "meadow": 0.05122093856334686
+      },
+      "mean_return_depth_absrel": 0.0770807055135568,
+      "worst_return_depth_absrel": 0.14831919968128204,
+      "meets_5_percent_criterion": false,
+      "all_scenes_below_1_percent": false,
+      "mean_blend_gradient_mae_8bit": 2.883383303938859,
+      "worst_route_coverage": 0.9962847222222222,
+      "mean_return_shared_depth": 0.9610480967078189,
+      "mean_panorama_cuda_seconds": 1.8923321126302084,
+      "mean_wall_seconds": 39.98466952641805,
+      "total_unet_calls": 41,
+      "mean_editable_psnr_db": 24.265218865004638,
+      "mean_outside_psnr_db": 24.270367627589923,
+      "training_seconds": 772.6397486953065,
+      "optimizer_seconds": 764.8500510733575,
+      "new_optimizer_updates": 100,
+      "peak_training_vram_bytes": 9813622784,
+      "adapter_sha256": "6455fe4e998ea114914c9f48514248c27f6ba0701ad1dad40df61ff5dee59e6b"
+    }
+  }
+}
