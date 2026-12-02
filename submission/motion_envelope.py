@@ -23,7 +23,7 @@ from reconstruction.scene_io import checksum, layers, write_record
 
 AXES = {
     # name: (amplitudes, pose builder, signed?)
-    "yaw": ([0, 5, 10, 15, 20, 25, 30, 35, 40], lambda a: (0.0, 0.0, a), True),
+    "yaw": ([0, 5, 10, 15, 20, 25, 30, 35, 40, 50, 60], lambda a: (0.0, 0.0, a), True),
     "backward": ([0, 1, 2, 3, 4, 5, 6, 8], lambda a: (-a, 0.0, 0.0), False),
     "lateral": ([0, 1, 2, 3, 4, 5, 6], lambda a: (0.0, a, 0.0), True),
     "forward": ([0, 1, 2, 3, 4, 5, 6, 8], lambda a: (a, 0.0, 0.0), False),
