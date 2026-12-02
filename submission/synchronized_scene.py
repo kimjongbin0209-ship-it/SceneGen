@@ -115,8 +115,27 @@ def overlap_disagreement(grid, estimates):
     return torch.stack(values).mean()
 
 
+def start_steps(settings, exact, outside, scale, device):
+    """Per-latent first denoising step (soft strength, as in Differential Diffusion).
+
+    Pixels of the editable rim and the near guide start at the configured strength.
+    With `far_strength`, the strength ramps up with the distance outside the anchor over
+    `far_ramp_px`, so far guide pixels (long reflections, flat blurs) start from noise.
+    """
+    steps = settings["steps"]
+    strength = np.full(exact.shape, settings["strength"], "f4")
+    if "far_strength" in settings:
+        low, high = settings["far_ramp_px"]
+        ramp = smoothstep((outside-low)/(high-low))
+        strength += (settings["far_strength"]-settings["strength"])*ramp.astype("f4")
+    strength = torch.from_numpy(strength).to(device)[None, None]
+    strength = torch.nn.functional.max_pool2d(strength, scale, scale)
+    begin = steps-torch.clamp(torch.round(steps*strength), min=1)
+    return begin.to(torch.int64)
+
+
 @torch.inference_mode()
-def outpaint(pipe, scene, settings, guide, exact):
+def outpaint(pipe, scene, settings, guide, exact, outside=None):
     h, w = guide.shape[:2]
     device = torch.device("cuda")
     pipe.vae.enable_tiling()
@@ -140,7 +159,8 @@ def outpaint(pipe, scene, settings, guide, exact):
                   for _, _, top, left, _ in grid]
     scheduler = EulerDiscreteScheduler.from_config(pipe.scheduler.config, use_karras_sigmas=True)
     scheduler.set_timesteps(settings["steps"], device=device)
-    begin = settings["steps"]-max(1, round(settings["steps"]*settings["strength"]))
+    first = start_steps(settings, exact, outside, scale, device)
+    begin = int(first[edit].min())
     scheduler.set_begin_index(begin)
     timesteps = scheduler.timesteps[begin:]
     latent = clean + noise*scheduler.sigmas[begin].to(device)
@@ -166,7 +186,7 @@ def outpaint(pipe, scene, settings, guide, exact):
         joint_epsilon = (latent-fusion)/sigma
         latent = scheduler.step(joint_epsilon,t,latent,return_dict=False)[0]
         reference = clean + noise*scheduler.sigmas[begin+i+1].to(device)
-        latent = torch.where(edit, latent, reference)
+        latent = torch.where(edit & (first <= begin+i+1), latent, reference)
         if i % 6 == 0:
             print(f"Shared denoising step {i+1}/{len(timesteps)}", flush=True)
     pixels = pipe.vae.decode(latent.float()/pipe.vae.config.scaling_factor,return_dict=False)[0]
@@ -239,7 +259,8 @@ def main():
             pipe = load_pipeline(args.sdxl,"cuda")
             anchor = sample(pipe,scene,scene["seed"])
             guide,exact,distance,(top,left) = panorama_input(anchor,width,height,cfg["context_rim_px"])
-            rgb, sync = outpaint(pipe,scene,cfg,guide,exact)
+            outside = nearest(distance > 0)[0] if "far_strength" in cfg else None
+            rgb, sync = outpaint(pipe,scene,cfg,guide,exact,outside)
             retain = smoothstep((distance-cfg["context_rim_px"]+18.)/23.)
             canvas = np.rint(retain[...,None]*guide+(1.-retain[...,None])*rgb).astype("u1")
             if not np.array_equal(canvas[distance>=cfg["context_rim_px"]+5],
