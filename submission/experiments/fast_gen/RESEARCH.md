@@ -61,6 +61,7 @@
 | 2026-12-02 | 기준 확정 | 공유 파노라마 19·40 비교에서 19스텝을 교사와 기준 출력으로 선택했다. [KCLOUD 결과와 화면](README.md#결과와-기준-선택) |
 | 2026-12-02 | 설계 | 4스텝을 주력, 2스텝을 최저 예산으로 두었다. PDD·PTD를 토대로 같은 스케줄에서 도착점 지도, 중간 방향 지도, 접합부 지도를 순서대로 검증한다. [강연](https://generative-models.kaist.ac.kr/guest-lecture-julius-berner/) |
 | 2026-12-02 | 깊이 비교 | 동일한 19스텝 Indigo Lane 파노라마에서 DA3에 K를 전달했다. DA2에서 처마 경계가 더 매끈했고 평균 커버리지도 높았다. [실행 기록](#da3-깊이-단독-교체) |
+| 2026-12-02 | 장면 확장 검증 | Tea Terraces와 Alpine Pasture를 추가했다. Alpine Pasture는 두 조건이 비슷했고 Tea Terraces의 DA3는 전진 시 포인트 스케일 문제가 드러났다. [세 장면 비교](#세-제출-장면에서의-깊이-비교) |
 
 후속 기록은 이 표에 연구 질문의 변경, 시행한 대조, 결론, 코드 커밋, 서버 기록과 결과 화면의 링크를 추가한다.
 
@@ -104,3 +105,23 @@ python "$study/compare_depth.py" --da2 "$da2_runs" --da3 "$da3_runs" \
 ```
 
 서버의 DA3 전체 출력과 로그는 `/root/creativegen-fast-gen.keAeG6/da3_depth_runs/anime-indigo-lane/19`에 있다.
+
+## 세 제출 장면에서의 깊이 비교
+
+Indigo Lane 결과에 Tea Terraces와 Alpine Pasture를 추가해 [제출 설정](../../inputs/unified-scene.json)에 있는 세 장면을 모두 비교했다. KCLOUD의 GRID A100D-20C에서 Tea Terraces는 DA2→DA3, Alpine Pasture는 DA3→DA2 순으로 실행했다. 각 장면의 두 조건에서 앵커와 파노라마 PNG 해시, 생성 설정, 97프레임 카메라 경로가 일치했다. 공유 샘플링 19스텝과 좌우 crop을 합한 U-Net 호출 38회를 확인했다. DA3는 앵커와 파노라마의 K를 받아 깊이를 출력했고, 두 조건 모두 제출 리프팅을 사용했다.
+
+| 장면 | 평균 커버리지 DA2 / DA3 + K | 최저 커버리지 DA2 / DA3 + K | 전체 시간 DA2 / DA3 + K |
+| --- | ---: | ---: | ---: |
+| Indigo Lane | 99.852% / 99.519% | 99.129% / 98.409% | 42.34초 / 64.26초 |
+| Tea Terraces | 99.978% / 86.828% | 99.843% / 38.859% | 44.01초 / 67.58초 |
+| Alpine Pasture | 99.999% / 99.964% | 99.993% / 99.862% | 42.75초 / 69.22초 |
+
+시간은 모델 로딩, 체크섬, 렌더와 내보내기를 포함한 조건별 한 번의 벽시계 측정이다. 커버리지는 알파 0.8 이상이고 카메라 깊이가 0.1보다 큰 픽셀의 비율이다. [커버리지 계산](../../src/reconstruction/rendering.py#L41) · [전진 시점 비교](results/da3-depth/matched-forward.jpg)
+
+- **Indigo Lane**에서 DA3는 처마와 지붕 끝에 흩어진 점이 눈에 띈다. [좌우·전후 시점](results/da3-depth/anime-indigo-lane/matched-views.jpg) · [투어](results/da3-depth/anime-indigo-lane/matched-tour.mp4) · [측정 기록](results/da3-depth/anime-indigo-lane/measurements.json)
+- **Tea Terraces**의 DA3 월드는 전진 시점에 마을 형태가 흐려지고 후진과 좌우 시점에서 파노라마 바깥이 드러난다. 정면 출발과 정면 복귀의 커버리지는 두 조건 모두 100%였다. [좌우·전후 시점](results/da3-depth/ghibli-tea-valley/matched-views.jpg) · [투어](results/da3-depth/ghibli-tea-valley/matched-tour.mp4) · [측정 기록](results/da3-depth/ghibli-tea-valley/measurements.json)
+- **Alpine Pasture**에서는 두 깊이 추정 모두 소와 오두막을 유지했다. 오른쪽 시점의 DA3 렌더에서 오두막 옆 수목과 지붕의 가장자리가 조금 더 퍼져 보인다. [좌우·전후 시점](results/da3-depth/meadow/matched-views.jpg) · [투어](results/da3-depth/meadow/matched-tour.mp4) · [측정 기록](results/da3-depth/meadow/measurements.json)
+
+Tea Terraces의 `world.npz`에서 Gaussian 중심의 원래 파노라마 카메라 깊이 중앙값은 장면 단위로 DA2 8.41, DA3 0.98이었다. DA3의 앵커 대비 파노라마 깊이 보정 배율은 제출 코드의 상한인 1.85에 도달했다. 같은 경로의 1.18단위 전진 시점의 카메라 좌표로 중심을 변환했을 때 깊이가 0 이하인 중심의 비율은 DA2 0%, DA3 57.28%였다. 이 시점이 DA3의 최저 커버리지 프레임이다. 이 기록은 생성 RGB의 정답 깊이 없이도 현재 리프팅과 카메라 이동에서 깊이 스케일이 얼마나 달라졌는지 보여 준다. [깊이 보정 코드](../../synchronized_scene.py#L199) · [세 장면의 좌표 진단](results/da3-depth/geometry-diagnostics.json)
+
+추가 장면은 [위 재현 명령](#da3-깊이-단독-교체)의 `--scene`에 `ghibli-tea-valley`와 `meadow`를 각각 지정한다. DA2 실행은 `--depth-backend da2`와 기존 DA2 체크포인트를 사용한다. 새 `world.npz`, 렌더, 로그는 서버의 `/root/creativegen-fast-gen.keAeG6/da3-multiscene.PN5qXD`에 있다. 세 장면의 커버리지와 실행 시간은 현재 19스텝 리프팅의 기준으로 DA2를 지지한다.
