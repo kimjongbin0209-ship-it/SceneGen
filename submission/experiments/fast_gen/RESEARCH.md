@@ -1,6 +1,6 @@
 # 공유 파노라마 FastGen 연구 기록
 
-최신 [4차 보완 실측](#4차-보완-최종-실측)에서는 두 LCM 학습 손실과 기존 LoRA에서의 샘플러 교체를 비교했다. 19스텝을 참조로 썼고 5% 복귀 깊이 성능 기준을 통과한 가속 대조는 12스텝 무학습 Euler Karras였다. [3차 도착점·일관성 증류](#3차-실측-결과)와 [4차 중간 방향 비교](#4차-실측-결과)에서 출발해 [5·6차 검토안](#5차-접합부-손실과-6차-2스텝-증류-검토안)을 작성했다.
+[4차 보완 최종 실측](#4차-보완-최종-실측)에서 5% 복귀 깊이 성능 기준을 통과한 가속 대조는 12스텝 무학습 Euler Karras였다. 이어 [개발 8개의 교사 latent 교체 진단](#4차-보완-개발-장면의-교사-latent-교체)에서 정상 4스텝의 6→12 구간에서 latent 오차 증가가 가장 컸다. [3차 도착점·일관성 증류](#3차-실측-결과)와 [4차 중간 방향 비교](#4차-실측-결과)에서 출발한 [5·6차 검토안](#5차-접합부-손실과-6차-2스텝-증류-검토안)도 기록한다.
 
 ## 연구 질문
 
@@ -72,6 +72,7 @@
 | 2026-12-03 | 5·6차 설계 검토 | 4스텝은 최종 RGB 접합부를, 2스텝은 학생의 첫 업데이트 결과를 후속 스텝에 넣는 효과를 직접 검증하도록 설계했다. [손실과 대조군](#5차-접합부-손실과-6차-2스텝-증류-검토안) |
 | 2026-12-03 | 4차 보완 설계 | 기존 일관성 LoRA의 추론을 LCM으로 교차 검증하고, SDXL LoRA의 CFG 증류·DDIM 구간 학습·다단계 추론을 연결해 손실을 대조하는 안을 작성했다. [4차 보완안](#4차-보완-lcm-lora-학습과-다단계-추론) |
 | 2026-12-03 | 4차 보완 완료 | 후반 Pseudo-Huber는 새 LCM LoRA의 9개 최종 비교에서 MSE보다 복귀 오차를 줄였다. 4스텝 조건이 모두 5% 성능 기준에 미달해 12스텝 무학습을 가속 대조로 채택했다. [화면과 시드별 실측](#4차-보완-최종-실측) |
+| 2026-12-03 | 교사 latent 교체 진단 | 개발 8개에서 19스텝의 중간 상태를 한 지점씩 넣었다. 4스텝 정상 경로의 latent 오차 증가가 가장 큰 구간은 6→12였다. [지점별 결과와 다음 비교안](#4차-보완-개발-장면의-교사-latent-교체) |
 
 후속 기록은 이 표에 연구 질문의 변경, 시행한 대조, 결론, 코드 커밋, 서버 기록과 결과 화면의 링크를 추가한다.
 
@@ -599,6 +600,51 @@ Indigo Lane, Tea Terraces, Alpine Pasture에서 DA2를 고정하고 기존 LoRA 
 ```bash
 bash "$study/run_lcm_study.sh" "$submission" "$sdxl" "$depth" "$bootstrap" \
     "$lcm_batch" "$previous" "$python" all
+```
+
+## 4차 보완 개발 장면의 교사 latent 교체
+
+**같은 4스텝 모델에서 어느 시점의 latent를 교사 상태로 교체하면, 접합부와 재방문 화면이 가장 먼저 19스텝에 가까워지는가?** KCLOUD GRID A100D-20C에서 기존 500회 도착점 LoRA와 Euler 격자 \([0,6,12,17,19]\)를 사용했다. Paris Boulevard와 Times Square 개발 입력 8개에 4개 조건을 적용했다. \(0,6,12,17\)은 캐시에서 쓰는 19스텝 격자의 0부터 세는 인덱스이고, \(19\)는 \(\sigma=0\)인 최종 latent다. 교체한 조건은 다음 Euler 평가 직전에 해당 \(T_i\)가 들어갔고 그 이전 상태는 정상 경로와 해시가 같았다. 같은 SDXL 앵커·노이즈·보호 마스크·CFG·DA2·카메라를 사용했고 파노라마 U-Net은 조건당 8회였다. [진단 코드](diagnose_latent_cut.py) · [입력 분할](distillation_inputs.json) · [집계와 출처 해시](results/teacher-latent-cut/summary.json)
+
+| 조건 | 좌회전 깊이 AbsRel ↓ | 우회전 ↓ | 복귀 평균 / 최악 ↓ | 편집 PSNR ↑ | 접합 기울기 MAE ↓ | 세 시점 중 최저 커버리지 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 정상 4 Euler | 9.12% | 10.01% | 8.90% / 26.44% | 25.44 dB | 1.95 | 98.08% |
+| \(T_6\) 교체 | 2.28% | 2.36% | 2.32% / 7.68% | 32.69 dB | 1.55 | 96.57% |
+| \(T_{12}\) 교체 | 0.73% | 0.75% | 0.70% / 1.26% | 39.00 dB | 0.99 | 96.45% |
+| \(T_{17}\) 교체 | 0.19% | 0.21% | 0.20% / 0.42% | 47.87 dB | 0.42 | 96.53% |
+
+깊이 수치는 19스텝의 같은 카메라와 비교한 공통 안정 깊이 픽셀의 평균 상대 오차다. 복귀 평균의 개선은 한 장면 안에서 모든 조건에 공통인 안정 깊이 픽셀로 다시 계산해도 **8.85 → 2.31 → 0.69 → 0.19%**였다. 32개 파노라마 생성과 깊이·카메라 평가의 경과는 **2분 21초**, 장치 VRAM 최대는 **14.77 GiB**였다. 교사 상태를 사용하는 위 수치는 개발용 진단 결과이며, 가속 모델의 재현 성능은 팀 입력에서 시작하는 전체 경로로 평가한다. [공통 지원율과 단계별 시간](results/teacher-latent-cut/summary.json)
+
+Times Square 사진 시드 0의 정상 4스텝에서는 오른쪽 차량과 상가 모서리가 달라지고, 파노라마 접합부의 창틀이 흐려졌다. \(T_{12}\)에서 이어서 생성하면 흰 차량과 수직 모서리가 참조에 가까워진다. 이 장면의 복귀 깊이 오차는 **26.44 → 7.68 → 1.17 → 0.42%**였다. 좌우 회전의 인물 뒤 빈 부분은 19스텝 참조에도 보인다. Paris Boulevard 사진 시드 1에서도 정상 4스텝의 발코니와 창틀 번짐이 \(T_{12}\) 교체 뒤 줄었다. [Times Square 카메라](results/teacher-latent-cut/times-square-photo-0/matched-views.jpg) · [Paris 접합부](results/teacher-latent-cut/paris-boulevard-photo-1/blend-details.jpg)
+
+| 개발 입력 | 좌회전·우회전·복귀 | 파노라마 접합부 확대 | 장면별 수치와 검증 해시 |
+| --- | --- | --- | --- |
+| Paris Boulevard 사진 0 | [카메라](results/teacher-latent-cut/paris-boulevard-photo-0/matched-views.jpg) | [확대](results/teacher-latent-cut/paris-boulevard-photo-0/blend-details.jpg) | [JSON](results/teacher-latent-cut/paris-boulevard-photo-0/measurements.json) |
+| Paris Boulevard 사진 1 | [카메라](results/teacher-latent-cut/paris-boulevard-photo-1/matched-views.jpg) | [확대](results/teacher-latent-cut/paris-boulevard-photo-1/blend-details.jpg) | [JSON](results/teacher-latent-cut/paris-boulevard-photo-1/measurements.json) |
+| Paris Boulevard 회화 0 | [카메라](results/teacher-latent-cut/paris-boulevard-painted-0/matched-views.jpg) | [확대](results/teacher-latent-cut/paris-boulevard-painted-0/blend-details.jpg) | [JSON](results/teacher-latent-cut/paris-boulevard-painted-0/measurements.json) |
+| Paris Boulevard 회화 1 | [카메라](results/teacher-latent-cut/paris-boulevard-painted-1/matched-views.jpg) | [확대](results/teacher-latent-cut/paris-boulevard-painted-1/blend-details.jpg) | [JSON](results/teacher-latent-cut/paris-boulevard-painted-1/measurements.json) |
+| Times Square 사진 0 | [카메라](results/teacher-latent-cut/times-square-photo-0/matched-views.jpg) | [확대](results/teacher-latent-cut/times-square-photo-0/blend-details.jpg) | [JSON](results/teacher-latent-cut/times-square-photo-0/measurements.json) |
+| Times Square 사진 1 | [카메라](results/teacher-latent-cut/times-square-photo-1/matched-views.jpg) | [확대](results/teacher-latent-cut/times-square-photo-1/blend-details.jpg) | [JSON](results/teacher-latent-cut/times-square-photo-1/measurements.json) |
+| Times Square 회화 0 | [카메라](results/teacher-latent-cut/times-square-painted-0/matched-views.jpg) | [확대](results/teacher-latent-cut/times-square-painted-0/blend-details.jpg) | [JSON](results/teacher-latent-cut/times-square-painted-0/measurements.json) |
+| Times Square 회화 1 | [카메라](results/teacher-latent-cut/times-square-painted-1/matched-views.jpg) | [확대](results/teacher-latent-cut/times-square-painted-1/blend-details.jpg) | [JSON](results/teacher-latent-cut/times-square-painted-1/measurements.json) |
+
+### 다음 학습 구간과 피드포워드 비교안
+
+편집 latent의 RMSE를 \(\sqrt{1+\sigma_i^2}\)로 나눠 비교하면 정상 경로 평균은 \(S_6\) **0.0557**, \(S_{12}\) **0.1566**, \(S_{17}\) **0.2087**, \(S_{19}\) **0.2267**이었다. \(6\to12\)의 출발 상태를 \(T_6\)로 교체했을 때는 \(S_{12}\) RMSE가 **0.0619**였다. 기존 4회 예산의 단일 구간 대조에서는 \(6\to12\)가 우선이다. \(T_{12}\)에 도달한 뒤 기존 두 스텝으로 이어 간 결과가 개발 8개 모두 복귀 오차 5% 이하였으므로, 피드포워드 가속의 첫 목표는 **앵커와 노이즈에서 \(T_{12}\)에 해당하는 구조를 직접 만드는 것**으로 제안한다. [개발 8개 집계](results/teacher-latent-cut/summary.json) · [타임스스퀘어 latent 경로 예시](results/teacher-latent-cut/times-square-photo-0/measurements.json)
+
+**피드포워드 A/B 제안.** A는 기존 \(0\to6\to12\), B는 같은 앵커·마스크·프롬프트·시드에서 \(0\to12\)를 한 번에 예측하는 팀 LoRA다. B는 앞 구간에만 사용하고 \(12\to17\to19\)는 두 조건 모두 기존 어댑터를 사용한다. 학습 타깃은 같은 입력의 \(T_{12}\) 편집 영역이다. 파노라마 U-Net 호출은 A 8회와 B 6회이며 정면 앵커까지 포함하면 41회와 39회다. 비교는 실제 생성의 편집 PSNR·접합부·같은 3DGS 복귀와 전체 경과 시간으로 한다. 이 실험의 질문은 **현재 4스텝의 구조를 더 짧은 경로에서도 재현할 수 있는가?**다. 최종 \(T_{19}\)를 한 번에 예측하는 모델로 확장할 수 있고, 그 비용은 두 crop의 순전파와 정면 앵커·DA2·3DGS를 포함한다. [Progressive Distillation](https://arxiv.org/abs/2202.00512) · [TurboFill의 few-step 인페인팅](https://arxiv.org/abs/2504.00996)
+
+**초기 노이즈 학습과 Flow Matching.** 초기 노이즈 보정기는 기존 생성기를 고정하고 앵커·마스크에 조건화된 \(\epsilon'\)을 한 번 예측하는 대조로 설계할 수 있다. 보정기 호출도 총 시간에 계측한다. 표준 Flow Matching은 각 시점의 속도장을 학습하며 샘플링에서 적분한다. MeanFlow의 구간 평균 속도는 한 번의 큰 이동을 학습하는 쪽에 가깝다. 고정 구간에서 같은 타깃으로 변위를 회귀하는 경우 도착점 제곱 오차와 선형 환산으로 연결된다. 선행 연구는 방법 출처이며, 학습 입력은 기존 자체 매니페스트, 교사는 허용 SDXL Base, 최종 추론은 팀 입력을 사용한다. [Noise-Space Reward Alignment](https://arxiv.org/abs/2610.21125) · [Flow Matching](https://arxiv.org/abs/2210.02747) · [MeanFlow](https://arxiv.org/abs/2505.13447) · [CreativeGen 규정](https://generative-models.kaist.ac.kr/creativegen/#important-notes)
+
+### 교체 진단 KCLOUD 재현
+
+앞서 검증한 CUDA·SDXL·DA2 환경과 3·4차의 `previous` 캐시·도착점 LoRA를 사용한다. 원본 KCLOUD 실행은 `/root/creativegen-fast-gen.keAeG6/teacher-latent-cut.OyFgp2`에 있고 같은 8개 입력과 어댑터 해시를 검증한다.
+
+```bash
+export PYTHONPATH="$study:$submission:$submission/src:${PYTHONPATH:-}"
+"$python" -u "$bootstrap" "$study/diagnose_latent_cut.py" --source "$submission" \
+    --sdxl "$sdxl" --depth "$depth" --cache "$previous/cache" --manifest "$study/distillation_inputs.json" \
+    --adapter "$previous/train/endpoint/adapter.safetensors" --output "$diagnosis"
 ```
 
 ## 5차 접합부 손실과 6차 2스텝 증류 검토안

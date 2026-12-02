@@ -1,0 +1,266 @@
+{
+  "teacher_indices": [
+    0,
+    6,
+    12,
+    17,
+    19
+  ],
+  "scene_order": [
+    "paris-boulevard-photo-0",
+    "paris-boulevard-photo-1",
+    "paris-boulevard-painted-0",
+    "paris-boulevard-painted-1",
+    "times-square-photo-0",
+    "times-square-photo-1",
+    "times-square-painted-0",
+    "times-square-painted-1"
+  ],
+  "conditions": {
+    "euler4": {
+      "count": 8,
+      "replace_teacher_index": null,
+      "mean_editable_psnr_db": 25.439766368424003,
+      "mean_blend_gradient_mae_8bit": 1.954567901234568,
+      "mean_depth_absrel": {
+        "left": 0.09118945198133588,
+        "right": 0.10008820332586765,
+        "return": 0.08901257044635713
+      },
+      "mean_fixed_support_absrel": {
+        "left": 0.08961760485544801,
+        "right": 0.09926039655692875,
+        "return": 0.0885339779779315
+      },
+      "median_return_depth_absrel": 0.06757688522338867,
+      "worst_return_depth_absrel": 0.2643701136112213,
+      "return_sample_wins": 0,
+      "min_coverage": 0.9807600308641975,
+      "mean_final_latent_rmse": 0.22670747712254524
+    },
+    "replace-6": {
+      "count": 8,
+      "replace_teacher_index": 6,
+      "mean_editable_psnr_db": 32.68529826784683,
+      "mean_blend_gradient_mae_8bit": 1.5478935185185185,
+      "mean_depth_absrel": {
+        "left": 0.022784675122238696,
+        "right": 0.023550410522148013,
+        "return": 0.02323520858772099
+      },
+      "mean_fixed_support_absrel": {
+        "left": 0.022569793683942407,
+        "right": 0.023386213404592127,
+        "return": 0.02310471364762634
+      },
+      "median_return_depth_absrel": 0.01719667948782444,
+      "worst_return_depth_absrel": 0.07677723467350006,
+      "return_sample_wins": 8,
+      "min_coverage": 0.9656867283950618,
+      "mean_final_latent_rmse": 0.1208855239674449
+    },
+    "replace-12": {
+      "count": 8,
+      "replace_teacher_index": 12,
+      "mean_editable_psnr_db": 39.0013317275147,
+      "mean_blend_gradient_mae_8bit": 0.9916155937683715,
+      "mean_depth_absrel": {
+        "left": 0.007339198375120759,
+        "right": 0.007466074894182384,
+        "return": 0.007037804069113918
+      },
+      "mean_fixed_support_absrel": {
+        "left": 0.007215100777102634,
+        "right": 0.007348215105594136,
+        "return": 0.006928826755029149
+      },
+      "median_return_depth_absrel": 0.006924550514668226,
+      "worst_return_depth_absrel": 0.012617253698408604,
+      "return_sample_wins": 8,
+      "min_coverage": 0.9645216049382717,
+      "mean_final_latent_rmse": 0.04919329658150673
+    },
+    "replace-17": {
+      "count": 8,
+      "replace_teacher_index": 17,
+      "mean_editable_psnr_db": 47.870632840837665,
+      "mean_blend_gradient_mae_8bit": 0.42325066137566136,
+      "mean_depth_absrel": {
+        "left": 0.001928083125676494,
+        "right": 0.002132563073246274,
+        "return": 0.0019542673835530877
+      },
+      "mean_fixed_support_absrel": {
+        "left": 0.0018816739175235853,
+        "right": 0.0021007970499340445,
+        "return": 0.001919903741509188
+      },
+      "median_return_depth_absrel": 0.0017102360725402832,
+      "worst_return_depth_absrel": 0.004174440633505583,
+      "return_sample_wins": 8,
+      "min_coverage": 0.965270061728395,
+      "mean_final_latent_rmse": 0.006957360776141286
+    }
+  },
+  "return_depth_absrel_by_scene": {
+    "paris-boulevard-photo-0": {
+      "teacher": 0.0,
+      "euler4": 0.043375831097364426,
+      "replace-6": 0.01132160797715187,
+      "replace-12": 0.0022955641616135836,
+      "replace-17": 0.0012747232103720307
+    },
+    "paris-boulevard-photo-1": {
+      "teacher": 0.0,
+      "euler4": 0.09737502038478851,
+      "replace-6": 0.022995999082922935,
+      "replace-12": 0.008255071006715298,
+      "replace-17": 0.0022478823084384203
+    },
+    "paris-boulevard-painted-0": {
+      "teacher": 0.0,
+      "euler4": 0.0838521271944046,
+      "replace-6": 0.016860829666256905,
+      "replace-12": 0.007365433033555746,
+      "replace-17": 0.001543703954666853
+    },
+    "paris-boulevard-painted-1": {
+      "teacher": 0.0,
+      "euler4": 0.05130164325237274,
+      "replace-6": 0.012995571829378605,
+      "replace-12": 0.006483667995780706,
+      "replace-17": 0.0024385193828493357
+    },
+    "times-square-photo-0": {
+      "teacher": 0.0,
+      "euler4": 0.2643701136112213,
+      "replace-6": 0.07677723467350006,
+      "replace-12": 0.011691855266690254,
+      "replace-17": 0.004174440633505583
+    },
+    "times-square-photo-1": {
+      "teacher": 0.0,
+      "euler4": 0.02124791406095028,
+      "replace-6": 0.0049400171265006065,
+      "replace-12": 0.0017723821802064776,
+      "replace-17": 0.0005343974335119128
+    },
+    "times-square-painted-0": {
+      "teacher": 0.0,
+      "euler4": 0.05098788067698479,
+      "replace-6": 0.017532529309391975,
+      "replace-12": 0.005821205209940672,
+      "replace-17": 0.0015740355011075735
+    },
+    "times-square-painted-1": {
+      "teacher": 0.0,
+      "euler4": 0.09959003329277039,
+      "replace-6": 0.022457879036664963,
+      "replace-12": 0.012617253698408604,
+      "replace-17": 0.001846436643972993
+    }
+  },
+  "view_ids": [
+    "left",
+    "right",
+    "return"
+  ],
+  "camera_route": [
+    {
+      "id": "front",
+      "time": 0,
+      "pose": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "left",
+      "time": 1.5,
+      "pose": [
+        -0.24,
+        -0.47,
+        -12
+      ]
+    },
+    {
+      "id": "forward",
+      "time": 3.5,
+      "pose": [
+        1.18,
+        0.03,
+        0
+      ]
+    },
+    {
+      "id": "right",
+      "time": 5.0,
+      "pose": [
+        -0.24,
+        0.47,
+        12
+      ]
+    },
+    {
+      "id": "back",
+      "time": 6.5,
+      "pose": [
+        -0.84,
+        0,
+        0
+      ]
+    },
+    {
+      "time": 8,
+      "pose": [
+        0,
+        0,
+        0
+      ]
+    }
+  ],
+  "manifest_sha256": "8f255c98c001e25f0291236a55f5d911486b2efa3055f663c608600bfc954ee5",
+  "adapter_sha256": "1635bab54182b3c8a4db35c42412db0827330fef1055233f0cc7f38ae70132d7",
+  "depth": {
+    "model": "depth-anything/Depth-Anything-V2-Metric-Outdoor-Small-hf",
+    "weights_sha256": "ad065c77a7421ca55159a1f0db9433397a607690f2d76bb8a6fc54b1be7a3124",
+    "revision": null,
+    "processor_sha256": "533b16a60445d7cab5086d39b45f92be45624b977972c62d5984d93e98366063",
+    "max_depth_m": 80,
+    "device": "cuda",
+    "precision": "float32"
+  },
+  "native_code_sha256": "97dc9e209fcca30db2ce14e132a12d791f21fadfdf1e4a1114d2d315dd93a265",
+  "scene_settings_sha256": "9066ab92adaef118672f533d1eb71936dc9b21ead78c39a0167fcae27c902cbb",
+  "wall_seconds": 140.89784440677613,
+  "vram": {
+    "gpu": "GRID A100D-20C",
+    "visible_devices": 1,
+    "nvidia_smi_start": "GRID A100D-20C, 20480, 415, 550.90.07",
+    "device_total_bytes": 21470511104,
+    "budget_bytes": 20000000000,
+    "allocator_limit_bytes": 17400776704,
+    "device_used_at_start_bytes": 2062352384,
+    "device_used_peak_bytes": 15860432896,
+    "sample_count": 1855,
+    "sample_interval_s": 0.075,
+    "torch_version": "2.6.0+cu124",
+    "cuda_version": "12.4",
+    "stages": {
+      "four_step_sampling": {
+        "sampled_device_peak_bytes": 15860432896,
+        "allocated_peak_bytes": 10317957632,
+        "reserved_peak_bytes": 13696499712,
+        "seconds": 82.2905145175755
+      },
+      "depth_and_cameras": {
+        "sampled_device_peak_bytes": 13635354624,
+        "allocated_peak_bytes": 364622336,
+        "reserved_peak_bytes": 635437056,
+        "seconds": 57.91971656028181
+      }
+    },
+    "measurement_error": null
+  }
+}
