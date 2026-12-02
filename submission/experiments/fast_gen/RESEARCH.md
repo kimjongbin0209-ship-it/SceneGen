@@ -371,6 +371,37 @@ python "$bootstrap" "$study/compare_schedules.py" --source "$submission" \
 
 전체 학습은 두 crop의 공동 역전파와 gradient checkpointing을 사용한다. 같은 예제의 손실은 crop별 재계산과 소수점 여섯 자리까지 일치했고, gradient L2의 차이는 두 조건에서 각각 0.1% 미만이었다. 공동 역전파에서 gradient checkpointing을 끄면 두 손실 모두 VRAM 예산에서 OOM이 발생했다. VRAM은 프로세스의 CUDA 컨텍스트를 포함한 장치 사용량의 표본 최대값이다. [두 경로와 OOM 로그 요약](results/distillation/preflight/preflight.json)
 
+### 3차 실측 결과
+
+무학습 4·12스텝의 앵커, 파노라마, 보호 마스크와 `world.npz`가 세 장면에서 기존 파일과 일치했다. 한 행렬을 0으로 둔 초기 LoRA를 넣은 Indigo Lane도 무학습 4스텝과 일치했다. 세 4스텝 조건에서 실제 sigma와 timestep, 첫 두 U-Net 입력, 카메라 및 DA2 체크포인트를 대조했다. 세 조건 모두 파노라마 U-Net 8회와 앵커 33회를 호출했다. [4·12스텝 및 초기 LoRA 해시](results/distillation/replay) · [3차 종합 기록](results/distillation/stage-3/summary.json)
+
+| 조건 | 편집 영역 PSNR 평균 | 접합부 RGB 기울기 오차 평균 | 복귀 깊이 AbsRel 평균 / 최악 | 경로 최저 커버리지 | 파노라마 / 전체 생성 평균 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 19스텝 참조 | ∞ | 0 | 0% / 0% | 99.13% | 4.57 / 43.47초 |
+| 12스텝 무학습 | 30.95 dB | 2.05 | 3.54% / 3.87% | 99.37% | 3.18 / 41.65초 |
+| 4스텝 무학습 | 21.65 dB | 3.59 | 17.96% / 26.23% | 99.60% | 1.62 / 41.74초 |
+| 4스텝 도착점 LoRA | 24.28 dB | 2.91 | 7.75% / 14.62% | 99.57% | 2.13 / 39.49초 |
+| 4스텝 PF-ODE 일관성 LoRA | 22.34 dB | 3.26 | 7.90% / 10.76% | 98.98% | 1.99 / 40.22초 |
+
+PSNR은 파노라마의 편집 마스크에서, 기울기 오차는 접합 띠의 8비트 RGB에서 각각 19스텝과 대조했다. 복귀 AbsRel은 마지막 정면 카메라에서 양쪽의 유효한 깊이가 공통으로 잡힌 픽셀을 사용한다. 경로 최저 커버리지는 세 장면의 97프레임씩에서 관찰한 전체 최솟값이다. 이 결과는 장면별 고정 시드 한 쌍의 재현 충실도다. [지표 구현](compare_distillation.py)
+
+| 조건 | Indigo Lane 복귀 오차 | Tea Terraces 복귀 오차 | Alpine Pasture 복귀 오차 |
+| --- | ---: | ---: | ---: |
+| 12스텝 무학습 | 3.87% | 3.06% | 3.70% |
+| 4스텝 무학습 | 19.25% | 8.39% | 26.23% |
+| 4스텝 도착점 LoRA | 14.62% | 3.14% | 5.48% |
+| 4스텝 PF-ODE 일관성 LoRA | 6.39% | 6.56% | 10.76% |
+
+같은 4스텝에서 도착점 지도는 무학습보다 평균 PSNR이 2.63 dB 높고 평균 복귀 깊이 오차가 10.21%p 낮았다. PF-ODE 지도는 Indigo Lane의 4스텝 중 복귀 오차가 가장 낮았고, Tea Terraces 왼쪽 건물의 외곽을 더 또렷하게 생성했다. Alpine Pasture의 전경에는 교사보다 도드라지는 풀 질감이 생겨 평균 참조 PSNR과 복귀 깊이에서 도착점 결과에 못 미쳤다. 도착점의 전체 생성 시간은 19스텝 재실행 대비 평균 9.15% 줄었으며, **세 장면에서 5% 성능 기준을 모두 충족한 단축 조건은 12스텝**이었다. [실제 투어와 지표](results/distillation/stage-3)
+
+| 장면 | 실제 좌·우·전진·복귀 렌더 | 파노라마 접합 확대 | 97프레임 투어 | 측정 원본 |
+| --- | --- | --- | --- | --- |
+| Indigo Lane | [회전 렌더](results/distillation/stage-3/anime-indigo-lane/matched-views.jpg) | [경계 확대](results/distillation/stage-3/anime-indigo-lane/blend-details.jpg) | [영상](results/distillation/stage-3/anime-indigo-lane/matched-tour.mp4) | [JSON](results/distillation/stage-3/anime-indigo-lane/measurements.json) |
+| Tea Terraces | [회전 렌더](results/distillation/stage-3/ghibli-tea-valley/matched-views.jpg) | [경계 확대](results/distillation/stage-3/ghibli-tea-valley/blend-details.jpg) | [영상](results/distillation/stage-3/ghibli-tea-valley/matched-tour.mp4) | [JSON](results/distillation/stage-3/ghibli-tea-valley/measurements.json) |
+| Alpine Pasture | [회전 렌더](results/distillation/stage-3/meadow/matched-views.jpg) | [경계 확대](results/distillation/stage-3/meadow/blend-details.jpg) | [영상](results/distillation/stage-3/meadow/matched-tour.mp4) | [JSON](results/distillation/stage-3/meadow/measurements.json) |
+
+도착점 500업데이트는 60분 11초와 9.14 GiB, PF-ODE 일관성 500업데이트는 64분 8초와 9.16 GiB였다. 첫 모델 로딩, 학습과 개발 손실 확인, 체크포인트 저장을 포함했다. [도착점 학습 원본](results/distillation/endpoint-training.json) · [PF-ODE 학습 원본](results/distillation/consistency-training.json)
+
 ## 4차 같은 중간 sigma에서 교사 질의 위치 비교
 
 **4스텝 Euler의 각 구간에서 학생이 실제로 지나갈 중간 상태에 교사를 질의하면, 같은 중간 sigma의 캐시된 교사 방향을 쓸 때보다 새 영역과 최종 회전 장면을 더 충실히 생성하는가?**
