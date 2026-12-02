@@ -27,20 +27,50 @@ METHODS = {
 }
 
 
-def panorama_input(anchor, width, height, rim):
+def cylinder_warp(anchor_shape, width, height, focal):
+    """Where each cylinder-canvas pixel samples the pinhole anchor (same focal, same centre).
+
+    Returns the sampling maps, the pixels the anchor covers, and cos(azimuth), which turns
+    the anchor's z-depth into the cylinder's horizontal distance (r = z / cos).
+    """
+    h, w = anchor_shape
+    theta = (np.arange(width)-(width-1)/2)/focal
+    row = (np.arange(height)-(height-1)/2)/focal
+    ahead = abs(theta) < np.radians(80)
+    cos = np.cos(np.where(ahead, theta, 0.))
+    map_x = np.broadcast_to(np.where(ahead, focal*np.tan(np.where(ahead, theta, 0.)), -1e4)+(w-1)/2, (height, width))
+    map_y = focal*row[:, None]/cos[None, :]+(h-1)/2
+    source = (map_x >= 0) & (map_x <= w-1) & (map_y >= 0) & (map_y <= h-1)
+    return map_x.astype("f4"), map_y.astype("f4"), source, cos
+
+
+def panorama_input(anchor, width, height, rim, focal=None):
+    """Guide, protected pixels and distance inside the anchor; the last value places it.
+
+    Without `focal` the anchor is pasted unwarped at the centre of a pinhole canvas and
+    placed by (top, left). With `focal` the canvas is a cylinder and the anchor is
+    resampled onto it; the placement is then the `cylinder_warp` tuple.
+    """
     h, w = anchor.shape[:2]
-    left, top = (width-w)//2, (height-h)//2
-    frame = np.zeros((height, width, 3), "u1")
-    frame[top:top+h, left:left+w] = anchor
-    source = np.zeros(frame.shape[:2], bool)
-    source[top:top+h, left:left+w] = True
+    if focal is None:
+        left, top = (width-w)//2, (height-h)//2
+        frame = np.zeros((height, width, 3), "u1")
+        frame[top:top+h, left:left+w] = anchor
+        source = np.zeros(frame.shape[:2], bool)
+        source[top:top+h, left:left+w] = True
+        placement = (top, left)
+    else:
+        placement = cylinder_warp((h, w), width, height, focal)
+        map_x, map_y, source, _ = placement
+        frame = cv2.remap(anchor, map_x, map_y, cv2.INTER_CUBIC, borderMode=cv2.BORDER_REPLICATE)
+        frame[~source] = 0
     inside, _ = nearest(~source)
     guide, outside = reflect_boundary(frame, source, ~source)
     softened = cv2.GaussianBlur(guide, (0,0), 13.).astype("f4")
     mix = .65 * smoothstep(outside/75.)
     guide = np.rint(guide + mix[...,None]*(softened-guide)).astype("u1")
     exact = inside >= rim
-    return guide, exact, inside, (top,left)
+    return guide, exact, inside, placement
 
 
 def window_weights(size, overlap, device):
@@ -252,13 +282,16 @@ def main():
     width,height = cfg["size_px"]
     image_size = tuple(scene["frame_px"])
     initial_camera = camera_at(0,0,0,size=tuple(scene["size_px"]))
-    panoramic = panorama_camera((0,0,0), {"reference_size_px":scene["size_px"],"size_px":cfg["size_px"]})
+    panoramic = panorama_camera((0,0,0), {"reference_size_px":scene["size_px"],"size_px":cfg["size_px"],
+                                          "projection":cfg.get("projection","perspective")})
+    cylinder = cfg.get("projection") == "cylinder"
     print(scene["title"], torch.cuda.get_device_name(0), flush=True)
     with meter:
         with meter.measure("synchronized_panorama"):
             pipe = load_pipeline(args.sdxl,"cuda")
             anchor = sample(pipe,scene,scene["seed"])
-            guide,exact,distance,(top,left) = panorama_input(anchor,width,height,cfg["context_rim_px"])
+            guide,exact,distance,placement = panorama_input(anchor,width,height,cfg["context_rim_px"],
+                                                            panoramic.intrinsic[0,0] if cylinder else None)
             outside = nearest(distance > 0)[0] if "far_strength" in cfg else None
             rgb, sync = outpaint(pipe,scene,cfg,guide,exact,outside)
             retain = smoothstep((distance-cfg["context_rim_px"]+18.)/23.)
@@ -275,10 +308,17 @@ def main():
             info = depth.info
             del depth
             torch.cuda.empty_cache()
-            h,w = anchor_z.shape
-            cropped = wide_z[top:top+h,left:left+w]
-            usable = exact[top:top+h,left:left+w] & (anchor_z > .25) & np.isfinite(cropped) & (cropped > .25)
-            gain = float(np.clip(np.median(anchor_z[usable]/cropped[usable]),.55,1.85))
+            if cylinder:
+                map_x,map_y,source,cos = placement
+                reference = cv2.remap(anchor_z.astype("f4"),map_x,map_y,cv2.INTER_NEAREST)/cos[None,:]
+                cropped, keep = wide_z, exact & source
+            else:
+                top,left = placement
+                h,w = anchor_z.shape
+                reference, cropped = anchor_z, wide_z[top:top+h,left:left+w]
+                keep = exact[top:top+h,left:left+w]
+            usable = keep & (reference > .25) & np.isfinite(cropped) & (cropped > .25)
+            gain = float(np.clip(np.median(reference[usable]/cropped[usable]),.55,1.85))
             aligned = (wide_z*gain).clip(.38,108.)
             cloud = surface(panoramic,canvas,aligned,np.isfinite(aligned),31)
             empty = cloud.take(slice(0,0))

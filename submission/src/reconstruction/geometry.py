@@ -68,6 +68,33 @@ class Camera:
         return pixels @ np.linalg.inv(self.intrinsic).T @ self.world_to_camera[:, :3]
 
 
+@dataclass(frozen=True)
+class CylinderCamera(Camera):
+    """A vertical cylinder of radius f around the camera: columns are equal yaw steps.
+
+    Column u looks at azimuth (u - cx) / f and row v at height (v - cy) / f on the unit
+    cylinder, so every column has the same vertical extent. A depth value is the
+    horizontal distance from the camera axis, which equals the pinhole z-depth on the
+    centre column.
+    """
+
+    def azimuths(self):
+        return (np.arange(self.width) - self.intrinsic[0, 2]) / self.intrinsic[0, 0]
+
+    def rays(self):
+        theta = self.azimuths()[None, :]
+        height = (np.arange(self.height)[:, None] - self.intrinsic[1, 2]) / self.intrinsic[1, 1]
+        theta, height = np.broadcast_arrays(theta, height)
+        local = np.stack((np.sin(theta), height, np.cos(theta)), axis=-1)
+        return local @ self.world_to_camera[:, :3]
+
+    def right_axes(self):
+        """Unit horizontal tangent of every column, in world coordinates."""
+        theta = self.azimuths()
+        local = np.stack((np.cos(theta), np.zeros_like(theta), -np.sin(theta)), axis=-1)
+        return local @ self.world_to_camera[:, :3]
+
+
 @dataclass
 class Cloud:
     means: np.ndarray
@@ -143,6 +170,8 @@ def panorama_camera(pose, config):
     width, height = config["size_px"]
     intrinsic = reference.intrinsic.copy()
     intrinsic[:2, 2] = [(width - 1) / 2, (height - 1) / 2]
+    if config.get("projection", "perspective") == "cylinder":
+        return CylinderCamera(reference.pose, intrinsic, width, height, reference.world_to_camera)
     return replace(reference, intrinsic=intrinsic, width=width, height=height)
 
 
@@ -185,6 +214,8 @@ def surface(cam, rgb, depth, valid, source):
     z = depth[y, x]
     sigma = 0.66 * STRIDE
     right, down = cam.world_to_camera[:2, :3]
+    if hasattr(cam, "right_axes"):
+        right = cam.right_axes()[x]
     cov = np.zeros_like(layer.covars)
     # At a silhouette, avoid connecting foreground and background with a stretched splat.
     for dx, dy, axis, f in (
