@@ -1,5 +1,7 @@
 # 공유 파노라마 FastGen 연구 기록
 
+현재 결과는 [1차 고정 Karras 스텝 비교 결과](#1차-고정-karras-스텝-비교-결과)에 있고, 단계별 설계는 [DA2 고정 후 실행안](#da2-고정-후-실행안)에 있다.
+
 ## 연구 질문
 
 1. **같은 정면 앵커·마스크·시작 노이즈에서, 공유 파노라마의 샘플링을 19스텝에서 4스텝이나 2스텝으로 줄여도 새로 보이는 영역과 최종 3DGS의 회전·재방문을 재현할 수 있는가?**
@@ -62,6 +64,8 @@
 | 2026-12-02 | 설계 | 4스텝을 주력, 2스텝을 최저 예산으로 두었다. PDD·PTD를 토대로 같은 스케줄에서 도착점 지도, 중간 방향 지도, 접합부 지도를 순서대로 검증한다. [강연](https://generative-models.kaist.ac.kr/guest-lecture-julius-berner/) |
 | 2026-12-02 | 깊이 비교 | 동일한 19스텝 Indigo Lane 파노라마에서 DA3에 K를 전달했다. DA2에서 처마 경계가 더 매끈했고 평균 커버리지도 높았다. [실행 기록](#da3-깊이-단독-교체) |
 | 2026-12-02 | 장면 확장 검증 | Tea Terraces와 Alpine Pasture를 추가했다. Alpine Pasture는 두 조건이 비슷했고 Tea Terraces의 DA3는 전진 시 포인트 스케일 문제가 드러났다. [세 장면 비교](#세-제출-장면에서의-깊이-비교) |
+| 2026-12-02 | 1차 실행안 검토 | DA2를 고정하고 기존 Euler Karras의 2·4·8·12·19스텝을 비교하는 설계를 작성했다. 노이즈 시간표, solver, 학습 조건은 앞 단계의 수치와 화면을 검토한 뒤 정한다. [승인 범위](#평가-승인-범위-이후-결정) |
+| 2026-12-02 | 1차 완료 | 19스텝 참조 3건을 정확히 재현하고, 같은 고정 Karras의 2·4·8·12스텝을 비교했다. 2·4스텝에서 새 영역의 질감과 경계 품질이 감소했다. [결과와 재현](#1차-고정-karras-스텝-비교-결과) |
 
 후속 기록은 이 표에 연구 질문의 변경, 시행한 대조, 결론, 코드 커밋, 서버 기록과 결과 화면의 링크를 추가한다.
 
@@ -125,3 +129,111 @@ Indigo Lane 결과에 Tea Terraces와 Alpine Pasture를 추가해 [제출 설정
 Tea Terraces의 `world.npz`에서 Gaussian 중심의 원래 파노라마 카메라 깊이 중앙값은 장면 단위로 DA2 8.41, DA3 0.98이었다. DA3의 앵커 대비 파노라마 깊이 보정 배율은 제출 코드의 상한인 1.85에 도달했다. 같은 경로의 1.18단위 전진 시점의 카메라 좌표로 중심을 변환했을 때 깊이가 0 이하인 중심의 비율은 DA2 0%, DA3 57.28%였다. 이 시점이 DA3의 최저 커버리지 프레임이다. 이 기록은 생성 RGB의 정답 깊이 없이도 현재 리프팅과 카메라 이동에서 깊이 스케일이 얼마나 달라졌는지 보여 준다. [깊이 보정 코드](../../synchronized_scene.py#L199) · [세 장면의 좌표 진단](results/da3-depth/geometry-diagnostics.json)
 
 추가 장면은 [위 재현 명령](#da3-깊이-단독-교체)의 `--scene`에 `ghibli-tea-valley`와 `meadow`를 각각 지정한다. DA2 실행은 `--depth-backend da2`와 기존 DA2 체크포인트를 사용한다. 새 `world.npz`, 렌더, 로그는 서버의 `/root/creativegen-fast-gen.keAeG6/da3-multiscene.PN5qXD`에 있다. 세 장면의 커버리지와 실행 시간은 현재 19스텝 리프팅의 기준으로 DA2를 지지한다.
+
+## DA2 고정 후 실행안
+
+2026-12-02 검토안. **같은 입력에서 19스텝 공유 파노라마와 최종 3DGS를 어느 정도까지 재현하면서 생성 시간을 줄일 수 있는가?** 후속 질문은 **4스텝의 같은 시간표에서 학생이 실제로 지나가는 중간 상태에 준 교사 방향이 도착점 감독에 더해 경계와 회전 렌더를 개선하는가?**로 둔다. 4스텝을 첫 학습 후보, 2스텝을 최저 호출수 후보로 둔다. DA2와 19스텝 Euler Karras를 기준으로 삼는다. [19스텝 기준 선정](README.md#결과와-기준-선택) · [세 장면의 DA2 비교](#세-제출-장면에서의-깊이-비교)
+
+### 공통 경로와 변경 지점
+
+```mermaid
+flowchart LR
+    A[SDXL 정면 앵커] --> B[공유 가이드와 마스크]
+    B --> C[좌우 crop 예측을 합치는 파노라마 샘플러]
+    C --> D[DA2 깊이와 3DGS 리프팅]
+    D --> E[97프레임 카메라 경로]
+    C -. 19스텝 latent 기록 .-> T[교사 상태와 방향]
+    T -. 학습 .-> S[팀 학습 LoRA]
+    S -. 학습 비교 조건 .-> C
+```
+
+스텝·solver 대조는 `outpaint`에서 좌우 clean 예측을 합친 다음 공통 latent를 업데이트하는 지점에 둔다. 학습 대조는 좌우 crop의 U-Net에 동일한 LoRA를 적용하고, 손실을 합친 latent에 건다. 같은 정면 앵커, 프롬프트·CFG, guide, 보호 마스크, 원시 노이즈, 시작 latent·sigma, crop 위치·가중치, 카메라를 모든 짝에 사용한다. 보호 영역은 각 업데이트 뒤 원래 guide latent에 같은 노이즈를 더해 복원한다. RGB 혼합과 DA2 정합부터 경로 렌더까지는 제출 코드를 실행한다. 첫 승인 범위에서는 `run.py`의 스텝 옵션과 `stage.py`의 계측을 확장하고, `compare.py`의 마스크·렌더 비교를 19스텝 참조에 적용한다. [파노라마 업데이트](../../synchronized_scene.py#L86) · [마스크와 경로 비교](compare.py#L38) · [활성 스텝 계측](stage.py#L52)
+
+| 공유 업데이트 | 2 | 4 | 8 | 12 | 19 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 파노라마 U-Net 순전파 | 4 | 8 | 16 | 24 | 38 |
+
+좌우 crop이 매 업데이트에 각각 한 번 호출된다. 각 호출 안에서 CFG의 두 입력을 배치로 처리한다. 정면 앵커의 33회는 전체 생성 호출수에 따로 합산한다. 2·4스텝 결과에서 파노라마 호출은 각각 약 89%·79% 줄어든다. 기존 19스텝 파노라마가 전체 벽시계 시간의 약 11%였으므로 파노라마 시간과 전체 벽시계 시간을 둘 다 측정한다. [정면 샘플러](../../src/reconstruction/sdxl.py#L21) · [기존 타이밍](README.md#결과와-기준-선택)
+
+### 실험 순서와 대조군
+
+| 단계 | 한 번에 바꾸는 변수 | 비교 조건과 확인할 것 |
+| --- | --- | --- |
+| 1. 스텝 수 | 기존 Euler Karras 규칙의 활성 스텝 | Indigo Lane, Tea Terraces, Alpine Pasture에서 각각 2·4·8·12·19, 총 15조건. 19를 재실행해 참조와 맞는지 확인한다. 스텝별 이미지 충실도, 회전·전진에서의 손실, 실행 시간을 잰다. |
+| 2a. 시간표 | 같은 스텝 안의 양수 sigma 위치 | 시작 sigma와 종료 0을 고정하고 기존 Karras와 교사 격자에서 선택한 노이즈 위치를 비교한다. 2스텝은 내부 양수 sigma 한 개가 변수다. 4스텝은 3개 중 한 점씩 바꾼다. |
+| 2b. 적분기 | 같은 4스텝 시간표의 Euler / DPM-Solver++(2M) | SDXL 입력에 실제로 들어간 sigma·timestep과 보호 latent가 같도록 VP 좌표를 맞춘다. 일치가 확인된 경우를 solver 대조로 기록한다. 첫·마지막 업데이트의 차수와 실제 호출수를 함께 확인한다. [시간표 선행 연구](https://proceedings.mlr.press/v235/sabour24a.html) · [DPM-Solver++](https://arxiv.org/abs/2211.01095) |
+| 3. 도착점 지도 | 선택한 4스텝 Euler 경로에 팀 학습 LoRA 추가 | 초기 가중치 그대로인 4스텝과 도착점 손실로 학습한 4스텝을 비교한다. 교사와 학생의 구간 끝 sigma가 같도록 교사 격자 위에서 시간표를 정한다. |
+| 4a. 중간 방향 | 도착점 손실에 중간 방향 손실 추가 | 중간 sigma의 캐시된 교사 방향을 사용한다. 3번과 같은 초기 LoRA, 데이터, 옵티마이저 업데이트 수, 추론 호출수에서 중간 감독의 효과를 잰다. |
+| 4b. 교사 질의 위치 | 교사 중간 상태 / 학생 중간 상태 | 같은 sigma와 손실에서 질의 위치만 바꾼다. 학생 중간 상태에 교사를 다시 평가했을 때 4a보다 새 영역·경계·최종 3DGS가 19스텝에 가까워지는지 검증한다. [PDD §3, 식 11](https://arxiv.org/html/2607.26004#S3) |
+| 5. 접합부 | 선택한 학습 경로의 접합부 가중치 0 / 양수 | 마지막 구간에서 디코딩하고 기존 RGB 혼합을 적용한 뒤, 접합 띠의 교사·학생 RGB 기울기를 맞춘다. 자연스러운 경계가 회전 렌더에서도 이어지는지 확인한다. |
+| 6. 2스텝 | 4스텝에서 확인된 학습 대조를 같은 2스텝 내부에서 반복 | 2스텝의 도착점과 중간 방향을 직접 비교한다. 오차 양상에 따라 학생 rollout 시작 상태, PDD의 소구간 속도 헤드, PTD의 곡률 항을 후보로 둔다. [PDD 구조](https://arxiv.org/html/2607.26004#S3) · [PTD §3](https://arxiv.org/html/2610.11498#S3) |
+| 7. 시간 재측정 | 품질 기준을 통과한 조건과 19스텝을 반복 | 같은 KCLOUD GPU에서 실행 순서를 교대해 파노라마, 3DGS 생성, 내보내기 시간을 측정한다. 실제 병목을 확인한 뒤 캐시나 crop 배치 최적화가 필요한지 결정한다. |
+
+1차 Karras 규칙은 마지막 양수 sigma를 고정한다. 이를 2스텝으로 줄이면 첫 업데이트가 시작 sigma에서 마지막 양수 sigma까지 바로 이동한다. 2a에서 그 지점을 풀어 줘야 호출 수와 간격의 영향을 구분할 수 있다. 2b의 solver 결과가 채택되더라도, 방향 손실의 대조는 한 Euler 시간표를 공통 기반으로 쓰고 선택된 무학습 solver 결과를 함께 비교한다. [현재 Karras 시간표](stage.py#L20)
+
+### 학습 프로토콜
+
+각 sigma에서 교사의 업데이트 직전 latent와 그 지점의 합쳐진 clean 예측을 저장한다. 종료 sigma 0에서는 보호 복원 직후의 latent를 저장한다. 학생은 두 crop에서 같은 SDXL U-Net과 LoRA를 사용한다. 학생 조건의 정면 앵커는 SDXL Base로 생성한다. VAE와 텍스트 인코더는 고정하고 LoRA는 공유 파노라마 U-Net의 attention에 학습한다. 메모리 확인은 KCLOUD에서 구간 단위 배치 1과 gradient checkpointing으로 시작한다. 학습 출력과 교사 질의에는 제출 경로의 CFG와 crop 가중치를 적용한다.
+
+1. 구간 \(\sigma_a\to\sigma_b\)에서는 교사 상태 \(z_a^T\)를 학생 시작점으로 사용한다. 이 지점에서 학생의 공유 예측으로 \(v_S=(z_a^T-\hat z_{0,S})/\sigma_a\)를 구한다. 학생을 \(\sigma_b\)까지 한 번 이동시키고 보호 영역을 복원한다. \(L_{\rm end}\)는 19스텝 교사의 같은 \(\sigma_b\) 상태와 편집 영역에서 계산한 MSE다.
+2. \(\sigma_m\)은 교사 격자에서 구간 내부의 중간에 가장 가까운 양수 지점 하나다. 학생 경로를 \(\sigma_m\)까지 이동시키고 보호 영역을 복원해 \(z_m^S\)를 만든다. \(L_{\rm dir}\)는 그 sigma에서 학생 속도와 교사 속도의 편집 영역 MSE다. 4a는 \(z_m^T\)의 캐시, 4b는 \(z_m^S\)에서의 교사 질의를 쓴다. 중간 상태와 교사 타깃은 gradient를 끊는다. 내부 교사 격자점이 없는 구간은 두 조건 모두 도착점 손실로 학습한다.
+3. 총 손실은 \(L_{\rm end}+\lambda_{\rm dir} L_{\rm dir}+\lambda_{\rm seam} L_{\rm seam}\)다. 편집 또는 접합부 유효 원소 수로 각 항을 정규화한다. 학습 중에는 같은 시작 상태, 선택된 스케줄과 optimizer 예산에서 손실 항을 하나씩 추가한다. 추론 시에는 학생의 이전 출력을 다음 시작 상태로 사용하며 각 구간마다 좌우 crop을 한 번씩 평가한다. 교사 추가 호출은 학습 비용으로 계측한다.
+
+PDD에서 가져오는 첫 기술은 학생이 만든 중간 상태에서 교사를 다시 질의하는 것이다. PDD의 병렬 속도 출력이나 PTD의 곡률 헤드는 구간 형태가 한계로 드러날 경우에 검토한다. [PDD 학습](https://arxiv.org/html/2607.26004#S3) · [PTD의 학생 경로 질의](https://arxiv.org/html/2610.11498#S3.SS2)
+
+### 평가, 승인 범위, 이후 결정
+
+- **동일성 확인**은 앵커·가이드·보호 마스크·노이즈와 첫 crop 입력 해시, 시작·종료 sigma, 호출수, 보호 코어의 픽셀 일치로 한다. 19스텝 재실행은 기존 파노라마와 경로 기록을 대조한다.
+- **품질**은 앵커 바깥 PSNR을 19스텝 파노라마에 대해 잰다. 기존 RGB 혼합 띠에서 참조와의 RGB 기울기 오차를 잰다. 같은 좌·우·전진·정면 복귀 카메라에서 RGB와 깊이를 비교하고 97프레임 평균·최저 커버리지를 함께 남긴다. 교사와 학생 렌더의 RGB·깊이 오차는 공통 유효 영역에서 계산한다. 판정 근거가 되는 확대 화면과 비교 투어를 수치와 함께 보존한다.
+- **속도**는 실제 U-Net 호출, 파노라마 GPU 시간, 3DGS 생성, 렌더·내보내기를 포함한 벽시계 시간, 최대 VRAM을 남긴다. KCLOUD의 같은 GPU에서 조건별 실행 횟수와 실행 순서를 기록한다. 1차의 시간은 조건당 한 번의 탐색 측정이다.
+- **결과를 본 뒤 정할 것**은 2·4스텝의 구체적인 sigma 목록, solver 채택, 품질 허용 오차, LoRA 학습 예산과 손실 가중치다. 1차의 세 장면은 탐색 비교에 쓴다. 튜닝에 쓰지 않을 팀 작성 프롬프트와 시드는 설정을 고르기 전에 따로 확정한다. 수용할 품질 범위는 탐색 결과의 회전 화면을 보고 확정한 뒤 홀드아웃에 적용한다.
+- **과제 규정**에 맞춰 허용 SDXL Base와 팀 작성 입력으로 실행한다. 자체 latent 증류는 같은 허용 모델에서 팀 입력으로 계산하는 후속 계획이다. 공식 FAQ는 직접 구현한 가속과 팀 학습 LoRA를 허용하며, 자체 생성 latent를 증류 타깃으로 쓰는 경우는 과제 반영 전에 해석을 확인한다. [CreativeGen 규정과 FAQ](https://generative-models.kaist.ac.kr/creativegen/#important-notes)
+
+**승인된 1차 범위는 15조건이다.** 해당 결과와 확대 화면을 본 뒤 시간표·solver 대조 범위와 학습 계획을 확정한다.
+
+## 1차 고정 Karras 스텝 비교 결과
+
+2026-12-02에 KCLOUD의 GRID A100D-20C에서 3장면 × 5스텝을 실행했다. 재실행한 19스텝의 앵커 PNG, 파노라마 PNG, 보호 마스크와 `world.npz`가 세 장면 모두 기존 DA2 참조와 바이트 단위로 일치했다. 각 장면에서 모든 조건의 가이드, 보호 마스크, 시작 노이즈와 첫 두 crop의 U-Net 입력 해시, 카메라 경로가 일치했다. 보호 코어는 원본 RGB와 동일했다. 고정된 DA2 깊이와 제출 리프팅으로 97프레임을 렌더했다. [실행 코드](run.py) · [동일성·지표 검증](compare_steps.py) · [2·4·19 파노라마 개요](results/step-sweep/panorama-overview.jpg)
+
+| 공유 스텝 | 파노라마 / 전체 U-Net 순전파 | 새 영역 PSNR ↑ | 접합 띠 RGB 기울기 오차 ↓ | 정면 복귀 깊이 AbsRel ↓ | 파노라마 CUDA 경과시간 | 전체 벽시계 시간 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 2 | 4 / 37 | 18.48 dB | 4.35 | 25.64% | 1.24초 | 40.59초 |
+| 4 | 8 / 41 | 21.64 dB | 3.59 | 18.06% | 1.67초 | 41.29초 |
+| 8 | 16 / 49 | 27.18 dB | 2.77 | 5.31% | 2.40초 | 41.64초 |
+| 12 | 24 / 57 | 31.12 dB | 2.05 | 3.54% | 3.18초 | 41.65초 |
+| 19 | 38 / 71 | 기준 | 0.00 | 0.00% | 4.58초 | 43.69초 |
+
+표는 장면별 지표의 산술평균이다. 새 영역 PSNR은 원래 정면 앵커 바깥의 파노라마 RGB를 같은 장면의 19스텝과 비교한다. 접합 띠에서는 원래 RGB 혼합이 진행되는 픽셀에 닿는 가로·세로 RGB 차분의 절대 오차를 8비트 단위로 잰다. 정면 복귀의 깊이 AbsRel은 두 렌더에서 공통으로 지지되는 안정적인 픽셀의 19스텝 대비 상대 깊이 오차다. 각 조건의 렌더·깊이 계산에 사용된 공통 유효 픽셀 비율은 측정 JSON에 있다.
+
+| 장면 | 2스텝 새 영역 PSNR | 4스텝 | 8스텝 | 12스텝 | 결과와 수치 |
+| --- | ---: | ---: | ---: | ---: | --- |
+| Indigo Lane | 16.65 dB | 19.36 dB | 23.70 dB | 26.71 dB | [파노라마](results/step-sweep/anime-indigo-lane/panoramas.jpg) · [같은 카메라](results/step-sweep/anime-indigo-lane/matched-views.jpg) · [확대](results/step-sweep/anime-indigo-lane/blend-and-turn-details.jpg) · [투어](results/step-sweep/anime-indigo-lane/matched-tour.mp4) · [JSON](results/step-sweep/anime-indigo-lane/measurements.json) |
+| Tea Terraces | 19.48 dB | 22.93 dB | 27.31 dB | 30.98 dB | [파노라마](results/step-sweep/ghibli-tea-valley/panoramas.jpg) · [같은 카메라](results/step-sweep/ghibli-tea-valley/matched-views.jpg) · [확대](results/step-sweep/ghibli-tea-valley/blend-and-turn-details.jpg) · [투어](results/step-sweep/ghibli-tea-valley/matched-tour.mp4) · [JSON](results/step-sweep/ghibli-tea-valley/measurements.json) |
+| Alpine Pasture | 19.32 dB | 22.63 dB | 30.53 dB | 35.66 dB | [파노라마](results/step-sweep/meadow/panoramas.jpg) · [같은 카메라](results/step-sweep/meadow/matched-views.jpg) · [확대](results/step-sweep/meadow/blend-and-turn-details.jpg) · [투어](results/step-sweep/meadow/matched-tour.mp4) · [JSON](results/step-sweep/meadow/measurements.json) |
+
+- **2·4스텝은 3DGS를 만들기 전부터 새 영역의 세부 묘사가 부족했다.** Indigo Lane의 흰 벽과 바닥이 2스텝에서 줄무늬처럼 번지고, 4스텝에서 지붕 윤곽은 돌아와도 꽃과 벽의 질감은 흐리다. Tea Terraces의 왼쪽 집과 오른쪽 차밭은 4스텝에서도 뭉개진다. Alpine Pasture의 4스텝 오른쪽 회전에서는 오두막 옆 풀밭의 색이 접합부에서 바뀐다. 세 장면 모두 저스텝 중 12스텝의 새 영역 PSNR이 가장 높았다.
+- **커버리지만 보면 저스텝의 품질 저하를 놓친다.** Tea Terraces의 2스텝 최저 커버리지는 100.000%였고 새 영역 PSNR은 19.48 dB였다. Alpine Pasture의 4스텝 최저 커버리지는 99.995%였고 정면 복귀 깊이 AbsRel은 26.05%였다. [Tea Terraces 지표](results/step-sweep/ghibli-tea-valley/measurements.json) · [Alpine Pasture 확대](results/step-sweep/meadow/blend-and-turn-details.jpg)
+- **2·4스텝의 파노라마 시간이 약 73%·64% 줄었고, 전체 시간은 약 7.1%·5.5% 줄었다.** 시간은 조건별 한 번의 실행에서 측정했다. 전체 시간에는 정면 앵커, 모델 로딩, 깊이·리프팅, 투어와 PLY 내보내기가 들어간다. 실측 최대 GPU 메모리는 모든 스텝에서 약 16.21 GiB였다.
+
+2스텝의 실제 sigma는 `5.6958 → 0.0413 → 0`이었고 4스텝은 `5.6958 → 1.5663 → 0.3212 → 0.0413 → 0`이었다. 이번 측정은 시작과 마지막 양수 sigma를 유지한 Karras 배치의 결과다. 같은 2·4스텝 호출 수에서 양수 sigma의 위치를 바꾸는 대조를 설계할 근거로 사용한다. [실제 노이즈 시간표](results/step-sweep/anime-indigo-lane/measurements.json)
+
+### KCLOUD 재현
+
+`submission/final`의 `b3ee82c0f94499b1a2557aeabd71c466f5e2c323` 소스와 [기존 검증 모델·환경](README.md#kcloud-재현)을 사용한다. `runs`와 `evidence`에 새 경로를 지정한다. `depth`는 DA2 Metric Outdoor Small의 로컬 폴더다. 아래 호출 순서로 초기 19스텝을 먼저 확인한 뒤 세 장면의 저스텝을 실행했다.
+
+```bash
+export PYTHONPATH="$study:$submission:$submission/src:${PYTHONPATH:-}"
+run_steps() {
+    python "$study/run.py" --source "$submission" --sdxl "$sdxl" --depth "$depth" \
+        --depth-backend da2 --cuda-bootstrap "$bootstrap" --output "$runs" "$@"
+}
+run_steps --scene anime-indigo-lane --scene ghibli-tea-valley --scene meadow --steps 19
+run_steps --scene anime-indigo-lane --steps 2 --steps 4 --steps 8 --steps 12
+run_steps --scene ghibli-tea-valley --steps 12 --steps 8 --steps 4 --steps 2
+run_steps --scene meadow --steps 4 --steps 12 --steps 2 --steps 8
+python "$bootstrap" "$study/compare_steps.py" --source "$submission" --runs "$runs" \
+    --output "$evidence" --revision b3ee82c0f94499b1a2557aeabd71c466f5e2c323 \
+    --scene anime-indigo-lane --scene ghibli-tea-valley --scene meadow
+```
+
+서버의 `/root/creativegen-fast-gen.keAeG6/da2-step-ablation.OANfgp`에 `runs`, `replay`, `evidence`를 보존했다. `replay`에는 기존 출력에 `cmp`를 통과한 19스텝 산출물의 SHA-256이 있다.

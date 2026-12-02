@@ -44,7 +44,9 @@ def fixed_start_scheduler(native, original_steps, strength, stats):
             stats.update(start_sigma=float(self.sigmas[begin_index]),
                          terminal_sigma=float(self.sigmas[-1]),
                          last_denoise_sigma=float(self.sigmas[-2]),
-                         start_timestep=float(self.timesteps[begin_index]))
+                         start_timestep=float(self.timesteps[begin_index]),
+                         active_sigmas=self.sigmas[begin_index:].tolist(),
+                         active_timesteps=self.timesteps[begin_index:].tolist())
 
     return FixedStartEuler
 
@@ -53,7 +55,21 @@ def instrument(stage, steps, output):
     import torch
 
     native = stage.outpaint
+    native_sample = stage.sample
     native_scheduler = stage.EulerDiscreteScheduler
+    anchor_calls = 0
+
+    @wraps(native_sample)
+    def sample(pipe, *args, **kwargs):
+        def count_anchor(_module, _args):
+            nonlocal anchor_calls
+            anchor_calls += 1
+
+        hook = pipe.unet.register_forward_pre_hook(count_anchor)
+        try:
+            return native_sample(pipe, *args, **kwargs)
+        finally:
+            hook.remove()
 
     @wraps(native)
     def outpaint(pipe, scene, settings, guide, exact):
@@ -68,6 +84,7 @@ def instrument(stage, steps, output):
                             dtype=torch.float32)
         stats = {
             "nominal_steps": nominal, "effective_steps": steps, "unet_calls": 0, "seed": settings["seed"],
+            "anchor_unet_calls": anchor_calls,
             "strength": strength, "guidance": settings["guidance"], "tile_px": settings["tile_px"],
             "guide_sha256": digest(guide), "protected_mask_sha256": digest(exact),
             "protected_pixels": int(exact.sum()), "initial_noise_sha256": digest(noise.numpy()),
@@ -81,23 +98,30 @@ def instrument(stage, steps, output):
 
         hook = pipe.unet.register_forward_pre_hook(count)
         stage.EulerDiscreteScheduler = fixed_start_scheduler(native_scheduler, settings["steps"], strength, stats)
+        gpu_start = torch.cuda.Event(enable_timing=True)
+        gpu_end = torch.cuda.Event(enable_timing=True)
         torch.cuda.synchronize()
         start = perf_counter()
         try:
+            gpu_start.record()
             rgb, summary = native(pipe, scene, settings | {"steps": nominal}, guide, exact)
+            gpu_end.record()
             torch.cuda.synchronize()
             stats["outpaint_seconds"] = perf_counter() - start
+            stats["outpaint_cuda_elapsed_seconds"] = gpu_start.elapsed_time(gpu_end) / 1000
         finally:
             hook.remove()
             stage.EulerDiscreteScheduler = native_scheduler
         if summary["steps"] != steps or stats["unet_calls"] != steps * 2:
             raise RuntimeError(f"The native shared denoiser did not run {steps} updates and {steps * 2} calls.")
+        stats["total_unet_calls"] = anchor_calls + stats["unet_calls"]
         np.save(output / "protected-mask.npy", exact, allow_pickle=False)
         (output / "schedule.json").write_text(json.dumps(stats, indent=2) + "\n", encoding="utf-8")
         print(f"Shared panorama: {steps} updates, {stats['unet_calls']} U-Net calls, "
               f"{stats['outpaint_seconds']:.2f}s", flush=True)
         return rgb, summary
 
+    stage.sample = sample
     stage.outpaint = outpaint
 
 

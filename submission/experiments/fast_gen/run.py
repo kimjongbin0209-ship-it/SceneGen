@@ -42,7 +42,7 @@ def main():
     for name in ("source", "sdxl", "depth", "output", "cuda-bootstrap"):
         parser.add_argument("--" + name, required=name != "cuda-bootstrap", type=lambda value: Path(value).resolve())
     parser.add_argument("--scene", action="append")
-    parser.add_argument("--steps", action="append", type=int, choices=(19, 25, 40))
+    parser.add_argument("--steps", action="append", type=int, choices=(2, 4, 8, 12, 19, 25, 40))
     parser.add_argument("--depth-backend", choices=("da2", "da3"), default="da2")
     args = parser.parse_args()
     if not shutil.which("ffmpeg"):
