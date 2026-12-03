@@ -73,6 +73,7 @@
 | 2026-12-03 | 4차 보완 설계 | 기존 일관성 LoRA의 추론을 LCM으로 교차 검증하고, SDXL LoRA의 CFG 증류·DDIM 구간 학습·다단계 추론을 연결해 손실을 대조하는 안을 작성했다. [4차 보완안](#4차-보완-lcm-lora-학습과-다단계-추론) |
 | 2026-12-03 | 4차 보완 완료 | 후반 Pseudo-Huber는 새 LCM LoRA의 9개 최종 비교에서 MSE보다 복귀 오차를 줄였다. 4스텝 조건이 모두 5% 성능 기준에 미달해 12스텝 무학습을 가속 대조로 채택했다. [화면과 시드별 실측](#4차-보완-최종-실측) |
 | 2026-12-03 | 교사 latent 교체 진단 | 개발 8개에서 19스텝의 중간 상태를 한 지점씩 넣었다. 4스텝 정상 경로의 latent 오차 증가가 가장 큰 구간은 6→12였다. [지점별 결과와 다음 비교안](#4차-보완-개발-장면의-교사-latent-교체) |
+| 2026-12-03 | 0→12 학습 설계 검토 | 같은 시작 상태에서 \(T_{12}\)를 한 번에 예측하는 앞 구간 LoRA와 기존 4스텝을 비교하는 손실·학습·계측안을 작성했다. [A/B 검토안](#피드포워드-ab-학습-설계) |
 
 후속 기록은 이 표에 연구 질문의 변경, 시행한 대조, 결론, 코드 커밋, 서버 기록과 결과 화면의 링크를 추가한다.
 
@@ -646,6 +647,39 @@ export PYTHONPATH="$study:$submission:$submission/src:${PYTHONPATH:-}"
     --sdxl "$sdxl" --depth "$depth" --cache "$previous/cache" --manifest "$study/distillation_inputs.json" \
     --adapter "$previous/train/endpoint/adapter.safetensors" --output "$diagnosis"
 ```
+
+### 피드포워드 A/B 학습 설계
+
+**같은 앵커·노이즈와 후반 두 스텝에서 \(0\to12\)를 한 번에 예측하면, \(0\to6\to12\)보다 전체 생성 시간을 줄이면서 19스텝의 구조와 복귀 품질을 재현할 수 있는가?** 개발 진단에서 \(T_{12}\)를 넣고 기존 두 스텝을 이어가면 복귀 평균 오차는 0.70%, 최악은 1.26%였다. 이번 비교는 그 상태를 팀 입력에서 예측하는 과정을 검증한다. 실행 전에 아래 설계를 검토한다. [교사 상태 교체 집계](results/teacher-latent-cut/summary.json)
+
+| 조건 | 12까지 | 12 이후 | 파노라마 / 전체 U-Net 호출 |
+| --- | --- | --- | ---: |
+| A | 기존 500회 도착점 LoRA로 \(0\to6\to12\) | 기존 LoRA로 \(12\to17\to19\) | 8 / 41 |
+| B | 새 앞 구간 LoRA로 \(0\to12\) | A와 같은 기존 LoRA로 \(12\to17\to19\) | 6 / 39 |
+
+같은 SDXL Base, 앵커 시드와 확장 시드, 가이드·보호 마스크, 양·음 프롬프트, CFG 5.45와 좌우 crop 융합을 사용한다. 두 조건의 후반 U-Net 가중치·입력 시각·sigma·보호 영역 복원은 같다. 후반에 들어가는 편집 latent는 각 조건이 팀 입력에서 예측한 \(S_{12}\)다. DA2·3DGS와 좌우·복귀 카메라, 출력 해상도와 내보내기 설정도 공통이다. [기존 Euler 융합과 복원](../../synchronized_scene.py#L86)
+
+**마스크 도착점 손실.** 가이드의 인코딩을 \(g\), 고정 시작 노이즈를 \(\epsilon\), 편집 가능한 latent 셀을 \(M\)으로 쓴다. 캐시의 \(T_0=g+\sigma_0\epsilon\)를 U-Net에 네이티브 방식으로 정규화해 입력한다. 두 crop의 CFG clean 예측을 기존 가중치로 합친 \(\hat z_{0,\theta}\)로 Euler를 한 번 적용한다. \(\sigma_0=5.695817\), \(\sigma_{12}=0.321246\), \(r=\sigma_{12}/\sigma_0=0.05640\)이며 실제 계산에는 캐시에 저장된 전체 정밀도의 sigma와 fractional timestep을 쓴다.
+
+$$
+\begin{aligned}
+\hat T_{12} &=
+  M\odot\big[rT_0+(1-r)\hat z_{0,\theta}\big]
+  +(1-M)\odot(g+\sigma_{12}\epsilon),\\
+L_{0\rightarrow12} &=
+  \frac{\sum_{u,c}M_u\,(\hat T_{12,u,c}-T_{12,u,c})^2}{4\sum_u M_u}.
+\end{aligned}
+$$
+
+\(T_{12}\)는 같은 입력·시드에서 허용 SDXL Base로 만든 19스텝 궤적의 고정 중간 타깃이다. Loss는 좌우가 합쳐지고 보호 영역을 복원한 \(\hat T_{12}\)에 한 번 계산한다. 기존 학습의 \(z+(\sigma_b-\sigma_a)(z-\hat z_0)/\sigma_a\) 계산 순서를 재사용한다. 최종 RGB와 카메라 지표는 평가에 쓴다. [도착점 loss와 보호 복원](train_distillation.py#L47) · [교사 캐시](cache_teacher.py#L61) · [Progressive Distillation](https://arxiv.org/abs/2202.00512)
+
+**학습 설정.** 앞 구간 LoRA를 기존 500회 도착점 LoRA에서 복제하고, 새 AdamW 옵티마이저로 그 복제본의 attention rank-4 파라미터만 최적화한다. SDXL Base와 A 및 두 조건이 공유하는 후반 어댑터는 고정한다. 학습 입력은 기존 네 계열 32개의 \(T_0,T_{12}\) 쌍과 캐시된 가이드·마스크·프롬프트 임베딩이다. 학습 시드 378130으로 전체 훈련 예제를 섞어 반복하고 microbatch 1, 누적 4회, lr \(10^{-4}\), weight decay 0.01, gradient clipping 1, 옵티마이저 100회로 시작한다. loss와 latent 업데이트는 FP32로 계산한다. 개발 8개는 100회 가중치 평가에 쓴다. 팀이 만든 LoRA와 입력 출처를 기록한다. [팀 입력 분할](distillation_inputs.json) · [기존 학습 설정](results/distillation/endpoint-training.json) · [CreativeGen 자체 가속 FAQ](https://generative-models.kaist.ac.kr/creativegen/#faq)
+
+**KCLOUD 점검.** 첫 1·10회 업데이트에서 유한 loss·gradient, 경과와 피크 VRAM을 재고 그 업데이트를 100회에 포함한다. A/B의 같은 앵커·가이드·보호 마스크·시작 노이즈·첫 crop 입력을 해시로 확인한다. 같은 LoRA로 \(0\to12\) 학습 순전파와 추론에서 예측한 \(S_{12}\)를 대조한다. 개발 입력 한 개의 \(T_{12}\)를 두 후반 경로에 똑같이 넣는 별도 점검에서 후반 latent와 보호 코어 RGB가 일치하는지 확인한다. 실제 A/B에서는 두 조건 각각의 예측 \(S_{12}\)로 실행한다. 기존 훈련의 마지막 100회는 약 12분이었다. [학습 로그](results/distillation/endpoint-training.json)
+
+**개발 8개 평가.** 각 입력에서 \(S_{12}\)의 편집 영역 정규화 latent RMSE, 최종 파노라마 편집 PSNR과 접합 띠의 RGB 기울기 오차를 19스텝과 비교한다. 같은 3DGS 좌회전·우회전·복귀 프레임에서 RGB PSNR, 공통 안정 깊이 AbsRel과 커버리지를 기록한다. 교사·A·B의 동일한 안정 픽셀 교집합에서도 AbsRel을 집계한다. 정상 A/B와 19스텝 참조의 접합부 확대, 좌우·복귀 비교 화면을 개발 8개 모두 저장한다. 복귀 평균·최악과 장면별 5% 성능 기준 통과 여부를 함께 본다. [평가 지표 구현](compare_steps.py#L46)
+
+**전체 생성 시간.** 개발 매니페스트에서 입력별 두 시드를 명시한 실행용 설정을 만들어 정상 파이프라인을 처음부터 호출한다. KCLOUD 한 장에서 장면마다 A→B와 B→A 순으로 한 쌍씩, 총 32회 진행한다. 정면 생성과 모델 로딩, 파노라마, 어댑터 전환, DA2·3DGS, 97프레임 렌더와 내보내기를 포함한 벽시계 시간을 잰다. 파노라마 CUDA 시간·리프팅·렌더 시간 및 A/B 차이의 분포도 같이 남긴다. 기존 4스텝 한 번의 전체 시간 약 40초를 기준으로 생성 32회는 약 21분이다. [기존 전체 시간 계측](run.py#L27) · [KCLOUD 실측 타이밍](results/lcm-revision/timing.json)
 
 ## 5차 접합부 손실과 6차 2스텝 증류 검토안
 
