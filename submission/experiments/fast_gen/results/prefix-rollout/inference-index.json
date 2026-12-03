@@ -1,0 +1,192 @@
+{
+  "hashes": {
+    "manifest": "8f255c98c001e25f0291236a55f5d911486b2efa3055f663c608600bfc954ee5",
+    "endpoint": "1635bab54182b3c8a4db35c42412db0827330fef1055233f0cc7f38ae70132d7",
+    "source": "97dc9e209fcca30db2ce14e132a12d791f21fadfdf1e4a1114d2d315dd93a265"
+  },
+  "prefix_hashes": {
+    "c0": "84fe63c4f98e9f16cfee8f5cd2d14e35c21960c472810ecb229c7a3db2702cbc",
+    "c1": "ab76d9604567eb9a3890683e29ad5744c3719a41651bbacb422b6a6cada1a223",
+    "c2": "5a5ccec25a1e32d8a1008b840427ca75020ac504c9101903fad99afec39ddcd6"
+  },
+  "training": {
+    "manifest_sha256": "8f255c98c001e25f0291236a55f5d911486b2efa3055f663c608600bfc954ee5",
+    "holdout_sha256": "6caa9a6ddb05322e3b3b9d085bfc37bb7e3aa2275b2873355fa463b62dff13c2",
+    "initial_prefix_sha256": "592be8aca933d8f1bdeae499a208c3f3ab0bd2b91699d3d5888c8c7c5b87fec4",
+    "suffix_sha256": "1635bab54182b3c8a4db35c42412db0827330fef1055233f0cc7f38ae70132d7",
+    "initial_checkpoint_sha256": "1df14b54a71db7b09b9ac76e2582158f1f70e826a414a7edca94e6d8b29c9f17",
+    "initial_update": 100,
+    "grid": [
+      0,
+      12,
+      17,
+      19
+    ],
+    "accumulation": 4,
+    "seed": 378130,
+    "rank": 4,
+    "learning_rate": 0.0001
+  },
+  "pairs": [
+    {
+      "scene": "paris-boulevard-photo-0",
+      "repeat": 1,
+      "order": [
+        "c0",
+        "c1",
+        "c2"
+      ],
+      "settings_sha256": "39ab47b31cfadbb335d74e11ce235d1cb30996434897888420d83977315aedb7"
+    },
+    {
+      "scene": "paris-boulevard-photo-0",
+      "repeat": 2,
+      "order": [
+        "c2",
+        "c1",
+        "c0"
+      ],
+      "settings_sha256": "39ab47b31cfadbb335d74e11ce235d1cb30996434897888420d83977315aedb7"
+    },
+    {
+      "scene": "paris-boulevard-photo-1",
+      "repeat": 1,
+      "order": [
+        "c1",
+        "c2",
+        "c0"
+      ],
+      "settings_sha256": "4f7b2c0abe95860d30cd994f041a14b7b64f526c3861e7ae83a4b5ebf1f684c6"
+    },
+    {
+      "scene": "paris-boulevard-photo-1",
+      "repeat": 2,
+      "order": [
+        "c0",
+        "c2",
+        "c1"
+      ],
+      "settings_sha256": "4f7b2c0abe95860d30cd994f041a14b7b64f526c3861e7ae83a4b5ebf1f684c6"
+    },
+    {
+      "scene": "paris-boulevard-painted-0",
+      "repeat": 1,
+      "order": [
+        "c2",
+        "c0",
+        "c1"
+      ],
+      "settings_sha256": "beff11496179b198d84a958d12c44f85c1d480d0c6866b8085b64be3275d58da"
+    },
+    {
+      "scene": "paris-boulevard-painted-0",
+      "repeat": 2,
+      "order": [
+        "c1",
+        "c0",
+        "c2"
+      ],
+      "settings_sha256": "beff11496179b198d84a958d12c44f85c1d480d0c6866b8085b64be3275d58da"
+    },
+    {
+      "scene": "paris-boulevard-painted-1",
+      "repeat": 1,
+      "order": [
+        "c0",
+        "c1",
+        "c2"
+      ],
+      "settings_sha256": "19278e980c23b74508590140f9c46bd9c98926519d42e2e6c13ca68244cee355"
+    },
+    {
+      "scene": "paris-boulevard-painted-1",
+      "repeat": 2,
+      "order": [
+        "c2",
+        "c1",
+        "c0"
+      ],
+      "settings_sha256": "19278e980c23b74508590140f9c46bd9c98926519d42e2e6c13ca68244cee355"
+    },
+    {
+      "scene": "times-square-photo-0",
+      "repeat": 1,
+      "order": [
+        "c1",
+        "c2",
+        "c0"
+      ],
+      "settings_sha256": "70e71269bf4c131c9d8c880d2f1dd57f22206a19a8162eb37303c54835aca866"
+    },
+    {
+      "scene": "times-square-photo-0",
+      "repeat": 2,
+      "order": [
+        "c0",
+        "c2",
+        "c1"
+      ],
+      "settings_sha256": "70e71269bf4c131c9d8c880d2f1dd57f22206a19a8162eb37303c54835aca866"
+    },
+    {
+      "scene": "times-square-photo-1",
+      "repeat": 1,
+      "order": [
+        "c2",
+        "c0",
+        "c1"
+      ],
+      "settings_sha256": "72bfa44716492d1e61e8c733738bc810a130cc5788532260fff08cc6ea230a9a"
+    },
+    {
+      "scene": "times-square-photo-1",
+      "repeat": 2,
+      "order": [
+        "c1",
+        "c0",
+        "c2"
+      ],
+      "settings_sha256": "72bfa44716492d1e61e8c733738bc810a130cc5788532260fff08cc6ea230a9a"
+    },
+    {
+      "scene": "times-square-painted-0",
+      "repeat": 1,
+      "order": [
+        "c0",
+        "c1",
+        "c2"
+      ],
+      "settings_sha256": "63d4eb490c20e14440bfa4b1e4b2dc2d18571de3dcf4dc2657a265528736c6db"
+    },
+    {
+      "scene": "times-square-painted-0",
+      "repeat": 2,
+      "order": [
+        "c2",
+        "c1",
+        "c0"
+      ],
+      "settings_sha256": "63d4eb490c20e14440bfa4b1e4b2dc2d18571de3dcf4dc2657a265528736c6db"
+    },
+    {
+      "scene": "times-square-painted-1",
+      "repeat": 1,
+      "order": [
+        "c1",
+        "c2",
+        "c0"
+      ],
+      "settings_sha256": "8407ab741cb2829dedd706b0982386663166bdfa041c3e14eb0429507c4b5f1a"
+    },
+    {
+      "scene": "times-square-painted-1",
+      "repeat": 2,
+      "order": [
+        "c0",
+        "c2",
+        "c1"
+      ],
+      "settings_sha256": "8407ab741cb2829dedd706b0982386663166bdfa041c3e14eb0429507c4b5f1a"
+    }
+  ]
+}

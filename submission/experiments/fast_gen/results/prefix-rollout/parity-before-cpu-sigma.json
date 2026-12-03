@@ -1,0 +1,62 @@
+{
+  "id": "amusement-park-photo-0",
+  "protected_rgb_core_verified": true,
+  "max_abs": {
+    "12": 1.9073486328125e-06,
+    "17": 0.011577457189559937,
+    "19": 0.018436312675476074
+  },
+  "schedule": {
+    "nominal_steps": 4,
+    "effective_steps": 3,
+    "unet_calls": 6,
+    "seed": 721000,
+    "condition_samples": 12,
+    "anchor_unet_calls": 0,
+    "adapter_sha256": "1635bab54182b3c8a4db35c42412db0827330fef1055233f0cc7f38ae70132d7",
+    "solver": "euler",
+    "solver_orders": [
+      1,
+      1,
+      1
+    ],
+    "teacher_indices": [
+      0,
+      12,
+      17
+    ],
+    "strength": 0.84,
+    "guidance": 5.45,
+    "tile_px": 1152,
+    "guide_sha256": "11b3b8933afd0eeae51171ad32593c81f8d26cb0716d33c888880bfea557b42d",
+    "protected_mask_sha256": "7b7716d1bbd596520b53e291acddcf4c0a699ca0c772c1eea573d79eb1d2a794",
+    "protected_pixels": 331748,
+    "initial_noise_sha256": "2e66be3202562a534e2070a8fac6ac28acf785381acaf28ab142e2ea84688dce",
+    "first_crop_unet_inputs_sha256": [
+      "61a8dcd7c632397d3d7a2be5be4ff95f2cf0488a5e156e532eead02be9a2f8fd",
+      "c82cced0af60c44b40240c896baa9ef25fde910d60c6e46a792999941f17a06a"
+    ],
+    "start_sigma": 5.695816993713379,
+    "terminal_sigma": 0.0,
+    "last_denoise_sigma": 0.060796722769737244,
+    "start_timestep": 823.343505859375,
+    "active_sigmas": [
+      5.695816993713379,
+      0.32124626636505127,
+      0.060796722769737244,
+      0.0
+    ],
+    "active_timesteps": [
+      823.343505859375,
+      89.99684143066406,
+      3.3230559825897217
+    ],
+    "prefix_unet_calls": 2,
+    "outpaint_seconds": 1.6124684531241655,
+    "outpaint_cuda_elapsed_seconds": 1.612368408203125,
+    "prefix_adapter_sha256": "592be8aca933d8f1bdeae499a208c3f3ab0bd2b91699d3d5888c8c7c5b87fec4",
+    "captured_index": 12,
+    "captured_latent_sha256": "9cbf4e32e3a9f62a5cbfa278914c4a58867136e2dd48fa574cfad03004862a34",
+    "total_unet_calls": 6
+  }
+}

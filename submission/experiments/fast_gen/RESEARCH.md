@@ -1,6 +1,6 @@
 # 공유 파노라마 FastGen 연구 기록
 
-[4차 보완 최종 실측](#4차-보완-최종-실측)에서 5% 복귀 깊이 성능 기준을 통과한 가속 대조는 12스텝 무학습 Euler Karras였다. [개발 8개의 교사 latent 교체 진단](#4차-보완-개발-장면의-교사-latent-교체)에서 정상 4스텝의 6→12 구간에서 latent 오차 증가가 가장 컸다. [0→12 피드포워드 A/B 실측](#피드포워드-kcloud-실측)에서는 이 구간을 포함한 처음 두 스텝을 하나로 압축했을 때 복귀 오차와 전체 경과가 모두 증가했다. [3차 도착점·일관성 증류](#3차-실측-결과)와 [4차 중간 방향 비교](#4차-실측-결과)에서 출발한 [5·6차 검토안](#5차-접합부-손실과-6차-2스텝-증류-검토안)도 기록한다.
+[4차 보완 최종 실측](#4차-보완-최종-실측)에서 5% 복귀 깊이 성능 기준을 통과한 가속 대조는 12스텝 무학습 Euler Karras였다. [개발 8개의 교사 latent 교체 진단](#4차-보완-개발-장면의-교사-latent-교체)에서 정상 4스텝의 6→12 구간에서 latent 오차 증가가 가장 컸다. [0→12 피드포워드 A/B 실측](#피드포워드-kcloud-실측)에서는 이 구간을 포함한 처음 두 스텝을 하나로 압축했을 때 복귀 오차와 전체 경과가 모두 증가했다. [후속 손실 검토안](#012-앞-구간의-오차-전달-손실-검토안)은 이 오차가 후반 두 스텝을 거치며 얼마나 남는지 직접 학습하는 대조와 새 평가 분할을 제안한다. [3차 도착점·일관성 증류](#3차-실측-결과)와 [4차 중간 방향 비교](#4차-실측-결과)에서 출발한 [5·6차 검토안](#5차-접합부-손실과-6차-2스텝-증류-검토안)도 기록한다.
 
 ## 연구 질문
 
@@ -75,6 +75,9 @@
 | 2026-12-03 | 교사 latent 교체 진단 | 개발 8개에서 19스텝의 중간 상태를 한 지점씩 넣었다. 4스텝 정상 경로의 latent 오차 증가가 가장 큰 구간은 6→12였다. [지점별 결과와 다음 비교안](#4차-보완-개발-장면의-교사-latent-교체) |
 | 2026-12-03 | 0→12 학습 설계 검토 | 같은 시작 상태에서 \(T_{12}\)를 한 번에 예측하는 앞 구간 LoRA와 기존 4스텝을 비교하는 손실·학습·계측안을 작성했다. [A/B 검토안](#피드포워드-ab-학습-설계) |
 | 2026-12-03 | 0→12 A/B 완료 | 3스텝은 파노라마 계산을 0.26초 줄였지만, 개발 8개 모두 복귀 깊이 오차가 증가했고 전체 생성은 평균 0.67초 길었다. [수치와 화면](#피드포워드-kcloud-실측) |
+| 2026-12-03 | 0→12 손실 설계 검토 | 같은 후반기 내의 오차 전달과 19스텝 종점 보정을 대조하고, 기존 장면 재현과 새 계열의 일반화 평가를 구분한다. [손실과 분할](#012-앞-구간의-오차-전달-손실-검토안) |
+| 2026-12-03 | 0→12 파일럿 통과 | 평가 4계열 8개를 고정하고, 실제 Euler의 세 상태를 일치시킨 뒤 세 조건 모두 1·10회 손실별 그래디언트와 메모리 점검을 통과했다. [KCLOUD 증거](#오차-전달-손실-kcloud-실측) |
+| 2026-12-03 | 0→12 손실 대조 완료 | C1·C2의 접합 오차와 최저 커버리지는 개선됐다. 48회 3스텝 개발 비교에서 평균·최악 복귀 깊이 오차는 C0가 가장 낮았다. [화면과 전체 계측](#개발-8개-전체-경로-비교) |
 
 후속 기록은 이 표에 연구 질문의 변경, 시행한 대조, 결론, 코드 커밋, 서버 기록과 결과 화면의 링크를 추가한다.
 
@@ -741,6 +744,148 @@ verify=(--source "$submission" --sdxl "$sdxl" --cache "$previous/cache"
 ```
 
 원본 실행 및 가중치·파노라마·3DGS·투어는 KCLOUD의 **/root/creativegen-fast-gen.keAeG6/da2-prefix-ab.c7p7EZ**에 보존한다. [사전 검증](verify_prefix.py) · [학습](train_distillation.py) · [전체 경로 실행](run_prefix_study.py) · [평가와 화면](compare_prefix.py)
+
+## 0→12 앞 구간의 오차 전달 손실 검토안
+
+2026-12-03 설계 검토. **같은 3스텝 예산에서, 학생의 중간 상태 오차 중 후반 두 스텝을 거쳐 남는 부분을 직접 감독하면 19스텝 장면의 접합부와 복귀를 더 잘 재현할 수 있는가?** 부가 질문은 동일 후반기 안에서 오차 전달을 억제할 때와 19스텝의 실제 종점으로 보정할 때 결과가 어떻게 다른가다.
+
+기존 B는 편집 latent의 \(S_{12}\)와 \(T_{12}\)를 비교하는 MSE만 사용했다. 개발 8개에서 A보다 \(T_{12}\) 정규화 RMSE(0.1566 → 0.1928)와 복귀 깊이 AbsRel(8.90% → 13.38%)이 높았다. 같은 교사 \(T_{12}\)를 넣은 진단에서는 후반 출력이 A/B에서 일치했고, 교체 진단의 복귀 평균 오차는 0.70%였다. 두 실측은 앞 구간에 감독을 추가할 근거다. 이 비교만으로 MSE가 원인인지, 긴 구간 압축·학습량·장면 일반화가 각각 얼마나 작용했는지는 알 수 없다. [A/B 수치와 화면](#피드포워드-kcloud-실측) · [교사 latent 교체 진단](#4차-보완-개발-장면의-교사-latent-교체) · [현재 도착점 손실](train_distillation.py#L106)
+
+### 보조 손실과 대조군
+
+\(T_i\)는 팀 입력으로 허용 SDXL Base를 실행한 19스텝 참조의 상태다. \(S=S_{12}(\theta)\)는 학생의 \(0\to12\) 출력이다. 고정 후반기 \(F=E_{17\to19}\circ E_{12\to17}\)에는 실제 추론과 같은 Euler 업데이트, 후반 LoRA, crop 융합과 매 스텝 보호 영역 복원을 포함한다. \(\operatorname{sg}\)는 타깃의 미분을 끊고, \(\ell_M(a,b)=\|M\odot(a-b)\|_2^2/(4\sum M)\)는 실제 편집 영역 \(M\)에 대한 평균 제곱 오차다. 학습용 \(Q=F(T_{12})\)는 같은 캐시 입력과 고정 후반 가중치로 한 번 계산한다.
+
+| 조건 | 학습 손실 | 검증하려는 효과 |
+| --- | --- | --- |
+| C0 도착점 | \(L_{12}=\ell_M(S,T_{12})\) | B를 같은 횟수만큼 더 학습한 효과 |
+| C1 오차 전달 | \(L_{12}+\lambda_p\,\ell_M(F(S),\operatorname{sg}[Q])\) | 같은 후반을 거친 출력 차이를 줄이는 효과 |
+| C2 최종 보정 | \(L_{12}+\lambda_f\,\ell_M(F(S),\operatorname{sg}[T_{19}])\) | 19스텝 실제 종점에서 오차를 줄이는 효과 |
+
+**C1에서는 후반기가 민감한 오차 방향이 더 강한 감독을 받는다.** \(e=S-T_{12}\)가 작을 때 \(F(T_{12}+e)-F(T_{12})\approx J_F(T_{12})e\)이므로 \(T_{12}\)에서 크기가 같은 오차라도 후반 출력에 더 크게 남으면 더 크게 벌점을 받는다. 두 경로에 같은 \(F\)를 적용하기 때문에 \(S=T_{12}\)에서 두 항이 함께 0이 된다. **C2에는 후반 두 스텝 자체의 근사 오차 \(F(T_{12})-T_{19}\)도 들어간다.** 그 오차까지 앞 구간에서 일부 상쇄할 수 있으며, 이 경우 \(T_{12}\)를 맞추는 방향과 충돌할 수 있다. 두 보조 항을 각각 비교하고, 학습 전 \(Q\)와 \(T_{19}\)의 차이 및 두 손실의 그래디언트 방향을 기록한다. [학생 궤적을 감독하는 PDD](https://arxiv.org/html/2607.26004#S3) · [디노이징을 미분하는 DRaFT](https://arxiv.org/html/2309.17400)
+
+### 가중치와 KCLOUD 점검 설계
+
+- 세 조건은 B 100업데이트 모델에서 출발하고 AdamW 상태, 학습 예제 순서, microbatch 1, 누적 4, 학습률 \(10^{-4}\), 추가 50업데이트를 공유한다. 기존 B 체크포인트의 옵티마이저 상태 복원을 확인하고, 어댑터만 남은 경우 세 조건 모두 같은 새 상태로 시작한다. A 4스텝, \(0\to12\) 전용 업데이트 전의 B, 기존 B 100업데이트 모델도 학습량과 압축 효과를 해석할 참조로 기록한다. 후보 세 조건의 추론은 공통 3스텝으로 파노라마/전체 U-Net 호출이 6/39회다. [체크포인트 저장](train_distillation.py#L184) · [기존 실행과 가중치 이력](results/prefix-ab/training.json)
+- 잠근 학습 샘플 8개(네 학습 계열에서 사전 지정한 두 개씩)에서 초기 앞 구간 파라미터의 그래디언트 노름 중앙값을 잰다. 후보 보조 항마다 \(\lambda_i=0.25\,\mathrm{med}\|\nabla_\theta L_{12}\|_2/(\mathrm{med}\|\nabla_\theta L_i\|_2+\epsilon)\)로 시작하고 이후 고정한다. 25%는 검토용 초기 비율이다. 원시 loss, 가중 전후 노름, 그래디언트 코사인과 클리핑 비율을 함께 기록해 보조 항이 사실상 0인지 또는 \(L_{12}\)와 지속적으로 충돌하는지 확인한다. 비유한값과 0에 가까운 보조 기울기는 가중치로 증폭하기 전에 확인한다. [그래디언트 크기를 이용한 GradNorm](https://proceedings.mlr.press/v80/chen18a.html) · [그래디언트 충돌을 다룬 PCGrad](https://arxiv.org/abs/2001.06782)
+- \(F\)의 가중치를 고정하고 두 업데이트를 지나 \(S_{12}\)까지 역전파한다. 배포 순전파와의 일치는 미분 가능한 공유 crop 코드에서 확인한다. 기존 VRAM 예산 20 GB 안에서 실행하도록, 필요하면 \(S_{12}\)를 입력 leaf로 두고 \(g=\partial L_i/\partial S_{12}\)를 고정 후반에서 먼저 계산한다. 이어 학생 앞 구간을 같은 상태로 재계산해 \(L_{12}+\lambda_i\langle S_{12},\operatorname{sg}(g)\rangle\)로 역전파한다. 후반과 앞 구간의 어댑터를 각각의 forward·backward 동안 고정해 체크포인팅 재계산에도 같은 가중치가 쓰이게 한다. 이는 체인룰의 입력 그래디언트를 분리 계산하는 방식이다. 첫 1·10업데이트에서 고정 가중치·보호 픽셀·순전파 일치, 유한 그래디언트, VRAM, 경과 시간과 호출을 확인한다. 세 조건의 학습 비용도 집계한다. [공유 예측과 보호 복원](train_distillation.py#L35) · [훈련 중 역전파와 체크포인팅](https://arxiv.org/html/2310.03739v2)
+
+### 데이터 분할과 판정
+
+| 구분 | 사용 범위 |
+| --- | --- |
+| **학습 32개** | 놀이공원·아를 광장·옥스퍼드 중정·프로방스 들판의 네 계열. 손실, 가중치 산정, 업데이트에 사용한다. \(Q\) 학습 캐시는 이 분할에서만 만든다. |
+| **개발 8개** | Paris Boulevard와 Times Square의 두 계열. 0·25·50업데이트에서 고정 지표를 비교하고 체크포인트와 조건을 선택한다. 이미 12 지점과 \(0\to12\) 설계의 판단에 사용한 입력이다. |
+| **최종 평가 후보** | 기존 장면의 재현 비교는 유지하고, 일반화 판정용으로는 팀이 만든 새 장면 계열·프롬프트·시드·카메라를 학습 전에 별도 매니페스트로 잠근다. 후보와 판정 규칙을 확정한 뒤 이 분할을 한 번 평가한다. |
+
+현재 학습/개발 매니페스트를 대조했을 때 계열 ID, 예제 ID, 앵커 시드, 확장 시드, 정규화한 프롬프트 쌍의 정확 일치 항목은 없었다. Indigo Lane과 Tea Terraces는 2차 sigma 격자 선택에 쓰였고, Meadow까지 포함한 세 장면은 이후 최종 비교에 이미 사용했다. 새 분할은 장면 원본·프롬프트 계보 단위로 먼저 나눈다. 같은 장면에서 만든 crop, 카메라 시점, 시드·스타일 변형을 한 분할에 묶고, 원본·파생 ID와 캐시 해시를 남긴다. 교사 상태는 학습 타깃 또는 평가 참조로 관리한다. 후보를 추론하는 입력은 팀 프롬프트·시드와 그 실행에서 만든 앵커·가이드·마스크·노이즈다. [팀 입력 매니페스트](distillation_inputs.json) · [2차 선택 기록](results/schedule-ablation/probe/selection.json) · [후속 장면별 비교](results/lcm-revision/final/summary.json) · [비독립 샘플 분할과 누수](https://arxiv.org/html/2207.07048) · [모델 선택과 개발 세트 과적합](https://www.jmlr.org/papers/v11/cawley10a.html) · [CreativeGen 입력과 자체 가속 규정](https://generative-models.kaist.ac.kr/creativegen/#faq)
+
+**과적합 판정.** 0·25·50업데이트에서 전체 학습과 개발을 동일한 \(T_{12}\)·\(T_{19}\) 지표로 평가한다. 기존 B100의 개발 loss는 한 시점만 있다. 32개에서 100업데이트 × 4개로 400번 예제가 제시됐지만, 그 횟수와 학습 미니배치 loss만으로 개발 과적합을 확인할 수는 없다. 동일 지표에서 학습과 개발의 변화가 갈리는지, 두 개발 계열에 개선이 모두 나타나는지 본다. [B100 학습 및 개발 기록](results/prefix-ab/training.json)
+
+**품질과 가속 판정.** 개발에서 가장 큰 복귀 깊이 AbsRel이 낮은 후보를 우선하고, 동률이면 평균 복귀 오차와 접합 띠 RGB 기울기 MAE 순서로 결정한다. 편집 영역 PSNR도 함께 보고한다. 19스텝 참조와 같은 좌회전·우회전·복귀 카메라에서 후보 간 공통 안정 깊이 픽셀의 오차와 그 유효 면적을 비교한다. 97프레임의 최소 커버리지와 공통 영역 면적을 비교해, 더 적은 면적에서만 측정한 오차 감소는 구분한다. C0 대비 개선과 장면별 **복귀 깊이 5% 성능 기준** 통과를 별도로 판정한다. 접합부 확대와 같은 카메라 비교 화면을 예제별로 저장하고, 시드와 계열을 분석 단위로 삼는다. 품질을 확인한 후보는 A와 12스텝 무학습 대조에 같은 입력의 교차 순서로 실행해 전체 벽시계 시간과 파노라마 CUDA 시간을 잰다. 이전 B에서 파노라마는 0.26초 빨라졌고 전체 생성은 0.67초 길었다. [동일 카메라·커버리지 평가](compare_prefix.py#L89) · [기존 전체 시간 기록](results/prefix-ab/timing.json)
+
+**다음 손실의 조건.** 후반 오차가 내려가고 합성 경계에 어긋남이 남으면 먼저 선택된 손실에 RGB 경계 항 하나를 추가한다. 기존 23px 혼합 띠를 실제대로 적용한 학생·교사의 합성 RGB에서, 띠에 닿는 가로·세로 픽셀 쌍의 **부호 있는 RGB 차분**을 맞춘다. 건물 모서리와 명암 변화가 교사와 같은 방향으로 이어지는지 감독한다. [기존 5차 경계 항 설계](#5차-4스텝-접합부-감독) · [TurboFill의 보존 영역 감독](https://arxiv.org/html/2504.00996#S4.SS2) · [Gradient Difference Loss](https://arxiv.org/abs/1511.05440)
+
+이 첫 비교에서는 같은 오차 함수를 써서 감독 위치의 효과를 분리한다. Pseudo-Huber는 기존 LCM 비교에서 관측한 개선을 이번 Euler 앞 구간에도 재현하는지 확인할 후속 단일 변수다. [LCM의 실제 손실 비교](#4차-보완-최종-실측) · [이미지 복원에서 손실 함수 비교](https://arxiv.org/abs/1511.08861)
+
+### 설계에 참고한 선행 연구
+
+| 연구 계열 | 가져온 근거와 적용 범위 |
+| --- | --- |
+| 스텝 압축과 같은 시드의 교사 재현 | Progressive Distillation은 결정론적 교사의 복수 업데이트를 한 번에 학습한다. DMD는 분포 정합에 같은 노이즈로 짝지은 출력의 LPIPS 회귀를 사용했다. DMD2는 자체 분포 정합에서 그 회귀를 제거하고 다단계 학습에서 학생 상태를 재현했다. 이번 실험의 같은 입력 단위 비교와 실제 추론 상태 사용에 각각 근거를 준다. [Progressive Distillation](https://arxiv.org/abs/2202.00512) · [DMD](https://arxiv.org/html/2311.18828) · [DMD2](https://arxiv.org/html/2405.14867) |
+| 학생이 실제로 방문하는 상태 | PDD와 PTD는 학생의 구간 내부 상태에서 교사 방향을 질의한다. SMD도 학생 상태에서 교사 방향을 평가한다. FlowMap-OPD는 학생 상태에서 국소 속도와 장거리 상태 정합을 분리해 비교했다. 이 비교의 보조 타깃은 고정된 후반을 통과한 뒤의 상태이며, 입력은 학생 \(S_{12}\)다. [PDD](https://arxiv.org/html/2607.26004#S3) · [PTD](https://arxiv.org/html/2610.11498v1#S3.SS3) · [SMD](https://arxiv.org/abs/2610.18472) · [FlowMap-OPD](https://arxiv.org/html/2609.37851) |
+| 디노이징 이후 손실의 역전파 | DRaFT와 AlignProp은 생성 결과의 신호를 디노이징을 거쳐 역전파하고 메모리 제약을 다룬다. 여기에는 고정된 두 Euler 업데이트를 통한 입력 그래디언트를 적용한다. [DRaFT](https://arxiv.org/html/2309.17400) · [AlignProp](https://arxiv.org/html/2310.03739v2) |
+| 편집과 파노라마의 지역 감독 | TurboFill은 배경 보존을 위한 영역 감독을 사용한다. SyncDiffusion은 겹치는 파노라마 패치의 디노이즈 예측에 지각 일관성 신호를 적용한다. 여기서는 두 crop이 이미 합쳐진 파노라마에서 앵커 혼합부의 차분을 비교한다. [TurboFill](https://arxiv.org/html/2504.00996#S4.SS2) · [SyncDiffusion](https://arxiv.org/abs/2306.05178) |
+
+### 오차 전달 손실 KCLOUD 실측
+
+#### 평가 잠금과 수치 검증
+
+학습 시작 전에 `rollout_holdout.json`을 커밋 **75139b8**에서 고정했다. 새 평가 입력은 보트 수리장, 사암 협곡, 목조 열차 차고, 유리 온실의 네 계열에서 사진풍과 회화풍 각각 하나씩 총 8개다. 팀용 텍스트·시드와 같은 제출 카메라 경로를 기록했다. 이 장면들은 잠금 상태이며 아래 평가는 기존 Paris·Times Square 개발 8개에 한정한다. B 100회의 rank-4 앞 구간 어댑터 및 AdamW·스케일러를 복원했고, C0·C1·C2의 후반 가중치는 기존 500회 도착점 LoRA로 공통이다. [잠근 평가 입력](rollout_holdout.json) · [초기 분할별 오차](results/prefix-rollout/initial-evaluation.json)
+
+앞·후반을 별도로 대조했을 때 같은 입력·가중치의 U-Net 출력은 일치했다. 마스크와 \(\sigma\)가 같아도 Euler의 CPU 스칼라 나눗셈을 CUDA 스칼라로 계산한 시도에서는 \(S_{12}\)의 최대 \(1.91\times10^{-6}\) 차이가 다음 반정밀도 입력을 바꿔 \(S_{19}\)에서 0.01844까지 커졌다. 기존 Euler의 스칼라 위치와 연산 순서를 맞춘 뒤 세 지점 \(12,17,19\) 모두 최대 절대차가 0이고 보호 RGB 코어도 일치했다. 확인에 쓴 입력은 학습 분할의 amusement-park-photo-0이다. 실행 코드 커밋은 **178f934**다. [수정 전 수치 대조](results/prefix-rollout/parity-before-cpu-sigma.json) · [수정 후 수치 대조와 코드 출처](results/prefix-rollout/calibration.json) · [미분 가능한 Euler 업데이트](train_rollout.py#L33)
+
+#### 첫 1·10회 업데이트
+
+네 학습 계열의 사진풍과 회화풍 첫 입력 8개로 가중치를 고정했다. C1은 \(\lambda_p=0.07213\), C2는 \(\lambda_f=0.07519\)를 사용했다. \(F(T_{12})\)와 \(T_{19}\)의 학습 32개 평균 편집 latent MSE는 0.00218이어서 두 보조 타깃이 실제로 달랐다. 아래 그래디언트는 각 업데이트에서 학습 예제 네 개를 누적하고 스케일러 배수를 제거한 값이다. 보조 노름은 원래 값과 가중치를 곱한 값을 함께 표시했다. VRAM은 장치 사용량의 샘플링 피크다. [캘리브레이션 원본](results/prefix-rollout/calibration.json) · [파일럿 원본](results/prefix-rollout/pilot-summary.json)
+
+| 조건·추가 회차 | \(L_{12}\) | 보조 MSE | \(\|\nabla L_{12}\|\) | 보조 노름 원시 → 가중 | 코사인 | 피크 GiB | 초 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| C0 · 1 | 0.01386 | — | 0.07333 | — | — | 9.15 | 7.56 |
+| C0 · 10 | 0.01250 | — | 0.03151 | — | — | 9.15 | 6.81 |
+| C1 · 1 | 0.01386 | 0.02831 | 0.07331 | 0.23480 → 0.01694 | +0.619 | 11.12 | 24.87 |
+| C1 · 10 | 0.01252 | 0.02580 | 0.03799 | 0.17970 → 0.01296 | +0.208 | 11.12 | 24.88 |
+| C2 · 1 | 0.01386 | 0.03059 | 0.07332 | 0.22511 → 0.01693 | +0.612 | 11.12 | 22.87 |
+| C2 · 10 | 0.01253 | 0.02837 | 0.03868 | 0.17499 → 0.01316 | +0.233 | 11.12 | 24.26 |
+
+세 조건 모두 같은 예제를 같은 순서로 사용했다. 10회까지 손실과 그래디언트가 유한했고, C1·C2의 재계산된 앞 구간 출력은 순전파와 일치했다. C1·C2에서 가중 보조 항의 그래디언트는 1회차 도착점 항의 약 23%, 10회차 약 34%였으며 해당 두 시점의 코사인은 양수였다. 파일럿 최적화 시간은 C0 71.7초, C1 201.3초, C2 202.1초였다.
+
+#### 50회 학습과 개발 latent
+
+파일럿 체크포인트에서 이어 세 조건 모두 50회 업데이트를 완료했다. 배치 순서 50개가 조건 간 일치했고 그래디언트 클리핑은 발생하지 않았다. 아래는 전 학습 32개와 개발 8개에서 같은 편집 마스크를 적용한 MSE다.
+
+| 조건 | 추가 업데이트 | 학습 \(T_{12}\) | 개발 \(T_{12}\) | 학습 \(T_{19}\) | 개발 \(T_{19}\) |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 공통 B100 시작 | 0 | 0.013262 | 0.042137 | 0.029213 | 0.070136 |
+| C0 | 25 | 0.012312 | 0.042820 | 0.027546 | 0.070637 |
+| C0 | 50 | 0.011520 | 0.043201 | 0.026125 | 0.070993 |
+| C1 | 25 | 0.012291 | 0.042843 | 0.027254 | 0.070604 |
+| C1 | 50 | 0.011915 | 0.041647 | 0.026093 | 0.068978 |
+| C2 | 25 | 0.012319 | 0.042877 | 0.027286 | 0.070641 |
+| C2 | 50 | 0.012000 | 0.041665 | 0.026121 | 0.069006 |
+
+C0는 학습 오차가 내려가는 동안 개발 오차가 올라갔다. 50회에서 C1과 C2의 개발 종점 MSE는 C0보다 각각 2.8%, 2.8% 작았다. C1과 C2의 차이는 0.000028였다. 모델 초기화·평가를 제외하고 50회 최적화에 C0 5분 56초, C1 15분 57초, C2 15분 51초가 걸렸다. [C0 업데이트 원본](results/prefix-rollout/c0-training.json) · [C1 업데이트 원본](results/prefix-rollout/c1-training.json) · [C2 업데이트 원본](results/prefix-rollout/c2-training.json)
+
+#### 개발 8개 전체 경로 비교
+
+각 입력에서 세 조건의 실행 순서를 교대해 두 번씩, 총 48회 생성했다. 앵커·가이드·보호 마스크·시작 노이즈·첫 crop 입력과 \([0,12,17,19]\) 격자를 대조했다. 같은 조건의 두 반복에서 파노라마·3DGS·\(S_{12}\) 해시가 일치했다. 전체 시간은 앵커부터 깊이 추정과 3DGS 반영, 97프레임 경로 렌더와 투어·뷰어 내보내기 완료까지다. 아래 복귀 오차는 19스텝 3DGS 렌더 대비다. [개발 집계](results/prefix-rollout/summary.json) · [실행 순서와 어댑터 해시](results/prefix-rollout/inference-index.json)
+
+| 지표 | C0 도착점 | C1 오차 전달 | C2 최종 보정 |
+| --- | ---: | ---: | ---: |
+| 편집 latent 12 정규화 RMSE ↓ | 0.1947 | 0.1915 | 0.1916 |
+| 편집 영역 PSNR ↑ | 23.78 | 23.95 | 23.96 |
+| 파노라마 접합부 기울기 MAE ↓ | 2.26 | 2.25 | 2.24 |
+| 좌회전 평균 깊이 AbsRel ↓ | 14.10% | 15.02% | 15.24% |
+| 우회전 평균 깊이 AbsRel ↓ | 15.04% | 15.16% | 15.08% |
+| 복귀 평균 깊이 AbsRel ↓ | 13.27% | 13.48% | 13.47% |
+| 복귀 최악 깊이 AbsRel ↓ | 34.77% | 37.64% | 38.33% |
+| 동일 안정 픽셀에서의 복귀 평균 AbsRel ↓ | 13.23% | 13.46% | 13.45% |
+| 복귀 5% 성능 기준 통과 ↑ | 1/8 | 2/8 | 2/8 |
+| 97프레임 최소 커버리지 ↑ | 95.72% | 97.25% | 97.30% |
+| 파노라마 / 전체 U-Net 호출 | 6 / 39 | 6 / 39 | 6 / 39 |
+| 파노라마 CUDA 평균 시간 | 1.60초 | 1.61초 | 1.61초 |
+| 전체 생성 평균 시간 | 39.61초 | 39.86초 | 39.81초 |
+| 전체 생성 중앙값 | 39.68초 | 39.91초 | 39.45초 |
+
+| 개발 입력 | 복귀 AbsRel C0 / C1 / C2 | 접합 기울기 MAE C0 / C1 / C2 | 같은 카메라 | 접합 확대 | 원본 |
+| --- | ---: | ---: | --- | --- | --- |
+| paris-boulevard-photo-0 | 14.25% / 12.57% / 12.58% | 3.56 / 3.56 / 3.55 | [좌·우·복귀](results/prefix-rollout/paris-boulevard-photo-0/matched-views.jpg) | [접합부](results/prefix-rollout/paris-boulevard-photo-0/blend-details.jpg) | [JSON](results/prefix-rollout/paris-boulevard-photo-0/measurements.json) |
+| paris-boulevard-photo-1 | 15.35% / 14.95% / 14.52% | 3.26 / 3.26 / 3.22 | [좌·우·복귀](results/prefix-rollout/paris-boulevard-photo-1/matched-views.jpg) | [접합부](results/prefix-rollout/paris-boulevard-photo-1/blend-details.jpg) | [JSON](results/prefix-rollout/paris-boulevard-photo-1/measurements.json) |
+| paris-boulevard-painted-0 | 8.39% / 9.16% / 9.01% | 1.90 / 1.89 / 1.89 | [좌·우·복귀](results/prefix-rollout/paris-boulevard-painted-0/matched-views.jpg) | [접합부](results/prefix-rollout/paris-boulevard-painted-0/blend-details.jpg) | [JSON](results/prefix-rollout/paris-boulevard-painted-0/measurements.json) |
+| paris-boulevard-painted-1 | 5.03% / 4.58% / 4.54% | 1.84 / 1.83 / 1.81 | [좌·우·복귀](results/prefix-rollout/paris-boulevard-painted-1/matched-views.jpg) | [접합부](results/prefix-rollout/paris-boulevard-painted-1/blend-details.jpg) | [JSON](results/prefix-rollout/paris-boulevard-painted-1/measurements.json) |
+| times-square-photo-0 | 34.77% / 37.64% / 38.33% | 1.63 / 1.61 / 1.60 | [좌·우·복귀](results/prefix-rollout/times-square-photo-0/matched-views.jpg) | [접합부](results/prefix-rollout/times-square-photo-0/blend-details.jpg) | [JSON](results/prefix-rollout/times-square-photo-0/measurements.json) |
+| times-square-photo-1 | 3.91% / 4.02% / 4.16% | 1.83 / 1.81 / 1.80 | [좌·우·복귀](results/prefix-rollout/times-square-photo-1/matched-views.jpg) | [접합부](results/prefix-rollout/times-square-photo-1/blend-details.jpg) | [JSON](results/prefix-rollout/times-square-photo-1/measurements.json) |
+| times-square-painted-0 | 9.54% / 11.10% / 11.11% | 1.77 / 1.75 / 1.76 | [좌·우·복귀](results/prefix-rollout/times-square-painted-0/matched-views.jpg) | [접합부](results/prefix-rollout/times-square-painted-0/blend-details.jpg) | [JSON](results/prefix-rollout/times-square-painted-0/measurements.json) |
+| times-square-painted-1 | 14.90% / 13.84% / 13.53% | 2.32 / 2.32 / 2.31 | [좌·우·복귀](results/prefix-rollout/times-square-painted-1/matched-views.jpg) | [접합부](results/prefix-rollout/times-square-painted-1/blend-details.jpg) | [JSON](results/prefix-rollout/times-square-painted-1/measurements.json) |
+
+**공통 영역과 접합부.** 평균 복귀 깊이 AbsRel은 C0 13.27%, C1 13.48%, C2 13.47%였다. 세 조건과 교사가 함께 지지하는 픽셀(복귀 평균 면적 94.81%)에 한정해도 13.23%, 13.46%, 13.45%로 순서가 같았다. C1·C2는 편집 PSNR과 접합 기울기 MAE가 소폭 좋아졌고, 경로의 최저 커버리지는 각각 1.54%p와 1.58%p 높았다. 복귀 오차는 두 조건 모두 C0 대비 8개 중 4개에서 개선됐다. 장면별 5% 성능 기준 통과는 C0 1/8, C1·C2 2/8이었다. 최악 복귀를 우선하는 개발 규칙에서는 **C0가 앞섰다**. [공통 지원 영역과 커버리지 원본](results/prefix-rollout/summary.json)
+
+**화면에서 본 차이.** Paris Boulevard 사진 0에서는 C1·C2의 복귀 오차가 14.25%에서 약 12.6%로 줄고 경로 커버리지가 늘었다. 우회전 화면 오른쪽의 원경과 도로 경계에는 세 조건 모두 뭉개짐이 남았다. Times Square 사진 0에서는 합성 파노라마 오른쪽 차량·건물 경계의 번짐이 세 조건에 남았다. 이 입력의 접합 기울기 MAE는 1.63 → 1.61 / 1.60으로 조금 내려갔고, 복귀 오차는 34.77% → 37.64% / 38.33%로 올라갔다. Times Square 회화 0의 우회전에서도 세 조건의 오른쪽 차량 윤곽이 19스텝보다 흐릿했다. [Paris 좌우·복귀](results/prefix-rollout/paris-boulevard-photo-0/matched-views.jpg) · [Times Square 사진 접합부](results/prefix-rollout/times-square-photo-0/blend-details.jpg) · [Times Square 사진 좌우·복귀](results/prefix-rollout/times-square-photo-0/matched-views.jpg) · [Times Square 회화 좌우·복귀](results/prefix-rollout/times-square-painted-0/matched-views.jpg)
+
+**속도.** 순서를 바꾼 같은 입력 16쌍에서 C1·C2의 전체 시간은 C0보다 평균 0.26초·0.20초 길었고, 각각 8쌍에서 C0보다 빨랐다. 파노라마 U-Net 횟수와 전체 U-Net 횟수는 세 조건 모두 6회와 39회다. 추가 최적화 시간은 보조 손실 조건이 C0의 약 2.7배였다. 48회 전체 생성은 31분 56초, 최종 비교 및 화면 출력은 39초였다. [짝별 차이](results/prefix-rollout/summary.json) · [실행 시각](results/prefix-rollout/timing.json)
+
+**연구 질문의 판정.** 이 개발 분할에서는 후반 보조 손실의 이득이 종점 latent 오차와 파노라마 경계 지표에 나타났고, 복귀 깊이의 평균·최악 개선으로는 이어지지 않았다. C1·C2의 종점 손실과 출력 지표 차이는 작았다. 다음 평가를 위한 새 장면 8개는 잠금 상태다. [분할 및 선택 이력](rollout_holdout.json)
+
+#### 오차 전달 손실 KCLOUD 재현
+
+서버 원본은 **/root/creativegen-fast-gen.keAeG6/da2-rollout.Mbllvf**에 있다. 기존 실행 루트의 `runtime.sh` 아래 새 실험 디렉터리에 코드 커밋 **178f934**의 이 폴더에서 `run_rollout_kcloud.sh`, `train_rollout.py`, `run_prefix_study.py`, `run_rollout_development.py`, `compare_prefix.py`, `compare_rollout.py`, `rollout_holdout.json`을 복사한다. [기존 KCLOUD 재현](#34차-kcloud-재현)의 교사 캐시·500회 도착점 LoRA와 [B100 체크포인트](#012-kcloud-재현)를 재사용한다. 새 디렉터리에서 세 단계 순서대로 호출하며, 파일럿 수치 확인 뒤 두 번째 단계로 넘어간다.
+
+```bash
+bash run_rollout_kcloud.sh pilot
+bash run_rollout_kcloud.sh train
+bash run_rollout_kcloud.sh evaluate
+```
+
+어댑터·옵티마이저 상태와 각 생성의 world.npz, 투어와 로그는 원본 서버 디렉터리에 보존한다. 브랜치에는 학습·실행 코드, 잠근 매니페스트, 장면별 화면과 JSON을 넣었다.
 
 ## 5차 접합부 손실과 6차 2스텝 증류 검토안
 

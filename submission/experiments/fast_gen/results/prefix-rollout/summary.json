@@ -1,0 +1,336 @@
+{
+  "scene_order": [
+    "paris-boulevard-photo-0",
+    "paris-boulevard-photo-1",
+    "paris-boulevard-painted-0",
+    "paris-boulevard-painted-1",
+    "times-square-photo-0",
+    "times-square-photo-1",
+    "times-square-painted-0",
+    "times-square-painted-1"
+  ],
+  "hashes": {
+    "manifest": "8f255c98c001e25f0291236a55f5d911486b2efa3055f663c608600bfc954ee5",
+    "endpoint": "1635bab54182b3c8a4db35c42412db0827330fef1055233f0cc7f38ae70132d7",
+    "source": "97dc9e209fcca30db2ce14e132a12d791f21fadfdf1e4a1114d2d315dd93a265"
+  },
+  "prefix_hashes": {
+    "c0": "84fe63c4f98e9f16cfee8f5cd2d14e35c21960c472810ecb229c7a3db2702cbc",
+    "c1": "ab76d9604567eb9a3890683e29ad5744c3719a41651bbacb422b6a6cada1a223",
+    "c2": "5a5ccec25a1e32d8a1008b840427ca75020ac504c9101903fad99afec39ddcd6"
+  },
+  "training": {
+    "manifest_sha256": "8f255c98c001e25f0291236a55f5d911486b2efa3055f663c608600bfc954ee5",
+    "holdout_sha256": "6caa9a6ddb05322e3b3b9d085bfc37bb7e3aa2275b2873355fa463b62dff13c2",
+    "initial_prefix_sha256": "592be8aca933d8f1bdeae499a208c3f3ab0bd2b91699d3d5888c8c7c5b87fec4",
+    "suffix_sha256": "1635bab54182b3c8a4db35c42412db0827330fef1055233f0cc7f38ae70132d7",
+    "initial_checkpoint_sha256": "1df14b54a71db7b09b9ac76e2582158f1f70e826a414a7edca94e6d8b29c9f17",
+    "initial_update": 100,
+    "grid": [
+      0,
+      12,
+      17,
+      19
+    ],
+    "accumulation": 4,
+    "seed": 378130,
+    "rank": 4,
+    "learning_rate": 0.0001
+  },
+  "conditions": {
+    "c0": {
+      "mean_editable_latent_12_rmse_vp": 0.1947020307607033,
+      "mean_editable_psnr_db": 23.784776622018533,
+      "mean_blend_gradient_mae_8bit": 2.264158215755438,
+      "mean_view_depth_absrel": {
+        "left": 0.14102059416472912,
+        "right": 0.15040838299319148,
+        "return": 0.1326724453829229
+      },
+      "mean_fixed_support_absrel": {
+        "left": 0.14074292173609138,
+        "right": 0.14975677710026503,
+        "return": 0.13226589327678084
+      },
+      "worst_return_depth_absrel": 0.34768253564834595,
+      "return_at_or_below_5_percent": 1,
+      "min_path_coverage": 0.9571720679012345,
+      "mean_wall_seconds": 39.60820735694142,
+      "median_wall_seconds": 39.68408777192235,
+      "mean_outpaint_cuda_seconds": 1.6002934341430664,
+      "mean_stage_seconds": {
+        "synchronized_panorama": 9.886563528503757,
+        "single_rgbd_lift": 4.168214357749093,
+        "matched_route": 15.014128028939012
+      },
+      "peak_device_memory_bytes": 17452171264,
+      "total_unet_calls": 39,
+      "mean_fixed_support_fraction": {
+        "left": 0.9364113136574075,
+        "right": 0.9478373360339506,
+        "return": 0.9480787037037037
+      },
+      "mean_view_coverage": {
+        "left": 0.9962198591820988,
+        "right": 0.9964838927469136,
+        "return": 1.0
+      },
+      "mean_view_rgb_psnr": {
+        "left": 24.139831781322258,
+        "right": 24.787314698068304,
+        "return": 26.692892869226718
+      },
+      "mean_by_family": {
+        "paris-boulevard": 0.10753531567752361,
+        "times-square": 0.15780957508832216
+      },
+      "train_and_development_latent_evaluations": {
+        "25": {
+          "train": {
+            "handoff_mean_mse": 0.012311755446717143,
+            "terminal_mean_mse": 0.027545833523618057
+          },
+          "dev": {
+            "handoff_mean_mse": 0.04281957820057869,
+            "terminal_mean_mse": 0.07063718046993017
+          }
+        },
+        "50": {
+          "train": {
+            "handoff_mean_mse": 0.011519743187818676,
+            "terminal_mean_mse": 0.026124547177460045
+          },
+          "dev": {
+            "handoff_mean_mse": 0.04320064024068415,
+            "terminal_mean_mse": 0.07099342532455921
+          }
+        }
+      }
+    },
+    "c1": {
+      "mean_editable_latent_12_rmse_vp": 0.1915423010261261,
+      "mean_editable_psnr_db": 23.9517939125103,
+      "mean_blend_gradient_mae_8bit": 2.252825176366843,
+      "mean_view_depth_absrel": {
+        "left": 0.15020899521186948,
+        "right": 0.15158348204568028,
+        "return": 0.1348139545880258
+      },
+      "mean_fixed_support_absrel": {
+        "left": 0.14781842846423388,
+        "right": 0.1510386373847723,
+        "return": 0.13458171347156167
+      },
+      "worst_return_depth_absrel": 0.37637361884117126,
+      "return_at_or_below_5_percent": 2,
+      "min_path_coverage": 0.9725270061728395,
+      "mean_wall_seconds": 39.86324313300429,
+      "median_wall_seconds": 39.909299821127206,
+      "mean_outpaint_cuda_seconds": 1.6094970626831056,
+      "mean_stage_seconds": {
+        "synchronized_panorama": 9.934416414645966,
+        "single_rgbd_lift": 4.283019833907019,
+        "matched_route": 14.95070334529737
+      },
+      "peak_device_memory_bytes": 17452171264,
+      "total_unet_calls": 39,
+      "mean_fixed_support_fraction": {
+        "left": 0.9364113136574075,
+        "right": 0.9478373360339506,
+        "return": 0.9480787037037037
+      },
+      "mean_view_coverage": {
+        "left": 0.9969357638888889,
+        "right": 0.9973099922839506,
+        "return": 1.0
+      },
+      "mean_view_rgb_psnr": {
+        "left": 24.30213204991025,
+        "right": 24.953276664761727,
+        "return": 26.844433307303902
+      },
+      "mean_by_family": {
+        "paris-boulevard": 0.10314671881496906,
+        "times-square": 0.16648119036108255
+      },
+      "train_and_development_latent_evaluations": {
+        "25": {
+          "train": {
+            "handoff_mean_mse": 0.012290625614696182,
+            "terminal_mean_mse": 0.027254209358943626
+          },
+          "dev": {
+            "handoff_mean_mse": 0.042842827970162034,
+            "terminal_mean_mse": 0.07060363236814737
+          }
+        },
+        "50": {
+          "train": {
+            "handoff_mean_mse": 0.01191459980327636,
+            "terminal_mean_mse": 0.026093128661159426
+          },
+          "dev": {
+            "handoff_mean_mse": 0.04164737090468407,
+            "terminal_mean_mse": 0.06897829473018646
+          }
+        }
+      }
+    },
+    "c2": {
+      "mean_editable_latent_12_rmse_vp": 0.19155564200234107,
+      "mean_editable_psnr_db": 23.961358825271393,
+      "mean_blend_gradient_mae_8bit": 2.243641975308642,
+      "mean_view_depth_absrel": {
+        "left": 0.15243933722376823,
+        "right": 0.150780092459172,
+        "return": 0.1347207552753389
+      },
+      "mean_fixed_support_absrel": {
+        "left": 0.1494817417114973,
+        "right": 0.15020605362951756,
+        "return": 0.13446388952434063
+      },
+      "worst_return_depth_absrel": 0.3833167850971222,
+      "return_at_or_below_5_percent": 2,
+      "min_path_coverage": 0.9729764660493827,
+      "mean_wall_seconds": 39.807444684789516,
+      "median_wall_seconds": 39.44857576210052,
+      "mean_outpaint_cuda_seconds": 1.610357879638672,
+      "mean_stage_seconds": {
+        "synchronized_panorama": 9.793746342766099,
+        "single_rgbd_lift": 4.260373639001045,
+        "matched_route": 15.176872683339752
+      },
+      "peak_device_memory_bytes": 17452171264,
+      "total_unet_calls": 39,
+      "mean_fixed_support_fraction": {
+        "left": 0.9364113136574075,
+        "right": 0.9478373360339506,
+        "return": 0.9480787037037037
+      },
+      "mean_view_coverage": {
+        "left": 0.9969806134259259,
+        "right": 0.9973521894290124,
+        "return": 1.0
+      },
+      "mean_view_rgb_psnr": {
+        "left": 24.324102997128087,
+        "right": 24.966006575443355,
+        "return": 26.83910890599467
+      },
+      "mean_by_family": {
+        "paris-boulevard": 0.10161587689071894,
+        "times-square": 0.16782563365995884
+      },
+      "train_and_development_latent_evaluations": {
+        "25": {
+          "train": {
+            "handoff_mean_mse": 0.012318653854890727,
+            "terminal_mean_mse": 0.02728644441231154
+          },
+          "dev": {
+            "handoff_mean_mse": 0.04287666268646717,
+            "terminal_mean_mse": 0.07064118282869458
+          }
+        },
+        "50": {
+          "train": {
+            "handoff_mean_mse": 0.011999804657534696,
+            "terminal_mean_mse": 0.02612113722716458
+          },
+          "dev": {
+            "handoff_mean_mse": 0.04166465857997537,
+            "terminal_mean_mse": 0.06900594616308808
+          }
+        }
+      }
+    }
+  },
+  "selection": {
+    "case": "c0",
+    "rule": "worst return AbsRel, then mean return AbsRel, then blend gradient MAE"
+  },
+  "paired_timing_relative_to_c0": {
+    "c1": {
+      "wall_seconds": [
+        0.09166751801967621,
+        -0.702862118370831,
+        0.07912928611040115,
+        0.8260490838438272,
+        0.15218201931566,
+        1.800283633172512,
+        -0.3222136851400137,
+        1.994118177331984,
+        -0.4301929185166955,
+        -1.6648094886913896,
+        1.7258113417774439,
+        -0.9492837730795145,
+        -0.4783114781603217,
+        3.5060594007372856,
+        -0.29071513283997774,
+        -1.25633944850415
+      ],
+      "mean_wall_seconds": 0.25503577606286854,
+      "median_wall_seconds": -0.1057929233647883,
+      "faster_runs": 8,
+      "mean_panorama_cuda_seconds": 0.009203628540039088
+    },
+    "c2": {
+      "wall_seconds": [
+        0.6673627644777298,
+        -2.1691326322034,
+        1.6677365014329553,
+        1.5162845915183425,
+        0.7211520429700613,
+        -0.25205849949270487,
+        -1.7729765614494681,
+        0.7969756685197353,
+        -0.31106790713965893,
+        -1.1424556002020836,
+        3.5642100451514125,
+        -1.281875815242529,
+        1.7714549386873841,
+        3.3428093921393156,
+        -2.353725219145417,
+        -1.5768964644521475
+      ],
+      "mean_wall_seconds": 0.19923732784809545,
+      "median_wall_seconds": 0.20765213249251246,
+      "faster_runs": 8,
+      "mean_panorama_cuda_seconds": 0.010064445495605492
+    }
+  },
+  "depth": {
+    "model": "depth-anything/Depth-Anything-V2-Metric-Outdoor-Small-hf",
+    "weights_sha256": "ad065c77a7421ca55159a1f0db9433397a607690f2d76bb8a6fc54b1be7a3124",
+    "revision": null,
+    "processor_sha256": "533b16a60445d7cab5086d39b45f92be45624b977972c62d5984d93e98366063",
+    "max_depth_m": 80,
+    "device": "cuda",
+    "precision": "float32"
+  },
+  "max_train_native_handoff_rmse_difference": 1.5292660138221947e-08,
+  "vram": {
+    "gpu": "GRID A100D-20C",
+    "visible_devices": 1,
+    "nvidia_smi_start": "GRID A100D-20C, 20480, 415, 550.90.07",
+    "device_total_bytes": 21470511104,
+    "budget_bytes": 20000000000,
+    "allocator_limit_bytes": 17400776704,
+    "device_used_at_start_bytes": 2062352384,
+    "device_used_peak_bytes": 2790260736,
+    "sample_count": 440,
+    "sample_interval_s": 0.075,
+    "torch_version": "2.6.0+cu124",
+    "cuda_version": "12.4",
+    "stages": {
+      "3dgs_evidence": {
+        "sampled_device_peak_bytes": 2790260736,
+        "allocated_peak_bytes": 363732480,
+        "reserved_peak_bytes": 635437056,
+        "seconds": 33.20549443550408
+      }
+    },
+    "measurement_error": null
+  }
+}
