@@ -27,7 +27,10 @@ class AttentionLoRA(nn.Module):
         output = self.base(value)
         if self.mode == "base":
             return output
-        down, up = (self.ema_down, self.ema_up) if self.mode == "ema" else (self.down, self.up)
+        if self.mode == "prefix":
+            down, up = self.prefix_down, self.prefix_up
+        else:
+            down, up = (self.ema_down, self.ema_up) if self.mode == "ema" else (self.down, self.up)
         return output + F.linear(F.linear(value, down.to(value.dtype)), up.to(value.dtype))
 
 
@@ -97,7 +100,20 @@ def save(adapters, path, *, ema=False):
     save_file(state(adapters, ema=ema), str(path), metadata={"rank": str(RANK), "alpha": str(RANK)})
 
 
-def load_for_inference(unet, path):
+def load_for_inference(unet, path, *, prefix=None):
     adapters = install(unet)
     restore(adapters, load_file(str(Path(path))))
+    if prefix is not None:
+        weights = load_file(str(prefix))
+        factors = {(name, key): getattr(layer, key) for name, layer in adapters.items() for key in ("down", "up")}
+        if weights.keys() != {f"{name}.{key}" for name, key in factors}:
+            raise ValueError("Prefix LoRA weights do not match the SDXL attention projections.")
+        for (name, key), factor in factors.items():
+            value = weights[f"{name}.{key}"]
+            if value.shape != factor.shape:
+                raise ValueError(f"Prefix LoRA shape mismatch at {name}.{key}.")
+            adapters[name].register_buffer(f"prefix_{key}", value.to(factor), persistent=False)
+        for layer in adapters.values():
+            layer.mode = "prefix"
     unet.requires_grad_(False)
+    return adapters

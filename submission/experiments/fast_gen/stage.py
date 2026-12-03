@@ -116,7 +116,7 @@ def dpm_on_euler_grid(euler, device, stats):
 
 @contextmanager
 def instrument(stage, steps, output, *, teacher_indices=None, solver="euler", trace_step=None,
-               adapter=None, renoise_bank=0):
+               adapter=None, renoise_bank=0, prefix_adapter=None, capture_index=None):
     import torch
 
     if teacher_indices is not None and (len(teacher_indices) != steps or teacher_indices[0] != 0
@@ -127,6 +127,10 @@ def instrument(stage, steps, output, *, teacher_indices=None, solver="euler", tr
     is_lcm = solver in LCM_SOLVERS
     if is_lcm and (steps != 4 or adapter is None or trace_step is not None):
         raise ValueError("The LCM study uses a team-trained adapter and four shared updates.")
+    if prefix_adapter is not None and (adapter is None or solver != "euler" or steps < 2):
+        raise ValueError("A first-step adapter requires Euler and a shared suffix adapter.")
+    if capture_index is not None and (solver != "euler" or not teacher_indices or capture_index not in teacher_indices):
+        raise ValueError("The captured state must be an active Euler teacher index.")
     native = stage.outpaint
     native_sample = stage.sample
     native_scheduler = stage.EulerDiscreteScheduler
@@ -147,12 +151,15 @@ def instrument(stage, steps, output, *, teacher_indices=None, solver="euler", tr
     @wraps(native)
     def outpaint(pipe, scene, settings, guide, exact):
         adapter_sha256 = None
+        prefix_sha256 = None
         if adapter is not None:
             from distill_lora import load_for_inference
             from reconstruction.scene_io import checksum
 
-            load_for_inference(pipe.unet, adapter)
+            adapters = load_for_inference(pipe.unet, adapter, prefix=prefix_adapter)
             adapter_sha256 = checksum(Path(adapter))
+            if prefix_adapter is not None:
+                prefix_sha256 = checksum(Path(prefix_adapter))
         strength = settings["strength"]
         nominal = round(steps / strength)
         if round(nominal * strength) != steps:
@@ -175,14 +182,27 @@ def instrument(stage, steps, output, *, teacher_indices=None, solver="euler", tr
         }
 
         def count(_module, args):
+            if prefix_adapter is not None and stats["unet_calls"] == 2:
+                for layer in adapters.values():
+                    layer.mode = "online"
+                stats["prefix_unet_calls"] = stats["unet_calls"]
             stats["unet_calls"] += 1
             stats["condition_samples"] += args[0].shape[0]
             if stats["unet_calls"] <= 2:
                 stats["first_crop_unet_inputs_sha256"].append(digest(args[0].detach().cpu().numpy()))
 
+        captured = []
+
+        def trace(index, sample, epsilon, previous):
+            if capture_index is not None and teacher_indices[index] == capture_index:
+                captured.append(sample.detach().cpu().numpy())
+            if trace_step is not None:
+                trace_step(index, sample, epsilon, previous)
+
         hook = pipe.unet.register_forward_pre_hook(count)
         stage.EulerDiscreteScheduler = fixed_start_scheduler(
-            native_scheduler, settings["steps"], strength, stats, teacher_indices, "euler" if is_lcm else solver, trace_step,
+            native_scheduler, settings["steps"], strength, stats, teacher_indices, "euler" if is_lcm else solver,
+            trace if capture_index is not None or trace_step is not None else None,
         )
         gpu_start = torch.cuda.Event(enable_timing=True)
         gpu_end = torch.cuda.Event(enable_timing=True)
@@ -212,6 +232,15 @@ def instrument(stage, steps, output, *, teacher_indices=None, solver="euler", tr
             raise RuntimeError(f"The native shared denoiser did not run {steps} updates and {steps * 2} calls.")
         if is_lcm and len(stats["renoise_sha256"]) != steps - 1:
             raise RuntimeError("LCM must re-noise once per nonfinal update.")
+        if prefix_adapter is not None:
+            if stats.get("prefix_unet_calls") != 2:
+                raise RuntimeError("The first-step adapter must cover exactly two crop calls.")
+            stats["prefix_adapter_sha256"] = prefix_sha256
+        if capture_index is not None:
+            latent, = captured
+            stats["captured_index"] = capture_index
+            stats["captured_latent_sha256"] = digest(latent)
+            np.save(output / "captured-latent.npy", latent, allow_pickle=False)
         stats["total_unet_calls"] = anchor_calls + stats["unet_calls"]
         np.save(output / "protected-mask.npy", exact, allow_pickle=False)
         (output / "schedule.json").write_text(json.dumps(stats, indent=2) + "\n", encoding="utf-8")
@@ -267,9 +296,12 @@ def main():
     teacher_indices = json.loads(os.environ.get("CREATIVEGEN_SYNC_TEACHER_INDICES", "null"))
     solver = os.environ.get("CREATIVEGEN_SYNC_SOLVER", "euler")
     adapter = os.environ.get("CREATIVEGEN_SYNC_ADAPTER") or None
+    prefix_adapter = os.environ.get("CREATIVEGEN_SYNC_PREFIX_ADAPTER") or None
+    capture = os.environ.get("CREATIVEGEN_SYNC_CAPTURE_INDEX")
     renoise_bank = int(os.environ.get("CREATIVEGEN_LCM_RENOISE_BANK", "0"))
     with instrument(stage, int(os.environ["CREATIVEGEN_SYNC_STEPS"]), output,
-                    teacher_indices=teacher_indices, solver=solver, adapter=adapter, renoise_bank=renoise_bank):
+                    teacher_indices=teacher_indices, solver=solver, adapter=adapter, renoise_bank=renoise_bank,
+                    prefix_adapter=prefix_adapter, capture_index=int(capture) if capture else None):
         stage.main()
 
 

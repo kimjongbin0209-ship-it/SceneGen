@@ -19,11 +19,17 @@ from reconstruction.scene_io import checksum, write_record
 from synchronized_scene import window_weights
 
 
-MODES = ("endpoint", "consistency", "cached-direction", "student-direction")
+MODES = ("endpoint", "consistency", "cached-direction", "student-direction", "prefix")
 SEED = 378130
 EMA = .99
 DIRECTION = .25
 JOINT_FORWARD = ("joint", "joint-uncheckpointed")
+
+
+def training_interval(hop, objective):
+    if objective == "prefix":
+        return POSITIONS[0], None, POSITIONS[2]
+    return POSITIONS[hop], MIDDLE[hop], POSITIONS[hop + 1]
 
 
 class SharedPrediction:
@@ -94,6 +100,9 @@ class SharedPrediction:
     def predict_clean(self, state, index, role):
         return self.fused_clean(state, index, self.raw_outputs(self.normalized(state, index), index, role))
 
+    def advance(self, state, velocity, first, last):
+        return self.project(state + (self.sigmas[last] - self.sigmas[first]) * velocity, last)
+
     def loss(self, objective, adapters, state, clean, first, middle, last):
         if objective == "consistency":
             with torch.no_grad(), lora.use(adapters, "ema"):
@@ -105,8 +114,8 @@ class SharedPrediction:
 
         delta = self.sigmas[last] - self.sigmas[first]
         velocity = (state - clean) / self.sigmas[first]
-        endpoint = self.mse(self.project(state + delta * velocity, last), self.state(last))
-        if objective == "endpoint":
+        endpoint = self.mse(self.advance(state, velocity, first, last), self.state(last))
+        if objective in {"endpoint", "prefix"}:
             return endpoint, None
         with torch.no_grad():
             if objective == "cached-direction":
@@ -121,7 +130,7 @@ class SharedPrediction:
         return endpoint + DIRECTION * direction, direction
 
     def train_sample(self, hop, objective, adapters, scaler):
-        first, middle, last = POSITIONS[hop], MIDDLE[hop], POSITIONS[hop + 1]
+        first, middle, last = training_interval(hop, objective)
         state = self.state(first)
         normalized = self.normalized(state, first)
         if self.memory in JOINT_FORWARD:
@@ -164,7 +173,7 @@ def development(unet, adapters, rows, method, memory):
     for index, (record, tensors) in enumerate(rows):
         hop = index % 4
         model = SharedPrediction(unet, record, tensors, memory)
-        first, middle, last = POSITIONS[hop], MIDDLE[hop], POSITIONS[hop + 1]
+        first, middle, last = training_interval(hop, method)
         begin = model.state(first)
         clean = model.predict_clean(begin, first, "student")
         loss, _ = model.loss(method, adapters, begin, clean, first, middle, last)
@@ -195,6 +204,19 @@ def train(args):
                 "rank": lora.RANK, "seed": SEED, "learning_rate": 1e-4, "ema_decay": EMA,
                 "direction_weight": DIRECTION, "manifest_sha256": manifest,
                 "phase_start_sha256": checksum(args.resume) if args.resume else None}
+    if args.initialize_adapter:
+        origin = json.loads(args.initialize_adapter.with_name("training.json").read_text())
+        adapter_sha = checksum(args.initialize_adapter)
+        if (len(rows) != 32 or len(dev) != 8 or origin["status"] != "completed"
+                or origin["settings"]["objective"] != "endpoint" or origin["settings"]["updates"] != 500
+                or origin["settings"]["manifest_sha256"] != manifest or origin["adapter_sha256"] != adapter_sha):
+            raise ValueError("Prefix training uses the paired 500-update endpoint adapter and team split.")
+        first, _, last = training_interval(0, args.objective)
+        settings.update(initial_adapter_sha256=adapter_sha, teacher_indices=[first, last])
+        rng = random.Random(SEED)
+        order = []
+        while len(order) < 4 * args.updates:
+            order.extend(rng.sample(range(len(rows)), len(rows)))
     report_path = args.output / "training.json"
     report = {"status": "running", "settings": settings, "updates": [], "development": []}
     if report_path.exists():
@@ -237,6 +259,8 @@ def train(args):
                 optimizer.load_state_dict(prior["optimizer"])
                 scaler.load_state_dict(prior["scaler"])
                 del prior
+            elif args.initialize_adapter:
+                lora.restore(adapters, load_file(str(args.initialize_adapter)))
             if args.save_initial and not saved:
                 lora.save(adapters, args.output / "initial-adapter.safetensors")
             report["updates"] = [row for row in report["updates"] if row["step"] <= initial]
@@ -250,8 +274,10 @@ def train(args):
                 rng = random.Random(SEED + step)
                 optimizer.zero_grad(set_to_none=True)
                 losses, directions, calls = [], [], {}
-                for hop in range(4):
-                    record, tensors = rows[rng.randrange(len(rows))]
+                sample_indices = (order[4 * (step - 1):4 * step] if args.initialize_adapter
+                                  else [rng.randrange(len(rows)) for _ in range(4)])
+                for hop, sample_index in enumerate(sample_indices):
+                    record, tensors = rows[sample_index]
                     predictor = SharedPrediction(unet, record, tensors, args.memory)
                     loss, direction = predictor.train_sample(hop, args.objective, adapters, scaler)
                     losses.append(loss)
@@ -278,6 +304,8 @@ def train(args):
                     print(f"{args.objective} {step}/{args.updates} loss={row['loss']:.6f} "
                           f"grad={gradient:.6f} sec/update={elapsed:.2f}", flush=True)
                     report["vram"] = meter.report()
+                    if args.initialize_adapter and step in {1, 10}:
+                        row["device_peak_through_update_bytes"] = report["vram"]["device_used_peak_bytes"]
                     write_record(report_path, report)
                 if step % 50 == 0 or step in (args.fork_step, args.updates):
                     checkpoint(current, adapters, optimizer, scaler, step, ema, settings)
@@ -297,8 +325,10 @@ def train(args):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    for flag in ("cache", "sdxl", "output", "resume"):
-        parser.add_argument("--" + flag, required=flag != "resume", type=Path)
+    for flag in ("cache", "sdxl", "output"):
+        parser.add_argument("--" + flag, required=True, type=Path)
+    parser.add_argument("--resume", type=Path)
+    parser.add_argument("--initialize-adapter", type=Path)
     parser.add_argument("--objective", choices=MODES, required=True)
     parser.add_argument("--updates", type=int, required=True)
     parser.add_argument("--fork-step", type=int)
@@ -307,6 +337,8 @@ def main():
     args = parser.parse_args()
     if (args.objective in {"cached-direction", "student-direction"}) != (args.resume is not None):
         parser.error("The two direction objectives require the common endpoint fork.")
+    if (args.objective == "prefix") != (args.initialize_adapter is not None):
+        parser.error("The prefix objective starts from the completed endpoint adapter.")
     train(args)
 
 
