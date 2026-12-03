@@ -1,0 +1,187 @@
+{
+  "locked_on": "2026-12-03 Asia/Seoul",
+  "protocol": "Blind generalization holdout for the 0-to-12 rollout-loss study.",
+  "source": "New fictional scenes drafted with Codex for this study from text and seeds. No external visual assets.",
+  "selection": "One photograph and one painted variant in each of four independent scene families. Locked before calibration, training or image generation. Evaluation requires a separate run after candidate selection.",
+  "base_config": "submission/inputs/unified-scene.json",
+  "base_config_sha256": "9066ab92adaef118672f533d1eb71936dc9b21ead78c39a0167fcae27c902cbb",
+  "build_frame_px": [
+    960,
+    540
+  ],
+  "camera_route": [
+    {
+      "id": "front",
+      "time": 0,
+      "pose": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "left",
+      "time": 1.5,
+      "pose": [
+        -0.24,
+        -0.47,
+        -12
+      ]
+    },
+    {
+      "id": "forward",
+      "time": 3.5,
+      "pose": [
+        1.18,
+        0.03,
+        0
+      ]
+    },
+    {
+      "id": "right",
+      "time": 5.0,
+      "pose": [
+        -0.24,
+        0.47,
+        12
+      ]
+    },
+    {
+      "id": "back",
+      "time": 6.5,
+      "pose": [
+        -0.84,
+        0,
+        0
+      ]
+    },
+    {
+      "time": 8,
+      "pose": [
+        0,
+        0,
+        0
+      ]
+    }
+  ],
+  "families": [
+    "sheltered-boatyard",
+    "banded-desert-canyon",
+    "timber-train-shed",
+    "glass-botanical-house"
+  ],
+  "examples": [
+    {
+      "id": "sheltered-boatyard-photo-0",
+      "family": "sheltered-boatyard",
+      "split": "test",
+      "style": "photo",
+      "seed": 863100,
+      "outpaint_seed": 963100,
+      "prompt": "Eye-level view along a narrow stone boatyard quay. Red and blue wooden fishing boats sit on cradles to the left, low gray sheds and stacked lobster pots to the right, a calm harbor and pale headland ahead.",
+      "prompt_2": "Natural daylight travel photograph, clear local textures, deep focus, wide-angle rectilinear camera.",
+      "outpaint_prompt": "Extend the same small boatyard along both edges. Keep the stone quay, the line of the sheds and the waterline continuous at the current viewing height.",
+      "outpaint_prompt_2": "Natural daylight travel photograph, clear local textures, deep focus, wide-angle rectilinear camera. Preserve the original lighting across the new view.",
+      "negative_prompt": "fisheye, inconsistent structure, warped edges, duplicated objects, letters, logo, watermark",
+      "negative_prompt_2": "broken perspective, mismatched exposure, abrupt color shift, motion blur, floating objects"
+    },
+    {
+      "id": "sheltered-boatyard-painted-0",
+      "family": "sheltered-boatyard",
+      "split": "test",
+      "style": "painted",
+      "seed": 863101,
+      "outpaint_seed": 963101,
+      "prompt": "Eye-level view along a narrow stone boatyard quay. Red and blue wooden fishing boats sit on cradles to the left, low gray sheds and stacked lobster pots to the right, a calm harbor and pale headland ahead.",
+      "prompt_2": "Detailed hand-painted gouache environment, clear structural edges, layered matte textures, coherent daylight and perspective.",
+      "outpaint_prompt": "Extend the same small boatyard along both edges. Keep the stone quay, the line of the sheds and the waterline continuous at the current viewing height.",
+      "outpaint_prompt_2": "Detailed hand-painted gouache environment, clear structural edges, layered matte textures, coherent daylight and perspective. Preserve the original lighting across the new view.",
+      "negative_prompt": "fisheye, inconsistent structure, warped edges, duplicated objects, letters, logo, watermark",
+      "negative_prompt_2": "broken perspective, mismatched exposure, abrupt color shift, motion blur, floating objects"
+    },
+    {
+      "id": "banded-desert-canyon-photo-0",
+      "family": "banded-desert-canyon",
+      "split": "test",
+      "style": "photo",
+      "seed": 863102,
+      "outpaint_seed": 963102,
+      "prompt": "Eye-level view down a dry winding wash between wide banded sandstone walls. Crumbly dark-red layers run below tall pale orange rock faces, scattered sagebrush and small pebbles across the foreground, blue sky above.",
+      "prompt_2": "Natural daylight travel photograph, clear local textures, deep focus, wide-angle rectilinear camera.",
+      "outpaint_prompt": "Extend the same sandstone canyon to both sides. Continue the exposed horizontal rock strata, gravel wash and sparse shrubs at their existing heights and scale.",
+      "outpaint_prompt_2": "Natural daylight travel photograph, clear local textures, deep focus, wide-angle rectilinear camera. Preserve the original lighting across the new view.",
+      "negative_prompt": "fisheye, inconsistent structure, warped edges, duplicated objects, letters, logo, watermark",
+      "negative_prompt_2": "broken perspective, mismatched exposure, abrupt color shift, motion blur, floating objects"
+    },
+    {
+      "id": "banded-desert-canyon-painted-0",
+      "family": "banded-desert-canyon",
+      "split": "test",
+      "style": "painted",
+      "seed": 863103,
+      "outpaint_seed": 963103,
+      "prompt": "Eye-level view down a dry winding wash between wide banded sandstone walls. Crumbly dark-red layers run below tall pale orange rock faces, scattered sagebrush and small pebbles across the foreground, blue sky above.",
+      "prompt_2": "Detailed hand-painted gouache environment, clear structural edges, layered matte textures, coherent daylight and perspective.",
+      "outpaint_prompt": "Extend the same sandstone canyon to both sides. Continue the exposed horizontal rock strata, gravel wash and sparse shrubs at their existing heights and scale.",
+      "outpaint_prompt_2": "Detailed hand-painted gouache environment, clear structural edges, layered matte textures, coherent daylight and perspective. Preserve the original lighting across the new view.",
+      "negative_prompt": "fisheye, inconsistent structure, warped edges, duplicated objects, letters, logo, watermark",
+      "negative_prompt_2": "broken perspective, mismatched exposure, abrupt color shift, motion blur, floating objects"
+    },
+    {
+      "id": "timber-train-shed-photo-0",
+      "family": "timber-train-shed",
+      "split": "test",
+      "style": "photo",
+      "seed": 863104,
+      "outpaint_seed": 963104,
+      "prompt": "Eye-level wide view inside a covered rural train shed with a vaulted wooden truss roof. Empty tracks recede just left of center, cream platform edges and rust-colored benches frame the track, an open gable shows a pale morning sky.",
+      "prompt_2": "Natural daylight travel photograph, clear local textures, deep focus, wide-angle rectilinear camera.",
+      "outpaint_prompt": "Continue the same timber train shed to both sides. Carry the roof truss spacing, the platform edges and the rail perspective through the existing boundaries.",
+      "outpaint_prompt_2": "Natural daylight travel photograph, clear local textures, deep focus, wide-angle rectilinear camera. Preserve the original lighting across the new view.",
+      "negative_prompt": "fisheye, inconsistent structure, warped edges, duplicated objects, letters, logo, watermark",
+      "negative_prompt_2": "broken perspective, mismatched exposure, abrupt color shift, motion blur, floating objects"
+    },
+    {
+      "id": "timber-train-shed-painted-0",
+      "family": "timber-train-shed",
+      "split": "test",
+      "style": "painted",
+      "seed": 863105,
+      "outpaint_seed": 963105,
+      "prompt": "Eye-level wide view inside a covered rural train shed with a vaulted wooden truss roof. Empty tracks recede just left of center, cream platform edges and rust-colored benches frame the track, an open gable shows a pale morning sky.",
+      "prompt_2": "Detailed hand-painted gouache environment, clear structural edges, layered matte textures, coherent daylight and perspective.",
+      "outpaint_prompt": "Continue the same timber train shed to both sides. Carry the roof truss spacing, the platform edges and the rail perspective through the existing boundaries.",
+      "outpaint_prompt_2": "Detailed hand-painted gouache environment, clear structural edges, layered matte textures, coherent daylight and perspective. Preserve the original lighting across the new view.",
+      "negative_prompt": "fisheye, inconsistent structure, warped edges, duplicated objects, letters, logo, watermark",
+      "negative_prompt_2": "broken perspective, mismatched exposure, abrupt color shift, motion blur, floating objects"
+    },
+    {
+      "id": "glass-botanical-house-photo-0",
+      "family": "glass-botanical-house",
+      "split": "test",
+      "style": "photo",
+      "seed": 863106,
+      "outpaint_seed": 963106,
+      "prompt": "Eye-level view of a gently curving brick aisle inside a tall glass botanical greenhouse. Dark green iron ribs arch overhead, broad banana leaves on the left, rows of ferns and a shallow stone basin on the right.",
+      "prompt_2": "Natural daylight travel photograph, clear local textures, deep focus, wide-angle rectilinear camera.",
+      "outpaint_prompt": "Extend the same greenhouse along both sides. Keep the dark iron ribs, glass reflections and curving brick aisle continuous behind the foreground vegetation.",
+      "outpaint_prompt_2": "Natural daylight travel photograph, clear local textures, deep focus, wide-angle rectilinear camera. Preserve the original lighting across the new view.",
+      "negative_prompt": "fisheye, inconsistent structure, warped edges, duplicated objects, letters, logo, watermark",
+      "negative_prompt_2": "broken perspective, mismatched exposure, abrupt color shift, motion blur, floating objects"
+    },
+    {
+      "id": "glass-botanical-house-painted-0",
+      "family": "glass-botanical-house",
+      "split": "test",
+      "style": "painted",
+      "seed": 863107,
+      "outpaint_seed": 963107,
+      "prompt": "Eye-level view of a gently curving brick aisle inside a tall glass botanical greenhouse. Dark green iron ribs arch overhead, broad banana leaves on the left, rows of ferns and a shallow stone basin on the right.",
+      "prompt_2": "Detailed hand-painted gouache environment, clear structural edges, layered matte textures, coherent daylight and perspective.",
+      "outpaint_prompt": "Extend the same greenhouse along both sides. Keep the dark iron ribs, glass reflections and curving brick aisle continuous behind the foreground vegetation.",
+      "outpaint_prompt_2": "Detailed hand-painted gouache environment, clear structural edges, layered matte textures, coherent daylight and perspective. Preserve the original lighting across the new view.",
+      "negative_prompt": "fisheye, inconsistent structure, warped edges, duplicated objects, letters, logo, watermark",
+      "negative_prompt_2": "broken perspective, mismatched exposure, abrupt color shift, motion blur, floating objects"
+    }
+  ]
+}
