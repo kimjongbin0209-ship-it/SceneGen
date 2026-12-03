@@ -12,6 +12,7 @@ from diffusers import EulerDiscreteScheduler
 
 from reconstruction.cuda import BUDGET_BYTES, MemoryBudget, Renderer
 from reconstruction.depth import MetricDepth
+from reconstruction.far_depth import push_far, snap_edges
 from reconstruction.geometry import camera_at, camera_path, panorama_camera, surface
 from reconstruction.masks import nearest, outline, reflect_boundary, smoothstep
 from reconstruction.rendering import depth_colors, observe, sheet, video
@@ -143,30 +144,6 @@ def overlap_disagreement(grid, estimates):
             pb = estimates[b][..., top-rb.start:bottom-rb.start, left-cb.start:right-cb.start]
             values.append((pa-pb).abs().mean())
     return torch.stack(values).mean()
-
-
-def push_far(depth, setting, cap=140.):
-    """Shift disparity so far content moves back while the near 5th percentile keeps its depth.
-
-    Monocular metric depth compresses distant scenery into a few tens of metres, so a
-    forward-moving camera magnifies the whole view like a zoom. Subtracting a constant
-    from disparity (the shift that affine-invariant depth leaves free) restores parallax.
-    A number `alpha` moves the 99.5th percentile back by 1/(1 - alpha); a mapping
-    {"median_ratio": R} picks the shift that puts the median R times farther than the
-    5th percentile, for vistas whose midground the depth model places too close.
-    Everything is then rescaled so the near ground stays where it was, and capped below
-    the renderer's far plane.
-    """
-    near, far = np.percentile(depth, 5), np.percentile(depth, 99.5)
-    if isinstance(setting, dict):
-        ratio = setting["median_ratio"]
-        shift = (ratio/np.percentile(depth, 50) - 1./near)/(ratio - 1.)
-        floor = 1e-4
-    else:
-        shift = setting/far
-        floor = .25*(1-setting)/far
-    shifted = lambda z: 1./np.maximum(1./z-shift, floor)
-    return np.minimum(shifted(depth)*near/shifted(np.float64(near)), cap).astype("f4")
 
 
 def start_steps(settings, exact, outside, scale, device):
@@ -344,6 +321,8 @@ def main():
             usable = keep & (reference > .25) & np.isfinite(cropped) & (cropped > .25)
             gain = float(np.clip(np.median(reference[usable]/cropped[usable]),.55,1.85))
             aligned = (wide_z*gain).clip(.38,108.)
+            if cfg.get("snap_edges") is not None:
+                aligned,_ = snap_edges(aligned,**cfg["snap_edges"])
             if cfg.get("far_shift"):
                 aligned = push_far(aligned,cfg["far_shift"])
             cloud = surface(panoramic,canvas,aligned,np.isfinite(aligned),31,**cfg.get("lift",{}))
