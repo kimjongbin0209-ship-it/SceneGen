@@ -1,0 +1,248 @@
+{
+  "scene_order": [
+    "paris-boulevard-photo-0",
+    "paris-boulevard-photo-1",
+    "paris-boulevard-painted-0",
+    "paris-boulevard-painted-1",
+    "times-square-photo-0",
+    "times-square-photo-1",
+    "times-square-painted-0",
+    "times-square-painted-1"
+  ],
+  "hashes": {
+    "manifest": "8f255c98c001e25f0291236a55f5d911486b2efa3055f663c608600bfc954ee5",
+    "endpoint": "1635bab54182b3c8a4db35c42412db0827330fef1055233f0cc7f38ae70132d7",
+    "source": "97dc9e209fcca30db2ce14e132a12d791f21fadfdf1e4a1114d2d315dd93a265"
+  },
+  "prefix_hashes": {
+    "terminal": "9a987f0ac4ac99ecc29b002efd8ac3c2913a6ddc2747d1833d8adcbd8388533d",
+    "terminal-mid": "5e279c9e8e6ede7f148fabd94baf5eb674a7fe09f276865686c4457c7dd5fe18"
+  },
+  "training": {
+    "manifest_sha256": "8f255c98c001e25f0291236a55f5d911486b2efa3055f663c608600bfc954ee5",
+    "holdout_sha256": "6caa9a6ddb05322e3b3b9d085bfc37bb7e3aa2275b2873355fa463b62dff13c2",
+    "initial_prefix_sha256": "84fe63c4f98e9f16cfee8f5cd2d14e35c21960c472810ecb229c7a3db2702cbc",
+    "initial_suffix_sha256": "1635bab54182b3c8a4db35c42412db0827330fef1055233f0cc7f38ae70132d7",
+    "native_source_sha256": "97dc9e209fcca30db2ce14e132a12d791f21fadfdf1e4a1114d2d315dd93a265",
+    "grid": [
+      0,
+      12,
+      17,
+      19
+    ],
+    "rank": 4,
+    "seed": 378130,
+    "accumulation": 4,
+    "learning_rate": 0.0001,
+    "optimizer": "fresh AdamW",
+    "memory_mode": "retained",
+    "planned_updates": 50
+  },
+  "conditions": {
+    "terminal": {
+      "mean_editable_latent_12_rmse_vp": 0.19444274435681688,
+      "mean_editable_psnr_db": 24.035935610159157,
+      "mean_blend_gradient_mae_8bit": 2.2018812463256907,
+      "mean_view_depth_absrel": {
+        "left": 0.09499790286645293,
+        "right": 0.10878162505105138,
+        "return": 0.09523426136001945
+      },
+      "mean_fixed_support_absrel": {
+        "left": 0.09482005145400763,
+        "right": 0.10846174787729979,
+        "return": 0.09499678388237953
+      },
+      "worst_return_depth_absrel": 0.2479497641324997,
+      "return_at_or_below_5_percent": 2,
+      "min_path_coverage": 0.9691126543209877,
+      "mean_wall_seconds": 39.67673992988421,
+      "median_wall_seconds": 39.43875860841945,
+      "mean_outpaint_cuda_seconds": 1.5948287048339844,
+      "mean_stage_seconds": {
+        "synchronized_panorama": 9.754632494354155,
+        "single_rgbd_lift": 4.151349664025474,
+        "matched_route": 15.116311870981008
+      },
+      "peak_device_memory_bytes": 17452171264,
+      "total_unet_calls": 39,
+      "mean_fixed_support_fraction": {
+        "left": 0.9391300154320987,
+        "right": 0.9509230324074074,
+        "return": 0.9513059413580247
+      },
+      "mean_view_coverage": {
+        "left": 0.9952792245370371,
+        "right": 0.996377555941358,
+        "return": 1.0
+      },
+      "mean_view_rgb_psnr": {
+        "left": 25.041516868770877,
+        "right": 25.767996817463924,
+        "return": 27.145549921386532
+      },
+      "mean_by_family": {
+        "paris-boulevard": 0.08476864080876112,
+        "times-square": 0.10569988191127777
+      },
+      "train_and_development_latent_evaluations": {
+        "25": {
+          "train": {
+            "handoff_mean_mse": 0.0120609591685934,
+            "terminal_mean_mse": 0.021066264249384403
+          },
+          "dev": {
+            "handoff_mean_mse": 0.04157740902155638,
+            "terminal_mean_mse": 0.06545504182577133
+          }
+        },
+        "50": {
+          "train": {
+            "handoff_mean_mse": 0.011597769829677418,
+            "terminal_mean_mse": 0.0175896870350698
+          },
+          "dev": {
+            "handoff_mean_mse": 0.04297284223139286,
+            "terminal_mean_mse": 0.06687153922393918
+          }
+        }
+      }
+    },
+    "terminal-mid": {
+      "mean_editable_latent_12_rmse_vp": 0.1941067986680731,
+      "mean_editable_psnr_db": 23.99679619190958,
+      "mean_blend_gradient_mae_8bit": 2.191683935920047,
+      "mean_view_depth_absrel": {
+        "left": 0.09662044141441584,
+        "right": 0.10851734317839146,
+        "return": 0.09451425913721323
+      },
+      "mean_fixed_support_absrel": {
+        "left": 0.09608877124264836,
+        "right": 0.10828571347519755,
+        "return": 0.09438087837770581
+      },
+      "worst_return_depth_absrel": 0.24333399534225464,
+      "return_at_or_below_5_percent": 2,
+      "min_path_coverage": 0.9722492283950618,
+      "mean_wall_seconds": 39.94936960708583,
+      "median_wall_seconds": 39.87506267661229,
+      "mean_outpaint_cuda_seconds": 1.6289527740478515,
+      "mean_stage_seconds": {
+        "synchronized_panorama": 9.825043181015644,
+        "single_rgbd_lift": 4.123587050300557,
+        "matched_route": 15.162695711071137
+      },
+      "peak_device_memory_bytes": 17452171264,
+      "total_unet_calls": 39,
+      "mean_fixed_support_fraction": {
+        "left": 0.9391300154320987,
+        "right": 0.9509230324074074,
+        "return": 0.9513059413580247
+      },
+      "mean_view_coverage": {
+        "left": 0.9954207658179012,
+        "right": 0.9965055941358024,
+        "return": 1.0
+      },
+      "mean_view_rgb_psnr": {
+        "left": 24.981672335936235,
+        "right": 25.751142680074786,
+        "return": 27.10163832962774
+      },
+      "mean_by_family": {
+        "paris-boulevard": 0.08177485410124063,
+        "times-square": 0.10725366417318583
+      },
+      "train_and_development_latent_evaluations": {
+        "25": {
+          "train": {
+            "handoff_mean_mse": 0.011763849062845111,
+            "terminal_mean_mse": 0.021070086484542117
+          },
+          "dev": {
+            "handoff_mean_mse": 0.04138111975044012,
+            "terminal_mean_mse": 0.06571260467171669
+          }
+        },
+        "50": {
+          "train": {
+            "handoff_mean_mse": 0.010965920286253095,
+            "terminal_mean_mse": 0.017714378307573497
+          },
+          "dev": {
+            "handoff_mean_mse": 0.04286307888105512,
+            "terminal_mean_mse": 0.06717717414721847
+          }
+        }
+      }
+    }
+  },
+  "selection": {
+    "case": "terminal-mid",
+    "rule": "worst return AbsRel, then mean return AbsRel, then blend gradient MAE"
+  },
+  "depth": {
+    "model": "depth-anything/Depth-Anything-V2-Metric-Outdoor-Small-hf",
+    "weights_sha256": "ad065c77a7421ca55159a1f0db9433397a607690f2d76bb8a6fc54b1be7a3124",
+    "revision": null,
+    "processor_sha256": "533b16a60445d7cab5086d39b45f92be45624b977972c62d5984d93e98366063",
+    "max_depth_m": 80,
+    "device": "cuda",
+    "precision": "float32"
+  },
+  "max_train_native_handoff_rmse_difference": 1.8055331257871288e-08,
+  "vram": {
+    "gpu": "GRID A100D-20C",
+    "visible_devices": 1,
+    "nvidia_smi_start": "GRID A100D-20C, 20480, 415, 550.90.07",
+    "device_total_bytes": 21470511104,
+    "budget_bytes": 20000000000,
+    "allocator_limit_bytes": 17400776704,
+    "device_used_at_start_bytes": 2062352384,
+    "device_used_peak_bytes": 2790260736,
+    "sample_count": 357,
+    "sample_interval_s": 0.075,
+    "torch_version": "2.6.0+cu124",
+    "cuda_version": "12.4",
+    "stages": {
+      "3dgs_evidence": {
+        "sampled_device_peak_bytes": 2790260736,
+        "allocated_peak_bytes": 363732480,
+        "reserved_peak_bytes": 635437056,
+        "seconds": 27.17758767027408
+      }
+    },
+    "measurement_error": null
+  },
+  "suffix_hashes": {
+    "terminal": "5742abbd0cd46720c9d6c35b592c80b486f428f8d5d082baf613e728fc0d938d",
+    "terminal-mid": "92422e9c6d0713535a1240d7ed75e10301d2bf9b8a5ea62590efe796261d7955"
+  },
+  "paired_timing_relative_to_terminal": {
+    "terminal-mid": {
+      "wall_seconds": [
+        -0.17820036690682173,
+        0.49364328011870384,
+        -0.10432009678333998,
+        0.3724793242290616,
+        0.1753658726811409,
+        1.262787793762982,
+        -0.7705637235194445,
+        1.6293201632797718,
+        0.8065455574542284,
+        0.9507336188107729,
+        -0.18367360439151525,
+        0.42985046189278364,
+        -1.2724946234375238,
+        1.4605003809556365,
+        -2.8987552355974913,
+        2.188856032676995
+      ],
+      "mean_wall_seconds": 0.27262967720162123,
+      "median_wall_seconds": 0.4011648930609226,
+      "faster_runs": 6,
+      "mean_panorama_cuda_seconds": 0.03412406921386715
+    }
+  }
+}

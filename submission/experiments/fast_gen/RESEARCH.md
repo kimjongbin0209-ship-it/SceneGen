@@ -82,6 +82,7 @@
 | 2026-12-03 | 공간 교체 진단 완료 | 접합부 312셀 교체는 전체 교체의 복귀 개선 폭을 Paris 0.6%, Times Square 11.9% 회복했다. 앞 구간 샘플링 단축 폭을 다시 검토한다. [두 장면 화면과 실측](#kcloud-접합부-교체-실측) |
 | 2026-12-03 | 19스텝 종점 지도 검토 | 같은 공유 샘플링 경로에서 최종 도착점 단독과 중간 상태 보조를 대조하고, 종점 그래디언트를 앞·후반으로 전달하는 설계를 작성했다. [검토안](#19스텝-종점-중심의-전체-경로-증류-검토안) |
 | 2026-12-03 | 전체 경로 증류 파일럿 통과 | 종점 단독과 중간 지도 보조가 모두 10회까지 같은 가중치와 입력에서 정상적으로 학습되었고, 최종 손실이 두 어댑터에 전달됐다. [파일럿 수치](#19스텝-종점-학습-kcloud-파일럿) |
+| 2026-12-03 | 전체 경로 증류 비교 완료 | 개발 8개에서 두 조건 모두 평균 복귀 오차가 약 9.5%로 낮아졌다. 중간 지도 조건은 최악 24.33%로 앞섰고 5% 성능 기준은 두 조건 모두 2/8이었다. [실측과 화면](#19스텝-종점-학습-kcloud-실측) |
 
 후속 기록은 이 표에 연구 질문의 변경, 시행한 대조, 결론, 코드 커밋, 서버 기록과 결과 화면의 링크를 추가한다.
 
@@ -959,6 +960,69 @@ bash run_rollout_kcloud.sh evaluate
 | 종점만 · 10 | 0.02151 | 0.11876 / 0.02233 | 0.00000 | 12.68 | 23.17 |
 | 종점+중간 · 1 | 0.02765 | 0.16845 / 0.05635 | 0.03563 | 12.70 | 26.01 |
 | 종점+중간 · 10 | 0.02118 | 0.12112 / 0.02115 | 0.05746 | 12.70 | 25.00 |
+
+### 19스텝 종점 학습 KCLOUD 실측
+
+#### 종점과 중간 latent 실측
+
+두 조건 모두 파일럿을 포함해 50업데이트를 완료했다. 학습 예제 순서가 50회 모두 일치했고, 각 가중치의 배포 순전파를 동일 입력에서 검증했다. 아래 수치는 전체 학습 32개와 개발 8개의 같은 편집 마스크 MSE다.
+
+| 조건 | 추가 업데이트 | 학습 \(S_{12}\) | 개발 \(S_{12}\) | 학습 \(S_{19}\) | 개발 \(S_{19}\) |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 공통 C0 초기값 | 0 | 0.011520 | 0.043201 | 0.026125 | 0.070993 |
+| 종점만 | 25 | 0.012061 | 0.041577 | 0.021066 | 0.065455 |
+| 종점만 | 50 | 0.011598 | 0.042973 | 0.017590 | 0.066872 |
+| 종점+중간 | 25 | 0.011764 | 0.041381 | 0.021070 | 0.065713 |
+| 종점+중간 | 50 | 0.010966 | 0.042863 | 0.017714 | 0.067177 |
+
+50회 최적화 시간은 종점만 16분 40초, 종점+중간 16분 23초였다. [종점만 학습 원본](results/terminal-rollout/terminal-training.json) · [종점+중간 학습 원본](results/terminal-rollout/terminal-mid-training.json)
+
+#### 개발 8개 동일 카메라와 전체 생성 시간
+
+각 입력에서 두 조건을 교차 순서로 두 번씩 실행해 총 32회를 계측했다. 각 실행의 앵커·마스크·초기 노이즈와 두 LoRA 해시, 파노라마와 3DGS 반복 일치를 대조했다. 깊이 오차의 참조는 동일 카메라의 19스텝 결과다. [KCLOUD 집계](results/terminal-rollout/summary.json) · [실행 순서와 해시](results/terminal-rollout/inference-index.json)
+
+| 지표 | 종점만 | 종점+중간 |
+| --- | ---: | ---: |
+| 편집 latent 12 정규화 RMSE ↓ | 0.1944 | 0.1941 |
+| 편집 영역 PSNR ↑ | 24.04 dB | 24.00 dB |
+| 파노라마 접합부 기울기 MAE ↓ | 2.202 | 2.192 |
+| 좌회전 평균 깊이 AbsRel ↓ | 9.50% | 9.66% |
+| 우회전 평균 깊이 AbsRel ↓ | 10.88% | 10.85% |
+| 복귀 평균 깊이 AbsRel ↓ | 9.52% | 9.45% |
+| 복귀 최악 깊이 AbsRel ↓ | 24.79% | 24.33% |
+| 공통 안정 픽셀 복귀 평균 AbsRel ↓ | 9.50% | 9.44% |
+| 복귀 5% 성능 기준 통과 ↑ | 2/8 | 2/8 |
+| 97프레임 최소 커버리지 ↑ | 96.91% | 97.22% |
+| 파노라마 / 전체 U-Net 호출 | 6 / 39 | 6 / 39 |
+| 파노라마 CUDA 평균 시간 | 1.59초 | 1.63초 |
+| 전체 생성 평균 / 중앙값 | 39.68 / 39.44초 | 39.95 / 39.88초 |
+
+| 개발 입력 | 복귀 AbsRel 종점만 / 종점+중간 | 접합 기울기 MAE 종점만 / 종점+중간 | 같은 카메라 | 접합 확대 | 원본 |
+| --- | ---: | ---: | --- | --- | --- |
+| paris-boulevard-photo-0 | 10.81% / 10.37% | 3.55 / 3.53 | [좌·우·복귀](results/terminal-rollout/paris-boulevard-photo-0/matched-views.jpg) | [접합부](results/terminal-rollout/paris-boulevard-photo-0/blend-details.jpg) | [JSON](results/terminal-rollout/paris-boulevard-photo-0/measurements.json) |
+| paris-boulevard-photo-1 | 10.87% / 10.58% | 3.27 / 3.25 | [좌·우·복귀](results/terminal-rollout/paris-boulevard-photo-1/matched-views.jpg) | [접합부](results/terminal-rollout/paris-boulevard-photo-1/blend-details.jpg) | [JSON](results/terminal-rollout/paris-boulevard-photo-1/measurements.json) |
+| paris-boulevard-painted-0 | 8.78% / 8.27% | 1.83 / 1.81 | [좌·우·복귀](results/terminal-rollout/paris-boulevard-painted-0/matched-views.jpg) | [접합부](results/terminal-rollout/paris-boulevard-painted-0/blend-details.jpg) | [JSON](results/terminal-rollout/paris-boulevard-painted-0/measurements.json) |
+| paris-boulevard-painted-1 | 3.45% / 3.49% | 1.68 / 1.67 | [좌·우·복귀](results/terminal-rollout/paris-boulevard-painted-1/matched-views.jpg) | [접합부](results/terminal-rollout/paris-boulevard-painted-1/blend-details.jpg) | [JSON](results/terminal-rollout/paris-boulevard-painted-1/measurements.json) |
+| times-square-photo-0 | 24.79% / 24.33% | 1.58 / 1.56 | [좌·우·복귀](results/terminal-rollout/times-square-photo-0/matched-views.jpg) | [접합부](results/terminal-rollout/times-square-photo-0/blend-details.jpg) | [JSON](results/terminal-rollout/times-square-photo-0/measurements.json) |
+| times-square-photo-1 | 3.78% / 3.71% | 1.68 / 1.65 | [좌·우·복귀](results/terminal-rollout/times-square-photo-1/matched-views.jpg) | [접합부](results/terminal-rollout/times-square-photo-1/blend-details.jpg) | [JSON](results/terminal-rollout/times-square-photo-1/measurements.json) |
+| times-square-painted-0 | 5.78% / 6.93% | 1.69 / 1.70 | [좌·우·복귀](results/terminal-rollout/times-square-painted-0/matched-views.jpg) | [접합부](results/terminal-rollout/times-square-painted-0/blend-details.jpg) | [JSON](results/terminal-rollout/times-square-painted-0/measurements.json) |
+| times-square-painted-1 | 7.92% / 7.92% | 2.35 / 2.36 | [좌·우·복귀](results/terminal-rollout/times-square-painted-1/matched-views.jpg) | [접합부](results/terminal-rollout/times-square-painted-1/blend-details.jpg) | [JSON](results/terminal-rollout/times-square-painted-1/measurements.json) |
+
+**판정.** 기존 C0 기록에서 같은 개발 입력의 평균·최악 복귀 AbsRel은 13.27%·34.77%였다. 앞·후반을 함께 학습한 두 조건은 각각 약 9.5%·24%대였다. 중간 지도를 추가하면 평균 복귀 오차가 0.07%p, 최악 오차가 0.46%p 더 내려갔고 8개 중 6개에서 복귀 오차가 낮았다. 공통 안정 영역(복귀 평균 95.13%)에서도 같은 순서였다. 개발의 종점 MSE는 종점만 0.06687, 중간 추가 0.06718이었으며 가장 낮은 값은 두 조건 모두 25회에 관찰됐다. 중간 지도 효과의 크기는 작고, 두 조건 모두 복귀 5% 성능 기준을 통과한 입력은 2/8이었다. 정해둔 최악 복귀 기준에서는 **종점+중간이 3스텝 후보**다. 새 평가 장면 8개는 잠금 상태다. [기존 C0 원본](results/prefix-rollout/summary.json) · [새 개발 집계](results/terminal-rollout/summary.json)
+
+**화면.** Times Square 회화 1의 복귀 오차는 기존 C0 14.90%에서 새 두 조건 모두 약 7.92%로 줄었다. Times Square 사진 0도 기존 C0 34.77%에서 24.79%·24.33%로 내려갔다. 우회전 화면 오른쪽의 차량과 상가 하단은 두 조건에서 여전히 흐릿하다. 접합부 확대에서도 19스텝의 흰 차량과 모서리 윤곽이 흐려진 차이가 보인다. [기존 회화 1](results/prefix-rollout/times-square-painted-1/matched-views.jpg) · [새 회화 1](results/terminal-rollout/times-square-painted-1/matched-views.jpg) · [사진 0 좌·우·복귀](results/terminal-rollout/times-square-photo-0/matched-views.jpg) · [사진 0 접합부](results/terminal-rollout/times-square-photo-0/blend-details.jpg)
+
+**시간.** 실행 순서를 교대한 16쌍에서 중간 지도 조건은 종점 단독보다 평균 0.27초, 짝별 중앙값 0.40초 더 걸렸다. 중간 지도 조건이 빨랐던 쌍은 6/16이다. 두 조건의 전체 U-Net 호출은 39회로 같다. 이 대조의 개선은 같은 3스텝 예산에서의 재현 품질에 해당한다. [짝별 차이](results/terminal-rollout/summary.json) · [KCLOUD 구간 시간](results/terminal-rollout/timing.json)
+
+**재현.** 서버 원본은 **/root/creativegen-fast-gen.keAeG6/da2-terminal.zxj2u4**다. 이전 KCLOUD 실험과 같은 실행 루트의 새 배치 폴더에 구현 커밋 **d1efc7d**의 `train_terminal.py`, `run_terminal_kcloud.sh`, `run_rollout_development.py`, `compare_prefix.py`, `compare_rollout.py`, `rollout_holdout.json`을 복사한다. 같은 초기 C0·후반 어댑터, 팀 입력 캐시와 DA2 경로를 재사용한다.
+
+```bash
+bash run_terminal_kcloud.sh pilot
+bash run_terminal_kcloud.sh train
+bash run_terminal_kcloud.sh evaluate
+```
+
+각 조건의 앞·후반 어댑터, 체크포인트와 원본 생성은 서버 배치에 보관했다. [실험 실행](run_terminal_kcloud.sh) · [학습 코드](train_terminal.py) · [비교 코드](compare_rollout.py)
 
 ## 5차 접합부 손실과 6차 2스텝 증류 검토안
 

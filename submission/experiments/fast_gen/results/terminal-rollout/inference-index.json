@@ -1,0 +1,181 @@
+{
+  "hashes": {
+    "manifest": "8f255c98c001e25f0291236a55f5d911486b2efa3055f663c608600bfc954ee5",
+    "endpoint": "1635bab54182b3c8a4db35c42412db0827330fef1055233f0cc7f38ae70132d7",
+    "source": "97dc9e209fcca30db2ce14e132a12d791f21fadfdf1e4a1114d2d315dd93a265"
+  },
+  "prefix_hashes": {
+    "terminal": "9a987f0ac4ac99ecc29b002efd8ac3c2913a6ddc2747d1833d8adcbd8388533d",
+    "terminal-mid": "5e279c9e8e6ede7f148fabd94baf5eb674a7fe09f276865686c4457c7dd5fe18"
+  },
+  "training": {
+    "manifest_sha256": "8f255c98c001e25f0291236a55f5d911486b2efa3055f663c608600bfc954ee5",
+    "holdout_sha256": "6caa9a6ddb05322e3b3b9d085bfc37bb7e3aa2275b2873355fa463b62dff13c2",
+    "initial_prefix_sha256": "84fe63c4f98e9f16cfee8f5cd2d14e35c21960c472810ecb229c7a3db2702cbc",
+    "initial_suffix_sha256": "1635bab54182b3c8a4db35c42412db0827330fef1055233f0cc7f38ae70132d7",
+    "native_source_sha256": "97dc9e209fcca30db2ce14e132a12d791f21fadfdf1e4a1114d2d315dd93a265",
+    "grid": [
+      0,
+      12,
+      17,
+      19
+    ],
+    "rank": 4,
+    "seed": 378130,
+    "accumulation": 4,
+    "learning_rate": 0.0001,
+    "optimizer": "fresh AdamW",
+    "memory_mode": "retained",
+    "planned_updates": 50
+  },
+  "pairs": [
+    {
+      "scene": "paris-boulevard-photo-0",
+      "repeat": 1,
+      "order": [
+        "terminal",
+        "terminal-mid"
+      ],
+      "settings_sha256": "39ab47b31cfadbb335d74e11ce235d1cb30996434897888420d83977315aedb7"
+    },
+    {
+      "scene": "paris-boulevard-photo-0",
+      "repeat": 2,
+      "order": [
+        "terminal-mid",
+        "terminal"
+      ],
+      "settings_sha256": "39ab47b31cfadbb335d74e11ce235d1cb30996434897888420d83977315aedb7"
+    },
+    {
+      "scene": "paris-boulevard-photo-1",
+      "repeat": 1,
+      "order": [
+        "terminal-mid",
+        "terminal"
+      ],
+      "settings_sha256": "4f7b2c0abe95860d30cd994f041a14b7b64f526c3861e7ae83a4b5ebf1f684c6"
+    },
+    {
+      "scene": "paris-boulevard-photo-1",
+      "repeat": 2,
+      "order": [
+        "terminal",
+        "terminal-mid"
+      ],
+      "settings_sha256": "4f7b2c0abe95860d30cd994f041a14b7b64f526c3861e7ae83a4b5ebf1f684c6"
+    },
+    {
+      "scene": "paris-boulevard-painted-0",
+      "repeat": 1,
+      "order": [
+        "terminal",
+        "terminal-mid"
+      ],
+      "settings_sha256": "beff11496179b198d84a958d12c44f85c1d480d0c6866b8085b64be3275d58da"
+    },
+    {
+      "scene": "paris-boulevard-painted-0",
+      "repeat": 2,
+      "order": [
+        "terminal-mid",
+        "terminal"
+      ],
+      "settings_sha256": "beff11496179b198d84a958d12c44f85c1d480d0c6866b8085b64be3275d58da"
+    },
+    {
+      "scene": "paris-boulevard-painted-1",
+      "repeat": 1,
+      "order": [
+        "terminal-mid",
+        "terminal"
+      ],
+      "settings_sha256": "19278e980c23b74508590140f9c46bd9c98926519d42e2e6c13ca68244cee355"
+    },
+    {
+      "scene": "paris-boulevard-painted-1",
+      "repeat": 2,
+      "order": [
+        "terminal",
+        "terminal-mid"
+      ],
+      "settings_sha256": "19278e980c23b74508590140f9c46bd9c98926519d42e2e6c13ca68244cee355"
+    },
+    {
+      "scene": "times-square-photo-0",
+      "repeat": 1,
+      "order": [
+        "terminal",
+        "terminal-mid"
+      ],
+      "settings_sha256": "70e71269bf4c131c9d8c880d2f1dd57f22206a19a8162eb37303c54835aca866"
+    },
+    {
+      "scene": "times-square-photo-0",
+      "repeat": 2,
+      "order": [
+        "terminal-mid",
+        "terminal"
+      ],
+      "settings_sha256": "70e71269bf4c131c9d8c880d2f1dd57f22206a19a8162eb37303c54835aca866"
+    },
+    {
+      "scene": "times-square-photo-1",
+      "repeat": 1,
+      "order": [
+        "terminal-mid",
+        "terminal"
+      ],
+      "settings_sha256": "72bfa44716492d1e61e8c733738bc810a130cc5788532260fff08cc6ea230a9a"
+    },
+    {
+      "scene": "times-square-photo-1",
+      "repeat": 2,
+      "order": [
+        "terminal",
+        "terminal-mid"
+      ],
+      "settings_sha256": "72bfa44716492d1e61e8c733738bc810a130cc5788532260fff08cc6ea230a9a"
+    },
+    {
+      "scene": "times-square-painted-0",
+      "repeat": 1,
+      "order": [
+        "terminal",
+        "terminal-mid"
+      ],
+      "settings_sha256": "63d4eb490c20e14440bfa4b1e4b2dc2d18571de3dcf4dc2657a265528736c6db"
+    },
+    {
+      "scene": "times-square-painted-0",
+      "repeat": 2,
+      "order": [
+        "terminal-mid",
+        "terminal"
+      ],
+      "settings_sha256": "63d4eb490c20e14440bfa4b1e4b2dc2d18571de3dcf4dc2657a265528736c6db"
+    },
+    {
+      "scene": "times-square-painted-1",
+      "repeat": 1,
+      "order": [
+        "terminal-mid",
+        "terminal"
+      ],
+      "settings_sha256": "8407ab741cb2829dedd706b0982386663166bdfa041c3e14eb0429507c4b5f1a"
+    },
+    {
+      "scene": "times-square-painted-1",
+      "repeat": 2,
+      "order": [
+        "terminal",
+        "terminal-mid"
+      ],
+      "settings_sha256": "8407ab741cb2829dedd706b0982386663166bdfa041c3e14eb0429507c4b5f1a"
+    }
+  ],
+  "suffix_hashes": {
+    "terminal": "5742abbd0cd46720c9d6c35b592c80b486f428f8d5d082baf613e728fc0d938d",
+    "terminal-mid": "92422e9c6d0713535a1240d7ed75e10301d2bf9b8a5ea62590efe796261d7955"
+  }
+}
