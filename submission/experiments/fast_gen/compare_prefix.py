@@ -39,7 +39,7 @@ def latent_error(path, schedule, record, tensors):
     return float(np.square(state[edit] - reference[edit]).mean() ** .5 / sqrt(1 + sigma**2))
 
 
-def benchmark(args, record, pairs, hashes, grids=GRIDS, prefix_hashes=None):
+def benchmark(args, record, pairs, hashes, grids=GRIDS, prefix_hashes=None, suffix_hashes=None):
     key = record["id"]
     pairs_by_repeat = {}
     for pair in pairs:
@@ -48,6 +48,8 @@ def benchmark(args, record, pairs, hashes, grids=GRIDS, prefix_hashes=None):
         audited = {}
         for case in pair["order"]:
             case_expected = expected if prefix_hashes is None else expected | {"prefix": prefix_hashes[case]}
+            if suffix_hashes is not None:
+                case_expected = case_expected | {"endpoint": suffix_hashes[case]}
             timing, report, schedule = check_run(
                 args.batch, repeat, case, record, args.cache / key, case_expected, grids,
                 uses_prefix=True if prefix_hashes is not None else None,

@@ -1,0 +1,159 @@
+{
+  "status": "passed",
+  "handoff_weight": 0.8042372491526452,
+  "native_max_abs": {
+    "12": 0.0,
+    "17": 0.0,
+    "19": 0.0
+  },
+  "conditions": {
+    "terminal": {
+      "audited_updates": [
+        {
+          "terminal_mse": 0.0276535265147686,
+          "handoff_mse": 0.01199789543170482,
+          "loss": 0.0276535265147686,
+          "unet_forward_calls": {
+            "prefix": 8,
+            "suffix": 16
+          },
+          "total_gradient_norm_pre_clip": 0.17736919224262238,
+          "gradient_clipped": false,
+          "loss_gradients": {
+            "terminal_prefix_norm": 0.16818185150623322,
+            "terminal_suffix_norm": 0.056344401091337204,
+            "handoff_prefix_norm": 0.04430631175637245,
+            "weighted_handoff_prefix_norm": 0.0,
+            "terminal_handoff_cosine": 0.5235473800553829
+          },
+          "bank_update_norm": {
+            "prefix": 0.22208869457244873,
+            "suffix": 0.1772541105747223
+          },
+          "step": 1,
+          "examples": [
+            "oxford-courtyard-photo-2",
+            "amusement-park-photo-3",
+            "arles-plaza-photo-2",
+            "oxford-courtyard-photo-3"
+          ],
+          "seconds": 25.707680689170957,
+          "vram": {
+            "sampled_device_peak_bytes": 13611565056,
+            "allocated_peak_bytes": 10704085504,
+            "reserved_peak_bytes": 11435769856,
+            "seconds": 25.707680689170957
+          }
+        },
+        {
+          "terminal_mse": 0.0215081381611526,
+          "handoff_mse": 0.010830568731762469,
+          "loss": 0.0215081381611526,
+          "unet_forward_calls": {
+            "prefix": 8,
+            "suffix": 16
+          },
+          "total_gradient_norm_pre_clip": 0.12083948403596878,
+          "gradient_clipped": false,
+          "loss_gradients": {
+            "terminal_prefix_norm": 0.11875887960195541,
+            "terminal_suffix_norm": 0.022327320650219917,
+            "handoff_prefix_norm": 0.06636989861726761,
+            "weighted_handoff_prefix_norm": 0.0,
+            "terminal_handoff_cosine": 0.7381468439605952
+          },
+          "step": 10,
+          "examples": [
+            "oxford-courtyard-photo-0",
+            "arles-plaza-painted-0",
+            "oxford-courtyard-painted-2",
+            "arles-plaza-painted-2"
+          ],
+          "seconds": 23.167076350189745,
+          "vram": {
+            "sampled_device_peak_bytes": 13611565056,
+            "allocated_peak_bytes": 10751681024,
+            "reserved_peak_bytes": 11435769856,
+            "seconds": 23.167076350189745
+          }
+        }
+      ],
+      "optimizer_seconds": 209.56315164733678,
+      "peak_device_bytes": 13611565056
+    },
+    "terminal-mid": {
+      "audited_updates": [
+        {
+          "terminal_mse": 0.0276535265147686,
+          "handoff_mse": 0.01199789543170482,
+          "loss": 0.03730268093238397,
+          "unet_forward_calls": {
+            "prefix": 8,
+            "suffix": 16
+          },
+          "total_gradient_norm_pre_clip": 0.19774699211120605,
+          "gradient_clipped": false,
+          "loss_gradients": {
+            "terminal_prefix_norm": 0.16845263540744781,
+            "terminal_suffix_norm": 0.05634668096899986,
+            "handoff_prefix_norm": 0.04430297762155533,
+            "weighted_handoff_prefix_norm": 0.03563010485163086,
+            "terminal_handoff_cosine": 0.5234210355532538
+          },
+          "bank_update_norm": {
+            "prefix": 0.22423839569091797,
+            "suffix": 0.17725373804569244
+          },
+          "step": 1,
+          "examples": [
+            "oxford-courtyard-photo-2",
+            "amusement-park-photo-3",
+            "arles-plaza-photo-2",
+            "oxford-courtyard-photo-3"
+          ],
+          "seconds": 26.008498925715685,
+          "vram": {
+            "sampled_device_peak_bytes": 13636730880,
+            "allocated_peak_bytes": 10704085504,
+            "reserved_peak_bytes": 11460935680,
+            "seconds": 26.008498925715685
+          }
+        },
+        {
+          "terminal_mse": 0.021176517475396395,
+          "handoff_mse": 0.010533509659580886,
+          "loss": 0.029647958307940543,
+          "unet_forward_calls": {
+            "prefix": 8,
+            "suffix": 16
+          },
+          "total_gradient_norm_pre_clip": 0.1725013703107834,
+          "gradient_clipped": false,
+          "loss_gradients": {
+            "terminal_prefix_norm": 0.12111527472734451,
+            "terminal_suffix_norm": 0.021154111251235008,
+            "handoff_prefix_norm": 0.07144244760274887,
+            "weighted_handoff_prefix_norm": 0.05745667753276674,
+            "terminal_handoff_cosine": 0.8147175810809058
+          },
+          "step": 10,
+          "examples": [
+            "oxford-courtyard-photo-0",
+            "arles-plaza-painted-0",
+            "oxford-courtyard-painted-2",
+            "arles-plaza-painted-2"
+          ],
+          "seconds": 25.0048387022689,
+          "vram": {
+            "sampled_device_peak_bytes": 13636730880,
+            "allocated_peak_bytes": 10751681024,
+            "reserved_peak_bytes": 11460935680,
+            "seconds": 25.0048387022689
+          }
+        }
+      ],
+      "optimizer_seconds": 202.85651260986924,
+      "peak_device_bytes": 13636730880
+    }
+  }
+}
