@@ -80,6 +80,21 @@ python motion_envelope.py --world tea=runs/fill-tea/world.npz --output runs/enve
   Pasture에서는 오히려 줄었는데, 새 캔버스가 옆쪽에 다른 근경을 만들었기 때문입니다.
   구멍 채우기를 하면 옆 이동이 4~5 m로 늘어납니다. 앞 이동은 채운 world에서 재지 않았습니다(–).
 
+![이동 범위 비교 차트](media/wider-motion/envelope.png)
+
+### 같은 카메라 이동에서 제출본과 최종 비교
+
+장면마다 네 위치(오른쪽 40° 회전, 뒤 4 m, 오른쪽 3 m, 뒤 3 m + 왼쪽 1 m + 왼쪽 30°)에서
+제출본 world와 최종 world(큰 원통 + 구멍 채움)를 렌더링했습니다. 분홍색이 빈 픽셀입니다.
+마지막 조합은 일부러 고른 어려운 위치라 최종에도 2~7% 구멍이 남습니다.
+
+![Tea Terraces 정지 비교](media/wider-motion/stills-tea.jpg)
+![Indigo Lane 정지 비교](media/wider-motion/stills-indigo.jpg)
+![Alpine Pasture 정지 비교](media/wider-motion/stills-pasture.jpg)
+
+구멍 채우기 과정(위치별 구멍 → SDXL 채움 → 배경 층을 올린 뒤)은
+`media/wider-motion/fills-{tea,indigo,pasture}.jpg`에 있습니다.
+
 ## 넓은 투어
 
 `submission/inputs/wide-tour.json`은 15초짜리 경로입니다.
@@ -103,6 +118,8 @@ Tea의 최저 프레임은 돌담 바로 옆을 지나는 순간입니다. 이 �
 ![Tea Terraces 넓은 투어](media/wider-motion/tour-compare-tea.webp)
 ![Indigo Lane 넓은 투어](media/wider-motion/tour-compare-indigo.webp)
 ![Alpine Pasture 넓은 투어](media/wider-motion/tour-compare-pasture.webp)
+
+같은 영상의 MP4(960 × 540)는 `media/wider-motion/tour-compare-{tea,indigo,pasture}.mp4`입니다.
 
 ## 남은 약점
 
