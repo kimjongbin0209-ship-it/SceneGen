@@ -145,6 +145,21 @@ def overlap_disagreement(grid, estimates):
     return torch.stack(values).mean()
 
 
+def push_far(depth, alpha, cap=140.):
+    """Shift disparity so far content moves back while the near 5th percentile keeps its depth.
+
+    Monocular metric depth compresses distant scenery into a few tens of metres, so a
+    forward-moving camera magnifies the whole view like a zoom. Subtracting a constant
+    from disparity (the shift that affine-invariant depth leaves free) restores parallax:
+    the 99.5th percentile moves back by 1/(1 - alpha), then everything is rescaled so
+    the near ground stays where it was. Capped below the renderer's far plane.
+    """
+    far, near = np.percentile(depth, 99.5), np.percentile(depth, 5)
+    shift = alpha/far
+    shifted = lambda z: 1./np.maximum(1./z-shift, .25*(1-alpha)/far)
+    return np.minimum(shifted(depth)*near/shifted(np.float64(near)), cap).astype("f4")
+
+
 def start_steps(settings, exact, outside, scale, device):
     """Per-latent first denoising step (soft strength, as in Differential Diffusion).
 
@@ -320,6 +335,8 @@ def main():
             usable = keep & (reference > .25) & np.isfinite(cropped) & (cropped > .25)
             gain = float(np.clip(np.median(reference[usable]/cropped[usable]),.55,1.85))
             aligned = (wide_z*gain).clip(.38,108.)
+            if cfg.get("far_shift"):
+                aligned = push_far(aligned,cfg["far_shift"])
             cloud = surface(panoramic,canvas,aligned,np.isfinite(aligned),31,**cfg.get("lift",{}))
             empty = cloud.take(slice(0,0))
             world = (cloud,empty)
