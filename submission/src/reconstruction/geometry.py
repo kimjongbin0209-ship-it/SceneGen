@@ -199,20 +199,35 @@ def empty():
 STRIDE = 2
 
 
-def surface(cam, rgb, depth, valid, source):
-    """Set splat footprints from local depth derivatives in the two image directions."""
+def surface(cam, rgb, depth, valid, source, stride=STRIDE, near_m=None, sigma_px=None):
+    """Set splat footprints from local depth derivatives in the two image directions.
+
+    Pixels are sampled every `stride` pixels. With `near_m`, pixels closer than that
+    are sampled at every pixel instead, so near content keeps its full image
+    resolution and stays closed when a forward-moving camera magnifies it.
+    `sigma_px` sets the splat footprint in source pixels (default 0.66 * stride).
+    """
     select = valid & np.isfinite(depth) & (depth > 0.15) & (depth < 160)
-    y, x = np.nonzero(select[1::STRIDE, 1::STRIDE])
+    if near_m is None:
+        return _surface(cam, rgb, depth, select, source, stride, sigma_px)
+    near = select & (depth < near_m)
+    return _surface(cam, rgb, depth, select & ~near, source, stride, None).append(
+        _surface(cam, rgb, depth, near, source, 1, sigma_px))
+
+
+def _surface(cam, rgb, depth, select, source, stride, sigma_px=None):
+    offset = stride // 2
+    y, x = np.nonzero(select[offset::stride, offset::stride])
     if not len(x):
         return empty()
-    y = y * STRIDE + 1
-    x = x * STRIDE + 1
+    y = y * stride + offset
+    x = x * stride + offset
     layer = initialize(
-        cam, rgb, np.where(select, depth, np.nan), STRIDE, source, max_depth_m=160
+        cam, rgb, np.where(select, depth, np.nan), stride, source, max_depth_m=160
     )
     rays = cam.rays()[y, x]
     z = depth[y, x]
-    sigma = 0.66 * STRIDE
+    sigma = 0.66 * stride if sigma_px is None else sigma_px
     right, down = cam.world_to_camera[:2, :3]
     if hasattr(cam, "right_axes"):
         right = cam.right_axes()[x]
@@ -234,7 +249,7 @@ def surface(cam, rgb, depth, valid, source):
         dz = dz.clip(-5 * z / f, 5 * z / f)
         tangent = sigma * ((z / f)[:, None] * axis + dz[:, None] * rays)
         cov += (tangent[:, :, None] * tangent[:, None, :]).astype("f4")
-    thickness = (0.13 * STRIDE * z / cam.focal) ** 2
+    thickness = (0.13 * stride * z / cam.focal) ** 2
     cov += thickness[:, None, None] * np.eye(3, dtype="f4")
     layer.covars = cov
     layer.opacity[:] = 0.94

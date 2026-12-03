@@ -320,7 +320,7 @@ def main():
             usable = keep & (reference > .25) & np.isfinite(cropped) & (cropped > .25)
             gain = float(np.clip(np.median(reference[usable]/cropped[usable]),.55,1.85))
             aligned = (wide_z*gain).clip(.38,108.)
-            cloud = surface(panoramic,canvas,aligned,np.isfinite(aligned),31)
+            cloud = surface(panoramic,canvas,aligned,np.isfinite(aligned),31,**cfg.get("lift",{}))
             empty = cloud.take(slice(0,0))
             world = (cloud,empty)
             checkpoint = output/"world.npz"

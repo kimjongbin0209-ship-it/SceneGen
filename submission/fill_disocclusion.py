@@ -79,6 +79,8 @@ def main():
     parser.add_argument("--strength", type=float, default=0.99)
     parser.add_argument("--min-hole", type=float, default=0.003, help="skip a pose with fewer hole pixels")
     parser.add_argument("--seed", type=int, default=731200)
+    parser.add_argument("--lift", type=json.loads, default={},
+                        help='surface() options for the fills, e.g. {"stride": 1, "sigma_px": 1.0}')
     args = parser.parse_args()
     settings = json.loads(args.input.read_text(encoding="utf-8"))
     scene = settings["build"] | settings["scenes"][args.scene] | {"id": args.scene}
@@ -106,7 +108,7 @@ def main():
         rgb = inpaint(painter, scene, guide, hole, args.seed+k, args.strength)
         estimate, _ = depth.estimate(rgb)
         z, gain, ring = fill_depth(view.depth, view.supported, estimate, hole)
-        fill = surface(camera, rgb, z, hole, FILL_SOURCE)
+        fill = surface(camera, rgb, z, hole, FILL_SOURCE, **args.lift)
         background = background.append(fill)
         after, _ = observe(renderer, primary, background, camera)
         record |= {"hole_after": float((~after.supported).mean()), "depth_gain": gain, "ring_pixels": ring,
@@ -126,7 +128,7 @@ def main():
         sheet(panels, args.output/"fills.jpg", cell=(480, 270), columns=3)
     write_record(args.output/"report.json", {
         "scene": args.scene, "source_world_sha256": checksum(args.world), "world_sha256": checksum(checkpoint),
-        "source_code_sha256": checksum(Path(__file__)), "strength": args.strength, "seed": args.seed,
+        "source_code_sha256": checksum(Path(__file__)), "strength": args.strength, "seed": args.seed, "lift": args.lift,
         "depth": depth.info, "primary_gaussians": len(primary), "background_gaussians": len(background),
         "poses": records,
     })
