@@ -1,0 +1,114 @@
+{
+  "scenes": [
+    "paris-boulevard-photo-0",
+    "times-square-photo-0"
+  ],
+  "suffix": [
+    12,
+    17,
+    19
+  ],
+  "outward_px": 128,
+  "masks": {
+    "paris-boulevard-photo-0": {
+      "per_side_cells_each_partial": {
+        "left": 156,
+        "right": 156
+      },
+      "editable_cells": 16512,
+      "base_handoff_sha256": "02527628f1fad9ca3d9aa3c340aa352a8057f04de4989203f539428bd5432638",
+      "teacher_handoff_sha256": "06ee8930f5552718494699658d3264bb2d3b803a2ade8a821e05057c389c2a52"
+    },
+    "times-square-photo-0": {
+      "per_side_cells_each_partial": {
+        "left": 156,
+        "right": 156
+      },
+      "editable_cells": 16512,
+      "base_handoff_sha256": "91418ffeeecdc29e789f986c95132dc3238f3741e9196dc26c4092c40bfd39b8",
+      "teacher_handoff_sha256": "4c1830750dad2f06e4e6c68ecd95aaed886971465912c203ba88336df3627816"
+    }
+  },
+  "recovery": {
+    "paris-boulevard-photo-0": {
+      "common_return_depth_absrel": {
+        "control": 0.13698795437812805,
+        "seam": 0.1361531764268875,
+        "far": 0.13726137578487396,
+        "full": 0.00222987262532115
+      },
+      "full_gain": 0.1347580817528069,
+      "fraction_of_full_gain": {
+        "seam": 0.006194641095973836,
+        "far": -0.002028979658878348
+      },
+      "seam_meets_gate": false
+    },
+    "times-square-photo-0": {
+      "common_return_depth_absrel": {
+        "control": 0.34830427169799805,
+        "seam": 0.30814632773399353,
+        "far": 0.3655651807785034,
+        "full": 0.011571447364985943
+      },
+      "full_gain": 0.3367328243330121,
+      "fraction_of_full_gain": {
+        "seam": 0.11925758661499034,
+        "far": -0.05125995398486958
+      },
+      "seam_meets_gate": false
+    }
+  },
+  "seam_recovery_minimum_fraction": 0.5,
+  "seam_meets_gate_on_both": false,
+  "fixed_support_return_fraction": {
+    "paris-boulevard-photo-0": 0.9387249228395061,
+    "times-square-photo-0": 0.8873013117283951
+  },
+  "source_sha256": "97dc9e209fcca30db2ce14e132a12d791f21fadfdf1e4a1114d2d315dd93a265",
+  "settings_sha256": "9066ab92adaef118672f533d1eb71936dc9b21ead78c39a0167fcae27c902cbb",
+  "manifest_sha256": "8f255c98c001e25f0291236a55f5d911486b2efa3055f663c608600bfc954ee5",
+  "suffix_adapter_sha256": "1635bab54182b3c8a4db35c42412db0827330fef1055233f0cc7f38ae70132d7",
+  "prefix_adapter_sha256": "84fe63c4f98e9f16cfee8f5cd2d14e35c21960c472810ecb229c7a3db2702cbc",
+  "rollout_input": "/root/creativegen-fast-gen.keAeG6/da2-rollout.Mbllvf",
+  "full_reset_input": "/root/creativegen-fast-gen.keAeG6/teacher-latent-cut.OyFgp2/evidence",
+  "depth": {
+    "model": "depth-anything/Depth-Anything-V2-Metric-Outdoor-Small-hf",
+    "weights_sha256": "ad065c77a7421ca55159a1f0db9433397a607690f2d76bb8a6fc54b1be7a3124",
+    "revision": null,
+    "processor_sha256": "533b16a60445d7cab5086d39b45f92be45624b977972c62d5984d93e98366063",
+    "max_depth_m": 80,
+    "device": "cuda",
+    "precision": "float32"
+  },
+  "wall_seconds": 33.79295256268233,
+  "vram": {
+    "gpu": "GRID A100D-20C",
+    "visible_devices": 1,
+    "nvidia_smi_start": "GRID A100D-20C, 20480, 415, 550.90.07",
+    "device_total_bytes": 21470511104,
+    "budget_bytes": 20000000000,
+    "allocator_limit_bytes": 17400776704,
+    "device_used_at_start_bytes": 2062352384,
+    "device_used_peak_bytes": 15652814848,
+    "sample_count": 441,
+    "sample_interval_s": 0.075,
+    "torch_version": "2.6.0+cu124",
+    "cuda_version": "12.4",
+    "stages": {
+      "cached_suffix_sampling": {
+        "sampled_device_peak_bytes": 15652814848,
+        "allocated_peak_bytes": 10289797632,
+        "reserved_peak_bytes": 13488881664,
+        "seconds": 17.06325076520443
+      },
+      "depth_and_cameras": {
+        "sampled_device_peak_bytes": 2801467392,
+        "allocated_peak_bytes": 364622336,
+        "reserved_peak_bytes": 635437056,
+        "seconds": 16.048287615180016
+      }
+    },
+    "measurement_error": null
+  }
+}

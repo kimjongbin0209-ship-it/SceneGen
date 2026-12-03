@@ -104,7 +104,7 @@ def generate(args, rows, examples, settings, adapter_sha):
         print(f"Validated and sampled {key} in all {len(CASES)} conditions", flush=True)
 
 
-def evaluate(args, rows, settings):
+def evaluate(args, rows, settings, cases=CASES, labels=LABELS):
     renderer = Renderer(160)
     depth = MetricDepth("Outdoor", "cuda", args.depth, size="Small")
     cfg = settings["synchronization"]
@@ -116,7 +116,7 @@ def evaluate(args, rows, settings):
         anchor = rgb(cached / "anchor.png")
         _, exact, _, placement, outside, band = masks(anchor, cfg)
         anchor_z, _ = depth.estimate(anchor)
-        images = {"teacher": teacher, **{case: rgb(output / case / "panorama.png") for case in CASES}}
+        images = {"teacher": teacher, **{case: rgb(output / case / "panorama.png") for case in cases}}
         renders = {case: record_views(renderer, depth, image, settings, anchor_z, exact, placement)
                    for case, image in images.items()}
         reference = renders["teacher"][1]
@@ -142,13 +142,13 @@ def evaluate(args, rows, settings):
                 "outside_psnr_db": psnr(images[case], teacher, outside),
                 "blend_gradient_mae_8bit": gradient_error(images[case], teacher, band),
             }
-        sheet([(f"{pose.title()} | {LABELS[case]}", views[pose].rgb)
+        sheet([(f"{pose.title()} | {labels[case]}", views[pose].rgb)
                for pose in POSES for case, (_, views) in renders.items()],
               output / "matched-views.jpg", columns=len(images), cell=(560, 315))
         _, left = placement
         mid = teacher.shape[0] // 2
         edges = {"Left": left + cfg["context_rim_px"], "Right": left + anchor.shape[1] - cfg["context_rim_px"]}
-        sheet([(f"{side} | {LABELS[case]}", image[mid-180:mid+180, edge-180:edge+180])
+        sheet([(f"{side} | {labels[case]}", image[mid-180:mid+180, edge-180:edge+180])
                for side, edge in edges.items() for case, image in images.items()],
               output / "blend-details.jpg", columns=len(images), cell=(360, 360))
         evidence[key] = {"scene": key, "family": record["family"], "anchor_seed": record["anchor_seed"],

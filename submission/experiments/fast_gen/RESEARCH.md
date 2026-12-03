@@ -78,6 +78,8 @@
 | 2026-12-03 | 0→12 손실 설계 검토 | 같은 후반기 내의 오차 전달과 19스텝 종점 보정을 대조하고, 기존 장면 재현과 새 계열의 일반화 평가를 구분한다. [손실과 분할](#012-앞-구간의-오차-전달-손실-검토안) |
 | 2026-12-03 | 0→12 파일럿 통과 | 평가 4계열 8개를 고정하고, 실제 Euler의 세 상태를 일치시킨 뒤 세 조건 모두 1·10회 손실별 그래디언트와 메모리 점검을 통과했다. [KCLOUD 증거](#오차-전달-손실-kcloud-실측) |
 | 2026-12-03 | 0→12 손실 대조 완료 | C1·C2의 접합 오차와 최저 커버리지는 개선됐다. 48회 3스텝 개발 비교에서 평균·최악 복귀 깊이 오차는 C0가 가장 낮았다. [화면과 전체 계측](#개발-8개-전체-경로-비교) |
+| 2026-12-03 | 공간 교체 진단 설계 | 3스텝 중간 상태에서 접합부와 같은 면적의 확장부를 대조해 복귀 품질 회복에 필요한 위치를 확인하는 안을 작성했다. [두 장면 검토안](#012-중간-상태의-접합부와-확장부-교체-진단안) |
+| 2026-12-03 | 공간 교체 진단 완료 | 접합부 312셀 교체는 전체 교체의 복귀 개선 폭을 Paris 0.6%, Times Square 11.9% 회복했다. 앞 구간 샘플링 단축 폭을 다시 검토한다. [두 장면 화면과 실측](#kcloud-접합부-교체-실측) |
 
 후속 기록은 이 표에 연구 질문의 변경, 시행한 대조, 결론, 코드 커밋, 서버 기록과 결과 화면의 링크를 추가한다.
 
@@ -886,6 +888,47 @@ bash run_rollout_kcloud.sh evaluate
 ```
 
 어댑터·옵티마이저 상태와 각 생성의 world.npz, 투어와 로그는 원본 서버 디렉터리에 보존한다. 브랜치에는 학습·실행 코드, 잠근 매니페스트, 장면별 화면과 JSON을 넣었다.
+
+## 0→12 중간 상태의 접합부와 확장부 교체 진단안
+
+2026-12-03 설계 검토. **3스텝 앞 구간에서 놓친 구조는 접합부를 제한적으로 복원해도 돌아오는가?** 기존 4스텝 개발 진단에서 \(T_{12}\)를 넣고 같은 후반을 이어갔을 때 복귀 깊이 오차가 8.90%에서 0.70%로 줄었고, Times Square의 오른쪽 차량과 건물 모서리가 19스텝에 가까워졌다. 저장된 A 4스텝과 C0·C1·C2 3스텝에서 장면마다 복귀 오차가 가장 낮은 값을 골라도 5% 성능 기준을 통과한 입력은 8개 중 3개였다. 그래서 우선 품질 회복에 필요한 영역을 진단한다. 과제 시연 후보는 기존 세 제출 장면에서 5% 성능 기준을 통과한 12스텝이다. [교사 교체 진단](#4차-보완-개발-장면의-교사-latent-교체) · [4스텝 A 대응 결과](#피드포워드-kcloud-실측) · [3스텝 대조 결과](#개발-8개-전체-경로-비교) · [12스텝 고정 결과](#전체-파이프라인-결과)
+
+**실험 입력.** Paris Boulevard 사진 0과 Times Square 사진 0을 고정한다. C0 50회의 저장된 \(S_{12}\), 같은 시드의 19스텝 캐시 \(T_{12}\), 같은 후반 \(12\to17\to19\), DA2와 3DGS 카메라 경로를 사용한다. 폭 23px의 실제 RGB 혼합 띠 중 앵커 좌우 변에 속하는 픽셀을 기존 VAE 격자로 내리고 편집 latent 마스크 \(M\)과 교차해 접합부 후보를 만든다. 같은 행의 셀을 좌우 각각 앵커에서 바깥으로 128px(16 latent 셀) 옮겨 확장부 후보를 얻는다. 옮기기 전후 모두 편집 가능한 쌍을 사용해 좌우 각각에서 셀 수와 모양을 맞춘다. 실제 교체 영역과 각 영역의 교체 전 latent 오차도 남긴다. [제출 RGB 혼합](../../synchronized_scene.py#L180) · [기존 교사 상태 교체 코드](diagnose_latent_cut.py#L36)
+
+| 조건 | \(S_{12}\)에서 \(T_{12}\)로 바꾸는 위치 |
+| --- | --- |
+| C0 대조 | 원래의 C0 예측을 그대로 사용 |
+| 접합부 | 좌우 앵커 혼합 띠와 겹치는 편집 셀 |
+| 같은 면적의 확장부 | 위와 같은 모양과 면적의 바깥 편집 셀 |
+| 전체 교체 참조 | 편집 마스크의 모든 셀 |
+
+**결과와 판정.** 두 입력의 네 조건에서 같은 후반을 실행하고, 접합부 확대와 동일 좌회전·우회전·복귀 화면을 저장한다. 복귀 깊이 오차는 교사 및 모든 조건의 공통 안정 픽셀에서 비교하고, 공통 영역 면적·조건별 커버리지와 접합부 RGB 기울기 오차를 함께 표시한다. 전체 교체로 개선된 복귀 오차 폭을 기준으로 부분 교체가 그중 얼마나 회복했는지 보고한다. 접합부 교체가 두 장면에서 같은 면적의 바깥 교체보다 낫고 전체 교체 이득의 절반 이상을 회복하면 접합부에 연산을 집중하는 후보를 우선한다. 두 부분 교체의 회복이 작고 전체 교체 이득이 크면 \(0\to12\) 구간을 한 번에 건너뛰는 설정을 다시 검토한다. 이 판단 기준은 개발용 두 장면에서 다음 후보를 좁히기 위한 것이다. 교사 latent는 진단에 쓰고, 새 평가 8개는 잠금 상태로 둔다. [개발 입력과 잠근 평가](distillation_inputs.json) · [잠금 매니페스트](rollout_holdout.json) · [영역별 디노이징의 선행 연구](https://arxiv.org/abs/2604.19141)
+
+### KCLOUD 접합부 교체 실측
+
+저장된 C0 \(S_{12}\)에서 두 장면의 네 조건을 실행했다. 부분 교체는 좌우 각각 156셀, 합계 312셀로 편집 가능 영역 16,512셀의 **1.89%**였다. 바깥 조건은 각 셀을 좌우 바깥으로 128px 옮겼다. 네 조건의 후반은 모두 4 U-Net 호출이다. 재실행한 C0 파노라마는 기존 C0, 전체 교체의 파노라마는 앞선 \(T_{12}\) 교체 결과와 각각 픽셀 단위로 일치했다. 보호 RGB 코어도 네 조건에서 일치했다. KCLOUD에서 샘플링·깊이·비교 화면까지 **33.79초** 걸렸고 피크 VRAM은 **14.58 GiB**였다. [마스크와 실행 원본](results/spatial-latent-cut/summary.json) · [실행 로그](results/spatial-latent-cut/run.log)
+
+| 장면 | C0 | 접합부 | 같은 면적의 바깥 | 전체 | 전체 개선 폭 중 접합부 / 바깥 회복 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Paris Boulevard 사진 0 | 13.70% | 13.62% | 13.73% | 0.22% | 0.6% / −0.2% |
+| Times Square 사진 0 | 34.83% | 30.81% | 36.56% | 1.16% | 11.9% / −5.1% |
+
+복귀 AbsRel은 장면별로 네 조건과 19스텝 참조에 공통인 안정 깊이 픽셀에서 계산했다. 그 공통 면적은 Paris 93.87%, Times Square 88.73%였다. 모든 조건의 복귀 렌더 커버리지는 100%였다. 부분 교체로 제거한 초기 latent 제곱 오차의 비중은 접합부 약 3.4%, 바깥 2.7~2.9%였다. 면적을 맞춘 비교에서 위치에 따라 초기 오차량은 달랐다. [Paris 수치](results/spatial-latent-cut/paris-boulevard-photo-0/measurements.json) · [Times Square 수치](results/spatial-latent-cut/times-square-photo-0/measurements.json)
+
+**화면에서 확인한 차이.** 접합부 교체로 경계 기울기 오차는 Paris 3.56 → 3.18, Times Square 1.63 → 1.36으로 줄었다. 두 부분 교체 후에도 Paris 우회전의 오른쪽 도로와 원경, Times Square 우회전의 흰 차량과 건물 아래쪽이 뭉개져 있다. 전체 교체에서 이 구조가 19스텝 참조에 가깝게 돌아왔다. [Paris 카메라](results/spatial-latent-cut/paris-boulevard-photo-0/matched-views.jpg) · [Paris 접합부](results/spatial-latent-cut/paris-boulevard-photo-0/blend-details.jpg) · [Times Square 카메라](results/spatial-latent-cut/times-square-photo-0/matched-views.jpg) · [Times Square 접합부](results/spatial-latent-cut/times-square-photo-0/blend-details.jpg) · [실제 교체 위치](results/spatial-latent-cut/times-square-photo-0/replacement-masks.jpg)
+
+**판정.** 접합부 쪽 효과가 같은 면적의 바깥보다 컸고, 전체 교체 회복 폭의 절반을 넘은 장면은 0/2였다. 이 결과에 따라 다음 검토는 \(0\to12\)의 한 번 업데이트를 완화하는 방향을 우선한다. 관측 범위는 두 개발 장면과 좌우 312셀 조건이다. 과제 시연 후보는 12스텝으로 두고, 새 평가 8개는 잠금 상태로 유지한다.
+
+**재현.** KCLOUD의 원본은 **/root/creativegen-fast-gen.keAeG6/da2-spatial-cut.JhTrtR**다. 기존 런타임에서 `diagnose_spatial_cut.py`를 CUDA 부트스트랩으로 호출한다. `previous`는 `da2-distillation.yjlKf0`, `rollout`은 `da2-rollout.Mbllvf`, `full_reset`은 `teacher-latent-cut.OyFgp2/evidence`다. `PYTHONPATH`에 실험 폴더, 제출 코드 및 `src`를 둔다.
+
+```bash
+"$python" -u "$bootstrap" "$study/diagnose_spatial_cut.py" \
+  --source "$source" --sdxl "$sdxl" --depth "$depth" --cache "$previous/cache" \
+  --adapter "$previous/train/endpoint/adapter.safetensors" \
+  --rollout "$rollout" --full-reset "$full_reset" --output "$batch/evidence"
+```
+
+코드는 같은 후반 Euler 업데이트와 기존 카메라 평가를 재사용한다. 원본 조건별 파노라마는 서버에 보관했다. [실험 코드](diagnose_spatial_cut.py) · [동일 카메라 평가](diagnose_latent_cut.py#L107)
 
 ## 5차 접합부 손실과 6차 2스텝 증류 검토안
 
