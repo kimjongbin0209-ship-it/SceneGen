@@ -10,25 +10,27 @@ from run import run_scene
 from verify_prefix import GRIDS, HANDOFF
 
 
-def run_paths(batch, repeat, case, scene):
-    run = batch / "inference" / f"repeat-{repeat}" / case / scene / str(len(GRIDS[case]))
+def run_paths(batch, repeat, case, scene, grids=GRIDS):
+    run = batch / "inference" / f"repeat-{repeat}" / case / scene / str(len(grids[case]))
     return run, run / scene
 
 
-def check_run(batch, repeat, case, record, reference, expected):
-    run, result = run_paths(batch, repeat, case, record["id"])
+def check_run(batch, repeat, case, record, reference, expected, grids=GRIDS, uses_prefix=None):
+    run, result = run_paths(batch, repeat, case, record["id"], grids)
+    if uses_prefix is None:
+        uses_prefix = case == "b"
     timing = read(run / "timing.json")
     report = read(result / "report.json")
     schedule = read(result / "schedule.json")
-    check_grid(schedule, record["schedule"], GRIDS[case])
-    count = len(GRIDS[case])
+    check_grid(schedule, record["schedule"], grids[case])
+    count = len(grids[case])
     if (timing["exit_code"] != 0 or timing["steps"] != count or timing["depth_backend"] != "da2"
             or timing["solver"] != "euler" or len(report["frames"]) != 97
             or schedule["captured_index"] != HANDOFF or schedule["unet_calls"] != 2 * count
             or schedule["condition_samples"] != 4 * count or schedule["anchor_unet_calls"] != 33
             or schedule["total_unet_calls"] != 33 + 2 * count or schedule["adapter_sha256"] != expected["endpoint"]
-            or schedule.get("prefix_adapter_sha256") != (expected["prefix"] if case == "b" else None)
-            or schedule.get("prefix_unet_calls", 0) != (2 if case == "b" else 0)):
+            or schedule.get("prefix_adapter_sha256") != (expected["prefix"] if uses_prefix else None)
+            or schedule.get("prefix_unet_calls", 0) != (2 if uses_prefix else 0)):
         raise ValueError(f"Invalid {case} repeat {repeat} schedule for {record['id']}.")
     if (report["anchor_sha256"] != checksum(reference / "anchor.png")
             or report["source_code_sha256"] != expected["source"]

@@ -39,7 +39,7 @@ def latent_error(path, schedule, record, tensors):
     return float(np.square(state[edit] - reference[edit]).mean() ** .5 / sqrt(1 + sigma**2))
 
 
-def benchmark(args, record, pairs, hashes):
+def benchmark(args, record, pairs, hashes, grids=GRIDS, prefix_hashes=None):
     key = record["id"]
     pairs_by_repeat = {}
     for pair in pairs:
@@ -47,8 +47,12 @@ def benchmark(args, record, pairs, hashes):
         expected = hashes | {"settings": pair["settings_sha256"]}
         audited = {}
         for case in pair["order"]:
-            timing, report, schedule = check_run(args.batch, repeat, case, record, args.cache / key, expected)
-            _, path = run_paths(args.batch, repeat, case, key)
+            case_expected = expected if prefix_hashes is None else expected | {"prefix": prefix_hashes[case]}
+            timing, report, schedule = check_run(
+                args.batch, repeat, case, record, args.cache / key, case_expected, grids,
+                uses_prefix=True if prefix_hashes is not None else None,
+            )
+            _, path = run_paths(args.batch, repeat, case, key, grids)
             audited[case] = {
                 "wall_seconds": timing["wall_seconds"],
                 "outpaint_cuda_seconds": schedule["outpaint_cuda_elapsed_seconds"],
@@ -61,7 +65,7 @@ def benchmark(args, record, pairs, hashes):
             }
         pairs_by_repeat[repeat] = {"order": pair["order"], "conditions": audited}
     first, second = (pairs_by_repeat[i]["conditions"] for i in (1, 2))
-    for case in GRIDS:
+    for case in grids:
         if (any(first[case][name] != second[case][name] for name in ("panorama_sha256", "world_sha256"))
                 or first[case]["schedule"]["captured_latent_sha256"] != second[case]["schedule"]["captured_latent_sha256"]):
             raise ValueError(f"Timing repetitions changed the generated scene for {key} {case}.")
@@ -71,7 +75,7 @@ def benchmark(args, record, pairs, hashes):
     return pairs_by_repeat
 
 
-def measure(args, record, tensors, settings, timings, renderer, depth):
+def measure(args, record, tensors, settings, timings, renderer, depth, grids=GRIDS, labels=LABELS):
     key = record["id"]
     cached, output = args.cache / key, args.output / key
     output.mkdir(parents=True, exist_ok=True)
@@ -89,8 +93,8 @@ def measure(args, record, tensors, settings, timings, renderer, depth):
     poses["return"] = recipe["route"][-1]["pose"]
     cameras = {pose: camera_at(*poses[pose], size=tuple(recipe["frame_px"])) for pose in POSES}
     images, rendered, errors = {"teacher": teacher}, {"teacher": reference}, {}
-    for case in GRIDS:
-        _, path = run_paths(args.batch, 1, case, key)
+    for case in grids:
+        _, path = run_paths(args.batch, 1, case, key, grids)
         images[case] = rgb(path / "panorama.png")
         if (not np.array_equal(images[case][core], guide[core])
                 or not np.array_equal(np.load(path / "protected-mask.npy", allow_pickle=False), exact)):
@@ -118,14 +122,14 @@ def measure(args, record, tensors, settings, timings, renderer, depth):
         }
         if case in errors:
             conditions[case]["editable_latent_12_rmse_vp"] = errors[case]
-    sheet([(f"{pose.title()} | {LABELS[case]}", views[pose].rgb)
+    sheet([(f"{pose.title()} | {labels[case]}", views[pose].rgb)
            for pose in POSES for case, views in rendered.items()],
           output / "matched-views.jpg", columns=len(images), cell=(560, 315))
     _, left = placement
     middle = teacher.shape[0] // 2
     rim = cfg["context_rim_px"]
     edges = {"Left": left + rim, "Right": left + anchor.shape[1] - rim}
-    sheet([(f"{side} | {LABELS[case]}", image[middle-180:middle+180, edge-180:edge+180])
+    sheet([(f"{side} | {labels[case]}", image[middle-180:middle+180, edge-180:edge+180])
            for side, edge in edges.items() for case, image in images.items()],
           output / "blend-details.jpg", columns=len(images), cell=(360, 360))
     result = {"scene": key, "family": record["family"], "anchor_seed": record["anchor_seed"],
@@ -135,9 +139,9 @@ def measure(args, record, tensors, settings, timings, renderer, depth):
     return result
 
 
-def summarize(records):
+def summarize_cases(records, cases):
     totals = {}
-    for case in GRIDS:
+    for case in cases:
         scores = [record["conditions"][case] for record in records]
         times = [repeat["conditions"][case] for row in records for repeat in row["timing_repeats"].values()]
         returns = [row["views"]["return"]["depth_absrel"] for row in scores]
@@ -161,6 +165,11 @@ def summarize(records):
             "peak_device_memory_bytes": max(time["peak_device_memory_bytes"] for time in times),
             "total_unet_calls": times[0]["schedule"]["total_unet_calls"],
         }
+    return totals
+
+
+def summarize(records):
+    totals = summarize_cases(records, GRIDS)
     pairs = [repeat["conditions"] for row in records for repeat in row["timing_repeats"].values()]
     wall_deltas = [pair["b"]["wall_seconds"] - pair["a"]["wall_seconds"] for pair in pairs]
     return totals, {"b_minus_a_seconds": wall_deltas, "mean_seconds": mean(wall_deltas),
