@@ -1,0 +1,1266 @@
+{
+  "status": "completed",
+  "settings": {
+    "objective": "prefix",
+    "updates": 100,
+    "accumulation": 4,
+    "memory_mode": "joint",
+    "rank": 4,
+    "seed": 378130,
+    "learning_rate": 0.0001,
+    "ema_decay": 0.99,
+    "direction_weight": 0.25,
+    "manifest_sha256": "8f255c98c001e25f0291236a55f5d911486b2efa3055f663c608600bfc954ee5",
+    "phase_start_sha256": null,
+    "initial_adapter_sha256": "1635bab54182b3c8a4db35c42412db0827330fef1055233f0cc7f38ae70132d7",
+    "teacher_indices": [
+      0,
+      12
+    ]
+  },
+  "updates": [
+    {
+      "step": 1,
+      "loss": 0.0354124172590673,
+      "gradient_l2": 0.19630715250968933,
+      "seconds": 7.879395955242217,
+      "unet_calls": {
+        "student": 8,
+        "replay": 0,
+        "ema_target": 0,
+        "middle_teacher": 0
+      },
+      "device_peak_through_update_bytes": 9782165504
+    },
+    {
+      "step": 2,
+      "loss": 0.04533705674111843,
+      "gradient_l2": 0.21460261940956116,
+      "seconds": 6.750307192094624,
+      "unet_calls": {
+        "student": 8,
+        "replay": 0,
+        "ema_target": 0,
+        "middle_teacher": 0
+      }
+    },
+    {
+      "step": 3,
+      "loss": 0.03010695963166654,
+      "gradient_l2": 0.19126348197460175,
+      "seconds": 6.630119293928146,
+      "unet_calls": {
+        "student": 8,
+        "replay": 0,
+        "ema_target": 0,
+        "middle_teacher": 0
+      }
+    },
+    {
+      "step": 4,
+      "loss": 0.02424358995631337,
+      "gradient_l2": 0.19560803472995758,
+      "seconds": 5.887479179538786,
+      "unet_calls": {
+        "student": 8,
+        "replay": 0,
+        "ema_target": 0,
+        "middle_teacher": 0
+      }
+    },
+    {
+      "step": 5,
+      "loss": 0.023699617944657803,
+      "gradient_l2": 0.20034949481487274,
+      "seconds": 6.1915961261838675,
+      "unet_calls": {
+        "student": 8,
+        "replay": 0,
+        "ema_target": 0,
+        "middle_teacher": 0
+      }
+    },
+    {
+      "step": 6,
+      "loss": 0.02206262480467558,
+      "gradient_l2": 0.15048252046108246,
+      "seconds": 6.5585553562268615,
+      "unet_calls": {
+        "student": 8,
+        "replay": 0,
+        "ema_target": 0,
+        "middle_teacher": 0
+      }
+    },
+    {
+      "step": 7,
+      "loss": 0.022935560438781977,
+      "gradient_l2": 0.12054107338190079,
+      "seconds": 7.245597849600017,
+      "unet_calls": {
+        "student": 8,
+        "replay": 0,
+        "ema_target": 0,
+        "middle_teacher": 0
+      }
+    },
+    {
+      "step": 8,
+      "loss": 0.018938396591693163,
+      "gradient_l2": 0.136447012424469,
+      "seconds": 6.341728028841317,
+      "unet_calls": {
+        "student": 8,
+        "replay": 0,
+        "ema_target": 0,
+        "middle_teacher": 0
+      }
+    },
+    {
+      "step": 9,
+      "loss": 0.020184186287224293,
+      "gradient_l2": 0.21314013004302979,
+      "seconds": 5.839851250872016,
+      "unet_calls": {
+        "student": 8,
+        "replay": 0,
+        "ema_target": 0,
+        "middle_teacher": 0
+      }
+    },
+    {
+      "step": 10,
+      "loss": 0.01944137178361416,
+      "gradient_l2": 0.20423468947410583,
+      "seconds": 6.2684659799560905,
+      "unet_calls": {
+        "student": 8,
+        "replay": 0,
+        "ema_target": 0,
+        "middle_teacher": 0
+      },
+      "device_peak_through_update_bytes": 9813622784
+    },
+    {
+      "step": 11,
+      "loss": 0.026832979638129473,
+      "gradient_l2": 0.292583703994751,
+      "seconds": 7.351855030283332,
+      "unet_calls": {
+        "student": 8,
+        "replay": 0,
+        "ema_target": 0,
+        "middle_teacher": 0
+      }
+    },
+    {
+      "step": 12,
+      "loss": 0.024270131718367338,
+      "gradient_l2": 0.22323653101921082,
+      "seconds": 7.864369825460017,
+      "unet_calls": {
+        "student": 8,
+        "replay": 0,
+        "ema_target": 0,
+        "middle_teacher": 0
+      }
+    },
+    {
+      "step": 13,
+      "loss": 0.023864747025072575,
+      "gradient_l2": 0.14360171556472778,
+      "seconds": 6.50517525151372,
+      "unet_calls": {
+        "student": 8,
+        "replay": 0,
+        "ema_target": 0,
+        "middle_teacher": 0
+      }
+    },
+    {
+      "step": 14,
+      "loss": 0.02599501726217568,
+      "gradient_l2": 0.11565722525119781,
+      "seconds": 6.473429184406996,
+      "unet_calls": {
+        "student": 8,
+        "replay": 0,
+        "ema_target": 0,
+        "middle_teacher": 0
+      }
+    },
+    {
+      "step": 15,
+      "loss": 0.015593231655657291,
+      "gradient_l2": 0.09709432721138,
+      "seconds": 6.888485843315721,
+      "unet_calls": {
+        "student": 8,
+        "replay": 0,
+        "ema_target": 0,
+        "middle_teacher": 0
+      }
+    },
+    {
+      "step": 16,
+      "loss": 0.020948182325810194,
+      "gradient_l2": 0.13768333196640015,
+      "seconds": 7.416100670583546,
+      "unet_calls": {
+        "student": 8,
+        "replay": 0,
+        "ema_target": 0,
+        "middle_teacher": 0
+      }
+    },
+    {
+      "step": 17,
+      "loss": 0.019312279298901558,
+      "gradient_l2": 0.16045577824115753,
+      "seconds": 6.549456578679383,
+      "unet_calls": {
+        "student": 8,
+        "replay": 0,
+        "ema_target": 0,
+        "middle_teacher": 0
+      }
+    },
+    {
+      "step": 18,
+      "loss": 0.01694002212025225,
+      "gradient_l2": 0.09299713373184204,
+      "seconds": 6.545343109406531,
+      "unet_calls": {
+        "student": 8,
+        "replay": 0,
+        "ema_target": 0,
+        "middle_teacher": 0
+      }
+    },
+    {
+      "step": 19,
+      "loss": 0.021882603876292706,
+      "gradient_l2": 0.09262076765298843,
+      "seconds": 6.7455974174663424,
+      "unet_calls": {
+        "student": 8,
+        "replay": 0,
+        "ema_target": 0,
+        "middle_teacher": 0
+      }
+    },
+    {
+      "step": 20,
+      "loss": 0.013348892913199961,
+      "gradient_l2": 0.14538359642028809,
+      "seconds": 7.9606993636116385,
+      "unet_calls": {
+        "student": 8,
+        "replay": 0,
+        "ema_target": 0,
+        "middle_teacher": 0
+      }
+    },
+    {
+      "step": 21,
+      "loss": 0.01933662802912295,
+      "gradient_l2": 0.125453919172287,
+      "seconds": 6.932343313470483,
+      "unet_calls": {
+        "student": 8,
+        "replay": 0,
+        "ema_target": 0,
+        "middle_teacher": 0
+      }
+    },
+    {
+      "step": 22,
+      "loss": 0.023376197088509798,
+      "gradient_l2": 0.11416050046682358,
+      "seconds": 6.008652579970658,
+      "unet_calls": {
+        "student": 8,
+        "replay": 0,
+        "ema_target": 0,
+        "middle_teacher": 0
+      }
+    },
+    {
+      "step": 23,
+      "loss": 0.02326164860278368,
+      "gradient_l2": 0.10501348227262497,
+      "seconds": 5.897725274786353,
+      "unet_calls": {
+        "student": 8,
+        "replay": 0,
+        "ema_target": 0,
+        "middle_teacher": 0
+      }
+    },
+    {
+      "step": 24,
+      "loss": 0.01836482365615666,
+      "gradient_l2": 0.0761028602719307,
+      "seconds": 5.802706439979374,
+      "unet_calls": {
+        "student": 8,
+        "replay": 0,
+        "ema_target": 0,
+        "middle_teacher": 0
+      }
+    },
+    {
+      "step": 25,
+      "loss": 0.01648605987429619,
+      "gradient_l2": 0.10515615344047546,
+      "seconds": 5.686441100202501,
+      "unet_calls": {
+        "student": 8,
+        "replay": 0,
+        "ema_target": 0,
+        "middle_teacher": 0
+      }
+    },
+    {
+      "step": 26,
+      "loss": 0.016997548518702388,
+      "gradient_l2": 0.11632490158081055,
+      "seconds": 6.35650163795799,
+      "unet_calls": {
+        "student": 8,
+        "replay": 0,
+        "ema_target": 0,
+        "middle_teacher": 0
+      }
+    },
+    {
+      "step": 27,
+      "loss": 0.02282086666673422,
+      "gradient_l2": 0.09888174384832382,
+      "seconds": 5.863636491820216,
+      "unet_calls": {
+        "student": 8,
+        "replay": 0,
+        "ema_target": 0,
+        "middle_teacher": 0
+      }
+    },
+    {
+      "step": 28,
+      "loss": 0.019969189539551735,
+      "gradient_l2": 0.07713709026575089,
+      "seconds": 6.659655892290175,
+      "unet_calls": {
+        "student": 8,
+        "replay": 0,
+        "ema_target": 0,
+        "middle_teacher": 0
+      }
+    },
+    {
+      "step": 29,
+      "loss": 0.01695163967087865,
+      "gradient_l2": 0.06957758218050003,
+      "seconds": 7.488562257960439,
+      "unet_calls": {
+        "student": 8,
+        "replay": 0,
+        "ema_target": 0,
+        "middle_teacher": 0
+      }
+    },
+    {
+      "step": 30,
+      "loss": 0.016891011968255043,
+      "gradient_l2": 0.06687770783901215,
+      "seconds": 7.726567724719644,
+      "unet_calls": {
+        "student": 8,
+        "replay": 0,
+        "ema_target": 0,
+        "middle_teacher": 0
+      }
+    },
+    {
+      "step": 31,
+      "loss": 0.022081734612584114,
+      "gradient_l2": 0.06986162811517715,
+      "seconds": 6.6667981231585145,
+      "unet_calls": {
+        "student": 8,
+        "replay": 0,
+        "ema_target": 0,
+        "middle_teacher": 0
+      }
+    },
+    {
+      "step": 32,
+      "loss": 0.013004231150262058,
+      "gradient_l2": 0.048622697591781616,
+      "seconds": 6.2496273862197995,
+      "unet_calls": {
+        "student": 8,
+        "replay": 0,
+        "ema_target": 0,
+        "middle_teacher": 0
+      }
+    },
+    {
+      "step": 33,
+      "loss": 0.01782549498602748,
+      "gradient_l2": 0.07048099488019943,
+      "seconds": 6.601550344377756,
+      "unet_calls": {
+        "student": 8,
+        "replay": 0,
+        "ema_target": 0,
+        "middle_teacher": 0
+      }
+    },
+    {
+      "step": 34,
+      "loss": 0.01781677664257586,
+      "gradient_l2": 0.05088246241211891,
+      "seconds": 6.656418013386428,
+      "unet_calls": {
+        "student": 8,
+        "replay": 0,
+        "ema_target": 0,
+        "middle_teacher": 0
+      }
+    },
+    {
+      "step": 35,
+      "loss": 0.012800028431229293,
+      "gradient_l2": 0.04475826397538185,
+      "seconds": 6.582089500501752,
+      "unet_calls": {
+        "student": 8,
+        "replay": 0,
+        "ema_target": 0,
+        "middle_teacher": 0
+      }
+    },
+    {
+      "step": 36,
+      "loss": 0.019367904169484973,
+      "gradient_l2": 0.08273600786924362,
+      "seconds": 6.576775956898928,
+      "unet_calls": {
+        "student": 8,
+        "replay": 0,
+        "ema_target": 0,
+        "middle_teacher": 0
+      }
+    },
+    {
+      "step": 37,
+      "loss": 0.024851705878973007,
+      "gradient_l2": 0.0784926787018776,
+      "seconds": 7.086539707146585,
+      "unet_calls": {
+        "student": 8,
+        "replay": 0,
+        "ema_target": 0,
+        "middle_teacher": 0
+      }
+    },
+    {
+      "step": 38,
+      "loss": 0.01745757390744984,
+      "gradient_l2": 0.09770751744508743,
+      "seconds": 7.5913431495428085,
+      "unet_calls": {
+        "student": 8,
+        "replay": 0,
+        "ema_target": 0,
+        "middle_teacher": 0
+      }
+    },
+    {
+      "step": 39,
+      "loss": 0.016356653533875942,
+      "gradient_l2": 0.12810201942920685,
+      "seconds": 6.3982149083167315,
+      "unet_calls": {
+        "student": 8,
+        "replay": 0,
+        "ema_target": 0,
+        "middle_teacher": 0
+      }
+    },
+    {
+      "step": 40,
+      "loss": 0.013160455506294966,
+      "gradient_l2": 0.0775764063000679,
+      "seconds": 6.4334941720589995,
+      "unet_calls": {
+        "student": 8,
+        "replay": 0,
+        "ema_target": 0,
+        "middle_teacher": 0
+      }
+    },
+    {
+      "step": 41,
+      "loss": 0.014349104603752494,
+      "gradient_l2": 0.05454482138156891,
+      "seconds": 7.131275644525886,
+      "unet_calls": {
+        "student": 8,
+        "replay": 0,
+        "ema_target": 0,
+        "middle_teacher": 0
+      }
+    },
+    {
+      "step": 42,
+      "loss": 0.021725545870140195,
+      "gradient_l2": 0.06408913433551788,
+      "seconds": 7.042728926986456,
+      "unet_calls": {
+        "student": 8,
+        "replay": 0,
+        "ema_target": 0,
+        "middle_teacher": 0
+      }
+    },
+    {
+      "step": 43,
+      "loss": 0.021346695721149445,
+      "gradient_l2": 0.05372697114944458,
+      "seconds": 7.253240488469601,
+      "unet_calls": {
+        "student": 8,
+        "replay": 0,
+        "ema_target": 0,
+        "middle_teacher": 0
+      }
+    },
+    {
+      "step": 44,
+      "loss": 0.016510152257978916,
+      "gradient_l2": 0.08369559794664383,
+      "seconds": 6.859452566131949,
+      "unet_calls": {
+        "student": 8,
+        "replay": 0,
+        "ema_target": 0,
+        "middle_teacher": 0
+      }
+    },
+    {
+      "step": 45,
+      "loss": 0.017697283532470465,
+      "gradient_l2": 0.0814799964427948,
+      "seconds": 6.519302108325064,
+      "unet_calls": {
+        "student": 8,
+        "replay": 0,
+        "ema_target": 0,
+        "middle_teacher": 0
+      }
+    },
+    {
+      "step": 46,
+      "loss": 0.017214404186233878,
+      "gradient_l2": 0.05836986377835274,
+      "seconds": 7.97616658359766,
+      "unet_calls": {
+        "student": 8,
+        "replay": 0,
+        "ema_target": 0,
+        "middle_teacher": 0
+      }
+    },
+    {
+      "step": 47,
+      "loss": 0.013739508111029863,
+      "gradient_l2": 0.04063371196389198,
+      "seconds": 7.912741521373391,
+      "unet_calls": {
+        "student": 8,
+        "replay": 0,
+        "ema_target": 0,
+        "middle_teacher": 0
+      }
+    },
+    {
+      "step": 48,
+      "loss": 0.011307751876302063,
+      "gradient_l2": 0.04576623812317848,
+      "seconds": 7.940202631056309,
+      "unet_calls": {
+        "student": 8,
+        "replay": 0,
+        "ema_target": 0,
+        "middle_teacher": 0
+      }
+    },
+    {
+      "step": 49,
+      "loss": 0.014558629016391933,
+      "gradient_l2": 0.04094547778367996,
+      "seconds": 6.873890199698508,
+      "unet_calls": {
+        "student": 8,
+        "replay": 0,
+        "ema_target": 0,
+        "middle_teacher": 0
+      }
+    },
+    {
+      "step": 50,
+      "loss": 0.017809946555644274,
+      "gradient_l2": 0.05911889299750328,
+      "seconds": 6.141040616668761,
+      "unet_calls": {
+        "student": 8,
+        "replay": 0,
+        "ema_target": 0,
+        "middle_teacher": 0
+      }
+    },
+    {
+      "step": 51,
+      "loss": 0.015255619073286653,
+      "gradient_l2": 0.06155717745423317,
+      "seconds": 6.672643632628024,
+      "unet_calls": {
+        "student": 8,
+        "replay": 0,
+        "ema_target": 0,
+        "middle_teacher": 0
+      }
+    },
+    {
+      "step": 52,
+      "loss": 0.019392017740756273,
+      "gradient_l2": 0.06994576007127762,
+      "seconds": 6.378159147687256,
+      "unet_calls": {
+        "student": 8,
+        "replay": 0,
+        "ema_target": 0,
+        "middle_teacher": 0
+      }
+    },
+    {
+      "step": 53,
+      "loss": 0.01697255065664649,
+      "gradient_l2": 0.05570331960916519,
+      "seconds": 6.330694896169007,
+      "unet_calls": {
+        "student": 8,
+        "replay": 0,
+        "ema_target": 0,
+        "middle_teacher": 0
+      }
+    },
+    {
+      "step": 54,
+      "loss": 0.013230669079348445,
+      "gradient_l2": 0.03625215217471123,
+      "seconds": 7.597432149574161,
+      "unet_calls": {
+        "student": 8,
+        "replay": 0,
+        "ema_target": 0,
+        "middle_teacher": 0
+      }
+    },
+    {
+      "step": 55,
+      "loss": 0.014115876518189907,
+      "gradient_l2": 0.053615789860486984,
+      "seconds": 7.678076314739883,
+      "unet_calls": {
+        "student": 8,
+        "replay": 0,
+        "ema_target": 0,
+        "middle_teacher": 0
+      }
+    },
+    {
+      "step": 56,
+      "loss": 0.017650746507570148,
+      "gradient_l2": 0.04432310909032822,
+      "seconds": 7.578575232997537,
+      "unet_calls": {
+        "student": 8,
+        "replay": 0,
+        "ema_target": 0,
+        "middle_teacher": 0
+      }
+    },
+    {
+      "step": 57,
+      "loss": 0.016790312016382813,
+      "gradient_l2": 0.040290527045726776,
+      "seconds": 7.953555630519986,
+      "unet_calls": {
+        "student": 8,
+        "replay": 0,
+        "ema_target": 0,
+        "middle_teacher": 0
+      }
+    },
+    {
+      "step": 58,
+      "loss": 0.020633711479604244,
+      "gradient_l2": 0.06162182241678238,
+      "seconds": 6.792492824606597,
+      "unet_calls": {
+        "student": 8,
+        "replay": 0,
+        "ema_target": 0,
+        "middle_teacher": 0
+      }
+    },
+    {
+      "step": 59,
+      "loss": 0.014615533640608191,
+      "gradient_l2": 0.04600958153605461,
+      "seconds": 6.149496558122337,
+      "unet_calls": {
+        "student": 8,
+        "replay": 0,
+        "ema_target": 0,
+        "middle_teacher": 0
+      }
+    },
+    {
+      "step": 60,
+      "loss": 0.016836755676195025,
+      "gradient_l2": 0.07915975153446198,
+      "seconds": 7.308598207309842,
+      "unet_calls": {
+        "student": 8,
+        "replay": 0,
+        "ema_target": 0,
+        "middle_teacher": 0
+      }
+    },
+    {
+      "step": 61,
+      "loss": 0.013198802480474114,
+      "gradient_l2": 0.04021178185939789,
+      "seconds": 6.990795164369047,
+      "unet_calls": {
+        "student": 8,
+        "replay": 0,
+        "ema_target": 0,
+        "middle_teacher": 0
+      }
+    },
+    {
+      "step": 62,
+      "loss": 0.014498871518298984,
+      "gradient_l2": 0.039188824594020844,
+      "seconds": 7.2697272868826985,
+      "unet_calls": {
+        "student": 8,
+        "replay": 0,
+        "ema_target": 0,
+        "middle_teacher": 0
+      }
+    },
+    {
+      "step": 63,
+      "loss": 0.012131890747696161,
+      "gradient_l2": 0.03377235680818558,
+      "seconds": 7.138437037356198,
+      "unet_calls": {
+        "student": 8,
+        "replay": 0,
+        "ema_target": 0,
+        "middle_teacher": 0
+      }
+    },
+    {
+      "step": 64,
+      "loss": 0.015403114724904299,
+      "gradient_l2": 0.03726384788751602,
+      "seconds": 7.732772207818925,
+      "unet_calls": {
+        "student": 8,
+        "replay": 0,
+        "ema_target": 0,
+        "middle_teacher": 0
+      }
+    },
+    {
+      "step": 65,
+      "loss": 0.013468969147652388,
+      "gradient_l2": 0.05271192640066147,
+      "seconds": 6.838533905334771,
+      "unet_calls": {
+        "student": 8,
+        "replay": 0,
+        "ema_target": 0,
+        "middle_teacher": 0
+      }
+    },
+    {
+      "step": 66,
+      "loss": 0.012260697549208999,
+      "gradient_l2": 0.03676951304078102,
+      "seconds": 7.0908846370875835,
+      "unet_calls": {
+        "student": 8,
+        "replay": 0,
+        "ema_target": 0,
+        "middle_teacher": 0
+      }
+    },
+    {
+      "step": 67,
+      "loss": 0.014870106242597103,
+      "gradient_l2": 0.04648502916097641,
+      "seconds": 6.5844941064715385,
+      "unet_calls": {
+        "student": 8,
+        "replay": 0,
+        "ema_target": 0,
+        "middle_teacher": 0
+      }
+    },
+    {
+      "step": 68,
+      "loss": 0.014111490454524755,
+      "gradient_l2": 0.041275035589933395,
+      "seconds": 7.1593429846689105,
+      "unet_calls": {
+        "student": 8,
+        "replay": 0,
+        "ema_target": 0,
+        "middle_teacher": 0
+      }
+    },
+    {
+      "step": 69,
+      "loss": 0.01410615281201899,
+      "gradient_l2": 0.06836464256048203,
+      "seconds": 7.50097674690187,
+      "unet_calls": {
+        "student": 8,
+        "replay": 0,
+        "ema_target": 0,
+        "middle_teacher": 0
+      }
+    },
+    {
+      "step": 70,
+      "loss": 0.012038406450301409,
+      "gradient_l2": 0.041142016649246216,
+      "seconds": 7.334889340214431,
+      "unet_calls": {
+        "student": 8,
+        "replay": 0,
+        "ema_target": 0,
+        "middle_teacher": 0
+      }
+    },
+    {
+      "step": 71,
+      "loss": 0.021288837306201458,
+      "gradient_l2": 0.04187244176864624,
+      "seconds": 6.585622143931687,
+      "unet_calls": {
+        "student": 8,
+        "replay": 0,
+        "ema_target": 0,
+        "middle_teacher": 0
+      }
+    },
+    {
+      "step": 72,
+      "loss": 0.017788046039640903,
+      "gradient_l2": 0.042024560272693634,
+      "seconds": 7.2896876856684685,
+      "unet_calls": {
+        "student": 8,
+        "replay": 0,
+        "ema_target": 0,
+        "middle_teacher": 0
+      }
+    },
+    {
+      "step": 73,
+      "loss": 0.011304806219413877,
+      "gradient_l2": 0.06393840909004211,
+      "seconds": 7.392247507348657,
+      "unet_calls": {
+        "student": 8,
+        "replay": 0,
+        "ema_target": 0,
+        "middle_teacher": 0
+      }
+    },
+    {
+      "step": 74,
+      "loss": 0.014064863556995988,
+      "gradient_l2": 0.0444294735789299,
+      "seconds": 6.410605860874057,
+      "unet_calls": {
+        "student": 8,
+        "replay": 0,
+        "ema_target": 0,
+        "middle_teacher": 0
+      }
+    },
+    {
+      "step": 75,
+      "loss": 0.013143048854544759,
+      "gradient_l2": 0.06588232517242432,
+      "seconds": 5.954847079701722,
+      "unet_calls": {
+        "student": 8,
+        "replay": 0,
+        "ema_target": 0,
+        "middle_teacher": 0
+      }
+    },
+    {
+      "step": 76,
+      "loss": 0.012878555105999112,
+      "gradient_l2": 0.04633810743689537,
+      "seconds": 6.3020457327365875,
+      "unet_calls": {
+        "student": 8,
+        "replay": 0,
+        "ema_target": 0,
+        "middle_teacher": 0
+      }
+    },
+    {
+      "step": 77,
+      "loss": 0.020580261014401913,
+      "gradient_l2": 0.036172185093164444,
+      "seconds": 5.835757880471647,
+      "unet_calls": {
+        "student": 8,
+        "replay": 0,
+        "ema_target": 0,
+        "middle_teacher": 0
+      }
+    },
+    {
+      "step": 78,
+      "loss": 0.018612546380609274,
+      "gradient_l2": 0.05920809879899025,
+      "seconds": 5.765008431859314,
+      "unet_calls": {
+        "student": 8,
+        "replay": 0,
+        "ema_target": 0,
+        "middle_teacher": 0
+      }
+    },
+    {
+      "step": 79,
+      "loss": 0.010635257232934237,
+      "gradient_l2": 0.03675718605518341,
+      "seconds": 5.898679160512984,
+      "unet_calls": {
+        "student": 8,
+        "replay": 0,
+        "ema_target": 0,
+        "middle_teacher": 0
+      }
+    },
+    {
+      "step": 80,
+      "loss": 0.015180752146989107,
+      "gradient_l2": 0.03301066905260086,
+      "seconds": 6.795140700414777,
+      "unet_calls": {
+        "student": 8,
+        "replay": 0,
+        "ema_target": 0,
+        "middle_teacher": 0
+      }
+    },
+    {
+      "step": 81,
+      "loss": 0.012235430651344359,
+      "gradient_l2": 0.049046970903873444,
+      "seconds": 7.4512094696983695,
+      "unet_calls": {
+        "student": 8,
+        "replay": 0,
+        "ema_target": 0,
+        "middle_teacher": 0
+      }
+    },
+    {
+      "step": 82,
+      "loss": 0.018500996753573418,
+      "gradient_l2": 0.05379176512360573,
+      "seconds": 7.437470224685967,
+      "unet_calls": {
+        "student": 8,
+        "replay": 0,
+        "ema_target": 0,
+        "middle_teacher": 0
+      }
+    },
+    {
+      "step": 83,
+      "loss": 0.01451611053198576,
+      "gradient_l2": 0.039244819432497025,
+      "seconds": 6.743999360129237,
+      "unet_calls": {
+        "student": 8,
+        "replay": 0,
+        "ema_target": 0,
+        "middle_teacher": 0
+      }
+    },
+    {
+      "step": 84,
+      "loss": 0.012607603333890438,
+      "gradient_l2": 0.03604317083954811,
+      "seconds": 6.07478432264179,
+      "unet_calls": {
+        "student": 8,
+        "replay": 0,
+        "ema_target": 0,
+        "middle_teacher": 0
+      }
+    },
+    {
+      "step": 85,
+      "loss": 0.011643459554761648,
+      "gradient_l2": 0.054177068173885345,
+      "seconds": 6.3394852029159665,
+      "unet_calls": {
+        "student": 8,
+        "replay": 0,
+        "ema_target": 0,
+        "middle_teacher": 0
+      }
+    },
+    {
+      "step": 86,
+      "loss": 0.014097419334575534,
+      "gradient_l2": 0.03252700716257095,
+      "seconds": 6.545649945735931,
+      "unet_calls": {
+        "student": 8,
+        "replay": 0,
+        "ema_target": 0,
+        "middle_teacher": 0
+      }
+    },
+    {
+      "step": 87,
+      "loss": 0.012860180577263236,
+      "gradient_l2": 0.046033360064029694,
+      "seconds": 6.44357141200453,
+      "unet_calls": {
+        "student": 8,
+        "replay": 0,
+        "ema_target": 0,
+        "middle_teacher": 0
+      }
+    },
+    {
+      "step": 88,
+      "loss": 0.01629353454336524,
+      "gradient_l2": 0.04486211761832237,
+      "seconds": 7.03016844112426,
+      "unet_calls": {
+        "student": 8,
+        "replay": 0,
+        "ema_target": 0,
+        "middle_teacher": 0
+      }
+    },
+    {
+      "step": 89,
+      "loss": 0.01380956219509244,
+      "gradient_l2": 0.04132020100951195,
+      "seconds": 7.505778512917459,
+      "unet_calls": {
+        "student": 8,
+        "replay": 0,
+        "ema_target": 0,
+        "middle_teacher": 0
+      }
+    },
+    {
+      "step": 90,
+      "loss": 0.017018812941387296,
+      "gradient_l2": 0.0455208495259285,
+      "seconds": 6.447484671138227,
+      "unet_calls": {
+        "student": 8,
+        "replay": 0,
+        "ema_target": 0,
+        "middle_teacher": 0
+      }
+    },
+    {
+      "step": 91,
+      "loss": 0.010034492472186685,
+      "gradient_l2": 0.03908023610711098,
+      "seconds": 6.547693934291601,
+      "unet_calls": {
+        "student": 8,
+        "replay": 0,
+        "ema_target": 0,
+        "middle_teacher": 0
+      }
+    },
+    {
+      "step": 92,
+      "loss": 0.01261250302195549,
+      "gradient_l2": 0.05278252065181732,
+      "seconds": 6.984905633144081,
+      "unet_calls": {
+        "student": 8,
+        "replay": 0,
+        "ema_target": 0,
+        "middle_teacher": 0
+      }
+    },
+    {
+      "step": 93,
+      "loss": 0.013746117008849978,
+      "gradient_l2": 0.03861618787050247,
+      "seconds": 6.429964497685432,
+      "unet_calls": {
+        "student": 8,
+        "replay": 0,
+        "ema_target": 0,
+        "middle_teacher": 0
+      }
+    },
+    {
+      "step": 94,
+      "loss": 0.012420173967257142,
+      "gradient_l2": 0.05715972185134888,
+      "seconds": 6.539652673527598,
+      "unet_calls": {
+        "student": 8,
+        "replay": 0,
+        "ema_target": 0,
+        "middle_teacher": 0
+      }
+    },
+    {
+      "step": 95,
+      "loss": 0.01865664031356573,
+      "gradient_l2": 0.04027584195137024,
+      "seconds": 6.547452571801841,
+      "unet_calls": {
+        "student": 8,
+        "replay": 0,
+        "ema_target": 0,
+        "middle_teacher": 0
+      }
+    },
+    {
+      "step": 96,
+      "loss": 0.011627089697867632,
+      "gradient_l2": 0.07190661877393723,
+      "seconds": 6.99124794267118,
+      "unet_calls": {
+        "student": 8,
+        "replay": 0,
+        "ema_target": 0,
+        "middle_teacher": 0
+      }
+    },
+    {
+      "step": 97,
+      "loss": 0.016391808167099953,
+      "gradient_l2": 0.06438722461462021,
+      "seconds": 6.949559179134667,
+      "unet_calls": {
+        "student": 8,
+        "replay": 0,
+        "ema_target": 0,
+        "middle_teacher": 0
+      }
+    },
+    {
+      "step": 98,
+      "loss": 0.011410697363317013,
+      "gradient_l2": 0.06115587800741196,
+      "seconds": 7.837832345627248,
+      "unet_calls": {
+        "student": 8,
+        "replay": 0,
+        "ema_target": 0,
+        "middle_teacher": 0
+      }
+    },
+    {
+      "step": 99,
+      "loss": 0.011744250310584903,
+      "gradient_l2": 0.03331304341554642,
+      "seconds": 7.951587119139731,
+      "unet_calls": {
+        "student": 8,
+        "replay": 0,
+        "ema_target": 0,
+        "middle_teacher": 0
+      }
+    },
+    {
+      "step": 100,
+      "loss": 0.015766142401844263,
+      "gradient_l2": 0.07505161315202713,
+      "seconds": 7.993706066161394,
+      "unet_calls": {
+        "student": 8,
+        "replay": 0,
+        "ema_target": 0,
+        "middle_teacher": 0
+      }
+    }
+  ],
+  "development": [
+    {
+      "step": 100,
+      "loss": 0.0421372523996979,
+      "seconds": 2.845264178700745
+    }
+  ],
+  "trainable_parameters": 5806080,
+  "start_step": 0,
+  "vram": {
+    "gpu": "GRID A100D-20C",
+    "visible_devices": 1,
+    "nvidia_smi_start": "GRID A100D-20C, 20480, 415, 550.90.07",
+    "device_total_bytes": 21470511104,
+    "budget_bytes": 20000000000,
+    "allocator_limit_bytes": 17400776704,
+    "device_used_at_start_bytes": 2062352384,
+    "device_used_peak_bytes": 9813622784,
+    "sample_count": 8896,
+    "sample_interval_s": 0.075,
+    "torch_version": "2.6.0+cu124",
+    "cuda_version": "12.4",
+    "stages": {
+      "load_frozen_unet": {
+        "sampled_device_peak_bytes": 7557087232,
+        "allocated_peak_bytes": 5264219136,
+        "reserved_peak_bytes": 5414846464,
+        "seconds": 1.6025289399549365
+      },
+      "training": {
+        "sampled_device_peak_bytes": 9813622784,
+        "allocated_peak_bytes": 7110741504,
+        "reserved_peak_bytes": 7639924736,
+        "seconds": 687.6719126980752
+      }
+    },
+    "measurement_error": null
+  },
+  "seconds": 689.8474480509758,
+  "optimizer_seconds": 683.9127174699679,
+  "adapter_sha256": "592be8aca933d8f1bdeae499a208c3f3ab0bd2b91699d3d5888c8c7c5b87fec4"
+}

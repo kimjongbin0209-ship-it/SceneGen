@@ -1,0 +1,167 @@
+{
+  "scene": "paris-boulevard-photo-0",
+  "manifest_sha256": "8f255c98c001e25f0291236a55f5d911486b2efa3055f663c608600bfc954ee5",
+  "a": {
+    "schedule": {
+      "nominal_steps": 5,
+      "effective_steps": 4,
+      "unet_calls": 8,
+      "seed": 725000,
+      "condition_samples": 16,
+      "anchor_unet_calls": 0,
+      "adapter_sha256": "1635bab54182b3c8a4db35c42412db0827330fef1055233f0cc7f38ae70132d7",
+      "solver": "euler",
+      "solver_orders": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "teacher_indices": [
+        0,
+        6,
+        12,
+        17
+      ],
+      "strength": 0.84,
+      "guidance": 5.45,
+      "tile_px": 1152,
+      "guide_sha256": "325b8e23f021fdfbaa437af15cd1208277e6ff02984969ba32338c2e50e85961",
+      "protected_mask_sha256": "7b7716d1bbd596520b53e291acddcf4c0a699ca0c772c1eea573d79eb1d2a794",
+      "protected_pixels": 331748,
+      "initial_noise_sha256": "285c53b403dce7f3f9d0da016cb8ee62d1fd0e7ba42536bd56f3d4ac79d8509c",
+      "first_crop_unet_inputs_sha256": [
+        "de0481fc5dd353aacf68140514f743dcc526b1b83ec8907e2af525c32dbc7687",
+        "698aa3a662c5776274cb2400ea033b9925b991685e03047338275f74922d4502"
+      ],
+      "start_sigma": 5.695816993713379,
+      "terminal_sigma": 0.0,
+      "last_denoise_sigma": 0.060796722769737244,
+      "start_timestep": 823.343505859375,
+      "active_sigmas": [
+        5.695816993713379,
+        1.5662671327590942,
+        0.32124626636505127,
+        0.060796722769737244,
+        0.0
+      ],
+      "active_timesteps": [
+        823.343505859375,
+        490.1929626464844,
+        89.99684143066406,
+        3.3230559825897217
+      ],
+      "outpaint_seconds": 1.9916802439838648,
+      "outpaint_cuda_elapsed_seconds": 1.9915802001953125,
+      "captured_index": 12,
+      "captured_latent_sha256": "06ee8930f5552718494699658d3264bb2d3b803a2ade8a821e05057c389c2a52",
+      "total_unet_calls": 8
+    },
+    "state_sha256": {
+      "0": "bd3f4be4d7a320b8004ffcc7974d1a224ea9904c9a3db052bc4e6ebf83dd2fd1",
+      "6": "e695095a8252e5e52293ed4b3013b239bbe1260e1c485f80b67169d70acd24c3",
+      "12": "06ee8930f5552718494699658d3264bb2d3b803a2ade8a821e05057c389c2a52",
+      "17": "fd37b20d7f6f402231b1bc8d01860ddc304c48a977ab1b56867e3430bc340ec2",
+      "19": "e459683a3e04d355c06dde1e62881cce58a268aafbd65d8d26641c2b9a49ad78"
+    },
+    "panorama_sha256": "d17ae120f3de6b914883b26c7086049ec98fa788c99462d6879a76a7ff332aa4"
+  },
+  "b": {
+    "train_inference_max_abs_at_12": 1.9073486328125e-06,
+    "schedule": {
+      "nominal_steps": 4,
+      "effective_steps": 3,
+      "unet_calls": 6,
+      "seed": 725000,
+      "condition_samples": 12,
+      "anchor_unet_calls": 0,
+      "adapter_sha256": "1635bab54182b3c8a4db35c42412db0827330fef1055233f0cc7f38ae70132d7",
+      "solver": "euler",
+      "solver_orders": [
+        1,
+        1,
+        1
+      ],
+      "teacher_indices": [
+        0,
+        12,
+        17
+      ],
+      "strength": 0.84,
+      "guidance": 5.45,
+      "tile_px": 1152,
+      "guide_sha256": "325b8e23f021fdfbaa437af15cd1208277e6ff02984969ba32338c2e50e85961",
+      "protected_mask_sha256": "7b7716d1bbd596520b53e291acddcf4c0a699ca0c772c1eea573d79eb1d2a794",
+      "protected_pixels": 331748,
+      "initial_noise_sha256": "285c53b403dce7f3f9d0da016cb8ee62d1fd0e7ba42536bd56f3d4ac79d8509c",
+      "first_crop_unet_inputs_sha256": [
+        "de0481fc5dd353aacf68140514f743dcc526b1b83ec8907e2af525c32dbc7687",
+        "698aa3a662c5776274cb2400ea033b9925b991685e03047338275f74922d4502"
+      ],
+      "start_sigma": 5.695816993713379,
+      "terminal_sigma": 0.0,
+      "last_denoise_sigma": 0.060796722769737244,
+      "start_timestep": 823.343505859375,
+      "active_sigmas": [
+        5.695816993713379,
+        0.32124626636505127,
+        0.060796722769737244,
+        0.0
+      ],
+      "active_timesteps": [
+        823.343505859375,
+        89.99684143066406,
+        3.3230559825897217
+      ],
+      "prefix_unet_calls": 2,
+      "outpaint_seconds": 1.523143026046455,
+      "outpaint_cuda_elapsed_seconds": 1.5228946533203125,
+      "prefix_adapter_sha256": "592be8aca933d8f1bdeae499a208c3f3ab0bd2b91699d3d5888c8c7c5b87fec4",
+      "captured_index": 12,
+      "captured_latent_sha256": "06ee8930f5552718494699658d3264bb2d3b803a2ade8a821e05057c389c2a52",
+      "total_unet_calls": 6
+    },
+    "state_sha256": {
+      "0": "bd3f4be4d7a320b8004ffcc7974d1a224ea9904c9a3db052bc4e6ebf83dd2fd1",
+      "12": "06ee8930f5552718494699658d3264bb2d3b803a2ade8a821e05057c389c2a52",
+      "17": "fd37b20d7f6f402231b1bc8d01860ddc304c48a977ab1b56867e3430bc340ec2",
+      "19": "e459683a3e04d355c06dde1e62881cce58a268aafbd65d8d26641c2b9a49ad78"
+    },
+    "panorama_sha256": "d17ae120f3de6b914883b26c7086049ec98fa788c99462d6879a76a7ff332aa4"
+  },
+  "vram": {
+    "gpu": "GRID A100D-20C",
+    "visible_devices": 1,
+    "nvidia_smi_start": "GRID A100D-20C, 20480, 415, 550.90.07",
+    "device_total_bytes": 21470511104,
+    "budget_bytes": 20000000000,
+    "allocator_limit_bytes": 17400776704,
+    "device_used_at_start_bytes": 2062352384,
+    "device_used_peak_bytes": 15877210112,
+    "sample_count": 163,
+    "sample_interval_s": 0.075,
+    "torch_version": "2.6.0+cu124",
+    "cuda_version": "12.4",
+    "stages": {
+      "training_forward": {
+        "sampled_device_peak_bytes": 8119123968,
+        "allocated_peak_bytes": 5568487936,
+        "reserved_peak_bytes": 5955911680,
+        "seconds": 2.263144100084901
+      },
+      "native_euler_a": {
+        "sampled_device_peak_bytes": 15854141440,
+        "allocated_peak_bytes": 10305469952,
+        "reserved_peak_bytes": 13690208256,
+        "seconds": 4.744777665473521
+      },
+      "native_euler_b": {
+        "sampled_device_peak_bytes": 15877210112,
+        "allocated_peak_bytes": 10328694272,
+        "reserved_peak_bytes": 13713276928,
+        "seconds": 4.243196070194244
+      }
+    },
+    "measurement_error": null
+  }
+}

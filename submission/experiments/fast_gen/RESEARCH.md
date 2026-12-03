@@ -1,6 +1,6 @@
 # 공유 파노라마 FastGen 연구 기록
 
-[4차 보완 최종 실측](#4차-보완-최종-실측)에서 5% 복귀 깊이 성능 기준을 통과한 가속 대조는 12스텝 무학습 Euler Karras였다. 이어 [개발 8개의 교사 latent 교체 진단](#4차-보완-개발-장면의-교사-latent-교체)에서 정상 4스텝의 6→12 구간에서 latent 오차 증가가 가장 컸다. [3차 도착점·일관성 증류](#3차-실측-결과)와 [4차 중간 방향 비교](#4차-실측-결과)에서 출발한 [5·6차 검토안](#5차-접합부-손실과-6차-2스텝-증류-검토안)도 기록한다.
+[4차 보완 최종 실측](#4차-보완-최종-실측)에서 5% 복귀 깊이 성능 기준을 통과한 가속 대조는 12스텝 무학습 Euler Karras였다. [개발 8개의 교사 latent 교체 진단](#4차-보완-개발-장면의-교사-latent-교체)에서 정상 4스텝의 6→12 구간에서 latent 오차 증가가 가장 컸다. [0→12 피드포워드 A/B 실측](#피드포워드-kcloud-실측)에서는 이 구간을 포함한 처음 두 스텝을 하나로 압축했을 때 복귀 오차와 전체 경과가 모두 증가했다. [3차 도착점·일관성 증류](#3차-실측-결과)와 [4차 중간 방향 비교](#4차-실측-결과)에서 출발한 [5·6차 검토안](#5차-접합부-손실과-6차-2스텝-증류-검토안)도 기록한다.
 
 ## 연구 질문
 
@@ -74,6 +74,7 @@
 | 2026-12-03 | 4차 보완 완료 | 후반 Pseudo-Huber는 새 LCM LoRA의 9개 최종 비교에서 MSE보다 복귀 오차를 줄였다. 4스텝 조건이 모두 5% 성능 기준에 미달해 12스텝 무학습을 가속 대조로 채택했다. [화면과 시드별 실측](#4차-보완-최종-실측) |
 | 2026-12-03 | 교사 latent 교체 진단 | 개발 8개에서 19스텝의 중간 상태를 한 지점씩 넣었다. 4스텝 정상 경로의 latent 오차 증가가 가장 큰 구간은 6→12였다. [지점별 결과와 다음 비교안](#4차-보완-개발-장면의-교사-latent-교체) |
 | 2026-12-03 | 0→12 학습 설계 검토 | 같은 시작 상태에서 \(T_{12}\)를 한 번에 예측하는 앞 구간 LoRA와 기존 4스텝을 비교하는 손실·학습·계측안을 작성했다. [A/B 검토안](#피드포워드-ab-학습-설계) |
+| 2026-12-03 | 0→12 A/B 완료 | 3스텝은 파노라마 계산을 0.26초 줄였지만, 개발 8개 모두 복귀 깊이 오차가 증가했고 전체 생성은 평균 0.67초 길었다. [수치와 화면](#피드포워드-kcloud-실측) |
 
 후속 기록은 이 표에 연구 질문의 변경, 시행한 대조, 결론, 코드 커밋, 서버 기록과 결과 화면의 링크를 추가한다.
 
@@ -680,6 +681,66 @@ $$
 **개발 8개 평가.** 각 입력에서 \(S_{12}\)의 편집 영역 정규화 latent RMSE, 최종 파노라마 편집 PSNR과 접합 띠의 RGB 기울기 오차를 19스텝과 비교한다. 같은 3DGS 좌회전·우회전·복귀 프레임에서 RGB PSNR, 공통 안정 깊이 AbsRel과 커버리지를 기록한다. 교사·A·B의 동일한 안정 픽셀 교집합에서도 AbsRel을 집계한다. 정상 A/B와 19스텝 참조의 접합부 확대, 좌우·복귀 비교 화면을 개발 8개 모두 저장한다. 복귀 평균·최악과 장면별 5% 성능 기준 통과 여부를 함께 본다. [평가 지표 구현](compare_steps.py#L46)
 
 **전체 생성 시간.** 개발 매니페스트에서 입력별 두 시드를 명시한 실행용 설정을 만들어 정상 파이프라인을 처음부터 호출한다. KCLOUD 한 장에서 장면마다 A→B와 B→A 순으로 한 쌍씩, 총 32회 진행한다. 정면 생성과 모델 로딩, 파노라마, 어댑터 전환, DA2·3DGS, 97프레임 렌더와 내보내기를 포함한 벽시계 시간을 잰다. 파노라마 CUDA 시간·리프팅·렌더 시간 및 A/B 차이의 분포도 같이 남긴다. 기존 4스텝 한 번의 전체 시간 약 40초를 기준으로 생성 32회는 약 21분이다. [기존 전체 시간 계측](run.py#L27) · [KCLOUD 실측 타이밍](results/lcm-revision/timing.json)
+
+### 피드포워드 KCLOUD 실측
+
+Paris Boulevard 사진 시드 0에서 초기 어댑터와 100회 학습 어댑터 각각의 \(0\to12\) 학습 순전파와 추론 latent 최대 절대차는 \(1.91\times10^{-6}\)였다. 동일한 \(T_{12}\)를 두 후반 경로에 넣었을 때 \(12,17,19\) latent 해시와 최종 파노라마 해시가 일치했다. 100회 학습은 **11분 30초**, 옵티마이저 구간은 **11분 24초**, 장치 VRAM 최대는 **9.14 GiB**였다. 첫 업데이트는 7.88초, 첫 10회의 평균은 6.56초였다. [초기 검증](results/prefix-ab/preflight/initial.json) · [학습 후 검증](results/prefix-ab/preflight/trained.json) · [100회 학습 로그](results/prefix-ab/training.json)
+
+개발 8개에서 A와 B를 각각 2회 생성했다. 같은 장면의 앵커·가이드·보호 마스크·시작 노이즈·첫 U-Net 입력이 일치했다. 보호 코어 RGB를 검증했고, 두 반복의 \(S_{12}\)·파노라마·3DGS 해시도 조건별로 일치했다. 학습된 B의 앞 구간 LoRA는 두 crop 호출에만 적용됐다. 두 조건 모두 자체적으로 예측한 \(S_{12}\)를 동일한 후반 가중치에 넘겼다. [집계와 가중치 해시](results/prefix-ab/dev/summary.json) · [실행별 시간과 설정](results/prefix-ab/dev/paris-boulevard-photo-0/measurements.json)
+
+| 지표 | A 기존 4스텝 | B 0→12 피드포워드 3스텝 |
+| --- | ---: | ---: |
+| 12 지점 편집 latent RMSE ↓ | 0.1566 | 0.1928 |
+| 편집 파노라마 PSNR ↑ | 25.44 dB | 23.84 dB |
+| 파노라마 접합부 기울기 MAE ↓ | 1.95 | 2.30 |
+| 좌회전 깊이 AbsRel 평균 ↓ | 9.12% | 13.85% |
+| 우회전 깊이 AbsRel 평균 ↓ | 10.01% | 15.54% |
+| 복귀 깊이 AbsRel 평균 / 최악 ↓ | 8.90% / 26.44% | 13.38% / 33.07% |
+| 개발 복귀 5% 성능 기준 통과 | 2/8 | 1/8 |
+| 97프레임 경로 최저 커버리지 ↑ | 97.14% | 95.65% |
+| 파노라마 / 전체 U-Net 호출 ↓ | 8 / 41 | 6 / 39 |
+| 파노라마 CUDA 시간 평균 ↓ | 1.88초 | 1.61초 |
+| 전체 생성 시간 평균 ↓ | 39.01초 | 39.68초 |
+
+**재현 품질.** 개발 8개 모두 B의 \(S_{12}\)와 복귀 오차가 컸다. 동일한 안정 깊이 픽셀만 사용해도 복귀 평균은 A 8.88%, B 13.33%였다. 같은 \(T_{12}\)를 주면 후반이 일치한다는 검증과 함께 보면, 이번 B의 품질 저하는 앞 구간이 만든 \(S_{12}\)에서 이미 관찰된다. Paris Boulevard 사진 0에서는 B의 우회전에서 도로 경계와 원경 건물이 더 흐트러졌고, 깊이 AbsRel이 8.63%에서 27.90%로 높아졌다. Times Square 사진 0의 B는 왼쪽 건물 접합부에 색 번짐이 늘고 오른쪽의 차량 윤곽이 더 흐려졌다. 복귀 오차는 26.44%에서 33.07%로 올랐다. [Paris 카메라](results/prefix-ab/dev/paris-boulevard-photo-0/matched-views.jpg) · [Times Square 접합부](results/prefix-ab/dev/times-square-photo-0/blend-details.jpg)
+
+| 개발 입력 | 복귀 AbsRel A → B | 좌회전·우회전·복귀 | 파노라마 접합부 | 원본 |
+| --- | ---: | --- | --- | --- |
+| Paris Boulevard 사진 0 | 4.34% → 14.36% | [같은 카메라](results/prefix-ab/dev/paris-boulevard-photo-0/matched-views.jpg) | [확대](results/prefix-ab/dev/paris-boulevard-photo-0/blend-details.jpg) | [JSON](results/prefix-ab/dev/paris-boulevard-photo-0/measurements.json) |
+| Paris Boulevard 사진 1 | 9.74% → 14.14% | [같은 카메라](results/prefix-ab/dev/paris-boulevard-photo-1/matched-views.jpg) | [확대](results/prefix-ab/dev/paris-boulevard-photo-1/blend-details.jpg) | [JSON](results/prefix-ab/dev/paris-boulevard-photo-1/measurements.json) |
+| Paris Boulevard 회화 0 | 8.39% → 9.25% | [같은 카메라](results/prefix-ab/dev/paris-boulevard-painted-0/matched-views.jpg) | [확대](results/prefix-ab/dev/paris-boulevard-painted-0/blend-details.jpg) | [JSON](results/prefix-ab/dev/paris-boulevard-painted-0/measurements.json) |
+| Paris Boulevard 회화 1 | 5.13% → 5.66% | [같은 카메라](results/prefix-ab/dev/paris-boulevard-painted-1/matched-views.jpg) | [확대](results/prefix-ab/dev/paris-boulevard-painted-1/blend-details.jpg) | [JSON](results/prefix-ab/dev/paris-boulevard-painted-1/measurements.json) |
+| Times Square 사진 0 | 26.44% → 33.07% | [같은 카메라](results/prefix-ab/dev/times-square-photo-0/matched-views.jpg) | [확대](results/prefix-ab/dev/times-square-photo-0/blend-details.jpg) | [JSON](results/prefix-ab/dev/times-square-photo-0/measurements.json) |
+| Times Square 사진 1 | 2.12% → 3.73% | [같은 카메라](results/prefix-ab/dev/times-square-photo-1/matched-views.jpg) | [확대](results/prefix-ab/dev/times-square-photo-1/blend-details.jpg) | [JSON](results/prefix-ab/dev/times-square-photo-1/measurements.json) |
+| Times Square 회화 0 | 5.10% → 9.66% | [같은 카메라](results/prefix-ab/dev/times-square-painted-0/matched-views.jpg) | [확대](results/prefix-ab/dev/times-square-painted-0/blend-details.jpg) | [JSON](results/prefix-ab/dev/times-square-painted-0/measurements.json) |
+| Times Square 회화 1 | 9.96% → 17.16% | [같은 카메라](results/prefix-ab/dev/times-square-painted-1/matched-views.jpg) | [확대](results/prefix-ab/dev/times-square-painted-1/blend-details.jpg) | [JSON](results/prefix-ab/dev/times-square-painted-1/measurements.json) |
+
+**시간과 판정.** B의 파노라마 구간은 평균 0.26초 빨랐다. 앵커부터 내보내기까지는 B가 평균 0.67초, 짝별 중앙값으로 1.03초 더 걸렸다. B가 빨랐던 경우는 16쌍 중 5쌍이었다. 추론 피크 VRAM은 A 16.23 GiB, B 16.25 GiB였다. 첫 실행에서 개발 입력의 뷰어 제목이 빠져 내보내기가 실패했으며, 표시용 제목을 보완해 다시 실행했다. 정상 완료 32회의 생성 구간은 21분 6초, 점검·훈련·재시도·집계를 포함한 전체 경과는 36분 39초였다. 이번 설정에서는 기존 4스텝이 재현 품질과 평균 전체 시간에서 앞섰다. [구간별 시간과 재실행 기록](results/prefix-ab/timing.json)
+
+### 0→12 KCLOUD 재현
+
+[3·4차 KCLOUD 재현](#34차-kcloud-재현)의 CUDA 환경과 캐시·도착점 LoRA를 사용한다. 아래의 **previous**는 기존 실행 디렉터리, **batch**는 이번 출력 디렉터리다. 두 모델은 허용 SDXL Base와 DA2 Metric Outdoor Small이다.
+
+```bash
+export PYTHONPATH="$study:$submission:$submission/src:${PYTHONPATH:-}"
+endpoint="$previous/train/endpoint/adapter.safetensors"
+prefix="$batch/train/prefix/adapter.safetensors"
+verify=(--source "$submission" --sdxl "$sdxl" --cache "$previous/cache"
+        --manifest "$study/distillation_inputs.json" --endpoint "$endpoint")
+"$python" -u "$bootstrap" "$study/verify_prefix.py" "${verify[@]}" \
+    --prefix "$endpoint" --output "$batch/preflight/initial"
+"$python" -u "$bootstrap" "$study/train_distillation.py" --cache "$previous/cache" --sdxl "$sdxl" \
+    --output "$batch/train/prefix" --objective prefix --updates 100 --memory joint --initialize-adapter "$endpoint"
+"$python" -u "$bootstrap" "$study/verify_prefix.py" "${verify[@]}" \
+    --prefix "$prefix" --output "$batch/preflight/trained"
+"$python" -u "$study/run_prefix_study.py" --source "$submission" --sdxl "$sdxl" --depth "$depth" \
+    --cuda-bootstrap "$bootstrap" --cache "$previous/cache" --manifest "$study/distillation_inputs.json" \
+    --endpoint "$endpoint" --prefix "$prefix" --batch "$batch"
+"$python" -u "$bootstrap" "$study/compare_prefix.py" --source "$submission" --depth "$depth" \
+    --cache "$previous/cache" --batch "$batch" --output "$batch/evidence"
+```
+
+원본 실행 및 가중치·파노라마·3DGS·투어는 KCLOUD의 **/root/creativegen-fast-gen.keAeG6/da2-prefix-ab.c7p7EZ**에 보존한다. [사전 검증](verify_prefix.py) · [학습](train_distillation.py) · [전체 경로 실행](run_prefix_study.py) · [평가와 화면](compare_prefix.py)
 
 ## 5차 접합부 손실과 6차 2스텝 증류 검토안
 

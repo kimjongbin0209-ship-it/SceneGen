@@ -1,0 +1,131 @@
+{
+  "scene_order": [
+    "paris-boulevard-photo-0",
+    "paris-boulevard-photo-1",
+    "paris-boulevard-painted-0",
+    "paris-boulevard-painted-1",
+    "times-square-photo-0",
+    "times-square-photo-1",
+    "times-square-painted-0",
+    "times-square-painted-1"
+  ],
+  "hashes": {
+    "manifest": "8f255c98c001e25f0291236a55f5d911486b2efa3055f663c608600bfc954ee5",
+    "endpoint": "1635bab54182b3c8a4db35c42412db0827330fef1055233f0cc7f38ae70132d7",
+    "prefix": "592be8aca933d8f1bdeae499a208c3f3ab0bd2b91699d3d5888c8c7c5b87fec4",
+    "source": "97dc9e209fcca30db2ce14e132a12d791f21fadfdf1e4a1114d2d315dd93a265"
+  },
+  "conditions": {
+    "a": {
+      "mean_editable_latent_12_rmse_vp": 0.15661093103509494,
+      "mean_editable_psnr_db": 25.439766368424003,
+      "mean_blend_gradient_mae_8bit": 1.954567901234568,
+      "mean_view_depth_absrel": {
+        "left": 0.09118945198133588,
+        "right": 0.10008820332586765,
+        "return": 0.08901257044635713
+      },
+      "mean_fixed_support_absrel": {
+        "left": 0.09119986742734909,
+        "right": 0.10001705680042505,
+        "return": 0.08883982873521745
+      },
+      "worst_return_depth_absrel": 0.2643701136112213,
+      "return_at_or_below_5_percent": 2,
+      "min_path_coverage": 0.971363811728395,
+      "mean_wall_seconds": 39.01470159296878,
+      "median_wall_seconds": 39.09585778275505,
+      "mean_outpaint_cuda_seconds": 1.8773621978759767,
+      "mean_stage_seconds": {
+        "synchronized_panorama": 9.891687283699866,
+        "single_rgbd_lift": 4.10045958054252,
+        "matched_route": 14.755132309976034
+      },
+      "peak_device_memory_bytes": 17427005440,
+      "total_unet_calls": 41
+    },
+    "b": {
+      "mean_editable_latent_12_rmse_vp": 0.1928199128260224,
+      "mean_editable_psnr_db": 23.838700377522596,
+      "mean_blend_gradient_mae_8bit": 2.2965310846560847,
+      "mean_view_depth_absrel": {
+        "left": 0.1385260527022183,
+        "right": 0.15537540381774306,
+        "return": 0.13379574567079544
+      },
+      "mean_fixed_support_absrel": {
+        "left": 0.13521536905318499,
+        "right": 0.1526599070057273,
+        "return": 0.13325570058077574
+      },
+      "worst_return_depth_absrel": 0.3307276964187622,
+      "return_at_or_below_5_percent": 1,
+      "min_path_coverage": 0.9564776234567901,
+      "mean_wall_seconds": 39.68452828162117,
+      "median_wall_seconds": 39.627878211438656,
+      "mean_outpaint_cuda_seconds": 1.613100112915039,
+      "mean_stage_seconds": {
+        "synchronized_panorama": 9.94650595751591,
+        "single_rgbd_lift": 4.192083794157952,
+        "matched_route": 14.76377325860085
+      },
+      "peak_device_memory_bytes": 17452171264,
+      "total_unet_calls": 39
+    }
+  },
+  "paired_timing": {
+    "b_minus_a_seconds": [
+      2.2351356418803334,
+      2.1995956068858504,
+      1.3044387511909008,
+      1.164615523070097,
+      0.8968819044530392,
+      -0.40262266155332327,
+      -0.968219849281013,
+      2.44511581864208,
+      0.5485849427059293,
+      0.13841384183615446,
+      -1.906349384225905,
+      1.2087814807891846,
+      -3.625956952571869,
+      -1.1739507773891091,
+      4.2847107937559485,
+      2.3680523382499814
+    ],
+    "mean_seconds": 0.6698266886523925,
+    "median_seconds": 1.030748713761568,
+    "b_faster_count": 5
+  },
+  "depth": {
+    "model": "depth-anything/Depth-Anything-V2-Metric-Outdoor-Small-hf",
+    "weights_sha256": "ad065c77a7421ca55159a1f0db9433397a607690f2d76bb8a6fc54b1be7a3124",
+    "revision": null,
+    "processor_sha256": "533b16a60445d7cab5086d39b45f92be45624b977972c62d5984d93e98366063",
+    "max_depth_m": 80,
+    "device": "cuda",
+    "precision": "float32"
+  },
+  "vram": {
+    "gpu": "GRID A100D-20C",
+    "visible_devices": 1,
+    "nvidia_smi_start": "GRID A100D-20C, 20480, 415, 550.90.07",
+    "device_total_bytes": 21470511104,
+    "budget_bytes": 20000000000,
+    "allocator_limit_bytes": 17400776704,
+    "device_used_at_start_bytes": 2062352384,
+    "device_used_peak_bytes": 2790260736,
+    "sample_count": 349,
+    "sample_interval_s": 0.075,
+    "torch_version": "2.6.0+cu124",
+    "cuda_version": "12.4",
+    "stages": {
+      "3dgs_evidence": {
+        "sampled_device_peak_bytes": 2790260736,
+        "allocated_peak_bytes": 363732480,
+        "reserved_peak_bytes": 635437056,
+        "seconds": 26.48589224461466
+      }
+    },
+    "measurement_error": null
+  }
+}

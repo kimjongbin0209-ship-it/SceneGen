@@ -1,0 +1,54 @@
+{
+  "gpu": "GRID A100D-20C",
+  "utc": {
+    "study.started": "2026-12-03T00:26:11Z",
+    "training.started": "2026-12-03T00:26:30Z",
+    "training.done": "2026-12-03T00:38:05Z",
+    "preflight.done": "2026-12-03T00:38:24Z",
+    "evaluation.started": "2026-12-03T00:41:11Z",
+    "generation.done": "2026-12-03T01:02:17Z",
+    "experiment.done": "2026-12-03T01:02:50Z",
+    "evaluation.first.started": "2026-12-03T00:38:27Z"
+  },
+  "total_wall_seconds": 2199.0,
+  "training_process_seconds": 689.8474480509758,
+  "optimizer_seconds": 683.9127174699679,
+  "training_phase_seconds": 695.0,
+  "trained_preflight_wall_seconds": 19.0,
+  "generation_wall_seconds": 1266.0,
+  "comparison_wall_seconds": 33.0,
+  "evaluation_total_seconds": 1299.0,
+  "first_attempt": {
+    "scene": "paris-boulevard-photo-0",
+    "steps": 4,
+    "depth_backend": "da2",
+    "solver": "euler",
+    "wall_seconds": 36.08071782812476,
+    "exit_code": 1,
+    "cause": "Missing viewer title_ko in development scene settings."
+  },
+  "timed_outputs": 32,
+  "paired_timing": {
+    "b_minus_a_seconds": [
+      2.2351356418803334,
+      2.1995956068858504,
+      1.3044387511909008,
+      1.164615523070097,
+      0.8968819044530392,
+      -0.40262266155332327,
+      -0.968219849281013,
+      2.44511581864208,
+      0.5485849427059293,
+      0.13841384183615446,
+      -1.906349384225905,
+      1.2087814807891846,
+      -3.625956952571869,
+      -1.1739507773891091,
+      4.2847107937559485,
+      2.3680523382499814
+    ],
+    "mean_seconds": 0.6698266886523925,
+    "median_seconds": 1.030748713761568,
+    "b_faster_count": 5
+  }
+}
