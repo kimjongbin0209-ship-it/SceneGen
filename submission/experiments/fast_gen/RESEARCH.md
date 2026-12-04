@@ -1695,3 +1695,7 @@ Alpine Pasture의 정면에서 중앙의 축사와 동물은 남았지만, 좌�
 이전 평면 LCM 500업데이트의 팀 가중치도 개발 8개에서 같은 6스텝 시간표와 재노이즈 시드로 실행했다. 이전 가중치의 종점 MSE는 0.55467, 새 원통 25회 가중치는 0.31385였다. 각 계측은 약 20초였다. 학습 도메인이 다른 가중치를 옮기는 효과를 측정했다. [개발 전이와 가중치 해시](results/wider-motion/lcm/development-transfer.json) · [기존 500회 학습 기록](results/lcm-revision/huber-training.json)
 
 Wider-motion 품질 기준은 Native 30으로 유지했다. 6스텝 가속 비교에는 종점 증류를 함께 제공한다. LCM 비교의 수치는 세 장면과 정해진 재노이즈 시드 한 묶음, 25업데이트에 해당한다. [재현 명령](README.md#wider-motion-lcm-lora) · [CreativeGen 자체 가속 FAQ](https://generative-models.kaist.ac.kr/creativegen/#faq)
+
+## 결과 제시 기준
+
+메인 결과는 30스텝 원통 캔버스의 카메라 이동 범위 확장이다. 새로 보이는 영역의 커버리지에 더해 같은 RGB의 깊이 방향 늘어남과 동일 카메라 렌더로 형상 보존을 점검한다. FastGen 대표 조건은 기존 캔버스의 12스텝 Karras와 넓은 캔버스의 6스텝 종점 증류다. 두 사례의 깊이 오차는 각자의 세팅에서 만든 교사 출력을 참조한다. [대표 수치, 화면, 두 재현 그래프](../../../docs/results.md)

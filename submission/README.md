@@ -2,6 +2,8 @@
 
 **Tea Terraces at Golden Hour** and **An Evening on Indigo Lane** are the representative results. Both were made with the same SDXL and Depth Anything V2 checkpoints, seeds, mask widths and Gaussian renderer. Each tour lasts about 12 seconds and sweeps left and right while advancing into the scene. The PLY opens directly in SuperSplat.
 
+**The principal result is wider camera motion.** On the three scenes the supported yaw increased from ±15° to ±50° at the 1% hole threshold. The FastGen comparison uses the original canvas at 12 steps and the wider canvas at six steps. [Range, geometry checks, and FastGen evidence](../docs/results.md)
+
 ## Representative results
 
 | Scene | 12-second tour | SuperSplat | Gaussian world | Matched benchmark |

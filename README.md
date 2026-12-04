@@ -4,6 +4,8 @@ KAIST CreativeGen project studying where to enforce view consistency in text-gen
 
 [한국어](README.ko.md) · [Source and data ZIP](submission/CreativeGen-source-data.zip) · [Packaging guide](submission/README.md#source-and-data-package) · [Reproduction](submission/README.md#reproduce-on-kcloud) · [FastGen results](submission/experiments/fast_gen/README.md) · [Wider-motion demos](docs/wider-motion.md)
 
+**The principal result is a wider camera envelope.** Across three scenes, supported yaw increased from ±15° to ±50°. The FastGen study shows the original canvas at 12 steps and the wider canvas at six steps. [Range, shape preservation, and FastGen](docs/results.md)
+
 ## Representative 12-second tours
 
 | Tea Terraces at Golden Hour | An Evening on Indigo Lane |

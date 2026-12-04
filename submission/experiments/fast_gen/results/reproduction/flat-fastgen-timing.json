@@ -1,0 +1,126 @@
+{
+  "revision": "61f9fe90ff7fffb6c5a85c5c7694f7e0682d7ce1",
+  "gpu": "GRID A100D-20C",
+  "definition": "CUDA benchmark stage wall times with synchronization, including model loading, anchor and panorama, DA2 and lift, and the 97-frame camera stage. PLY export is outside these stages.",
+  "stages": [
+    "synchronized_panorama",
+    "single_rgbd_lift",
+    "matched_route"
+  ],
+  "scenes": {
+    "ghibli-tea-valley": {
+      "native25": {
+        "panorama_unet_calls": 50,
+        "seconds": {
+          "synchronized_panorama": 14.271127507090569,
+          "single_rgbd_lift": 4.090312380343676,
+          "matched_route": 16.555256168358028
+        },
+        "measured_stage_total_seconds": 34.91669605579227,
+        "peak_device_bytes": 17410228224,
+        "anchor_sha256": "476cf9c878cb677a317701454f9c9f0e9e04c2dca91b0887e5bc9d84d0fdd95f",
+        "world_sha256": "f2de496f3b310dd9c778d2ae51d2db492ef7a1007f4d76d30dc501aee8ecd4e0"
+      },
+      "karras12": {
+        "panorama_unet_calls": 24,
+        "seconds": {
+          "synchronized_panorama": 12.633093814365566,
+          "single_rgbd_lift": 4.255249445326626,
+          "matched_route": 16.89020765759051
+        },
+        "measured_stage_total_seconds": 33.7785509172827,
+        "peak_device_bytes": 17410228224,
+        "anchor_sha256": "476cf9c878cb677a317701454f9c9f0e9e04c2dca91b0887e5bc9d84d0fdd95f",
+        "world_sha256": "e07a56e709cfe98a4968a705b43bcef77530ada1a1712748c8aa4a919df4a7b0"
+      },
+      "learned-crop": {
+        "panorama_unet_calls": 12,
+        "seconds": {
+          "synchronized_panorama": 11.026622738689184,
+          "single_rgbd_lift": 4.634287815541029,
+          "matched_route": 15.893100819550455
+        },
+        "measured_stage_total_seconds": 31.554011373780668,
+        "peak_device_bytes": 17431199744,
+        "anchor_sha256": "476cf9c878cb677a317701454f9c9f0e9e04c2dca91b0887e5bc9d84d0fdd95f",
+        "world_sha256": "328262930c5fd31271af2ce618046232e337058dfdc25a5ddb1e4b08b995ffc4"
+      }
+    },
+    "anime-indigo-lane": {
+      "native25": {
+        "panorama_unet_calls": 50,
+        "seconds": {
+          "synchronized_panorama": 14.688582569360733,
+          "single_rgbd_lift": 3.665898187085986,
+          "matched_route": 15.931189842522144
+        },
+        "measured_stage_total_seconds": 34.28567059896886,
+        "peak_device_bytes": 17410228224,
+        "anchor_sha256": "b92f34121fc8d2a92d76b471496c2dacd10fe99c0b6581877278250d7d17a5d0",
+        "world_sha256": "1efb389cc35e5b693f7200591463e1a611daf8af3e418996274184b57ed08dc1"
+      },
+      "karras12": {
+        "panorama_unet_calls": 24,
+        "seconds": {
+          "synchronized_panorama": 11.452071629464626,
+          "single_rgbd_lift": 3.6897415835410357,
+          "matched_route": 16.596635037101805
+        },
+        "measured_stage_total_seconds": 31.738448250107467,
+        "peak_device_bytes": 17410228224,
+        "anchor_sha256": "b92f34121fc8d2a92d76b471496c2dacd10fe99c0b6581877278250d7d17a5d0",
+        "world_sha256": "cede1560dc89f368e21f5152bd35260dbf4581205ced4b796c0d4bc1c084474e"
+      },
+      "learned-crop": {
+        "panorama_unet_calls": 12,
+        "seconds": {
+          "synchronized_panorama": 12.861561609432101,
+          "single_rgbd_lift": 4.28153819590807,
+          "matched_route": 16.44661912508309
+        },
+        "measured_stage_total_seconds": 33.58971893042326,
+        "peak_device_bytes": 17431199744,
+        "anchor_sha256": "b92f34121fc8d2a92d76b471496c2dacd10fe99c0b6581877278250d7d17a5d0",
+        "world_sha256": "4b003d711a2a70fe48f5374def07b987e5f98a3d6bd2156b9ba342d6a610b5de"
+      }
+    },
+    "meadow": {
+      "native25": {
+        "panorama_unet_calls": 50,
+        "seconds": {
+          "synchronized_panorama": 16.238810785114765,
+          "single_rgbd_lift": 4.421943498775363,
+          "matched_route": 16.169359338469803
+        },
+        "measured_stage_total_seconds": 36.83011362235993,
+        "peak_device_bytes": 17410228224,
+        "anchor_sha256": "18f0b89f1bd355fdd9bdae5d3d7bddae71a923aa7b4b9f676c13ec8284baf2db",
+        "world_sha256": "015d95e616bdb463cbad2911ed326312d6d44d93ce79679b445617634fca2354"
+      },
+      "karras12": {
+        "panorama_unet_calls": 24,
+        "seconds": {
+          "synchronized_panorama": 12.300290513783693,
+          "single_rgbd_lift": 4.624753047712147,
+          "matched_route": 16.061142937280238
+        },
+        "measured_stage_total_seconds": 32.98618649877608,
+        "peak_device_bytes": 17410228224,
+        "anchor_sha256": "18f0b89f1bd355fdd9bdae5d3d7bddae71a923aa7b4b9f676c13ec8284baf2db",
+        "world_sha256": "08b56e9e5be8acefac23ed242adc697ec1cf8ade35187942701a3d11112e3afd"
+      },
+      "learned-crop": {
+        "panorama_unet_calls": 12,
+        "seconds": {
+          "synchronized_panorama": 10.954662835225463,
+          "single_rgbd_lift": 4.377404128201306,
+          "matched_route": 16.659864919260144
+        },
+        "measured_stage_total_seconds": 31.991931882686913,
+        "peak_device_bytes": 17431199744,
+        "anchor_sha256": "18f0b89f1bd355fdd9bdae5d3d7bddae71a923aa7b4b9f676c13ec8284baf2db",
+        "world_sha256": "cc0cfbc68cfd407f6c4605eae86fd8224403ed007c2a4d2782024f5bfd14df5a"
+      }
+    }
+  }
+}

@@ -173,18 +173,119 @@ def lcm_training_figure(report, output):
     save(fig, output / "lcm-training.png")
 
 
+def grouped_scene_bars(ax, scenes, series, title, ylabel, *, label_format="{:.1f}"):
+    positions = np.arange(len(scenes))
+    width = .72 / len(series)
+    for index, (label, color, values) in enumerate(series):
+        columns = ax.bar(positions + (index - (len(series) - 1) / 2) * width,
+                         values, width * .9, label=label, color=color)
+        ax.bar_label(columns, labels=[label_format.format(value) for value in values], padding=3, fontsize=9)
+    ax.set_xticks(positions, [SCENE_LABELS[name] for name in scenes])
+    ax.set_title(title, loc="left", fontweight="semibold")
+    ax.set_ylabel(ylabel)
+    ax.margins(y=.22)
+    ax.set_axisbelow(True)
+    ax.grid(axis="y", alpha=.23)
+
+
+def original_canvas_figure(timing, demo, output):
+    scenes = list(SCENE_LABELS)
+    by_name = {row["scene"]: row["metrics"] for row in demo["scenes"]}
+    cases = (("native25", "Submitted 25", COLORS["native"]),
+             ("karras12", "Karras 12", COLORS["distilled6"]),
+             ("learned-crop", "Learned crop 6", COLORS["masked6"]))
+    fig, ax = plt.subplots(2, 2, figsize=(12, 7), layout="constrained")
+    fig.suptitle("FastGen on the original 1,792 × 768 canvas", fontweight="bold")
+    for panel, title, get_time in (
+        (ax[0, 0], "Anchor and shared panorama", lambda row: row["seconds"]["synchronized_panorama"]),
+        (ax[0, 1], "Measured generation stages", lambda row: row["measured_stage_total_seconds"]),
+    ):
+        grouped_scene_bars(panel, scenes, [(label, color, [get_time(timing["scenes"][scene][case])
+                                                           for scene in scenes]) for case, label, color in cases],
+                           title, "Time (s)")
+    grouped_scene_bars(
+        ax[1, 0], scenes,
+        [(label, color, [100 * by_name[scene][case]["views"]["return"]["depth_absrel"] for scene in scenes])
+         for case, label, color in cases[1:]],
+        "Depth at the return camera", "AbsRel vs 19-step output (%)", label_format="{:.2f}",
+    )
+    ax[1, 0].axhline(5, color="#343E50", linestyle="--", linewidth=1.1)
+    ax[1, 0].annotate("5% benchmark", (2.43, 5), xytext=(0, 4), textcoords="offset points",
+                    ha="right", fontsize=8)
+    ax[1, 0].set_xlim(-.55, 2.48)
+    calls = [timing["scenes"][scenes[0]][case]["panorama_unet_calls"] for case, _, _ in cases]
+    bars = ax[1, 1].bar([case[1] for case in cases], calls, color=[case[2] for case in cases], width=.48)
+    ax[1, 1].bar_label(bars, padding=3)
+    ax[1, 1].set_title("Shared panorama computation", loc="left", fontweight="semibold")
+    ax[1, 1].set_ylabel("U-Net calls per panorama")
+    ax[1, 1].margins(y=.22)
+    ax[1, 1].set_axisbelow(True)
+    ax[1, 1].grid(axis="y", alpha=.23)
+    handles, labels = ax[0, 0].get_legend_handles_labels()
+    fig.legend(handles, labels, loc="outside lower center", ncols=3)
+    save(fig, output / "flat-fastgen.png")
+
+
+def motion_overview_figure(published, summary, output):
+    scenes = list(SCENE_LABELS)
+    original = [published["scenes"][scene] for scene in scenes]
+    extended = [summary["scenes"][scene]["conditions"]["native"] for scene in scenes]
+    fig, ax = plt.subplots(2, 2, figsize=(12, 7), layout="constrained")
+    fig.suptitle("Wider camera motion and shape preservation", fontweight="bold")
+
+    for panel, axis, units in ((ax[0, 0], "yaw", "Yaw in either direction (°)"),
+                               (ax[0, 1], "forward", "Forward movement (m)")):
+        field = "original_yaw_deg" if axis == "yaw" else "original_forward_m"
+        grouped_scene_bars(
+            panel, scenes,
+            [("Original", COLORS["native"], [row[field] for row in original]),
+             ("Wider-motion", COLORS["distilled6"],
+              [row["motion_envelope"][axis]["envelope"]["0.01"] for row in extended])],
+            "Rotation envelope" if axis == "yaw" else "Forward envelope",
+            units, label_format="{:.0f}",
+        )
+    ax[0, 1].annotate("Sweep ends at 12 m", (.98, .96), xycoords="axes fraction",
+                      va="top", ha="right", fontsize=9)
+    grouped_scene_bars(
+        ax[1, 0], scenes,
+        [("Original", COLORS["native"], [row["original_wide_min_coverage_pct"] for row in original]),
+         ("Wider-motion", COLORS["distilled6"], [100 * row["coverage"]["wide"]["min_support"] for row in extended])],
+        "Worst frame, 361-frame wide tour", "Supported pixels (%)",
+    )
+    grouped_scene_bars(
+        ax[1, 1], scenes,
+        [("Initial depth shift", COLORS["masked6"], [row["depth_stretch_early"] for row in original]),
+         ("Shape-preserving shift", COLORS["distilled6"], [row["depth_stretch_final"] for row in original])],
+        "Depth-axis stretch on the same RGB", "Upper-decile stretch (×)",
+    )
+    ax[1, 1].legend(loc="upper right", fontsize=8)
+    handles, labels = ax[0, 0].get_legend_handles_labels()
+    fig.legend(handles, labels, loc="outside lower center", ncols=2)
+    save(fig, output / "motion-and-geometry.png")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--summary", type=Path)
     parser.add_argument("--training", type=Path)
     parser.add_argument("--lcm-training", type=Path)
     parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--flat-demo", type=Path)
+    parser.add_argument("--flat-timing", type=Path)
+    parser.add_argument("--motion-inputs", type=Path)
     args = parser.parse_args()
-    if args.summary is None and args.training is None and args.lcm_training is None:
-        parser.error("Supply a wider-motion comparison or training record.")
+    if not any((args.summary, args.training, args.lcm_training, args.flat_timing)):
+        parser.error("Supply comparison, training or original-canvas timing data.")
+    if bool(args.flat_timing) != bool(args.flat_demo) or (args.motion_inputs and not args.summary):
+        parser.error("Pair the original-canvas timing with its demo, and the motion inputs with a wider summary.")
     args.output.mkdir(parents=True, exist_ok=True)
     if args.summary:
-        inference_figures(read(args.summary), args.output)
+        summary = read(args.summary)
+        inference_figures(summary, args.output)
+        if args.motion_inputs:
+            motion_overview_figure(read(args.motion_inputs), summary, args.output)
+    if args.flat_timing:
+        original_canvas_figure(read(args.flat_timing), read(args.flat_demo), args.output)
     if args.training:
         training_figure(read(args.training), args.output)
     if args.lcm_training:

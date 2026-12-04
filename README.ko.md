@@ -4,6 +4,8 @@
 
 [English](README.md) · [제출용 코드·데이터 ZIP](submission/CreativeGen-source-data.zip) · [묶음 구성](submission/README.md#source-and-data-package) · [재현 방법](submission/README.md#reproduce-on-kcloud) · [FastGen 결과](submission/experiments/fast_gen/README.md) · [카메라 이동 범위 확장](docs/wider-motion.md)
 
+**메인 결과는 3D 장면의 카메라 이동 범위 확장입니다.** 세 장면의 회전 한계는 ±15°에서 ±50°로 늘었습니다. FastGen은 기존 평면 12스텝과 넓은 원통 6스텝을 대표 비교로 제공합니다. [범위·형태 보존 그래프와 FastGen 영상](docs/results.md)
+
 ## 대표작 12초 투어
 
 | 지브리풍 차밭 마을 | 일본 애니풍 골목 |

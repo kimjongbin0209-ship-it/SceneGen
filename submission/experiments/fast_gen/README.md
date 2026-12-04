@@ -16,6 +16,8 @@ CreativeGen의 `submission/final` 커밋 `b3ee82c`를 기반으로 한다. SDXL 
 | 6 Euler LoRA, 편집 영역 전체 재확산 | 28.58 dB | 4.05% / 12.64% | 6/8 | 12 / 45 |
 | 6 Euler LoRA, 학습 crop | 28.35 dB | 3.94% / 12.19% | 7/8 | 12 / 45 |
 
+대표 가속은 기존 캔버스의 12스텝 Karras와 넓은 캔버스의 6스텝 종점 증류입니다. 기존 캔버스의 같은 실행에서 25 → 12스텝은 파노라마 호출 50 → 24회, 앵커·파노라마 15.07 → 12.13초였습니다. [기존 캔버스 그래프](../../../docs/media/wider-motion/flat-fastgen.png) · [두 대표 영상과 계측 구간](../../../docs/results.md)
+
 ### 제출 장면의 같은 카메라 데모
 
 영상은 왼쪽부터 제출 25스텝, 12스텝 Karras, 6스텝 학습 crop이다. 97프레임 비교 경로와 289프레임 전진 경로를 각각 기록했다. [시드·카메라·전체 시간](results/error-roi/demo/summary.json)
