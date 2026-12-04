@@ -1,0 +1,145 @@
+{
+  "revision": "61f9fe90ff7fffb6c5a85c5c7694f7e0682d7ce1",
+  "weight_and_video_reference_revision": "b19df14610ce0c96074ecefa3a5593ae39533b78",
+  "premise": "Fresh Git archive with packaged team weights on KCLOUD",
+  "gpu": "GRID A100D-20C",
+  "runtime": {
+    "pytorch": "2.6.0+cu124",
+    "cuda": "12.4"
+  },
+  "build_sha256": "9066ab92adaef118672f533d1eb71936dc9b21ead78c39a0167fcae27c902cbb",
+  "camera_sha256": "138f03754a6cd754ce2d21c7b148f50121980c28993a5a933fce65afe144d9f0",
+  "synchronized_scene_sha256": "8068f9672a75020a8eb489d143320d97c9530a94a63e682617cebffd9a102662",
+  "source_files_sha256": "daf3ea8cb4b06f98ef0ba7ea78f48d9907b6e41f8bb4c24ac402268384ecfe24",
+  "verified_input_files": 110,
+  "trained_weight_sha256": {
+    "six-step-mse-rgb.safetensors": "b0d0b9f8ce5060dab6d4113a99d964ffe4172d55d6b3184a54d8f6e310ef57ce",
+    "roi-error-predictor.safetensors": "c9a787713c497bd9171d065b3740876db4e6c39fe8eda4ab6009118f199e3a47"
+  },
+  "rows": {
+    "ghibli-tea-valley": {
+      "native25": {
+        "shared_steps": 25,
+        "anchor_sha256": "476cf9c878cb677a317701454f9c9f0e9e04c2dca91b0887e5bc9d84d0fdd95f",
+        "panorama_sha256": "8fdb0e1244de436222ec449b117b062e65dd85daa8b7e2d0f1c276115580bdc2",
+        "world_sha256": "f2de496f3b310dd9c778d2ae51d2db492ef7a1007f4d76d30dc501aee8ecd4e0",
+        "tour_frames": 97,
+        "tour_bytes_match": true,
+        "forward_frames": 289,
+        "forward_bytes_match": true,
+        "forward_sha256": "21905f99533e0b218f25b7c5472dd499ee062939a433aa5566c201320eeb63d7",
+        "peak_bytes": 17410228224,
+        "forward_render_seconds": 26.737432560883462
+      },
+      "karras12": {
+        "shared_steps": 12,
+        "anchor_sha256": "476cf9c878cb677a317701454f9c9f0e9e04c2dca91b0887e5bc9d84d0fdd95f",
+        "panorama_sha256": "49ff0a14e2fb17c00b5ef2207f17ac861ea371c03a2e52b1d74bf272dd6d552e",
+        "world_sha256": "e07a56e709cfe98a4968a705b43bcef77530ada1a1712748c8aa4a919df4a7b0",
+        "tour_frames": 97,
+        "tour_bytes_match": true,
+        "forward_frames": 289,
+        "forward_bytes_match": true,
+        "forward_sha256": "538a3df30a49b6ce1a546a53dd38ad5ec4a821235beaed3ddd82e7abff9794f3",
+        "peak_bytes": 17410228224,
+        "forward_render_seconds": 29.306985233910382
+      },
+      "learned-crop": {
+        "shared_steps": 6,
+        "anchor_sha256": "476cf9c878cb677a317701454f9c9f0e9e04c2dca91b0887e5bc9d84d0fdd95f",
+        "panorama_sha256": "7ed1f1fabc7737d0fee80ed325a521287f2a8b37c89da2a1d085802394d075a4",
+        "world_sha256": "328262930c5fd31271af2ce618046232e337058dfdc25a5ddb1e4b08b995ffc4",
+        "tour_frames": 97,
+        "tour_bytes_match": true,
+        "forward_frames": 289,
+        "forward_bytes_match": true,
+        "forward_sha256": "a1b0318c20b8319366d367e4670d0108f5ec9c01cec964be4cfe9688fd9d0457",
+        "peak_bytes": 17431199744,
+        "forward_render_seconds": 29.177237986586988
+      }
+    },
+    "anime-indigo-lane": {
+      "native25": {
+        "shared_steps": 25,
+        "anchor_sha256": "b92f34121fc8d2a92d76b471496c2dacd10fe99c0b6581877278250d7d17a5d0",
+        "panorama_sha256": "83f735c426f6a505a8289f8d3d1d616cbd0d1c0b25628ab187e3c92b7d7097e5",
+        "world_sha256": "1efb389cc35e5b693f7200591463e1a611daf8af3e418996274184b57ed08dc1",
+        "tour_frames": 97,
+        "tour_bytes_match": true,
+        "forward_frames": 289,
+        "forward_bytes_match": true,
+        "forward_sha256": "c560d2979d830cd549927f12e0ea5e7f840e2d9ce7e5aee4ef275446e571e109",
+        "peak_bytes": 17410228224,
+        "forward_render_seconds": 28.869698242284358
+      },
+      "karras12": {
+        "shared_steps": 12,
+        "anchor_sha256": "b92f34121fc8d2a92d76b471496c2dacd10fe99c0b6581877278250d7d17a5d0",
+        "panorama_sha256": "b9fa54fea67e682b053dacc44f109705967a876bc62be41efb54a00f5abdb4d5",
+        "world_sha256": "cede1560dc89f368e21f5152bd35260dbf4581205ced4b796c0d4bc1c084474e",
+        "tour_frames": 97,
+        "tour_bytes_match": true,
+        "forward_frames": 289,
+        "forward_bytes_match": true,
+        "forward_sha256": "89ef8aa3eca167766b52130474c875033747bb37cd5e6a1f7e38ddd8a346d912",
+        "peak_bytes": 17410228224,
+        "forward_render_seconds": 27.86327752377838
+      },
+      "learned-crop": {
+        "shared_steps": 6,
+        "anchor_sha256": "b92f34121fc8d2a92d76b471496c2dacd10fe99c0b6581877278250d7d17a5d0",
+        "panorama_sha256": "b63eef841ad3d6d1a22fb0c6c22a966f5b15d3149bb8250629ecb52375d7cff5",
+        "world_sha256": "4b003d711a2a70fe48f5374def07b987e5f98a3d6bd2156b9ba342d6a610b5de",
+        "tour_frames": 97,
+        "tour_bytes_match": true,
+        "forward_frames": 289,
+        "forward_bytes_match": true,
+        "forward_sha256": "7ac811b3222b1fe5d135bbeb4dd5670031f2d3875b44e7be87e9f4f8f5c889a5",
+        "peak_bytes": 17431199744,
+        "forward_render_seconds": 29.61411021091044
+      }
+    },
+    "meadow": {
+      "native25": {
+        "shared_steps": 25,
+        "anchor_sha256": "18f0b89f1bd355fdd9bdae5d3d7bddae71a923aa7b4b9f676c13ec8284baf2db",
+        "panorama_sha256": "a435d139f28a857ee2a38548fb4a6c5da501229ad2efdf0651ab0121f4b830ca",
+        "world_sha256": "015d95e616bdb463cbad2911ed326312d6d44d93ce79679b445617634fca2354",
+        "tour_frames": 97,
+        "tour_bytes_match": true,
+        "forward_frames": 289,
+        "forward_bytes_match": true,
+        "forward_sha256": "90ae3f0d9dc338833b3b6b87bbebde6efd34db94ad225d9a79ec42683cf5b505",
+        "peak_bytes": 17410228224,
+        "forward_render_seconds": 27.67690373491496
+      },
+      "karras12": {
+        "shared_steps": 12,
+        "anchor_sha256": "18f0b89f1bd355fdd9bdae5d3d7bddae71a923aa7b4b9f676c13ec8284baf2db",
+        "panorama_sha256": "fd943b7cc042589c65ac52abe26ae80f3b6aa3aa9d37291328bd7a27fe288bfe",
+        "world_sha256": "08b56e9e5be8acefac23ed242adc697ec1cf8ade35187942701a3d11112e3afd",
+        "tour_frames": 97,
+        "tour_bytes_match": true,
+        "forward_frames": 289,
+        "forward_bytes_match": true,
+        "forward_sha256": "2f58187b612a469c9af9e7266e907c1d816e948412fb75d0caa71aff4fa596f5",
+        "peak_bytes": 17410228224,
+        "forward_render_seconds": 26.594496708363295
+      },
+      "learned-crop": {
+        "shared_steps": 6,
+        "anchor_sha256": "18f0b89f1bd355fdd9bdae5d3d7bddae71a923aa7b4b9f676c13ec8284baf2db",
+        "panorama_sha256": "c1724e9ba90a2643c1d4a6d8e45a3d2135ec8ebbfda9b2e22c2558ab2801be9c",
+        "world_sha256": "cc0cfbc68cfd407f6c4605eae86fd8224403ed007c2a4d2782024f5bfd14df5a",
+        "tour_frames": 97,
+        "tour_bytes_match": true,
+        "forward_frames": 289,
+        "forward_bytes_match": true,
+        "forward_sha256": "688c06de1ae68c532f4507eb8289fb27ac0a74e5ebd850cc06d85ea635d4ee83",
+        "peak_bytes": 17431199744,
+        "forward_render_seconds": 27.69091293029487
+      }
+    }
+  },
+  "status": "passed"
+}
