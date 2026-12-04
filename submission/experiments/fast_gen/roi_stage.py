@@ -25,7 +25,10 @@ def instrument(native, steps, output, *, teacher_indices, solver, adapter, recor
                            record_latents=record_latents, masked_restart=masked_restart):
         original = native.outpaint
 
-        def outpaint(pipe, scene, settings, guide, exact):
+        def outpaint(pipe, scene, settings, guide, exact, outside=None):
+            if (tuple(settings.get("tiles", (2, 1))) != (2, 1)
+                    or not isinstance(settings["tile_px"], int) or outside is not None):
+                raise ValueError("This terminal ROI policy requires the original two horizontal crops and uniform strength.")
             model = load_predictor(model_path, "cuda") if model_path else None
             return crop_terminal(native, original, pipe, scene, settings, guide, exact, output, model, model_path,
                                  mode, small=mode != FULL)

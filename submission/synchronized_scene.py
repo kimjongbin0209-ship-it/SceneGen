@@ -146,21 +146,25 @@ def overlap_disagreement(grid, estimates):
     return torch.stack(values).mean()
 
 
-def start_steps(settings, exact, outside, scale, device):
-    """Per-latent first denoising step (soft strength, as in Differential Diffusion).
+def latent_strength(settings, exact, outside, scale, device):
+    """Per-latent denoising strength (as in Differential Diffusion).
 
     Pixels of the editable rim and the near guide start at the configured strength.
     With `far_strength`, the strength ramps up with the distance outside the anchor over
     `far_ramp_px`, so far guide pixels (long reflections, flat blurs) start from noise.
     """
-    steps = settings["steps"]
     strength = np.full(exact.shape, settings["strength"], "f4")
     if "far_strength" in settings:
         low, high = settings["far_ramp_px"]
         ramp = smoothstep((outside-low)/(high-low))
         strength += (settings["far_strength"]-settings["strength"])*ramp.astype("f4")
     strength = torch.from_numpy(strength).to(device)[None, None]
-    strength = torch.nn.functional.max_pool2d(strength, scale, scale)
+    return torch.nn.functional.max_pool2d(strength, scale, scale)
+
+
+def start_steps(settings, exact, outside, scale, device):
+    steps = settings["steps"]
+    strength = latent_strength(settings, exact, outside, scale, device)
     begin = steps-torch.clamp(torch.round(steps*strength), min=1)
     return begin.to(torch.int64)
 

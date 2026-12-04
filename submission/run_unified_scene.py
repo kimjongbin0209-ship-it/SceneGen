@@ -102,10 +102,13 @@ def main():
     for key in ("input", "sdxl", "depth", "output"):
         parser.add_argument("--"+key, required=True, type=Path)
     parser.add_argument("--scene", action="append")
+    parser.add_argument("--canvas", type=Path, help="Optional synchronized canvas JSON overrides.")
     parser.add_argument("--mode", choices=("synchronized", "independent"), default="synchronized")
     parser.add_argument("--python-bootstrap", type=Path,
                         help="Optional Python bootstrap for a preloaded CUDA renderer.")
     args = parser.parse_args()
+    if args.canvas and args.mode != "synchronized":
+        parser.error("--canvas requires synchronized mode.")
     data = json.loads(args.input.read_text(encoding="utf-8"))
     names = args.scene if args.scene else list(data["scenes"])
     if len(set(names)) != len(names) or any(name not in data["scenes"] for name in names):
@@ -119,11 +122,12 @@ def main():
         if args.mode == "independent":
             run(name, data["scenes"][name], data, args.sdxl.resolve(), args.depth.resolve(), directory, launcher)
             continue
-        subprocess.run(
-            [*launcher, str(scripts/"synchronized_scene.py"), "--input", str(args.input.resolve()),
-             "--scene", name, "--sdxl", str(args.sdxl.resolve()), "--depth", str(args.depth.resolve()),
-             "--output", str(directory)], check=True,
-        )
+        command = [*launcher, str(scripts/"synchronized_scene.py"), "--input", str(args.input.resolve()),
+                   "--scene", name, "--sdxl", str(args.sdxl.resolve()), "--depth", str(args.depth.resolve()),
+                   "--output", str(directory)]
+        if args.canvas:
+            command.extend(("--canvas", str(args.canvas.resolve(strict=True))))
+        subprocess.run(command, check=True)
         subprocess.run(
             [*launcher, str(scripts/"export_splats.py"), str(directory/"world.npz"),
              str(directory/"scene.ply"), "--include-background"], check=True,

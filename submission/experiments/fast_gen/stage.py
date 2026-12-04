@@ -5,6 +5,7 @@ from functools import wraps
 import hashlib
 import importlib
 import json
+from math import prod
 import os
 from pathlib import Path
 import runpy
@@ -173,7 +174,24 @@ def instrument(stage, steps, output, *, teacher_indices=None, solver="euler", tr
             hook.remove()
 
     @wraps(native)
-    def outpaint(pipe, scene, settings, guide, exact):
+    def outpaint(pipe, scene, settings, guide, exact, outside=None):
+        tiles = tuple(settings.get("tiles", (2, 1)))
+        calls_per_update = prod(tiles)
+        if is_lcm and (tiles != (2, 1) or not isinstance(settings["tile_px"], int) or outside is not None):
+            raise ValueError("LCM sampling uses the original two horizontal crops and uniform strength.")
+
+        scale = pipe.vae_scale_factor
+        strength = settings["strength"]
+        if outside is not None:
+            # Match the native loop's earliest editable latent, including the distance ramp.
+            cell_strength = stage.latent_strength(settings, exact, outside, scale, "cpu")
+            edit_cells = torch.nn.functional.max_pool2d(
+                torch.from_numpy((~exact).astype("f4"))[None, None], scale, scale,
+            ) > 0
+            strength = float(cell_strength[edit_cells].max())
+        nominal = round(steps / strength)
+        if round(nominal * strength) != steps:
+            raise ValueError(f"The native strength {strength} cannot slice to {steps} steps.")
         adapter_sha256 = None
         prefix_sha256 = None
         if adapter is not None:
@@ -184,35 +202,33 @@ def instrument(stage, steps, output, *, teacher_indices=None, solver="euler", tr
             adapter_sha256 = checksum(Path(adapter))
             if prefix_adapter is not None:
                 prefix_sha256 = checksum(Path(prefix_adapter))
-        strength = settings["strength"]
-        nominal = round(steps / strength)
-        if round(nominal * strength) != steps:
-            raise ValueError(f"The native strength {strength} cannot slice to {steps} steps.")
         height, width = exact.shape
-        scale = pipe.vae_scale_factor
         shape = (1, pipe.vae.config.latent_channels, height // scale, width // scale)
         noise = torch.randn(shape, generator=torch.Generator("cpu").manual_seed(settings["seed"]),
                             dtype=torch.float32)
         stats = {
             "nominal_steps": nominal, "effective_steps": steps, "unet_calls": 0, "seed": settings["seed"],
-            "condition_samples": 0,
+            "condition_samples": 0, "tiles_per_update": calls_per_update,
             "anchor_unet_calls": anchor_calls,
             "adapter_sha256": adapter_sha256,
             "solver": solver, "solver_orders": [], "teacher_indices": teacher_indices,
-            "strength": strength, "guidance": settings["guidance"], "tile_px": settings["tile_px"],
+            "strength": settings["strength"], "max_edit_strength": strength, "guidance": settings["guidance"], "tile_px": settings["tile_px"],
             "guide_sha256": digest(guide), "protected_mask_sha256": digest(exact),
             "protected_pixels": int(exact.sum()), "initial_noise_sha256": digest(noise.numpy()),
             "first_crop_unet_inputs_sha256": [],
         }
 
+        if outside is not None:
+            stats["outside_distance_sha256"] = digest(outside)
+
         def count(_module, args):
-            if prefix_adapter is not None and stats["unet_calls"] == 2:
+            if prefix_adapter is not None and stats["unet_calls"] == calls_per_update:
                 for layer in adapters.values():
                     layer.mode = "online"
                 stats["prefix_unet_calls"] = stats["unet_calls"]
             stats["unet_calls"] += 1
             stats["condition_samples"] += args[0].shape[0]
-            if stats["unet_calls"] <= 2:
+            if stats["unet_calls"] <= calls_per_update:
                 stats["first_crop_unet_inputs_sha256"].append(digest(args[0].detach().cpu().numpy()))
 
         captured = []
@@ -251,7 +267,11 @@ def instrument(stage, steps, output, *, teacher_indices=None, solver="euler", tr
                     stats, noise, renoise_bank, distilled=solver == "lcm-distilled",
                 )
             else:
-                rgb, summary = native(pipe, scene, active_settings, guide, exact)
+                # Older pinned archives expose the five-argument sampler.
+                native_args = (pipe, scene, active_settings, guide, exact)
+                if outside is not None:
+                    native_args += (outside,)
+                rgb, summary = native(*native_args)
             gpu_end.record()
             torch.cuda.synchronize()
             stats["outpaint_seconds"] = perf_counter() - start
@@ -260,13 +280,14 @@ def instrument(stage, steps, output, *, teacher_indices=None, solver="euler", tr
             hook.remove()
             stage.EulerDiscreteScheduler = native_scheduler
         measured_updates = stats["lcm_updates"] if is_lcm else len(stats["solver_orders"])
-        if summary["steps"] != steps or stats["unet_calls"] != steps * 2 or measured_updates != steps:
-            raise RuntimeError(f"The native shared denoiser did not run {steps} updates and {steps * 2} calls.")
+        expected_calls = steps * calls_per_update
+        if summary["steps"] != steps or stats["unet_calls"] != expected_calls or measured_updates != steps:
+            raise RuntimeError(f"The native shared denoiser did not run {steps} updates and {expected_calls} calls.")
         if is_lcm and len(stats["renoise_sha256"]) != steps - 1:
             raise RuntimeError("LCM must re-noise once per nonfinal update.")
         if prefix_adapter is not None:
-            if stats.get("prefix_unet_calls") != 2:
-                raise RuntimeError("The first-step adapter must cover exactly two crop calls.")
+            if stats.get("prefix_unet_calls") != calls_per_update:
+                raise RuntimeError("The first-step adapter must cover every crop in the first update.")
             stats["prefix_adapter_sha256"] = prefix_sha256
         if capture_index is not None:
             latent, = captured

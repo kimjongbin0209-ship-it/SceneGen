@@ -45,6 +45,9 @@ def run_scene(args, scene, steps):
                "--input", str(args.input or args.source / "inputs" / "unified-scene.json"), "--scene", scene,
                "--sdxl", str(args.sdxl), "--depth", str(args.depth), "--output", str(directory),
                "--python-bootstrap", str(stage_entry)]
+    canvas = getattr(args, "canvas", None)
+    if canvas is not None:
+        command.extend(("--canvas", str(canvas)))
     print(f"{scene} · {steps} shared updates · {directory}", flush=True)
     with (directory / "pipeline.log").open("w", encoding="utf-8") as log:
         started = perf_counter()
@@ -59,8 +62,8 @@ def run_scene(args, scene, steps):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    for name in ("source", "sdxl", "depth", "output", "cuda-bootstrap", "input"):
-        parser.add_argument("--" + name, required=name not in {"cuda-bootstrap", "input"},
+    for name in ("source", "sdxl", "depth", "output", "cuda-bootstrap", "input", "canvas"):
+        parser.add_argument("--" + name, required=name not in {"cuda-bootstrap", "input", "canvas"},
                             type=lambda value: Path(value).resolve())
     parser.add_argument("--scene", action="append")
     parser.add_argument("--steps", action="append", type=int, choices=(2, 3, 4, 6, 8, 12, 19, 25, 40))
@@ -76,6 +79,10 @@ def main():
     parser.add_argument("--roi-mode", choices=("geometry-crop", "learned-crop", "learned-full"))
     parser.add_argument("--roi-weights", type=lambda value: Path(value).resolve())
     args = parser.parse_args()
+    if args.canvas is not None and not args.canvas.is_file():
+        parser.error("Pass an existing --canvas JSON file.")
+    if args.canvas and args.depth_backend != "da2":
+        parser.error("Canvas overrides use the DA2 depth path.")
     if args.adapter is not None and not args.adapter.is_file():
         parser.error("The team-trained adapter file does not exist.")
     if args.prefix_adapter is not None and (args.adapter is None or not args.prefix_adapter.is_file()

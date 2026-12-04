@@ -19,7 +19,7 @@ from PIL import Image
 import torch
 from diffusers import StableDiffusionXLInpaintPipeline
 
-from reconstruction.cuda import Renderer
+from reconstruction.cuda import BUDGET_BYTES, MemoryBudget, Renderer
 from reconstruction.depth import MetricDepth
 from reconstruction.geometry import camera_at, surface
 from reconstruction.masks import expand, reflect_boundary, smoothstep
@@ -89,38 +89,50 @@ def main():
 
     primary, background = layers(args.world)
     renderer = Renderer(160)
-    pipe = load_pipeline(args.sdxl, "cuda")
-    painter = StableDiffusionXLInpaintPipeline(**pipe.components, add_watermarker=False)
-    depth = MetricDepth("Outdoor", "cuda", args.depth, size="Small")
+    meter = MemoryBudget(BUDGET_BYTES)
+    with meter, meter.measure("disocclusion_fill"):
+        pipe = load_pipeline(args.sdxl, "cuda")
+        painter = StableDiffusionXLInpaintPipeline(**pipe.components, add_watermarker=False)
+        depth = MetricDepth("Outdoor", "cuda", args.depth, size="Small")
 
-    records, panels = [], []
-    for k, pose in enumerate(args.pose or DEFAULT_POSES):
-        camera = camera_at(*pose, size=SIZE)
-        view, _ = observe(renderer, primary, background, camera)
-        hole = expand(~view.supported, 4)
-        record = {"pose": list(pose), "hole_before": float((~view.supported).mean()), "edited": float(hole.mean())}
-        if (~view.supported).mean() < args.min_hole:
-            record["skipped"] = True
+        calls = 0
+
+        def count_unet(_module, _args):
+            nonlocal calls
+            calls += 1
+
+        hook = painter.unet.register_forward_pre_hook(count_unet)
+        records, panels = [], []
+        for k, pose in enumerate(args.pose or DEFAULT_POSES):
+            camera = camera_at(*pose, size=SIZE)
+            view, _ = observe(renderer, primary, background, camera)
+            hole = expand(~view.supported, 4)
+            record = {"pose": list(pose), "hole_before": float((~view.supported).mean()), "edited": float(hole.mean())}
+            if (~view.supported).mean() < args.min_hole:
+                record["skipped"] = True
+                records.append(record)
+                print(pose, "skipped", record, flush=True)
+                continue
+            guide = guide_for(view.rgb, hole)
+            prev_calls = calls
+            rgb = inpaint(painter, scene, guide, hole, args.seed+k, args.strength)
+            record["unet_calls"] = calls - prev_calls
+            estimate, _ = depth.estimate(rgb)
+            z, gain, ring = fill_depth(view.depth, view.supported, estimate, hole)
+            fill = surface(camera, rgb, z, hole, FILL_SOURCE, **args.lift)
+            background = background.append(fill)
+            after, _ = observe(renderer, primary, background, camera)
+            record |= {"hole_after": float((~after.supported).mean()), "depth_gain": gain, "ring_pixels": ring,
+                       "gaussians_added": len(fill)}
             records.append(record)
-            print(pose, "skipped", record, flush=True)
-            continue
-        guide = guide_for(view.rgb, hole)
-        rgb = inpaint(painter, scene, guide, hole, args.seed+k, args.strength)
-        estimate, _ = depth.estimate(rgb)
-        z, gain, ring = fill_depth(view.depth, view.supported, estimate, hole)
-        fill = surface(camera, rgb, z, hole, FILL_SOURCE, **args.lift)
-        background = background.append(fill)
-        after, _ = observe(renderer, primary, background, camera)
-        record |= {"hole_after": float((~after.supported).mean()), "depth_gain": gain, "ring_pixels": ring,
-                   "gaussians_added": len(fill)}
-        records.append(record)
-        print(pose, record, flush=True)
-        shown = view.rgb.copy()
-        shown[~view.supported] = (255, 0, 255)
-        label = f"{pose[0]:g},{pose[1]:g},{pose[2]:g}"
-        panels += [(f"{label} | holes {100*record['hole_before']:.1f}%", shown),
-                   (f"{label} | SDXL fill", rgb),
-                   (f"{label} | after {100*record['hole_after']:.2f}%", after.rgb)]
+            print(pose, record, flush=True)
+            shown = view.rgb.copy()
+            shown[~view.supported] = (255, 0, 255)
+            label = f"{pose[0]:g},{pose[1]:g},{pose[2]:g}"
+            panels += [(f"{label} | holes {100*record['hole_before']:.1f}%", shown),
+                       (f"{label} | SDXL fill", rgb),
+                       (f"{label} | after {100*record['hole_after']:.2f}%", after.rgb)]
+        hook.remove()
 
     checkpoint = args.output/"world.npz"
     save_layers(checkpoint, primary, background)
@@ -130,7 +142,7 @@ def main():
         "scene": args.scene, "source_world_sha256": checksum(args.world), "world_sha256": checksum(checkpoint),
         "source_code_sha256": checksum(Path(__file__)), "strength": args.strength, "seed": args.seed, "lift": args.lift,
         "depth": depth.info, "primary_gaussians": len(primary), "background_gaussians": len(background),
-        "poses": records,
+        "poses": records, "unet_calls": calls, "memory": meter.report(),
     })
 
 

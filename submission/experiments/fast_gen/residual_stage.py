@@ -65,7 +65,7 @@ def instrument(native, steps, output, *, teacher_indices, solver, record_latents
                           record_latents=record_latents, adapter=adapter):
         original_outpaint = native.outpaint
 
-        def outpaint(pipe, scene, settings, guide, exact):
+        def outpaint(pipe, scene, settings, guide, exact, outside=None):
             nonlocal encode_result, edit, noise, head, event_begin, event_end
             scale = pipe.vae_scale_factor
             edit = F.max_pool2d(torch.from_numpy((~exact).astype("f4"))[None, None].to("cuda"), scale) > 0
@@ -84,7 +84,7 @@ def instrument(native, steps, output, *, teacher_indices, solver, record_latents
                 return result
 
             with patch.object(pipe.vae, "encode", observe_encode):
-                pixels, summary = original_outpaint(pipe, scene, settings, guide, exact)
+                pixels, summary = original_outpaint(pipe, scene, settings, guide, exact, outside)
             if not measured:
                 raise ValueError("The terminal replacement was never visited.")
             terminal = measured["terminal"]
