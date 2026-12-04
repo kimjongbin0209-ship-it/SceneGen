@@ -164,7 +164,7 @@ Run this from the repository root to package the checked-out commit. The ZIP pre
 
 ```bash
 git archive --format=zip --prefix=CreativeGen/ --output=CreativeGen-source-data.zip HEAD \
-  README.md README.ko.md docs submission \
+  README.md docs submission \
   ':(exclude)submission/CreativeGen-source-data.zip' ':(exclude)submission/writeup-draft.pdf' \
   ':(exclude)submission/writeup-draft.tex' ':(exclude)submission/neurips_2026.sty'
 ```

@@ -1,0 +1,57 @@
+{
+  "evaluation_snapshot": "7c7e4cf2b48a8be0ec56912df8fdc527aee3b99f",
+  "scene": "ghibli-tea-valley",
+  "anchor_seed": 483112,
+  "panorama_seed": 483123,
+  "workflow": {
+    "run": "replay_wider_motion.py --scene ghibli-tea-valley --case native",
+    "fill_pose": [
+      -3,
+      -1,
+      -35
+    ],
+    "fill_sheet_row_one_based": 3,
+    "tour_frame_zero_based": 144
+  },
+  "forward_comparison": {
+    "source": "docs/media/wider-motion/forward-tea.jpg",
+    "forward_meters": 8,
+    "source_rows": [
+      "original flat",
+      "initial disparity shift",
+      "shape-preserving wider"
+    ]
+  },
+  "depth_shape_comparison": {
+    "source": "docs/media/wider-motion/top-tea.jpg",
+    "source_columns": [
+      "initial disparity shift",
+      "shape-preserving shift"
+    ]
+  },
+  "fastgen": {
+    "flat_forward_frame_zero_based": 100,
+    "wider_distilled_frame_zero_based": 144,
+    "same_anchor": true,
+    "same_camera_across_canvases": false
+  },
+  "input_sha256": {
+    "anchor.png": "476cf9c878cb677a317701454f9c9f0e9e04c2dca91b0887e5bc9d84d0fdd95f",
+    "inpaint-guide.png": "f2990dba05a15a087fa4d60f8a8f33c3cebbbc054c08105d48348732ce264ebb",
+    "panorama.png": "17806632177f3821492ff2fd311429c4b5227cdee52ad51c402294082118fed3",
+    "panorama-depth.png": "6090532e3bf0a0697c8090e5d0168f5e7088cd24f1352f8a49e36542188305c6",
+    "fill/fills.jpg": "23ba10bd6d99462c4f9d856ca8c89849ce01331e8ad41548ec77b3efaec651a4",
+    "wide/tour.mp4": "2721bcc6d06e6f413ff8e3e2d428e249b7a8153c39c92acba083f664048fa4e9",
+    "forward-tea.jpg": "87c45b39a8ce1832e13b7ccad9a903191040228ec525ee3f9ccd22d3c9b39a30",
+    "top-tea.jpg": "13f1c18b2d6b93bf9f37a82a7d8b41019c7ab67e0463a6c2ab655a09d88732ca",
+    "flat-karras12-frame-100.png": "e4cf7edc866cd90630cecad526551bb9ded6a963fc28bf1c4d7d00914e209de0",
+    "distilled6-frame-144.png": "64273d4f2021ba48ab5965bfe7d76ae0105dc18ac9717777aa4c67897597d71a"
+  },
+  "figure_sha256": {
+    "tea-at-eight-meters.jpg": "af0b3c610e1c253b6c14f8e96062fa854b3f4384b43f0a714c7f77a4774bf426",
+    "tea-depth-shape.jpg": "5d782f7ff3c3b10f005a1ecb65458055d52bc721fe7174e8105a2f6a182fabd4",
+    "tea-wider-tour-frame.jpg": "e8b4018fb5edea2499fff3642b27bd7199ffc57f6f569a41969ed082cbac4e83",
+    "fastgen-scenes.jpg": "006ea3a0bc79016e741d38977314cf107ed6dabd5ea9f31a1f4091ddb53c9666",
+    "workflow.png": "f3d313271334bfe5bad9a0d64e1074ead2436dcd385b6e1cfdc902832559439a"
+  }
+}
