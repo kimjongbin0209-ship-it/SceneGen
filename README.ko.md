@@ -2,7 +2,7 @@
 
 프롬프트로 만든 가우시안 장면에서 시점 간 일관성을 어느 단계에서 맞춰야 하는지 비교한 KAIST CreativeGen 프로젝트입니다. 20 GB KCLOUD vGPU 한 장으로 두 마을과 사진풍 목초지를 생성하고 렌더했습니다.
 
-[English](README.md) · [코드·데이터 묶음](submission/README.md#source-and-data-package) · [재현 방법](submission/README.md#reproduce-on-kcloud) · [FastGen 결과](submission/experiments/fast_gen/README.md)
+[English](README.md) · [제출용 코드·데이터 ZIP](submission/CreativeGen-source-data.zip) · [묶음 구성](submission/README.md#source-and-data-package) · [재현 방법](submission/README.md#reproduce-on-kcloud) · [FastGen 결과](submission/experiments/fast_gen/README.md)
 
 ## 대표작 12초 투어
 

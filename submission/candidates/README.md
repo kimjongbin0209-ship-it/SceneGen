@@ -11,4 +11,4 @@ The illustrated model workflow follows the Tea Terraces result. [Six-stage workf
 
 Indigo Lane's right turn at 5.00 s on the matched benchmark shows why the fixed-coordinate join score increases. The marked pixels cross a white wall and dark wood in the synchronized render. [Annotated benchmark frame](../figures/unified/anime-indigo-lane/join-diagnostic.jpg)
 
-[Pasture comparison](../comparison/meadow/comparison.mp4) · [Tour keyframes](../inputs/candidate-tour.json) · [NeurIPS draft](../writeup-draft.pdf) · [Project and reproduction guide](../README.md)
+[Pasture comparison](../comparison/meadow/comparison.mp4) · [Tour keyframes](../inputs/candidate-tour.json) · [Source and data package](../README.md#source-and-data-package) · [Project and reproduction guide](../README.md)

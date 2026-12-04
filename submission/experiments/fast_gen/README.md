@@ -111,6 +111,10 @@ done
 
 각 생성 폴더에 파노라마, `world.npz`, `scene.ply`, `viewer.html`, 97프레임 MP4와 실제 스케줄 기록이 남는다. `forward`에는 289프레임 MP4와 카메라·지원율 기록이 저장된다. CUDA 사전 로드가 필요한 KCLOUD 설정은 `run.py`에 기존 부트스트랩 경로를 `--cuda-bootstrap`으로 전달하고, 전진 렌더는 `python "$bootstrap" "$submission/render_candidate_tour.py" ...`로 실행한다. [검증 비교와 예상 해시](results/error-roi/demo/summary.json)
 
+### 배포 소스의 KCLOUD 재현 검증
+
+2026-12-04에 원격 커밋 `b19df14`에서 만든 소스·데이터 ZIP을 추출해 KCLOUD에서 실행했다. 처음부터 생성한 Tea Terraces, Indigo Lane, Alpine Pasture의 25스텝·12스텝·6스텝 **9건**이 기존 앵커, 파노라마, 3DGS SHA-256과 같았다. 97프레임 벤치마크와 289프레임 전진 투어의 자세도 일치했고, MP4 **18개**는 바이트 단위로 일치했다. 20 GB GRID A100D-20C의 최대 사용량은 **16.23 GiB**였다. 검증은 제공된 팀 학습 가중치로 추론과 렌더를 재실행했다. 원본 로그는 KCLOUD의 `/root/creativegen-fast-gen.keAeG6/reproduce-fast-gen.DEsOGI`에 있다. [검증 결과와 산출물 해시](results/reproduction/reproducibility.json) · [검증한 소스·입력 해시](results/reproduction/source-files.sha256)
+
 ### 학습 입력과 출처
 
 - 앵커·확장 텍스트·카메라 키프레임은 팀 입력에 포함된다. 정면 시드 `483112`와 파노라마 시드 `483123`를 세 데모에 적용했다. 제출본의 표본 선택 기록은 다섯 독립 빌드 및 네 공유 빌드를 설명한다. [원본 프롬프트·시드](../../inputs/unified-scene.json) · [전진 경로](../../inputs/candidate-tour.json) · [제출 표본 선택](../../evidence/unified/selection.json)
