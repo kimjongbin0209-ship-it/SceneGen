@@ -23,7 +23,7 @@
    - 디노이저를 건드리지 않고 캔버스만 키울 수 있습니다.
 3. **픽셀별 강도 조절** (`far_strength`, `far_ramp_px`)
    - **문제:** 캔버스를 넓히면 앵커에서 먼 곳의 반사·블러 가이드가 나쁜 초기값이 됩니다. 강도를 0.84로 고정하면 단색 덩어리와 거울 줄무늬가 남았습니다.
-   - **해결:** 앵커 바깥 거리에 따라 시작 스텝을 바꿉니다(Differential Diffusion 방식). 먼 픽셀은 순수 노이즈에서 시작합니다.
+   - **해결:** 앵커 바깥 거리에 따라 시작 스텝을 바꿉니다(Differential Diffusion 방식). 먼 픽셀은 스케줄의 가장 큰 sigma에서 시작합니다.
 4. **원통형 캔버스** (`"projection": "cylinder"`)
    - **문제:** 평면(핀홀) 캔버스는 가장자리로 갈수록 세로 범위가 줄어듭니다. 2432 px로 넓혀도 20° 회전에서 모서리에 구멍이 생겼습니다.
    - **해결:** 원통 캔버스는 모든 열의 세로 범위가 같습니다.
@@ -127,6 +127,10 @@ python motion_envelope.py --world pasture=runs/shapefill-pasture/world.npz --out
 
 `--pose`는 `=`로 붙여 써야 합니다. 띄어 쓰면 `-3,...` 같은 음수 값을 argparse가 옵션으로 읽습니다.
 넓은 투어의 핵심 위치는 장면마다 다릅니다(`inputs/wide-tour.json`의 ±35° 키프레임).
+
+## 병합 후 재현과 FastGen
+
+`submission/experiments/fast_gen/replay_wider_motion.py`에 세 장면의 캔버스 선택, 구멍을 채울 카메라 순서, 두 투어와 이동 범위 측정을 담았습니다. 2,048 × 1,024 원통 설정은 먼 픽셀의 strength 1.0으로 시작해서 공유 업데이트가 30회입니다. FastGen은 동일한 설정에서 타일 세 장을 6회씩 처리합니다. 구멍을 채우는 단계에서는 허용된 SDXL Base의 동일 가중치를 사용합니다. [재현 명령과 가속 비교](../submission/experiments/fast_gen/README.md#wider-motion-30-to-6) · [CreativeGen 모델과 입력 규정](https://generative-models.kaist.ac.kr/creativegen/#important-notes) · [Differential Diffusion](https://arxiv.org/abs/2306.00950)
 
 ## 이동 범위
 

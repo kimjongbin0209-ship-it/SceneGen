@@ -55,7 +55,7 @@ The paired videos follow the same existing 12.04-second tour. With fixed geometr
 
 ## Reproduce on KCLOUD
 
-Unpack the source and data archive and enter the `CreativeGen` directory. Use Linux, Python 3.12, one 20 GB CUDA vGPU, the CUDA 12.4 toolkit, a C++ toolchain and FFmpeg with libx264. The checkpoint helper downloads and verifies SDXL Base 1.0 and Depth Anything V2 Metric Outdoor Small.
+Unpack the source and data archive and enter the `CreativeGen/submission` directory. Use Linux, Python 3.12, one 20 GB CUDA vGPU, the CUDA 12.4 toolkit, a C++ toolchain and FFmpeg with libx264. The checkpoint helper downloads and verifies SDXL Base 1.0 and Depth Anything V2 Metric Outdoor Small.
 
 ```sh
 python3.12 -m venv .venv
@@ -88,6 +88,17 @@ done
 ```
 
 Open a generated viewer in a WebGL 2 browser or import the PLY in SuperSplat. [SuperSplat editor](https://superspl.at/editor)
+
+### Wider-motion tours
+
+The wider-motion presets retain the SDXL Base anchor and use a 2,048 × 1,024 cylindrical canvas with three synchronized crops, depth-edge snapping, shape-preserving depth shifts, and a background fill for disocclusions. Tea Terraces uses the vista preset. The default wider-motion run uses 30 shared updates and renders the 361-frame wide tour and 313-frame forward tour after filling.
+
+```sh
+python experiments/fast_gen/replay_wider_motion.py --sdxl "$sdxl" --depth "$depth" \
+  --case native --output "$work/wider-motion"
+```
+
+The fill script constructs an inpainting interface from the same local SDXL Base components. It generates its conditioning renders and masks from the world built in the current run. The tour and fill poses, prompts, seeds and generation settings are included. [Wider-motion configuration and original demos](../docs/wider-motion.md) · [Wider-motion FastGen reproduction](experiments/fast_gen/README.md#wider-motion-30-to-6)
 
 ### Independent comparison and Indigo Lane audit
 
@@ -145,12 +156,19 @@ Use `measurements.json` and `replayed-seams.json` in the study video directory f
 
 ### Source and data package
 
-The generation inputs are the team prompts, seeds and camera recipes in [unified-scene.json](inputs/unified-scene.json) and [candidate-tour.json](inputs/candidate-tour.json). The original generation and benchmark commands appear above. The [FastGen study](experiments/fast_gen/README.md) adds the 12-step Karras comparison and the six-step learned crop, with commands for the same three scenes. It includes the two team-trained weights and their checksums, the authored training prompts and seeds, numerical evidence, and the benchmark and forward tours. Codex assisted with implementation and text prompt drafts. [CreativeGen source and data requirements](https://generative-models.kaist.ac.kr/creativegen/#what-to-submit)
+The generation inputs are the team prompts, seeds and camera recipes in [unified-scene.json](inputs/unified-scene.json) and [candidate-tour.json](inputs/candidate-tour.json). The original generation and benchmark commands appear above. The [FastGen study](experiments/fast_gen/README.md) adds the 12-step Karras comparison and the six-step learned crop, with commands for the same three scenes. It includes the team-trained weights for the original six-step crop and the new wider-motion student, with their checksums, prompts, seeds, numerical evidence and tours. The archive also includes the wider-motion presets, camera paths, fill code, media and FastGen reproduction. Codex assisted with implementation and text prompt drafts. [CreativeGen source and data requirements](https://generative-models.kaist.ac.kr/creativegen/#what-to-submit)
 
-Run this from the repository root to package the checked-out commit's code and data. The command archives the tracked files in `submission` under one `CreativeGen` directory and omits the earlier archive and the draft typesetting files.
+Run this from the repository root to package the checked-out commit. The ZIP preserves the repository layout inside `CreativeGen/`. The runnable files and inputs are in `CreativeGen/submission/`, and the wider-motion guide and its media are in `CreativeGen/docs/`. The package excludes the earlier ZIP and the draft write-up files.
 
 ```bash
-git archive --format=zip --prefix=CreativeGen/ --output=CreativeGen-source-data.zip HEAD:submission \
-  . ':(exclude)CreativeGen-source-data.zip' ':(exclude)writeup-draft.pdf' \
-  ':(exclude)writeup-draft.tex' ':(exclude)neurips_2026.sty'
+git archive --format=zip --prefix=CreativeGen/ --output=CreativeGen-source-data.zip HEAD \
+  README.md README.ko.md docs submission \
+  ':(exclude)submission/CreativeGen-source-data.zip' ':(exclude)submission/writeup-draft.pdf' \
+  ':(exclude)submission/writeup-draft.tex' ':(exclude)submission/neurips_2026.sty'
 ```
+
+## Sources
+
+- The model helper pins SDXL Base 1.0 and Depth Anything V2 Metric Outdoor Small. The wider-motion fill uses Diffusers' SDXL inpainting interface with the same Base pipeline components. [Pinned model files](models.py) · [SDXL Base](https://huggingface.co/stabilityai/stable-diffusion-xl-base-1.0) · [DA2 Metric Outdoor](https://huggingface.co/depth-anything/Depth-Anything-V2-Metric-Outdoor-Small-hf) · [Diffusers 0.36.0](https://github.com/huggingface/diffusers/tree/v0.36.0)
+- The core uses MultiDiffusion, clean-prediction synchronization and Gaussian rasterization. Wider-motion also uses distance-dependent edit strengths based on Differential Diffusion. [MultiDiffusion](https://arxiv.org/abs/2302.08113) · [SyncTweedies](https://arxiv.org/abs/2403.14370) · [Differential Diffusion](https://arxiv.org/abs/2306.00950) · [LoRA](https://arxiv.org/abs/2106.09685) · [gsplat](https://github.com/nerfstudio-project/gsplat)
+- The team inputs list the authored prompts, seeds and camera keyframes. The FastGen manifest records the training prompts and split. [Generation inputs](inputs/unified-scene.json) · [Wide and forward camera paths](../docs/wider-motion.md#투어) · [Training inputs](experiments/fast_gen/distillation_inputs.json)

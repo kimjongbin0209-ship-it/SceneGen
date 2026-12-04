@@ -1,0 +1,71 @@
+{
+  "scenes": {
+    "meadow": {
+      "conditions": {
+        "native": {
+          "coverage": {
+            "wide": {
+              "mean_support": 0.9994223275965255,
+              "min_support": 0.9950520833333333,
+              "frame_count": 361,
+              "route_config_sha256": "026ec2a701849f6c64987a93ec270290af91e443867e71abef683db9e1699755"
+            },
+            "forward": {
+              "mean_support": 0.9996232879245058,
+              "min_support": 0.9957407407407407,
+              "frame_count": 313,
+              "route_config_sha256": "be11ce1343a785f590b5ea4119ea35c5a93c219c172f525ec7e2c0e8584dca12"
+            }
+          },
+          "panorama": {
+            "steps": 30,
+            "reference": "native"
+          },
+          "fill_calls": 352,
+          "seconds": {
+            "generation": 116.95234734006226,
+            "fill": 70.00170450191945,
+            "wide_tour": 177.64399649389088,
+            "forward_tour": 150.91571495682,
+            "envelope": 28.90211738832295,
+            "world_generation_and_fill": 186.9540518419817,
+            "synchronized_panorama": 21.41311211604625
+          }
+        },
+        "karras6": {
+          "coverage": {
+            "wide": {
+              "mean_support": 0.9999483174310043,
+              "min_support": 0.9994328703703703,
+              "frame_count": 361,
+              "route_config_sha256": "026ec2a701849f6c64987a93ec270290af91e443867e71abef683db9e1699755"
+            },
+            "forward": {
+              "mean_support": 0.9997734550644893,
+              "min_support": 0.998894675925926,
+              "frame_count": 313,
+              "route_config_sha256": "be11ce1343a785f590b5ea4119ea35c5a93c219c172f525ec7e2c0e8584dca12"
+            }
+          },
+          "panorama": {
+            "steps": 6,
+            "reference": "native",
+            "editable_psnr_db": 22.33742209470571,
+            "unet_calls": 18,
+            "adapter_sha256": null
+          },
+          "fill_calls": 320,
+          "seconds": {
+            "generation": 106.30722209997475,
+            "fill": 65.73169227689505,
+            "wide_tour": 181.14572635199875,
+            "forward_tour": 153.17765921913087,
+            "envelope": 29.002871970646083,
+            "world_generation_and_fill": 172.0389143768698,
+            "synchronized_panorama": 11.71554205659777
+          }
+        }
+      }
+    }
+  }
+}

@@ -115,12 +115,63 @@ done
 
 2026-12-04에 원격 커밋 `b19df14`에서 만든 소스·데이터 ZIP을 추출해 KCLOUD에서 실행했다. 처음부터 생성한 Tea Terraces, Indigo Lane, Alpine Pasture의 25스텝·12스텝·6스텝 **9건**이 기존 앵커, 파노라마, 3DGS SHA-256과 같았다. 97프레임 벤치마크와 289프레임 전진 투어의 자세도 일치했고, MP4 **18개**는 바이트 단위로 일치했다. 20 GB GRID A100D-20C의 최대 사용량은 **16.23 GiB**였다. 검증은 제공된 팀 학습 가중치로 추론과 렌더를 재실행했다. 원본 로그는 KCLOUD의 `/root/creativegen-fast-gen.keAeG6/reproduce-fast-gen.DEsOGI`에 있다. [검증 결과와 산출물 해시](results/reproduction/reproducibility.json) · [검증한 소스·입력 해시](results/reproduction/source-files.sha256)
 
+### Wider-motion 30-to-6
+
+최종 wider-motion 설정은 2,048 × 1,024 원통 캔버스에서 세 타일을 공유합니다. 먼 영역의 strength가 1.0이므로 기본 참조는 공유 업데이트 30회와 파노라마 U-Net 90회입니다. 6스텝의 타일 호출은 18회입니다. 앵커 생성과 장면별 가림 채움은 별도로 계측합니다. [캔버스와 카메라 설계](../../../docs/wider-motion.md)
+
+| 조건 | 공유 파노라마 경로 |
+| --- | --- |
+| Native 30 | SDXL Base 30회와 장면별 최종 wider-motion 설정 |
+| Karras 6 | 같은 시작·마지막 sigma를 쓰는 무학습 Euler Karras 6회 |
+| Transferred masked Euler 6 | 기존 평면 캔버스에서 학습한 19스텝 교사 LoRA와 전체 편집 영역 마지막 재확산 |
+| 30-to-6 distilled | Karras 6과 동일한 시간표에 원통 캔버스 30스텝 교사로 학습한 LoRA |
+
+[KCLOUD 기본 환경](../../README.md#reproduce-on-kcloud)을 설정한 `submission` 폴더에서 실행합니다. 동봉한 체크포인트로 네 조건과 같은 카메라에서의 수치 및 영상을 재현합니다. 비교 영상과 스틸의 열 순서는 표와 같습니다.
+
+```bash
+submission="$PWD"
+study="$submission/experiments/fast_gen"
+sdxl="$submission/models/SDXL"
+depth="$submission/models/DA2-small"
+work="$(mktemp -d)"
+export PYTHONPATH="$study:$submission:$submission/src"
+
+(cd "$study/weights" && sha256sum -c SHA256SUMS)
+python "$study/replay_wider_motion.py" --sdxl "$sdxl" --depth "$depth" \
+  --output "$work/wider"
+python "$study/compare_wider_motion.py" --runs "$work/wider" --output "$work/compared" \
+  --published-media "$submission/../docs/media/wider-motion" --revision 896cdc70e9481a4270d3f716410de32210d97ebe
+```
+
+체크포인트부터 재생성할 때는 같은 환경에서 아래 순서로 실행합니다. 교사 캐시에는 팀이 작성한 [학습 32개·개발 8개 프롬프트와 시드](distillation_inputs.json)를 사용합니다. 제출 장면 세 개는 보존한 평가 입력입니다. 각 6스텝 학생은 자기 이전 상태에서 Euler 업데이트를 계속하고 30스텝 교사의 최종 편집 latent와 다중 스케일 RGB를 맞춥니다. 학습에서는 RGB 역전파 때 U-Net을 CPU에 두고 VAE 타일을 한 번에 하나씩 재계산합니다. 이어서 U-Net을 GPU로 복원해 각 스텝의 타일별 그래디언트를 계산합니다. 추론은 동일한 6스텝을 그대로 실행합니다. [교사 캐시 코드](cache_wider_teacher.py) · [증류 코드](train_wider_six.py)
+
+```bash
+python "$study/cache_wider_teacher.py" --manifest "$study/distillation_inputs.json" \
+  --settings "$submission/inputs/unified-scene.json" \
+  --canvas "$submission/inputs/canvas/cyl-3x1-tall-s1-shape.json" \
+  --sdxl "$sdxl" --output "$work/teacher"
+for updates in 1 10 25; do
+  python "$study/train_wider_six.py" --sdxl "$sdxl" --cache "$work/teacher" \
+    --manifest "$study/distillation_inputs.json" --settings "$submission/inputs/unified-scene.json" \
+    --output "$work/training" --stop-after "$updates"
+done
+```
+
+새로 학습한 가중치로 추론할 때 `replay_wider_motion.py`에 `--distilled-adapter "$work/training/adapter.safetensors"`를 전달합니다. KCLOUD CUDA 부트스트랩이 필요한 환경에서는 재현 런처에 `--cuda-bootstrap`을 넘기고, 캐시·학습·비교는 `python "$bootstrap" "$study/<script>.py" ...`로 실행합니다.
+
+그래프는 Matplotlib 3.10.8로 생성했습니다. 같은 수치에서 그림을 만들려면 아래 명령을 사용합니다. [교사 캐시](results/wider-motion/teacher-cache.json) · [최종 학습 수치](results/wider-motion/training.json) · [학습 그래프](results/wider-motion/distillation-training.png)
+
+```bash
+python "$study/plot_wider_motion.py" --summary "$work/compared/summary.json" \
+  --training "$study/results/wider-motion/training.json" --output "$work/figures"
+```
+
 ### 학습 입력과 출처
 
 - 앵커·확장 텍스트·카메라 키프레임은 팀 입력에 포함된다. 정면 시드 `483112`와 파노라마 시드 `483123`를 세 데모에 적용했다. 제출본의 표본 선택 기록은 다섯 독립 빌드 및 네 공유 빌드를 설명한다. [원본 프롬프트·시드](../../inputs/unified-scene.json) · [전진 경로](../../inputs/candidate-tour.json) · [제출 표본 선택](../../evidence/unified/selection.json)
 - 6스텝 LoRA는 팀 장면 32개를 학습하고 8개를 개발에 사용했다. 오차 예측기는 별도 학습 4계열 16개로 학습했다. Codex를 코드 작성과 텍스트 프롬프트 초안에 사용했다. RGB와 교사 latent는 SDXL Base로 생성했다. [LoRA 입력과 출처](distillation_inputs.json) · [오차 예측 입력](residual_train_inputs.json) · [픽셀·latent 감독](train_six_steps.py) · [오차 지도 학습](train_roi_policy.py)
 - 잠금 분할은 새 4계열 8개다. 위의 세 데모는 기존 제출 입력이다. 가중치와 학습 로그는 기존 6스텝 MSE+RGB 25회 체크포인트와 개발에서 선택한 오차 예측기에 대응한다. [잠금 분할](rollout_holdout.json) · [LoRA 학습 기록](results/six-step/mse-rgb-training.json) · [오차 예측 학습 기록](results/error-roi/policy/training.json)
-- SDXL Base 1.0과 DA2 Metric Outdoor Small의 리비전 및 파일 체크섬을 고정했다. 가속 설정은 팀이 학습한 두 모듈을 사용한다. 입력·방법·모델의 출처는 제출 README와 연구 기록에 있다. [모델 다운로드·검증](../../models.py) · [제출 출처](../../README.md#sources) · [CreativeGen 안내](https://generative-models.kaist.ac.kr/creativegen/#important-notes)
+- SDXL Base 1.0과 DA2 Metric Outdoor Small의 리비전 및 파일 체크섬을 고정했다. 기존 6스텝은 팀이 학습한 LoRA와 오차 예측기를 쓰며, wider-motion 증류는 별도의 팀 LoRA를 사용한다. 입력·방법·모델의 출처는 제출 README와 연구 기록에 있다. [모델 다운로드·검증](../../models.py) · [제출 출처](../../README.md#sources) · [CreativeGen 안내](https://generative-models.kaist.ac.kr/creativegen/#important-notes)
 
 ### 기록된 KCLOUD ablation의 실행 순서
 

@@ -1,0 +1,137 @@
+{
+  "scenes": {
+    "ghibli-tea-valley": {
+      "conditions": {
+        "native": {
+          "coverage": {
+            "wide": {
+              "mean_support": 0.9987646412571389,
+              "min_support": 0.9876909722222222,
+              "frame_count": 361,
+              "route_config_sha256": "026ec2a701849f6c64987a93ec270290af91e443867e71abef683db9e1699755"
+            },
+            "forward": {
+              "mean_support": 0.9996425349071115,
+              "min_support": 0.9988020833333333,
+              "frame_count": 313,
+              "route_config_sha256": "be11ce1343a785f590b5ea4119ea35c5a93c219c172f525ec7e2c0e8584dca12"
+            }
+          },
+          "panorama": {
+            "steps": 30,
+            "reference": "native"
+          },
+          "fill_calls": 192,
+          "seconds": {
+            "generation": 114.91566475946456,
+            "fill": 48.9514811495319,
+            "wide_tour": 185.98866088036448,
+            "forward_tour": 155.52057739906013,
+            "envelope": 30.458360322751105,
+            "world_generation_and_fill": 163.86714590899646,
+            "synchronized_panorama": 20.507272399030626
+          }
+        },
+        "karras6": {
+          "coverage": {
+            "wide": {
+              "mean_support": 0.9999495891898361,
+              "min_support": 0.9980034722222222,
+              "frame_count": 361,
+              "route_config_sha256": "026ec2a701849f6c64987a93ec270290af91e443867e71abef683db9e1699755"
+            },
+            "forward": {
+              "mean_support": 0.9995504107009033,
+              "min_support": 0.9987210648148148,
+              "frame_count": 313,
+              "route_config_sha256": "be11ce1343a785f590b5ea4119ea35c5a93c219c172f525ec7e2c0e8584dca12"
+            }
+          },
+          "panorama": {
+            "steps": 6,
+            "reference": "native",
+            "editable_psnr_db": 23.295676735831318,
+            "unet_calls": 18,
+            "adapter_sha256": null
+          },
+          "fill_calls": 64,
+          "seconds": {
+            "generation": 105.138892182149,
+            "fill": 35.83988586533815,
+            "wide_tour": 180.42428036779165,
+            "forward_tour": 153.5627892082557,
+            "envelope": 28.372097181156278,
+            "world_generation_and_fill": 140.97877804748714,
+            "synchronized_panorama": 12.758597701787949
+          }
+        },
+        "masked6": {
+          "coverage": {
+            "wide": {
+              "mean_support": 0.9994279810454499,
+              "min_support": 0.9968653549382716,
+              "frame_count": 361,
+              "route_config_sha256": "026ec2a701849f6c64987a93ec270290af91e443867e71abef683db9e1699755"
+            },
+            "forward": {
+              "mean_support": 0.9995214755157182,
+              "min_support": 0.9984066358024691,
+              "frame_count": 313,
+              "route_config_sha256": "be11ce1343a785f590b5ea4119ea35c5a93c219c172f525ec7e2c0e8584dca12"
+            }
+          },
+          "panorama": {
+            "steps": 6,
+            "reference": "native",
+            "editable_psnr_db": 26.11641060421983,
+            "unet_calls": 18,
+            "adapter_sha256": "b0d0b9f8ce5060dab6d4113a99d964ffe4172d55d6b3184a54d8f6e310ef57ce"
+          },
+          "fill_calls": 128,
+          "seconds": {
+            "generation": 108.78968293312937,
+            "fill": 45.42965782061219,
+            "wide_tour": 181.89522372744977,
+            "forward_tour": 156.22492570336908,
+            "envelope": 29.771893716417253,
+            "world_generation_and_fill": 154.21934075374156,
+            "synchronized_panorama": 15.171868339180946
+          }
+        },
+        "distilled6": {
+          "coverage": {
+            "wide": {
+              "mean_support": 0.9999262273007078,
+              "min_support": 0.9977951388888889,
+              "frame_count": 361,
+              "route_config_sha256": "026ec2a701849f6c64987a93ec270290af91e443867e71abef683db9e1699755"
+            },
+            "forward": {
+              "mean_support": 0.9989870035104327,
+              "min_support": 0.9968576388888889,
+              "frame_count": 313,
+              "route_config_sha256": "be11ce1343a785f590b5ea4119ea35c5a93c219c172f525ec7e2c0e8584dca12"
+            }
+          },
+          "panorama": {
+            "steps": 6,
+            "reference": "native",
+            "editable_psnr_db": 25.31103992934737,
+            "unet_calls": 18,
+            "adapter_sha256": "e1529de5e7d169665792140c3f556dbc30aef234352899b6394133c96c5bcce9"
+          },
+          "fill_calls": 96,
+          "seconds": {
+            "generation": 108.23488689679652,
+            "fill": 37.937552116811275,
+            "wide_tour": 179.4472193736583,
+            "forward_tour": 144.9484962373972,
+            "envelope": 27.363662001676857,
+            "world_generation_and_fill": 146.1724390136078,
+            "synchronized_panorama": 13.281635323539376
+          }
+        }
+      }
+    }
+  }
+}

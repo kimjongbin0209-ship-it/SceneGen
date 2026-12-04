@@ -1584,3 +1584,30 @@ KCLOUD에서 학습 32개와 개발 8개를 생성했다. 모든 교사 파노�
 ### 25회 학습 완료
 
 32개 학습 입력을 모두 사용해 25회 업데이트를 완료했다. 개발 8개의 편집 latent MSE는 0·10·25회에서 **0.08825 → 0.06014 → 0.05626**, RGB 손실은 **0.04195 → 0.03715 → 0.03392**였다. 옵티마이저 구간의 합은 **41분 37초**, 최고 장치 메모리는 **18.13 GiB**였다. 배포 경로와 학습 순전파의 latent 7개가 최종 가중치에서도 일치했다. [25회 원본 계측](results/wider-motion/training.json) · [학습 그래프](results/wider-motion/distillation-training.png) · [배포 가중치와 체크섬](weights/SHA256SUMS)
+
+### Tea Terraces 첫 네 조건 비교
+
+| 조건 | 편집 PSNR (dB) | 넓은 투어 최저 (%) | 전진 투어 최저 (%) | 월드 생성·채움 (초) |
+| --- | ---: | ---: | ---: | ---: |
+| Native 30 | 참조 | 98.77 | 99.88 | 163.87 |
+| Karras 6 | 23.30 | 99.80 | 99.87 | 140.98 |
+| 기존 LoRA masked Euler 6 | 26.12 | 99.69 | 99.84 | 154.22 |
+| 30-to-6 증류 | 25.31 | 99.78 | 99.69 | 146.17 |
+
+새 증류는 같은 시간표의 무학습 6스텝 대비 편집 PSNR을 2.02 dB 올렸다. 호출 수는 두 조건 모두 파노라마 18회였다. 9초 컷에서는 세 6스텝 조건 모두 30스텝 참조 오른쪽의 흰 집과 붉은 지붕 대신 다른 지형을 생성했다. 3초 컷의 왼쪽 돌집과 창에서도 세부가 흐려진다. 중앙의 차밭과 마을 구조는 공통으로 이어진다. 기존 LoRA 전이는 별도의 시간표와 말단 재확산을 사용하므로 새 교사 효과는 동일 Karras의 두 조건에서 본다. [같은 카메라 화면](results/wider-motion/progress/tea-four-way-views.jpg) · [커버리지와 시간 그래프](results/wider-motion/progress/tea-four-way.png) · [원본 수치](results/wider-motion/progress/tea-four-way.json)
+
+### 샘플러와 제출 모델 확인
+
+30스텝 참조, 무학습 6스텝, 30-to-6 LoRA는 모두 Euler 적분기를 사용한다. 30스텝 참조의 전체 Karras 시간표와 같은 시작·끝 sigma 사이에 6스텝 Karras 시간표를 만들었다. 기존 LoRA 전이는 19스텝 격자의 여섯 지점과 마지막 편집 영역 재확산을 사용한다. 앵커와 가림 채움은 공통 DPM-Solver++로 실행한다. [공유 샘플링](stage.py) · [장면 실행과 대조 조건](replay_wider_motion.py) · [앵커 샘플러](../../src/reconstruction/sdxl.py)
+
+제출 경로의 사전학습 가중치는 SDXL Base 1.0 및 깊이 추정용 DA2 Metric Outdoor Small로 고정했다. 가림 채움은 같은 SDXL Base 구성 요소를 Diffusers의 인페인팅 인터페이스로 사용한다. 두 LoRA와 ROI 예측기는 팀 학습 산출물이며 체크섬을 함께 제공한다. 새 30스텝 교사는 팀의 프롬프트·시드에서 생성했고, 제출 추론은 팀 입력에서 앵커와 조건을 생성한다. Codex 사용 범위는 구현과 텍스트 프롬프트 초안이었다. [모델 리비전](../../models.py) · [가림 채움](../../fill_disocclusion.py) · [팀 학습 입력](distillation_inputs.json) · [CreativeGen 모델·입력 지침](https://generative-models.kaist.ac.kr/creativegen/#important-notes) · [AI 코딩 도구 지침](https://generative-models.kaist.ac.kr/#ai-coding-assistant-tool-policy)
+
+Indigo Lane의 기준은 넓은 투어 361프레임과 전진 투어 313프레임을 생성했다. 넓은 투어 평균 99.997%, 최저 99.948%를 기록했다. 공개 표의 평균·최저는 100.0%·100.0%로 표시되어 있다. 현 실행의 전진 최저는 99.918%다. 무학습 6스텝에서 월드 생성·채움은 172.68초에서 155.36초로 줄었고, 편집 PSNR은 19.30 dB, 넓은 투어 최저는 99.83%였다. [Indigo Lane 첫 짝](results/wider-motion/progress/indigo-native-karras6.json) · [공개 투어 표](../../../docs/wider-motion.md#투어)
+
+Indigo Lane의 기존 LoRA 전이는 편집 PSNR 19.84 dB와 넓은 투어 최저 99.92%를 기록했다. 월드 생성과 가림 채움은 145.95초였다. 파노라마 선택 이후 가림 채움에 들어간 U-Net 호출은 30스텝 288회, 무학습 6스텝 160회, 기존 LoRA 전이 128회로 달랐다. 전체 시간에는 각 결과에서 실제로 필요한 가림 채움 횟수도 반영된다. [Indigo Lane 세 조건 원본](results/wider-motion/progress/indigo-original-conditions.json)
+
+### 세 장면의 wider-motion 기준 재현
+
+세 장면 모두 넓은 투어 361프레임과 전진 투어 313프레임을 완성했다. 구멍 1% 기준의 축별 한계도 공개 기록과 일치했다. 회전은 세 장면 모두 50°, 뒤·옆·앞은 Tea에서 6·5·12 m, Indigo에서 4·6·12 m, 목초지에서 4·6·10 m였다. 앞 이동은 최대 12 m까지 측정했다. 목초지의 넓은 투어 최저 커버리지는 99.505%, 전진 최저는 99.574%였다. [기준 재현 수치와 월드 해시](results/wider-motion/progress/native-wider-replay.json) · [공개 이동 범위](../../../docs/wider-motion.md#이동-범위)
+
+Alpine Pasture의 무학습 6스텝은 편집 PSNR 22.34 dB를 기록했다. 넓은 투어와 전진 투어의 최저 커버리지는 99.94%·99.89%였고 월드 생성과 가림 채움은 186.95초에서 172.04초로 줄었다. [목초지 첫 짝의 원본 수치](results/wider-motion/progress/meadow-native-karras6.json)

@@ -1,0 +1,104 @@
+{
+  "scenes": {
+    "anime-indigo-lane": {
+      "conditions": {
+        "native": {
+          "coverage": {
+            "wide": {
+              "mean_support": 0.9999659564053897,
+              "min_support": 0.9994791666666667,
+              "frame_count": 361,
+              "route_config_sha256": "026ec2a701849f6c64987a93ec270290af91e443867e71abef683db9e1699755"
+            },
+            "forward": {
+              "mean_support": 0.9998708301285844,
+              "min_support": 0.9991782407407407,
+              "frame_count": 313,
+              "route_config_sha256": "be11ce1343a785f590b5ea4119ea35c5a93c219c172f525ec7e2c0e8584dca12"
+            }
+          },
+          "panorama": {
+            "steps": 30,
+            "reference": "native"
+          },
+          "fill_calls": 288,
+          "seconds": {
+            "generation": 113.02572585362941,
+            "fill": 59.65001301467419,
+            "wide_tour": 201.05759917479008,
+            "forward_tour": 157.91797675099224,
+            "envelope": 30.941191971302032,
+            "world_generation_and_fill": 172.6757388683036,
+            "synchronized_panorama": 20.565671953372657
+          }
+        },
+        "karras6": {
+          "coverage": {
+            "wide": {
+              "mean_support": 0.9998540149105708,
+              "min_support": 0.9983005401234568,
+              "frame_count": 361,
+              "route_config_sha256": "026ec2a701849f6c64987a93ec270290af91e443867e71abef683db9e1699755"
+            },
+            "forward": {
+              "mean_support": 0.9997627068295665,
+              "min_support": 0.9986786265432098,
+              "frame_count": 313,
+              "route_config_sha256": "be11ce1343a785f590b5ea4119ea35c5a93c219c172f525ec7e2c0e8584dca12"
+            }
+          },
+          "panorama": {
+            "steps": 6,
+            "reference": "native",
+            "editable_psnr_db": 19.29909569220715,
+            "unet_calls": 18,
+            "adapter_sha256": null
+          },
+          "fill_calls": 160,
+          "seconds": {
+            "generation": 109.07413145992905,
+            "fill": 46.28384010493755,
+            "wide_tour": 182.15328658930957,
+            "forward_tour": 148.6341878110543,
+            "envelope": 27.70688739232719,
+            "world_generation_and_fill": 155.3579715648666,
+            "synchronized_panorama": 12.184554496780038
+          }
+        },
+        "masked6": {
+          "coverage": {
+            "wide": {
+              "mean_support": 0.9998478645138675,
+              "min_support": 0.9992418981481481,
+              "frame_count": 361,
+              "route_config_sha256": "026ec2a701849f6c64987a93ec270290af91e443867e71abef683db9e1699755"
+            },
+            "forward": {
+              "mean_support": 0.9996674888080305,
+              "min_support": 0.9972010030864198,
+              "frame_count": 313,
+              "route_config_sha256": "be11ce1343a785f590b5ea4119ea35c5a93c219c172f525ec7e2c0e8584dca12"
+            }
+          },
+          "panorama": {
+            "steps": 6,
+            "reference": "native",
+            "editable_psnr_db": 19.844876814906158,
+            "unet_calls": 18,
+            "adapter_sha256": "b0d0b9f8ce5060dab6d4113a99d964ffe4172d55d6b3184a54d8f6e310ef57ce"
+          },
+          "fill_calls": 128,
+          "seconds": {
+            "generation": 104.43973857630044,
+            "fill": 41.51070202142,
+            "wide_tour": 173.62057804036885,
+            "forward_tour": 147.768644570373,
+            "envelope": 28.646874531172216,
+            "world_generation_and_fill": 145.95044059772044,
+            "synchronized_panorama": 13.305166858248413
+          }
+        }
+      }
+    }
+  }
+}
