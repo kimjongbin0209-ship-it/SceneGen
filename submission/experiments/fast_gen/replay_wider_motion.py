@@ -14,6 +14,7 @@ CANVASES = {
     "meadow": "cyl-3x1-tall-s1-shape.json",
 }
 CASES = ("native", "karras6", "masked6", "distilled6")
+LCM_CASE = "lcm6"
 BASE_POSES = [(0, 2, 0), (0, -2, 0), (0, 4, 0), (0, -4, 0),
               (-3, 1.2, 25), (-3, -1.2, -25), (-4, 0, 0), (2, 1, 15), (2, -1, -15)]
 FORWARD_POSES = [(4, 0, 0), (6, 0, 0), (8, 0, 0), (10, 0, 0), (5, .8, 15), (5, -.8, -15)]
@@ -57,7 +58,12 @@ def replay(args, scene, case, env, tour):
         generated = build / scene
     else:
         command = [*launcher, str(study / "run.py"), "--source", str(source), *common, "--canvas", str(canvas),
-                   "--steps", "6", "--record-latents", "--output", str(build)]
+                   "--steps", "6", "--output", str(build)]
+        if case == LCM_CASE:
+            adapter = args.lcm_adapter or study / "weights" / "wider-lcm-six.safetensors"
+            command.extend(("--solver", "lcm-wider", "--adapter", str(adapter)))
+        else:
+            command.append("--record-latents")
         if args.cuda_bootstrap:
             command.extend(("--cuda-bootstrap", str(args.cuda_bootstrap)))
         if case == "masked6":
@@ -98,9 +104,10 @@ def main():
     for name in ("sdxl", "depth", "output", "cuda-bootstrap"):
         parser.add_argument("--" + name, required=name != "cuda-bootstrap", type=lambda path: Path(path).resolve())
     parser.add_argument("--distilled-adapter", type=lambda path: Path(path).resolve())
+    parser.add_argument("--lcm-adapter", type=lambda path: Path(path).resolve())
     parser.add_argument("--source", type=lambda path: Path(path).resolve(), default=Path(__file__).resolve().parents[2])
     parser.add_argument("--scene", choices=tuple(CANVASES), action="append")
-    parser.add_argument("--case", choices=CASES, action="append")
+    parser.add_argument("--case", choices=(*CASES, LCM_CASE), action="append")
     args = parser.parse_args()
     env = os.environ.copy()
     paths = [str(args.source), str(args.source / "src")]

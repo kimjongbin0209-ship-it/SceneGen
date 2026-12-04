@@ -12,15 +12,16 @@ from matplotlib.ticker import MaxNLocator
 import numpy as np
 
 
-CASES = ("native", "karras6", "masked6", "distilled6")
+CASES = ("native", "karras6", "masked6", "distilled6", "lcm6")
 CASE_LABELS = {
     "native": "Native 30", "karras6": "Karras 6", "masked6": "Transferred masked 6",
-    "distilled6": "30→6 distilled",
+    "distilled6": "30→6 distilled", "lcm6": "LCM-LoRA 6",
 }
 SCENE_LABELS = {
     "ghibli-tea-valley": "Tea Terraces", "anime-indigo-lane": "Indigo Lane", "meadow": "Alpine Pasture",
 }
-COLORS = {"native": "#41556B", "karras6": "#6D89AD", "masked6": "#D68D52", "distilled6": "#20866E"}
+COLORS = {"native": "#41556B", "karras6": "#6D89AD", "masked6": "#D68D52", "distilled6": "#20866E",
+          "lcm6": "#8448A6"}
 
 
 def read(path):
@@ -148,19 +149,44 @@ def training_figure(report, output):
     save(fig, output / "distillation-training.png")
 
 
+def lcm_training_figure(report, output):
+    rows = report["updates"]
+    steps = [row["step"] for row in rows]
+    dev = report["development"]
+    fig, ax = plt.subplots(2, 2, figsize=(12, 7), layout="constrained")
+    fig.suptitle("Wider-motion LCM-LoRA training", fontweight="bold")
+    for panel, field, title in ((ax[0, 0], "loss", "Masked LCM training loss"),
+                                (ax[1, 0], "gradient_l2", "LoRA gradient norm"),
+                                (ax[1, 1], "seconds", "Wall time per update (s)")):
+        panel.plot(steps, [row[field] for row in rows], ".-", color=COLORS["lcm6"])
+        panel.set_title(title, loc="left", fontweight="semibold")
+    checkpoints = sorted(map(int, dev))
+    ax[0, 1].plot(checkpoints, [dev[str(step)]["mean_terminal_mse"] for step in checkpoints],
+                  "o-", color=COLORS["lcm6"])
+    ax[0, 1].set_title("Development endpoint MSE vs native 30", loc="left", fontweight="semibold")
+    for panel in ax.flat:
+        panel.set_xlabel("Optimizer update")
+        panel.xaxis.set_major_locator(MaxNLocator(nbins=6, integer=True))
+        panel.grid(alpha=.25)
+    save(fig, output / "lcm-training.png")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--summary", type=Path)
     parser.add_argument("--training", type=Path)
+    parser.add_argument("--lcm-training", type=Path)
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
-    if args.summary is None and args.training is None:
+    if args.summary is None and args.training is None and args.lcm_training is None:
         parser.error("Supply a wider-motion comparison or training record.")
     args.output.mkdir(parents=True, exist_ok=True)
     if args.summary:
         inference_figures(read(args.summary), args.output)
     if args.training:
         training_figure(read(args.training), args.output)
+    if args.lcm_training:
+        lcm_training_figure(read(args.lcm_training), args.output)
 
 
 if __name__ == "__main__":

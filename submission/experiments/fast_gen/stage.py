@@ -16,7 +16,7 @@ import numpy as np
 
 
 TEACHER_STEPS = 19
-LCM_SOLVERS = ("lcm-matched", "lcm-distilled")
+LCM_SOLVERS = ("lcm-matched", "lcm-distilled", "lcm-wider")
 
 
 def digest(array):
@@ -143,15 +143,19 @@ def instrument(stage, steps, output, *, teacher_indices=None, solver="euler", tr
     if teacher_indices is not None and (len(teacher_indices) != steps or teacher_indices[0] != 0
             or list(teacher_indices) != sorted(set(teacher_indices)) or teacher_indices[-1] >= TEACHER_STEPS):
         raise ValueError("Teacher indices must be increasing, start at zero, and match the active step count.")
-    if solver not in {"euler", "dpmpp-2m", *LCM_SOLVERS} or (solver != "euler" and teacher_indices is None):
-        raise ValueError("An alternative solver requires an explicit teacher grid.")
+    wide_lcm = solver == "lcm-wider"
+    if (solver not in {"euler", "dpmpp-2m", *LCM_SOLVERS}
+            or (solver not in {"euler", "lcm-wider"} and teacher_indices is None)):
+        raise ValueError("A matched alternative solver requires an explicit teacher grid.")
+    if wide_lcm and teacher_indices is not None:
+        raise ValueError("Wider LCM uses its own training grid.")
     is_lcm = solver in LCM_SOLVERS
     if masked_restart and (solver != "euler" or tuple(teacher_indices or ()) != (0, 2, 6, 8, 12, 17)):
         raise ValueError("The masked restart replaces the last update of the fixed six-step Euler grid.")
     if record_latents and is_lcm:
         raise ValueError("Shared latent tracing is supported on the Euler and DPM++ paths.")
-    if is_lcm and (steps != 4 or adapter is None or trace_step is not None):
-        raise ValueError("The LCM study uses a team-trained adapter and four shared updates.")
+    if is_lcm and (steps != (6 if wide_lcm else 4) or adapter is None or trace_step is not None):
+        raise ValueError("LCM requires a team-trained adapter and the matching update budget.")
     if prefix_adapter is not None and (adapter is None or solver != "euler" or steps < 2):
         raise ValueError("A first-step adapter requires Euler and a shared suffix adapter.")
     if capture_index is not None and (solver != "euler" or not teacher_indices or capture_index not in teacher_indices):
@@ -177,8 +181,11 @@ def instrument(stage, steps, output, *, teacher_indices=None, solver="euler", tr
     def outpaint(pipe, scene, settings, guide, exact, outside=None):
         tiles = tuple(settings.get("tiles", (2, 1)))
         calls_per_update = prod(tiles)
-        if is_lcm and (tiles != (2, 1) or not isinstance(settings["tile_px"], int) or outside is not None):
-            raise ValueError("LCM sampling uses the original two horizontal crops and uniform strength.")
+        if wide_lcm and (tiles != (3, 1) or outside is None or settings.get("far_strength") != 1.):
+            raise ValueError("Wider LCM needs the three-tile canvas with full far strength.")
+        if is_lcm and not wide_lcm and (tiles != (2, 1) or not isinstance(settings["tile_px"], int)
+                                       or outside is not None):
+            raise ValueError("Flat LCM needs two horizontal crops and uniform strength.")
 
         scale = pipe.vae_scale_factor
         strength = settings["strength"]
@@ -220,6 +227,8 @@ def instrument(stage, steps, output, *, teacher_indices=None, solver="euler", tr
 
         if outside is not None:
             stats["outside_distance_sha256"] = digest(outside)
+        if wide_lcm:
+            stats["first_crop_cfg_pair_sha256"] = []
 
         def count(_module, args):
             if prefix_adapter is not None and stats["unet_calls"] == calls_per_update:
@@ -229,7 +238,10 @@ def instrument(stage, steps, output, *, teacher_indices=None, solver="euler", tr
             stats["unet_calls"] += 1
             stats["condition_samples"] += args[0].shape[0]
             if stats["unet_calls"] <= calls_per_update:
-                stats["first_crop_unet_inputs_sha256"].append(digest(args[0].detach().cpu().numpy()))
+                values = args[0].detach().cpu().numpy()
+                stats["first_crop_unet_inputs_sha256"].append(digest(values))
+                if wide_lcm:
+                    stats["first_crop_cfg_pair_sha256"].append(digest(np.repeat(values, 2, axis=0)))
 
         captured = []
         input_latents = [] if record_latents else None
@@ -259,7 +271,13 @@ def instrument(stage, steps, output, *, teacher_indices=None, solver="euler", tr
         try:
             gpu_start.record()
             active_settings = settings | {"steps": nominal}
-            if is_lcm:
+            if wide_lcm:
+                from wider_lcm import outpaint as outpaint_wide_lcm
+
+                rgb, summary = outpaint_wide_lcm(
+                    pipe, scene, active_settings, guide, exact, outside, native_scheduler, stats, noise, renoise_bank,
+                )
+            elif is_lcm:
                 from lcm_sampling import outpaint as outpaint_lcm
 
                 rgb, summary = outpaint_lcm(

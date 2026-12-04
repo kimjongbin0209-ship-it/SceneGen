@@ -14,11 +14,11 @@ from reconstruction.cuda import BUDGET_BYTES, MemoryBudget, Renderer
 from reconstruction.geometry import camera_at, panorama_camera
 from reconstruction.rendering import observe, sheet, stable
 from reconstruction.scene_io import checksum, layers, write_record
-from replay_wider_motion import CANVASES, CASES
+from replay_wider_motion import CANVASES, CASES, LCM_CASE
 from synchronized_scene import panorama_input
 
 LABELS = {"native": "Native 30", "karras6": "Karras 6", "masked6": "Transferred masked Euler 6",
-          "distilled6": "30-to-6 distilled"}
+          "distilled6": "30-to-6 distilled", LCM_CASE: "LCM-LoRA 6"}
 TOUR_FRAMES = {"wide": 361, "forward": 313}
 MEDIA_NAMES = {"ghibli-tea-valley": "tea", "anime-indigo-lane": "indigo", "meadow": "pasture"}
 
@@ -53,15 +53,15 @@ def measure_panorama(builds, settings, data, output):
         details.extend((f"{name} | {LABELS[k]}", image[h//2-180:h//2+180, x-180:x+180])
                        for k, image in images.items())
     sheet(views, output / "panoramas.jpg", cell=(800, 400), columns=1)
-    sheet(details, output / "blend-details.jpg", cell=(360, 360), columns=len(CASES))
+    sheet(details, output / "blend-details.jpg", cell=(360, 360), columns=len(builds))
     return scores, {"editable_pixels": int((~exact).sum()), "blend_band_pixels": int(band.sum())}
 
 
-def measure_poses(renderer, root, wide, forward, output):
+def measure_poses(renderer, root, wide, forward, output, cases=CASES):
     turns = [pose for pose in wide if abs(pose[2]) == 35]
     names = ("Front", "Left turn", "Right turn", "End of forward tour")
     poses = dict(zip(names, ((0, 0, 0), *turns, forward[-1]), strict=True))
-    worlds = {k: layers(root / k / "fill" / "world.npz") for k in CASES}
+    worlds = {k: layers(root / k / "fill" / "world.npz") for k in cases}
     panels, scores = [], {}
     for name, pose in poses.items():
         camera = camera_at(*pose, size=(960, 540))
@@ -72,7 +72,7 @@ def measure_poses(renderer, root, wide, forward, output):
             k: view_metrics(view, reference, valid_depth) for k, view in views.items()
         }}
         panels.extend((f"{name} | {LABELS[k]}", view.rgb) for k, view in views.items())
-    sheet(panels, output / "matched-views.jpg", cell=(480, 270), columns=len(CASES))
+    sheet(panels, output / "matched-views.jpg", cell=(480, 270), columns=len(cases))
     return scores
 
 
@@ -101,7 +101,8 @@ def check_scene(args, scene, renderer, data, routes):
     root = args.runs / scene
     output = args.output / scene
     output.mkdir(parents=True, exist_ok=True)
-    replays = {k: read(root / k / "replay.json") for k in CASES}
+    cases = (*CASES, LCM_CASE) if args.lcm_training else CASES
+    replays = {k: read(root / k / "replay.json") for k in cases}
     builds = {k: (root / k / row["build_report"]).parent for k, row in replays.items()}
     builds_report = {k: read(path / "report.json") for k, path in builds.items()}
     reference = builds_report["native"]
@@ -113,18 +114,32 @@ def check_scene(args, scene, renderer, data, routes):
                 or build["synchronization"]["tiles"] != [3, 1]):
             raise ValueError(f"{scene}/{case} used an unexpected panorama budget.")
 
-    schedules = {k: read(builds[k] / "schedule.json") for k in CASES if k != "native"}
+    schedules = {k: read(builds[k] / "schedule.json") for k in cases if k != "native"}
     paired = ("seed", "guide_sha256", "initial_noise_sha256", "protected_mask_sha256", "outside_distance_sha256",
               "tiles_per_update", "first_crop_unet_inputs_sha256", "start_sigma")
     untrained = schedules["karras6"]
-    if any(schedule[key] != untrained[key] for schedule in schedules.values() for key in paired):
-        raise ValueError(f"{scene} changed an input of the paired six-step runs.")
+    for case, schedule in schedules.items():
+        values = schedule
+        if case == LCM_CASE:
+            values = schedule | {"first_crop_unet_inputs_sha256": schedule["first_crop_cfg_pair_sha256"]}
+        if any(values[key] != untrained[key] for key in paired):
+            raise ValueError(f"{scene}/{case} changed an input of the paired six-step runs.")
+    if args.lcm_training:
+        training = read(args.lcm_training)
+        lcm = schedules[LCM_CASE]
+        config = training["config"]
+        if (lcm["adapter_sha256"] != training["adapter_sha256"]
+                or lcm["active_timesteps"] != config["timesteps"]
+                or lcm["active_sigmas"] != config["sigmas"] + [0.]
+                or lcm["renoise_bank"] != config["renoise_bank"] or len(set(lcm["renoise_sha256"])) != 5
+                or lcm["condition_samples"] != 18 or not lcm["protected_latent_equal"]):
+            raise ValueError(f"{scene} did not replay the trained LCM grid, weights and protected latent.")
     if any(schedules["distilled6"][key] != untrained[key] for key in ("active_sigmas", "active_timesteps")):
         raise ValueError(f"{scene} changed the matched Karras schedule for the new adapter.")
     panorama, masks = measure_panorama(builds, reference["canvas_settings"], data, output)
 
-    fills = {k: read(root / k / "fill" / "report.json") for k in CASES}
-    tours = {name: {k: read(root / k / name / "forward-tour.json") for k in CASES} for name in TOUR_FRAMES}
+    fills = {k: read(root / k / "fill" / "report.json") for k in cases}
+    tours = {name: {k: read(root / k / name / "forward-tour.json") for k in cases} for name in TOUR_FRAMES}
     conditions = {}
     for case, run in replays.items():
         build, fill = builds_report[case], fills[case]
@@ -168,7 +183,7 @@ def check_scene(args, scene, renderer, data, routes):
             "coverage": coverage, "motion_envelope": envelope["axes"],
         }
     for name in TOUR_FRAMES:
-        write_tour((root / case / name for case in CASES), output / f"{name}-comparison.mp4")
+        write_tour((root / case / name for case in cases), output / f"{name}-comparison.mp4")
     published = published_comparison(scene, root, args.published_media) if args.published_media else None
     return {
         "scene": scene, "canvas": replays["native"]["canvas"], "canvas_settings": reference["canvas_settings"],
@@ -176,7 +191,7 @@ def check_scene(args, scene, renderer, data, routes):
         "source_code_sha256": reference["source_code_sha256"], "depth": reference["depth"],
         "paired_six_step_inputs": paired, "masks": masks, "conditions": conditions,
         "published_montage": published,
-        "views": measure_poses(renderer, root, routes["wide"][scene], routes["forward"][scene], output),
+        "views": measure_poses(renderer, root, routes["wide"][scene], routes["forward"][scene], output, cases),
     }
 
 
@@ -187,6 +202,7 @@ def main():
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--revision", required=True)
     parser.add_argument("--published-media", type=Path, help="Optional original wider-motion comparison videos.")
+    parser.add_argument("--lcm-training", type=Path, help="Include the paired LCM runs using this training report.")
     parser.add_argument("--scene", choices=tuple(CANVASES), action="append")
     args = parser.parse_args()
     data = read(args.source / "inputs" / "unified-scene.json")
@@ -200,7 +216,7 @@ def main():
                 results[name] = check_scene(args, name, renderer, data, routes)
             print(f"Verified {name} wide and forward routes", flush=True)
     write_record(args.output / "summary.json", {
-        "revision": args.revision, "reference": "native", "cases": CASES,
+        "revision": args.revision, "reference": "native", "cases": (*CASES, LCM_CASE) if args.lcm_training else CASES,
         "memory": meter.report(), "scenes": results,
     })
 

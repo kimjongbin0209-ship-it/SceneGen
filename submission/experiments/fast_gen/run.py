@@ -69,7 +69,8 @@ def main():
     parser.add_argument("--steps", action="append", type=int, choices=(2, 3, 4, 6, 8, 12, 19, 25, 40))
     parser.add_argument("--depth-backend", choices=("da2", "da3"), default="da2")
     parser.add_argument("--teacher-indices", type=int, nargs="+")
-    parser.add_argument("--solver", choices=("euler", "dpmpp-2m", "lcm-matched", "lcm-distilled"), default="euler")
+    parser.add_argument("--solver", choices=("euler", "dpmpp-2m", "lcm-matched", "lcm-distilled", "lcm-wider"),
+                        default="euler")
     parser.add_argument("--renoise-bank", type=int, choices=range(3), default=0)
     parser.add_argument("--adapter", type=lambda value: Path(value).resolve())
     parser.add_argument("--prefix-adapter", type=lambda value: Path(value).resolve())
@@ -101,10 +102,13 @@ def main():
     learned_roi = args.roi_mode in ("learned-crop", "learned-full")
     if learned_roi != (args.roi_weights is not None) or (learned_roi and not args.roi_weights.is_file()):
         parser.error("Pass an existing --roi-weights file for learned ROI sampling.")
-    if args.solver != "euler" and args.teacher_indices is None:
+    if args.solver not in {"euler", "lcm-wider"} and args.teacher_indices is None:
         parser.error("Pass --teacher-indices to compare solvers on an identical noise grid.")
-    if args.solver.startswith("lcm-") and (args.steps != [4] or args.adapter is None):
-        parser.error("The LCM comparisons use four steps and a team-trained adapter.")
+    if args.solver == "lcm-wider" and (args.steps != [6] or args.adapter is None or args.canvas is None
+                                       or args.teacher_indices is not None):
+        parser.error("Wider LCM requires a canvas, six steps, and a team adapter on its LCM grid.")
+    if args.solver in {"lcm-matched", "lcm-distilled"} and (args.steps != [4] or args.adapter is None):
+        parser.error("The flat LCM comparisons use four steps and a team-trained adapter.")
     if not shutil.which("ffmpeg"):
         parser.error("ffmpeg must be on PATH for the native scene exports.")
     success = True
