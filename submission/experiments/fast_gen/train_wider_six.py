@@ -23,7 +23,7 @@ from train_distillation import SEED, load_examples
 from train_rollout import calibrators, dot, norm
 from train_six_steps import (
     ACCUMULATION, BLOCKS, CHECKS, LEARNING_RATE, RGB_RATIO, UPDATES, Canvas, decode_pixels,
-    endpoint_vjps, load_unet, load_vae, rgb_target, save_checkpoint,
+    blend_decoder_tiles, decode_vae_tile, load_unet, load_vae, rgb_target, save_checkpoint, vae_tile_regions,
 )
 
 
@@ -105,6 +105,37 @@ def backward_rollout(model, states, predictions, params, incoming):
     return gradients
 
 
+def rgb_vjp(vae, terminal, canvas, target, scale_loss):
+    """Replay a single VAE tile and offload its saved decoder activations to host memory."""
+    scale = vae.config.scaling_factor
+    z = terminal.detach() / scale
+    regions = vae_tile_regions(vae, z.shape)
+    with torch.no_grad():
+        decoded = [[decode_vae_tile(vae, z[..., y, x]).requires_grad_() for y, x in row] for row in regions]
+    pixels = (blend_decoder_tiles(vae, decoded) / 2 + 0.5).clamp(0, 1)
+    loss = canvas.rgb_loss(pixels, target)
+    directions = iter(torch.autograd.grad(scale_loss(loss), [tile for row in decoded for tile in row]))
+    gradient = torch.zeros_like(z)
+    for row in regions:
+        for y, x in row:
+            latent = z[..., y, x].detach().requires_grad_()
+            with torch.autograd.graph.save_on_cpu(pin_memory=True):
+                tile = decode_vae_tile(vae, latent)
+            direction, = torch.autograd.grad(tile, latent, next(directions))
+            gradient[..., y, x].add_(direction)
+    return float(loss.detach()), gradient / scale
+
+
+def endpoint_vjps(model, terminal, vae, canvas, target, scale_loss, alpha, diagnose):
+    final = terminal.detach().requires_grad_()
+    mse = model.mse(final, model.data["terminal"])
+    latent, = torch.autograd.grad(scale_loss(mse), final)
+    rgb, image_gradient = rgb_vjp(vae, terminal, canvas, target,
+                                  scale_loss if diagnose else lambda value: scale_loss(alpha * value))
+    gradients = [latent, image_gradient] if diagnose else [latent + image_gradient]
+    return float(mse.detach()), rgb, gradients
+
+
 def make_prediction(unet, row, metadata):
     record, tensors = row
     return WidePrediction(unet, tensors, metadata["canvas_settings"], metadata["student_schedule"],
@@ -148,7 +179,7 @@ def prepare(args, meter, output, unet, vae, canvas, params, train, dev, metadata
         for row in calibrators(train):
             model = make_prediction(unet, row, metadata)
             states, raw = rollout(model)
-            mse, rgb, incoming = endpoint_vjps(model, states[-1], model.data["terminal"], vae, canvas,
+            mse, rgb, incoming = endpoint_vjps(model, states[-1], vae, canvas,
                                                rgb_target(bank, row[0]["id"]), lambda loss: loss * 64, 0., True)
             first, second = backward_rollout(model, states, raw, params, incoming)
             norms = norm(first) / 64, norm(second) / 64
@@ -178,7 +209,7 @@ def update(unet, vae, canvas, params, optimizer, scaler, batch, bank, alpha, ste
     for row in batch:
         model = make_prediction(unet, row, metadata)
         states, raw = rollout(model)
-        mse, rgb, incoming = endpoint_vjps(model, states[-1], model.data["terminal"], vae, canvas,
+        mse, rgb, incoming = endpoint_vjps(model, states[-1], vae, canvas,
                                            rgb_target(bank, row[0]["id"]), scale_loss, alpha, diagnose)
         effects = backward_rollout(model, states, raw, params, incoming)
         for total, effect in zip(totals, effects, strict=True):
@@ -271,7 +302,8 @@ def main():
               "student_schedule": metadata["student_schedule"], "rank": lora.RANK, "seed": SEED,
               "teacher_updates": 30, "student_updates": STUDENT_UPDATES, "tiles_per_update": 3,
               "updates": UPDATES, "accumulation": ACCUMULATION, "learning_rate": LEARNING_RATE,
-              "rgb_gradient_ratio": RGB_RATIO, "rgb_pooling": BLOCKS}
+              "rgb_gradient_ratio": RGB_RATIO, "rgb_pooling": BLOCKS,
+              "rgb_backward": "serial native VAE tiles with CPU activation offload"}
     report_path, checkpoint = output / "training.json", output / "checkpoint.pt"
     random_order = random.Random(SEED)
     order = []
@@ -282,6 +314,7 @@ def main():
         with meter.measure("load_training_models"):
             unet, adapters = load_unet(args)
             vae = load_vae(args)
+            vae.disable_gradient_checkpointing()
             params = tuple(lora.parameters(adapters))
             optimizer = torch.optim.AdamW(params, lr=LEARNING_RATE, weight_decay=.01, fused=True)
             scaler = torch.amp.GradScaler("cuda", init_scale=64., growth_interval=2000)

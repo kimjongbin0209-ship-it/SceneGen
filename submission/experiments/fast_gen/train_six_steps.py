@@ -73,42 +73,61 @@ def blend_tile(previous, tile, extent, axis):
     return torch.cat((overlap, tile.narrow(axis, extent, tile.shape[axis] - extent)), dim=axis)
 
 
+def decode_vae_tile(vae, tile):
+    if vae.config.use_post_quant_conv:
+        tile = vae.post_quant_conv(tile)
+    return vae.decoder(tile)
+
+
+def vae_tile_regions(vae, shape):
+    side = vae.tile_latent_min_size
+    stride = int(side * (1 - vae.tile_overlap_factor))
+    h, w = shape[-2:]
+    if h <= side and w <= side:
+        return [[(slice(0, h), slice(0, w))]]
+    return [[(slice(y, y + side), slice(x, x + side)) for x in range(0, w, stride)]
+            for y in range(0, h, stride)]
+
+
+def blend_decoder_tiles(vae, decoded):
+    if len(decoded) == len(decoded[0]) == 1:
+        return decoded[0][0]
+    blend = int(vae.tile_sample_min_size * vae.tile_overlap_factor)
+    limit = vae.tile_sample_min_size - blend
+    rows = [list(row) for row in decoded]
+    rendered = []
+    for y, row in enumerate(rows):
+        for x, tile in enumerate(row):
+            if y:
+                tile = blend_tile(rows[y - 1][x], tile, blend, 2)
+            if x:
+                tile = blend_tile(row[x - 1], tile, blend, 3)
+            row[x] = tile
+        rendered.append(torch.cat([tile[:, :, :limit, :limit] for tile in row], dim=3))
+    return torch.cat(rendered, dim=2)
+
+
 def decode_pixels(vae, latent):
     """Use the native tile sizes and overlap order with out-of-place blending for autograd."""
     z = latent / vae.config.scaling_factor
-    side = vae.tile_latent_min_size
-    stride = int(side * (1 - vae.tile_overlap_factor))
-    blend = int(vae.tile_sample_min_size * vae.tile_overlap_factor)
-    limit = vae.tile_sample_min_size - blend
+    grid = vae_tile_regions(vae, z.shape)
 
     def decode_tile(tile):
-        if vae.config.use_post_quant_conv:
-            tile = vae.post_quant_conv(tile)
-        return vae.decoder(tile)
+        return decode_vae_tile(vae, tile)
 
-    if z.shape[2] <= side and z.shape[3] <= side:
+    if len(grid) == len(grid[0]) == 1:
         pixels = decode_tile(z)
     else:
         rows = []
-        for y in range(0, z.shape[2], stride):
+        for regions in grid:
             row = []
-            for x in range(0, z.shape[3], stride):
-                tile = z[:, :, y:y + side, x:x + side]
+            for y, x in regions:
+                tile = z[..., y, x]
                 row.append(checkpoint(decode_tile, tile, use_reentrant=False)
                            if torch.is_grad_enabled() else decode_tile(tile))
             rows.append(row)
-        rendered = []
-        for y, row in enumerate(rows):
-            for x, tile in enumerate(row):
-                if y:
-                    tile = blend_tile(rows[y - 1][x], tile, blend, 2)
-                if x:
-                    tile = blend_tile(row[x - 1], tile, blend, 3)
-                row[x] = tile
-            rendered.append(torch.cat([tile[:, :, :limit, :limit] for tile in row], dim=3))
-        pixels = torch.cat(rendered, dim=2)
+        pixels = blend_decoder_tiles(vae, rows)
     return (pixels / 2 + 0.5).clamp(0, 1)
-
 
 class Canvas:
     def __init__(self, cache, record, cfg, *, focal=None):
@@ -190,9 +209,9 @@ def rollout_gradients(model, states, params, incoming, check, *, transition=adva
     return totals, per_hop
 
 
-def endpoint_vjps(model, terminal, teacher, vae, canvas, target, scale_loss, alpha, diagnose):
-    final = terminal.detach().requires_grad_()
-    mse = model.mse(final, teacher)
+def loss_vjps(model, states, vae, canvas, target, scale_loss, alpha, diagnose):
+    final = states[GRID[-1]].detach().requires_grad_()
+    mse = model.mse(final, model.state(GRID[-1]))
     terminals = [torch.autograd.grad(scale_loss(mse), final)[0]]
     image_loss = None
     if alpha or diagnose:
@@ -203,11 +222,6 @@ def endpoint_vjps(model, terminal, teacher, vae, canvas, target, scale_loss, alp
             rgb_gradient, = torch.autograd.grad(scale_loss(alpha * image_loss), final)
             terminals[0].add_(rgb_gradient)
     return float(mse.detach()), None if image_loss is None else float(image_loss.detach()), terminals
-
-
-def loss_vjps(model, states, vae, canvas, target, scale_loss, alpha, diagnose):
-    return endpoint_vjps(model, states[GRID[-1]], model.state(GRID[-1]), vae, canvas, target,
-                         scale_loss, alpha, diagnose)
 
 
 def verify_native(args, meter, record, tensors, expected, output, adapter=None, *, masked_restart=False):
