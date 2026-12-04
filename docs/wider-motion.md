@@ -132,6 +132,8 @@ python motion_envelope.py --world pasture=runs/shapefill-pasture/world.npz --out
 
 `submission/experiments/fast_gen/replay_wider_motion.py`에 세 장면의 캔버스 선택, 구멍을 채울 카메라 순서, 두 투어와 이동 범위 측정을 담았습니다. 2,048 × 1,024 원통 설정은 먼 픽셀의 strength 1.0으로 시작해서 공유 업데이트가 30회입니다. FastGen은 동일한 설정에서 타일 세 장을 6회씩 처리합니다. 구멍을 채우는 단계에서는 허용된 SDXL Base의 동일 가중치를 사용합니다. [재현 명령과 가속 비교](../submission/experiments/fast_gen/README.md#wider-motion-30-to-6) · [CreativeGen 모델과 입력 규정](https://generative-models.kaist.ac.kr/creativegen/#important-notes) · [Differential Diffusion](https://arxiv.org/abs/2306.00950)
 
+세 장면 모두 같은 이동 범위와 361·313프레임 경로로 검증했습니다. 새 6스텝 LoRA는 월드 생성과 채움을 평균 14.2% 단축했습니다. 30스텝 기준의 정면 깊이 오차는 25.15%여서 품질 기준으로 30스텝을 사용합니다. [장면별 화면과 측정](../submission/experiments/fast_gen/RESEARCH.md#wider-motion-306-최종-비교)
+
 ## 이동 범위
 
 960 × 540, 수평 화각 80°에서 구멍이 1% 이하로 유지되는 최대 이동량입니다. 회전은 도(°),

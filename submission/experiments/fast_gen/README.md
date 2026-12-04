@@ -166,6 +166,10 @@ python "$study/plot_wider_motion.py" --summary "$work/compared/summary.json" \
   --training "$study/results/wider-motion/training.json" --output "$work/figures"
 ```
 
+#### KCLOUD 비교 결과
+
+세 장면의 새 30→6 LoRA는 무학습 Karras 6 대비 편집 PSNR이 평균 21.64 → 22.81 dB였다. 원래 30스텝 대비 월드 생성과 가림 채움은 평균 174.50 → 149.71초였다. 30스텝 생성 장면을 참조한 정면 깊이 오차는 평균 25.15%였다. Wider-motion 품질 기준으로 30스텝을 사용한다. [세 장면의 원본 지표](results/wider-motion/summary.json) · [품질 그래프](results/wider-motion/fidelity.png) · [커버리지·시간 그래프](results/wider-motion/coverage-and-speed.png) · [장면별 확대와 판단 근거](RESEARCH.md#wider-motion-306-최종-비교)
+
 ### 학습 입력과 출처
 
 - 앵커·확장 텍스트·카메라 키프레임은 팀 입력에 포함된다. 정면 시드 `483112`와 파노라마 시드 `483123`를 세 데모에 적용했다. 제출본의 표본 선택 기록은 다섯 독립 빌드 및 네 공유 빌드를 설명한다. [원본 프롬프트·시드](../../inputs/unified-scene.json) · [전진 경로](../../inputs/candidate-tour.json) · [제출 표본 선택](../../evidence/unified/selection.json)

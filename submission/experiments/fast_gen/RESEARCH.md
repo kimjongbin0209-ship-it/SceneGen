@@ -1611,3 +1611,38 @@ Indigo Lane의 기존 LoRA 전이는 편집 PSNR 19.84 dB와 넓은 투어 최�
 세 장면 모두 넓은 투어 361프레임과 전진 투어 313프레임을 완성했다. 구멍 1% 기준의 축별 한계도 공개 기록과 일치했다. 회전은 세 장면 모두 50°, 뒤·옆·앞은 Tea에서 6·5·12 m, Indigo에서 4·6·12 m, 목초지에서 4·6·10 m였다. 앞 이동은 최대 12 m까지 측정했다. 목초지의 넓은 투어 최저 커버리지는 99.505%, 전진 최저는 99.574%였다. [기준 재현 수치와 월드 해시](results/wider-motion/progress/native-wider-replay.json) · [공개 이동 범위](../../../docs/wider-motion.md#이동-범위)
 
 Alpine Pasture의 무학습 6스텝은 편집 PSNR 22.34 dB를 기록했다. 넓은 투어와 전진 투어의 최저 커버리지는 99.94%·99.89%였고 월드 생성과 가림 채움은 186.95초에서 172.04초로 줄었다. [목초지 첫 짝의 원본 수치](results/wider-motion/progress/meadow-native-karras6.json)
+
+Alpine Pasture의 기존 LoRA 전이는 편집 PSNR 23.57 dB와 넓은·전진 투어 최저 99.33%·99.29%를 기록했다. 원래 30스텝은 352회, 전이 조건은 416회의 가림 채움 U-Net을 실행했다. 6스텝 전이의 월드 생성과 채움은 181.66초였다. [목초지 세 조건 원본](results/wider-motion/progress/meadow-original-conditions.json)
+
+### 기존 crop·masked diffusion·PDD 대조와 이번 비교
+
+평면 캔버스의 6스텝 learned crop은 마지막 갱신에서 두 국소 입력을 사용했고, 최신 병합 후 세 장면을 바이트 단위로 재현했다. 원통 캔버스의 네 조건은 각 타일 전체를 사용한다. 기존 LoRA 전이 조건의 여섯 번째 갱신은 편집 영역을 다시 노이즈 상태로 올린 후 실행한다. [국소 crop 구현](roi_stage.py) · [기존 재현](results/reproduction/after-wider-merge.json) · [원통 비교 조건](replay_wider_motion.py)
+
+PDD는 Shaul, Liu, Vahdat, Berner의 Parallel Decoding Distillation이다. 이전 평면 캔버스 4스텝 실험에서 학생 중간 상태에 교사 방향을 질의하는 부분을 비교했다. 도착점 단독과 학생 상태 질의의 평균 복귀 깊이 오차는 7.75%와 7.71%였다. 이번 원통 실험의 새 LoRA는 여섯 번 진행한 뒤 30스텝 교사의 종점 latent와 RGB를 감독값으로 사용한다. [PDD 논문](https://arxiv.org/abs/2607.26004) · [이전 4스텝 결과](results/distillation/stage-4/summary.json) · [현재 6스텝 목적 함수](train_wider_six.py)
+
+### Wider-motion 30→6 최종 비교
+
+KCLOUD의 동일 GPU에서 세 제출 장면에 네 조건을 각각 한 번씩 실행했다. 같은 장면에서 초기 앵커, 프롬프트, 시드, 편집 마스크와 카메라를 고정했다. 원래 투어의 축별 이동 범위는 12개 항목 모두 재현했다. 공개 비교 영상의 최종 패널과 다시 만든 30스텝 렌더의 SSIM은 0.98294–0.99015였다. [카메라·입력 해시와 원본 결과](results/wider-motion/summary.json) · [원본 wider-motion 비교](../../../docs/wider-motion.md#투어)
+
+| 조건 | 편집 PSNR ↑ | 접합 띠 기울기 MAE ↓ | 정면 깊이 AbsRel ↓ | 전진 마지막 깊이 AbsRel ↓ | 파노라마 시간 | 월드 생성·채움 시간 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Native 30 (참조) | — | — | — | — | 20.83초 | 174.50초 |
+| 무학습 Karras 6 | 21.64 dB | 3.79 | 24.80% | 26.14% | 12.22초 | 156.13초 |
+| 기존 masked Euler 6 전이 | 23.18 dB | 3.83 | 29.64% | 33.91% | 13.95초 | 160.61초 |
+| 새 30→6 LoRA | 22.81 dB | 3.57 | 25.15% | 28.13% | 13.45초 | 149.71초 |
+
+각 수치는 장면 세 개의 산술 평균이다. 접합 지표는 혼합 띠 안의 8비트 RGB 차분 오차다. 깊이는 같은 카메라에서 30스텝 생성 장면을 참조해 공통 지지 영역의 상대 오차를 구했다. 파노라마 시간에는 앵커가 포함되고, 월드 시간에는 DA2·3DGS와 기본 투어 및 가림 채움이 포함된다. 추가 361·313프레임 내보내기 시간은 원본 기록에 있다. 평균 가림 채움 U-Net 호출은 참조 277.3회, 새 30→6에서 138.7회였다. [지표 정의](compare_wider_motion.py) · [피겨 생성 코드](plot_wider_motion.py) · [품질 그래프](results/wider-motion/fidelity.png) · [커버리지와 시간 그래프](results/wider-motion/coverage-and-speed.png)
+
+같은 Karras 시간표에서 새 LoRA는 편집 PSNR이 1.16 dB, 접합 띠의 차분 오차가 0.22 개선됐다. PSNR은 두 장면에서 올랐다. 정면 깊이 오차는 24.80%에서 25.15%, 전진 마지막 깊이 오차는 26.14%에서 28.13%로 늘었다. 30스텝 대비 파노라마 생성은 35.4%, 월드 생성·채움은 14.2% 단축됐다. 추론 장치 사용량은 12건 중 최고 17.36 GiB였다. 정면 5% 성능 기준을 통과한 6스텝 장면은 세 조건 모두 0/3이었다. Wider-motion의 기준 출력은 30스텝으로 선정했다. [정면·좌우·전진 렌더 원본 지표](results/wider-motion/summary.json)
+
+| 장면 | 새 30→6 편집 PSNR | 정면 깊이 AbsRel | 넓은 투어 최저 커버리지 | 전진 투어 최저 커버리지 | 참조 → 새 30→6 월드 시간 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Tea Terraces | 25.31 dB | 31.28% | 99.780% | 99.686% | 163.87 → 146.17초 |
+| Indigo Lane | 19.21 dB | 19.87% | 99.971% | 99.923% | 172.68 → 151.23초 |
+| Alpine Pasture | 23.91 dB | 24.29% | 99.834% | 99.703% | 186.95 → 151.73초 |
+
+- **Tea Terraces.** 3초에 가까운 창과 돌담 윤곽이 여섯 스텝에서 흐려진다. 9초의 오른쪽 붉은 지붕 집 자리는 다른 지형으로 채워진다. [카메라 비교](results/wider-motion/ghibli-tea-valley/matched-views.jpg) · [혼합 띠 확대](results/wider-motion/ghibli-tea-valley/blend-details.jpg) · [넓은 투어](results/wider-motion/ghibli-tea-valley/wide-comparison.mp4) · [전진 투어](results/wider-motion/ghibli-tea-valley/forward-comparison.mp4)
+- **Indigo Lane.** 오른쪽으로 회전한 뷰에서 처마와 창틀이 붙어 보인다. 새 LoRA의 편집 PSNR도 19.21 dB로 무학습의 19.30 dB보다 낮았다. [카메라 비교](results/wider-motion/anime-indigo-lane/matched-views.jpg) · [혼합 띠 확대](results/wider-motion/anime-indigo-lane/blend-details.jpg) · [넓은 투어](results/wider-motion/anime-indigo-lane/wide-comparison.mp4) · [전진 투어](results/wider-motion/anime-indigo-lane/forward-comparison.mp4)
+- **Alpine Pasture.** 새 LoRA는 축사와 동물이 있는 쪽의 배치를 더 가깝게 생성했다. 무학습과 비교한 정면 깊이 오차가 38.16%에서 24.29%로 줄었다. 오른쪽 숲 윤곽의 작은 형태는 여전히 뭉친다. [카메라 비교](results/wider-motion/meadow/matched-views.jpg) · [혼합 띠 확대](results/wider-motion/meadow/blend-details.jpg) · [넓은 투어](results/wider-motion/meadow/wide-comparison.mp4) · [전진 투어](results/wider-motion/meadow/forward-comparison.mp4)
+
+종점 증류는 25업데이트에서 약 41분 37초, 학습 장치 최고 18.13 GiB였다. 개발 latent MSE는 0.08825 → 0.05626, RGB 손실은 0.04195 → 0.03392였다. 25업데이트 전에 별도로 보존한 세 제출 입력은 체크포인트 선택에 사용하지 않았다. [1·10·25회 학습 곡선](results/wider-motion/distillation-training.png) · [학습 데이터 분할](distillation_inputs.json) · [최종 가중치 체크섬](weights/SHA256SUMS) · [KCLOUD 실행 소스 체크섬](results/wider-motion/source-files.sha256)
