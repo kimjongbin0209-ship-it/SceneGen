@@ -1,0 +1,242 @@
+{
+  "config": {
+    "objective": "LCM-LoRA: DDIM teacher pair, stop-gradient online target, distilled CFG",
+    "huber_delta": null,
+    "seed": 378130,
+    "rank": 4,
+    "accumulation": 4,
+    "learning_rate": 0.0001,
+    "teacher_guidance": 5.45,
+    "teacher_grid_stride": 20,
+    "training_times": [
+      19,
+      39,
+      59,
+      79,
+      99,
+      119,
+      139,
+      159,
+      179,
+      199,
+      219,
+      239,
+      259,
+      279,
+      299,
+      319,
+      339,
+      359,
+      379,
+      399,
+      419,
+      439,
+      459,
+      479,
+      499,
+      519,
+      539,
+      559,
+      579,
+      599,
+      619,
+      639,
+      659,
+      679,
+      699,
+      719,
+      739,
+      759,
+      779,
+      799,
+      819,
+      839,
+      859,
+      879,
+      899,
+      919,
+      939,
+      958.0
+    ],
+    "timesteps": [
+      958.0,
+      799,
+      639,
+      479,
+      319,
+      159
+    ],
+    "sigmas": [
+      11.476850509643555,
+      5.087765216827393,
+      2.6347968578338623,
+      1.5091919898986816,
+      0.8890857696533203,
+      0.47645482420921326
+    ],
+    "updates_per_panorama": 6,
+    "tiles_per_update": 3,
+    "renoise_bank": 0,
+    "manifest_sha256": "8f255c98c001e25f0291236a55f5d911486b2efa3055f663c608600bfc954ee5",
+    "teacher_cache_sha256": "bedb176492f2c27b6f1ba008056cbe39c0bd86ca1c1d62543546ffc4594adf55"
+  },
+  "updates": [
+    {
+      "step": 1,
+      "loss": 0.000723902354366146,
+      "gradient_l2": 0.005670047830790281,
+      "time_pairs": [
+        [
+          579,
+          559
+        ],
+        [
+          59,
+          39
+        ],
+        [
+          899,
+          879
+        ],
+        [
+          759,
+          739
+        ]
+      ],
+      "examples": [
+        "arles-plaza-photo-2",
+        "arles-plaza-photo-1",
+        "arles-plaza-painted-0",
+        "arles-plaza-photo-1"
+      ],
+      "seconds": 17.012707258574665,
+      "unet_calls": {
+        "teacher": 12,
+        "target": 12,
+        "student_value_and_backward_replay": 24
+      }
+    }
+  ],
+  "development": {
+    "0": {
+      "mean_terminal_mse": 0.3202038072049618,
+      "examples": [
+        {
+          "id": "paris-boulevard-photo-0",
+          "terminal_mse": 0.32766562700271606
+        },
+        {
+          "id": "paris-boulevard-photo-1",
+          "terminal_mse": 0.3506852686405182
+        },
+        {
+          "id": "paris-boulevard-painted-0",
+          "terminal_mse": 0.3621674180030823
+        },
+        {
+          "id": "paris-boulevard-painted-1",
+          "terminal_mse": 0.27211347222328186
+        },
+        {
+          "id": "times-square-photo-0",
+          "terminal_mse": 0.3107134699821472
+        },
+        {
+          "id": "times-square-photo-1",
+          "terminal_mse": 0.2669370472431183
+        },
+        {
+          "id": "times-square-painted-0",
+          "terminal_mse": 0.33518603444099426
+        },
+        {
+          "id": "times-square-painted-1",
+          "terminal_mse": 0.33616212010383606
+        }
+      ]
+    },
+    "1": {
+      "mean_terminal_mse": 0.31853916868567467,
+      "examples": [
+        {
+          "id": "paris-boulevard-photo-0",
+          "terminal_mse": 0.3265199661254883
+        },
+        {
+          "id": "paris-boulevard-photo-1",
+          "terminal_mse": 0.35095980763435364
+        },
+        {
+          "id": "paris-boulevard-painted-0",
+          "terminal_mse": 0.3580721318721771
+        },
+        {
+          "id": "paris-boulevard-painted-1",
+          "terminal_mse": 0.2659163475036621
+        },
+        {
+          "id": "times-square-photo-0",
+          "terminal_mse": 0.3102595806121826
+        },
+        {
+          "id": "times-square-photo-1",
+          "terminal_mse": 0.26777082681655884
+        },
+        {
+          "id": "times-square-painted-0",
+          "terminal_mse": 0.33387431502342224
+        },
+        {
+          "id": "times-square-painted-1",
+          "terminal_mse": 0.3349403738975525
+        }
+      ]
+    }
+  },
+  "memory": {
+    "gpu": "GRID A100D-20C",
+    "visible_devices": 1,
+    "nvidia_smi_start": "GRID A100D-20C, 20480, 415, 550.90.07",
+    "device_total_bytes": 21470511104,
+    "budget_bytes": 20000000000,
+    "allocator_limit_bytes": 17400776704,
+    "device_used_at_start_bytes": 2062352384,
+    "device_used_peak_bytes": 8419016704,
+    "sample_count": 814,
+    "sample_interval_s": 0.075,
+    "torch_version": "2.6.0+cu124",
+    "cuda_version": "12.4",
+    "stages": {
+      "load_training_model": {
+        "sampled_device_peak_bytes": 7557087232,
+        "allocated_peak_bytes": 5264219136,
+        "reserved_peak_bytes": 5414846464,
+        "seconds": 1.7454125033691525
+      },
+      "untrained_lcm_control": {
+        "sampled_device_peak_bytes": 7909408768,
+        "allocated_peak_bytes": 5453117440,
+        "reserved_peak_bytes": 5746196480,
+        "seconds": 20.909903132356703
+      },
+      "training": {
+        "sampled_device_peak_bytes": 8419016704,
+        "allocated_peak_bytes": 5887190016,
+        "reserved_peak_bytes": 6243221504,
+        "seconds": 17.316170706413686
+      },
+      "development": {
+        "sampled_device_peak_bytes": 8419016704,
+        "allocated_peak_bytes": 5508660224,
+        "reserved_peak_bytes": 6243221504,
+        "seconds": 21.262049920856953
+      }
+    },
+    "measurement_error": null
+  },
+  "status": "completed",
+  "completed_updates": 1,
+  "optimizer_seconds": 17.012707258574665,
+  "elapsed_seconds": 61.686585874296725,
+  "adapter_sha256": "1b2812b4d24fb6b97b3725b1538e1354891ef0d139c7fa5c33150c9123e709fc"
+}

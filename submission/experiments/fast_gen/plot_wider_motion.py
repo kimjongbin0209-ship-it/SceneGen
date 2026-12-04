@@ -90,7 +90,8 @@ def inference_figures(summary, output):
          "Scene build and disocclusion fill", "seconds")
     for index, (route, title) in enumerate((("wide", "Wide tour"), ("forward", "Forward tour"))):
         coverage_dots(ax[1, index], scenes, cases, route, title)
-    ax[0, 0].legend(fontsize=8, loc="upper left", ncols=2)
+    handles, labels = ax[0, 0].get_legend_handles_labels()
+    fig.legend(handles, labels, loc="outside lower center", fontsize=9, ncols=len(cases))
     save(fig, output / "coverage-and-speed.png")
 
     fast_cases = [case for case in cases if case != "native"]
@@ -107,7 +108,8 @@ def inference_figures(summary, output):
         bars(ax[1, index], scenes, fast_cases,
              lambda r, k: 100 * r["views"][name]["conditions"][k]["depth_absrel"],
              name, "Depth AbsRel (%)", precision=2)
-    ax[0, 0].legend(fontsize=8, loc="upper left")
+    handles, labels = ax[0, 0].get_legend_handles_labels()
+    fig.legend(handles, labels, loc="outside lower center", fontsize=9, ncols=len(fast_cases))
     save(fig, output / "fidelity.png")
 
 
