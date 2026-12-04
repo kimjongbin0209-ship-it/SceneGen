@@ -17,7 +17,8 @@ from reconstruction.scene_io import checksum, layers, write_record
 from replay_wider_motion import CANVASES, CASES
 from synchronized_scene import panorama_input
 
-LABELS = {"native": "Native 30", "karras6": "Karras 6", "masked6": "LoRA + masked Euler 6"}
+LABELS = {"native": "Native 30", "karras6": "Karras 6", "masked6": "Transferred masked Euler 6",
+          "distilled6": "30-to-6 distilled"}
 TOUR_FRAMES = {"wide": 361, "forward": 313}
 MEDIA_NAMES = {"ghibli-tea-valley": "tea", "anime-indigo-lane": "indigo", "meadow": "pasture"}
 
@@ -112,11 +113,14 @@ def check_scene(args, scene, renderer, data, routes):
                 or build["synchronization"]["tiles"] != [3, 1]):
             raise ValueError(f"{scene}/{case} used an unexpected panorama budget.")
 
-    schedules = {k: read(builds[k] / "schedule.json") for k in ("karras6", "masked6")}
+    schedules = {k: read(builds[k] / "schedule.json") for k in CASES if k != "native"}
     paired = ("seed", "guide_sha256", "initial_noise_sha256", "protected_mask_sha256", "outside_distance_sha256",
               "tiles_per_update", "first_crop_unet_inputs_sha256", "start_sigma")
-    if any(schedules["karras6"][key] != schedules["masked6"][key] for key in paired):
+    untrained = schedules["karras6"]
+    if any(schedule[key] != untrained[key] for schedule in schedules.values() for key in paired):
         raise ValueError(f"{scene} changed an input of the paired six-step runs.")
+    if any(schedules["distilled6"][key] != untrained[key] for key in ("active_sigmas", "active_timesteps")):
+        raise ValueError(f"{scene} changed the matched Karras schedule for the new adapter.")
     panorama, masks = measure_panorama(builds, reference["canvas_settings"], data, output)
 
     fills = {k: read(root / k / "fill" / "report.json") for k in CASES}

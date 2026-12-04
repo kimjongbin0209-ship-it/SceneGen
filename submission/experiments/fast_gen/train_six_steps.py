@@ -111,9 +111,14 @@ def decode_pixels(vae, latent):
 
 
 class Canvas:
-    def __init__(self, cache, record, cfg):
+    def __init__(self, cache, record, cfg, *, focal=None):
         anchor = rgb(cache / record["id"] / "anchor.png")
-        self.guide, self.exact, distance, _, _, _ = masks(anchor, cfg)
+        if focal is None:
+            self.guide, self.exact, distance, _, _, _ = masks(anchor, cfg)
+        else:
+            self.guide, self.exact, distance, _ = native.panorama_input(
+                anchor, *cfg["size_px"], cfg["context_rim_px"], focal,
+            )
         rim = cfg["context_rim_px"]
         self.retain = smoothstep((distance - rim + 18.) / 23.)
         self.core = self.retain == 1
@@ -145,7 +150,7 @@ class Canvas:
         expected = rgb(expected_path)
         difference = abs(quantized.astype("i2") - expected)
         if difference.max() > 1 or not np.array_equal(quantized[self.core], self.guide[self.core]):
-            raise ValueError("The training VAE/composite path diverged from the cached 19-step output.")
+            raise ValueError("The training VAE/composite path diverged from the cached teacher output.")
         return {
             "tiled_float_max_abs": float((pixels - original).abs().max()),
             "teacher_uint8_max_abs": int(difference.max()),
@@ -185,9 +190,9 @@ def rollout_gradients(model, states, params, incoming, check, *, transition=adva
     return totals, per_hop
 
 
-def loss_vjps(model, states, vae, canvas, target, scale_loss, alpha, diagnose):
-    final = states[GRID[-1]].detach().requires_grad_()
-    mse = model.mse(final, model.state(GRID[-1]))
+def endpoint_vjps(model, terminal, teacher, vae, canvas, target, scale_loss, alpha, diagnose):
+    final = terminal.detach().requires_grad_()
+    mse = model.mse(final, teacher)
     terminals = [torch.autograd.grad(scale_loss(mse), final)[0]]
     image_loss = None
     if alpha or diagnose:
@@ -198,6 +203,11 @@ def loss_vjps(model, states, vae, canvas, target, scale_loss, alpha, diagnose):
             rgb_gradient, = torch.autograd.grad(scale_loss(alpha * image_loss), final)
             terminals[0].add_(rgb_gradient)
     return float(mse.detach()), None if image_loss is None else float(image_loss.detach()), terminals
+
+
+def loss_vjps(model, states, vae, canvas, target, scale_loss, alpha, diagnose):
+    return endpoint_vjps(model, states[GRID[-1]], model.state(GRID[-1]), vae, canvas, target,
+                         scale_loss, alpha, diagnose)
 
 
 def verify_native(args, meter, record, tensors, expected, output, adapter=None, *, masked_restart=False):

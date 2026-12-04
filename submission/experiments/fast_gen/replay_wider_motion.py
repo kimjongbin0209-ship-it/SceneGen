@@ -13,7 +13,7 @@ CANVASES = {
     "anime-indigo-lane": "cyl-3x1-tall-s1-shape.json",
     "meadow": "cyl-3x1-tall-s1-shape.json",
 }
-CASES = ("native", "karras6", "masked6")
+CASES = ("native", "karras6", "masked6", "distilled6")
 BASE_POSES = [(0, 2, 0), (0, -2, 0), (0, 4, 0), (0, -4, 0),
               (-3, 1.2, 25), (-3, -1.2, -25), (-4, 0, 0), (2, 1, 15), (2, -1, -15)]
 FORWARD_POSES = [(4, 0, 0), (6, 0, 0), (8, 0, 0), (10, 0, 0), (5, .8, 15), (5, -.8, -15)]
@@ -63,6 +63,9 @@ def replay(args, scene, case, env, tour):
         if case == "masked6":
             command.extend(("--teacher-indices", "0", "2", "6", "8", "12", "17", "--masked-restart",
                             "--adapter", str(study / "weights" / "six-step-mse-rgb.safetensors")))
+        if case == "distilled6":
+            adapter = args.distilled_adapter or study / "weights" / "wider-30-to-6-mse-rgb.safetensors"
+            command.extend(("--adapter", str(adapter)))
         generated = build / scene / "6" / scene
     elapsed = {"generation": invoke(command, env, run / "generation.log")}
 
@@ -94,6 +97,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     for name in ("sdxl", "depth", "output", "cuda-bootstrap"):
         parser.add_argument("--" + name, required=name != "cuda-bootstrap", type=lambda path: Path(path).resolve())
+    parser.add_argument("--distilled-adapter", type=lambda path: Path(path).resolve())
     parser.add_argument("--source", type=lambda path: Path(path).resolve(), default=Path(__file__).resolve().parents[2])
     parser.add_argument("--scene", choices=tuple(CANVASES), action="append")
     parser.add_argument("--case", choices=CASES, action="append")
