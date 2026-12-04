@@ -217,8 +217,10 @@ def prepare(args, meter, output, unet, vae, canvas, params, train, dev, metadata
     weight = RGB_RATIO * median(row["mse_norm"] for row in gradients) / median(row["rgb_norm"] for row in gradients)
     with meter.measure("development_00"):
         development = evaluate(unet, vae, canvas, dev, bank, metadata)
+    memory = meter.report()
+    memory["torch_version"] = str(memory["torch_version"])
     return {"rgb_weight": weight, "rgb_targets_sha256": checksum(targets_path), "calibration_rows": gradients,
-            "vae_parity": vae_parity, "initial_dev": development, "preparation_memory": meter.report()}
+            "vae_parity": vae_parity, "initial_dev": development, "preparation_memory": memory}
 
 
 def update(unet, vae, canvas, params, optimizer, scaler, batch, bank, alpha, step, metadata):
@@ -349,8 +351,12 @@ def main():
             focal = train[0][0]["focal"]
             canvas = Canvas(args.cache, train[0][0], cfg, focal=focal)
         if checkpoint.exists():
-            saved = torch.load(checkpoint, map_location="cpu", weights_only=True)
+            # Earlier checkpoints stored torch.__version__ as its str subclass.
+            with torch.serialization.safe_globals([type(torch.__version__)]):
+                saved = torch.load(checkpoint, map_location="cpu", weights_only=True)
             report = saved["report"]
+            memory = report["calibration"]["preparation_memory"]
+            memory["torch_version"] = str(memory["torch_version"])
             if report["config"] != config:
                 raise ValueError("This training checkpoint uses a different cache or protocol.")
             lora.restore(adapters, saved["weights"])
