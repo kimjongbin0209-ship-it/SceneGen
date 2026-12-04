@@ -25,9 +25,16 @@ The system combines established techniques for coupled diffusion, spatially vary
 
 ## Wider pipeline
 
+![SceneGen shared model workflow with the Tea Terraces anchor, panorama, calibrated depth, camera paths in the Gaussian field, output renders, and Baseline, Wider, and FastGen branches](docs/media/scenegen/wider-scene-overview.png)
+
+*Figure 1. SceneGen uses a common SDXL anchor and branches into the flat and wider canvases. The detailed wider path shows the recorded Tea Terraces panorama, depth, and repair. The numbered inset marks camera poses on sampled centers from the final Gaussian scene. The four output panels render that same field. The bottom row shows where the two FastGen schedules enter their respective reconstruction paths.* [Figure sources and camera poses](docs/media/scenegen/figure-sources.json)
+
+<details>
+<summary>Detailed sampler, depth, and background update graph</summary>
+
 ![Wider model diagram showing three SDXL crops fused into one Euler step, anchor-calibrated DA2 depth, shape correction, Gaussian backprojection, and a repeated background fill loop](docs/media/scenegen/wider-workflow.png)
 
-*Figure 1. The 30-step wider pipeline with recorded intermediates from Tea Terraces. The two disocclusion panels use the same camera. Magenta marks unsupported pixels.*
+</details>
 
 **Synchronized panorama.** SDXL Base 1.0 produces the anchor from a team prompt and seed. We warp it at the fixed focal length onto a 2,048 × 1,024 cylinder. The VAE encodes a reflected and softened guide into the canvas latent. The three 1,024 × 1,024 crops overlap by 512 px with their neighbors. At each timestep, the frozen U-Net predicts a clean latent for each crop, and the sampler takes one Euler step with their cosine-weighted fusion.
 
