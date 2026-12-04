@@ -1544,3 +1544,17 @@ $$
 - **과제.** 데이터와 가중치 출처는 기존 팀 작성 프롬프트·시드, 허용 SDXL Base와 DA2, 팀 학습 LoRA 및 자체 계산 교사 신호다. 추론 입력은 팀 입력에서 생성한 앵커·가이드·마스크다. 자체 교사 latent와 RGB를 과제 결과에 반영하는 해석은 수업 측 확인 대상이다. [CreativeGen 모델 규정](https://generative-models.kaist.ac.kr/creativegen/#1-generative-models) · [데이터·입력 규정](https://generative-models.kaist.ac.kr/creativegen/#4-data-and-inputs)
 
 우선 검토할 실행안은 5A/B와 6A/B/C다. 6D/E의 판단 근거는 개발 예제의 교사 시작점 진단에서 확보한다.
+
+## Wider-motion에서 30스텝 교사로 6스텝 증류
+
+**연구 질문.** 2,048 × 1,024 원통 캔버스에서 거리별 편집 강도와 세 타일을 사용했을 때, 30스텝의 생성 구조를 6스텝으로 얼마나 보존할 수 있는가? 기존 19스텝 LoRA의 전이, 무학습 Karras, 새 30스텝 교사로 학습한 Karras를 고정한 세 장면에서 비교한다. [원통 캔버스와 두 카메라 경로](../../../docs/wider-motion.md) · [공유 업데이트](../../synchronized_scene.py) · [FastGen 계측](stage.py)
+
+**교사와 가중치.** 기존의 팀 학습 32개, 개발 8개를 재사용한다. 가림 채움과 DA2 리프팅에 앞선 원통 파노라마에서 네이티브 30회 Euler의 최종 latent와 RGB를 생성한다. 교사와 학생의 시작·마지막 sigma를 맞춘다. 학생은 무학습 6스텝과 같은 Karras 스케줄로 자기 상태를 여섯 번 갱신한다. rank-4 SDXL U-Net attention LoRA에 편집 latent 종점 MSE와 4·16 픽셀 RGB Charbonnier 손실을 준다. 네 학습 계열의 사진과 회화 예제 8개에서 RGB 항의 초기 가중 그래디언트 비율을 0.25로 맞춘다. AdamW 학습률은 1e-4, 예제 누적 4, 총 25 업데이트다. 동결 VAE를 통해 두 종점 손실을 미분한다. 각 업데이트의 Euler 결합 VJP와 타일별 U-Net VJP를 순차 계산한다. KCLOUD의 소형 3타일 점검에서 분할 계산을 전체 그래프와 대조했다. [팀 입력과 분할](distillation_inputs.json) · [교사 캐시](cache_wider_teacher.py) · [학습](train_wider_six.py) · [기존 6스텝 목적 함수](#6스텝-25회-학습-실측)
+
+**비교.** Tea Terraces에 vista 설정을, Indigo Lane과 Alpine Pasture에 공통 shape 설정을 적용한다. 같은 장면의 앵커·시드·프롬프트·마스크와 DA2·리프팅·가림 채움 레시피를 공유한다. 선행 19스텝 LoRA 전이는 고정된 masked Euler 설정으로 측정한다. 30-to-6 LoRA와 Karras 6은 같은 시그마와 timestep을 사용하므로 이 비교에 새 가중치의 효과가 드러난다. 재현에는 361프레임 넓은 투어와 313프레임 전진 투어, 축별 가시 범위와 정면·좌우·전진 마지막 프레임을 사용한다. 모든 오차의 비교 참조는 같은 장면의 30스텝 결과다. [포즈·시드·가림 채움 재현](replay_wider_motion.py) · [품질과 실행 시간 측정](compare_wider_motion.py)
+
+### 병합 후 KCLOUD 재현과 첫 6스텝 계측
+
+기존 평면 캔버스의 25·12·6스텝을 세 장면에서 다시 실행했다. 앵커·파노라마·3DGS 해시 9세트와 97·289프레임 영상 18개가 일치했다. 장치 사용량 최고치는 16.234 GiB였다. [해시와 GPU 기록](results/reproduction/after-wider-merge.json) · [검증 소스 및 입력](results/reproduction/after-wider-merge-sources.sha256)
+
+Tea Terraces의 원통 참조는 공개 결과에 적힌 넓은 투어 평균 99.9%·최저 98.8%와 전진 투어 평균 100.0%·최저 99.9%를 같은 자릿수에서 재현했다. 무학습 6스텝은 세 타일에서 실제 U-Net 18회를 실행했다. 두 경로의 프레임 수는 361·313이었다. 한 번 실행했을 때 앵커를 포함한 파노라마 생성은 20.51초에서 12.76초, 가림 채움까지의 월드 생성은 163.87초에서 140.98초였다. 넓은 투어 최저 커버리지는 98.77%와 99.80%, 전진 투어 최저 커버리지는 99.88%와 99.87%였다. 구조와 디테일은 같은 카메라의 RGB·깊이 및 접합부 확대에서 함께 확인한다. [첫 짝의 원본 수치](results/wider-motion/progress/tea-native-karras6.json) · [진행 그래프](results/wider-motion/progress/tea-native-karras6.png) · [기존 공개 수치](../../../docs/wider-motion.md#투어)
