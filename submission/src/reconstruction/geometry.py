@@ -68,6 +68,33 @@ class Camera:
         return pixels @ np.linalg.inv(self.intrinsic).T @ self.world_to_camera[:, :3]
 
 
+@dataclass(frozen=True)
+class CylinderCamera(Camera):
+    """A vertical cylinder of radius f around the camera: columns are equal yaw steps.
+
+    Column u looks at azimuth (u - cx) / f and row v at height (v - cy) / f on the unit
+    cylinder, so every column has the same vertical extent. A depth value is the
+    horizontal distance from the camera axis, which equals the pinhole z-depth on the
+    centre column.
+    """
+
+    def azimuths(self):
+        return (np.arange(self.width) - self.intrinsic[0, 2]) / self.intrinsic[0, 0]
+
+    def rays(self):
+        theta = self.azimuths()[None, :]
+        height = (np.arange(self.height)[:, None] - self.intrinsic[1, 2]) / self.intrinsic[1, 1]
+        theta, height = np.broadcast_arrays(theta, height)
+        local = np.stack((np.sin(theta), height, np.cos(theta)), axis=-1)
+        return local @ self.world_to_camera[:, :3]
+
+    def right_axes(self):
+        """Unit horizontal tangent of every column, in world coordinates."""
+        theta = self.azimuths()
+        local = np.stack((np.cos(theta), np.zeros_like(theta), -np.sin(theta)), axis=-1)
+        return local @ self.world_to_camera[:, :3]
+
+
 @dataclass
 class Cloud:
     means: np.ndarray
@@ -143,6 +170,8 @@ def panorama_camera(pose, config):
     width, height = config["size_px"]
     intrinsic = reference.intrinsic.copy()
     intrinsic[:2, 2] = [(width - 1) / 2, (height - 1) / 2]
+    if config.get("projection", "perspective") == "cylinder":
+        return CylinderCamera(reference.pose, intrinsic, width, height, reference.world_to_camera)
     return replace(reference, intrinsic=intrinsic, width=width, height=height)
 
 
@@ -170,21 +199,38 @@ def empty():
 STRIDE = 2
 
 
-def surface(cam, rgb, depth, valid, source):
-    """Set splat footprints from local depth derivatives in the two image directions."""
+def surface(cam, rgb, depth, valid, source, stride=STRIDE, near_m=None, sigma_px=None):
+    """Set splat footprints from local depth derivatives in the two image directions.
+
+    Pixels are sampled every `stride` pixels. With `near_m`, pixels closer than that
+    are sampled at every pixel instead, so near content keeps its full image
+    resolution and stays closed when a forward-moving camera magnifies it.
+    `sigma_px` sets the splat footprint in source pixels (default 0.66 * stride).
+    """
     select = valid & np.isfinite(depth) & (depth > 0.15) & (depth < 160)
-    y, x = np.nonzero(select[1::STRIDE, 1::STRIDE])
+    if near_m is None:
+        return _surface(cam, rgb, depth, select, source, stride, sigma_px)
+    near = select & (depth < near_m)
+    return _surface(cam, rgb, depth, select & ~near, source, stride, None).append(
+        _surface(cam, rgb, depth, near, source, 1, sigma_px))
+
+
+def _surface(cam, rgb, depth, select, source, stride, sigma_px=None):
+    offset = stride // 2
+    y, x = np.nonzero(select[offset::stride, offset::stride])
     if not len(x):
         return empty()
-    y = y * STRIDE + 1
-    x = x * STRIDE + 1
+    y = y * stride + offset
+    x = x * stride + offset
     layer = initialize(
-        cam, rgb, np.where(select, depth, np.nan), STRIDE, source, max_depth_m=160
+        cam, rgb, np.where(select, depth, np.nan), stride, source, max_depth_m=160
     )
     rays = cam.rays()[y, x]
     z = depth[y, x]
-    sigma = 0.66 * STRIDE
+    sigma = 0.66 * stride if sigma_px is None else sigma_px
     right, down = cam.world_to_camera[:2, :3]
+    if hasattr(cam, "right_axes"):
+        right = cam.right_axes()[x]
     cov = np.zeros_like(layer.covars)
     # At a silhouette, avoid connecting foreground and background with a stretched splat.
     for dx, dy, axis, f in (
@@ -203,7 +249,7 @@ def surface(cam, rgb, depth, valid, source):
         dz = dz.clip(-5 * z / f, 5 * z / f)
         tangent = sigma * ((z / f)[:, None] * axis + dz[:, None] * rays)
         cov += (tangent[:, :, None] * tangent[:, None, :]).astype("f4")
-    thickness = (0.13 * STRIDE * z / cam.focal) ** 2
+    thickness = (0.13 * stride * z / cam.focal) ** 2
     cov += thickness[:, None, None] * np.eye(3, dtype="f4")
     layer.covars = cov
     layer.opacity[:] = 0.94

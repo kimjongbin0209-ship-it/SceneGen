@@ -12,6 +12,7 @@ from diffusers import EulerDiscreteScheduler
 
 from reconstruction.cuda import BUDGET_BYTES, MemoryBudget, Renderer
 from reconstruction.depth import MetricDepth
+from reconstruction.far_depth import push_far, snap_edges
 from reconstruction.geometry import camera_at, camera_path, panorama_camera, surface
 from reconstruction.masks import nearest, outline, reflect_boundary, smoothstep
 from reconstruction.rendering import depth_colors, observe, sheet, video
@@ -27,20 +28,50 @@ METHODS = {
 }
 
 
-def panorama_input(anchor, width, height, rim):
+def cylinder_warp(anchor_shape, width, height, focal):
+    """Where each cylinder-canvas pixel samples the pinhole anchor (same focal, same centre).
+
+    Returns the sampling maps, the pixels the anchor covers, and cos(azimuth), which turns
+    the anchor's z-depth into the cylinder's horizontal distance (r = z / cos).
+    """
+    h, w = anchor_shape
+    theta = (np.arange(width)-(width-1)/2)/focal
+    row = (np.arange(height)-(height-1)/2)/focal
+    ahead = abs(theta) < np.radians(80)
+    cos = np.cos(np.where(ahead, theta, 0.))
+    map_x = np.broadcast_to(np.where(ahead, focal*np.tan(np.where(ahead, theta, 0.)), -1e4)+(w-1)/2, (height, width))
+    map_y = focal*row[:, None]/cos[None, :]+(h-1)/2
+    source = (map_x >= 0) & (map_x <= w-1) & (map_y >= 0) & (map_y <= h-1)
+    return map_x.astype("f4"), map_y.astype("f4"), source, cos
+
+
+def panorama_input(anchor, width, height, rim, focal=None):
+    """Guide, protected pixels and distance inside the anchor; the last value places it.
+
+    Without `focal` the anchor is pasted unwarped at the centre of a pinhole canvas and
+    placed by (top, left). With `focal` the canvas is a cylinder and the anchor is
+    resampled onto it; the placement is then the `cylinder_warp` tuple.
+    """
     h, w = anchor.shape[:2]
-    left, top = (width-w)//2, (height-h)//2
-    frame = np.zeros((height, width, 3), "u1")
-    frame[top:top+h, left:left+w] = anchor
-    source = np.zeros(frame.shape[:2], bool)
-    source[top:top+h, left:left+w] = True
+    if focal is None:
+        left, top = (width-w)//2, (height-h)//2
+        frame = np.zeros((height, width, 3), "u1")
+        frame[top:top+h, left:left+w] = anchor
+        source = np.zeros(frame.shape[:2], bool)
+        source[top:top+h, left:left+w] = True
+        placement = (top, left)
+    else:
+        placement = cylinder_warp((h, w), width, height, focal)
+        map_x, map_y, source, _ = placement
+        frame = cv2.remap(anchor, map_x, map_y, cv2.INTER_CUBIC, borderMode=cv2.BORDER_REPLICATE)
+        frame[~source] = 0
     inside, _ = nearest(~source)
     guide, outside = reflect_boundary(frame, source, ~source)
     softened = cv2.GaussianBlur(guide, (0,0), 13.).astype("f4")
     mix = .65 * smoothstep(outside/75.)
     guide = np.rint(guide + mix[...,None]*(softened-guide)).astype("u1")
     exact = inside >= rim
-    return guide, exact, inside, (top,left)
+    return guide, exact, inside, placement
 
 
 def window_weights(size, overlap, device):
@@ -55,21 +86,95 @@ def window_weights(size, overlap, device):
     return edge_a[None, None, None, :], edge_b[None, None, None, :]
 
 
-@torch.inference_mode()
-def outpaint(pipe, scene, settings, guide, exact):
-    h, w = guide.shape[:2]
+def axis_windows(length, tile, count, device):
+    """Crop starts and 1-D cosine weights for `count` evenly spaced crops along one latent axis.
+
+    Neighbouring crops share a cosine cross-fade over their overlap, so the weights of the
+    (at most two) crops covering any position sum to one. Two crops reproduce window_weights.
+    """
+    if count == 1:
+        if tile != length:
+            raise ValueError("A single crop must span the whole axis.")
+        return [0], [torch.ones(tile, device=device, dtype=torch.float32)]
+    if tile > length:
+        raise ValueError("A crop is larger than the canvas.")
+    starts = [round(k*(length-tile)/(count-1)) for k in range(count)]
+    weights = [torch.ones(tile, device=device, dtype=torch.float32) for _ in starts]
+    for k in range(count-1):
+        overlap = starts[k]+tile-starts[k+1]
+        if k+2 < count and starts[k+2] < starts[k]+tile:
+            raise ValueError("Three crops may not overlap at one position.")
+        right, left = window_weights(tile, overlap, device)
+        weights[k] = weights[k]*right.flatten()
+        weights[k+1] = weights[k+1]*left.flatten()
+    return starts, weights
+
+
+def tile_grid(settings, latent_shape, scale, device):
+    """Return (row slice, column slice, top px, left px, weight) for every crop of the canvas."""
+    height, width = latent_shape[-2:]
     tile = settings["tile_px"]
+    tile_w, tile_h = (tile, height*scale) if isinstance(tile, int) else tile
+    count_x, count_y = settings.get("tiles", (2, 1))
+    tw, th = tile_w//scale, tile_h//scale
+    xs, wx = axis_windows(width, tw, count_x, device)
+    ys, wy = axis_windows(height, th, count_y, device)
+    grid = []
+    for y0, row_weight in zip(ys, wy):
+        for x0, column_weight in zip(xs, wx):
+            weight = row_weight[None, None, :, None]*column_weight[None, None, None, :]
+            if count_y == 1:
+                weight = column_weight[None, None, None, :]
+            grid.append((slice(y0, y0+th), slice(x0, x0+tw), y0*scale, x0*scale, weight))
+    return grid, (tile_w, tile_h)
+
+
+def overlap_disagreement(grid, estimates):
+    """Mean absolute difference of clean predictions over every overlapping crop pair."""
+    values = []
+    for a in range(len(grid)):
+        for b in range(a+1, len(grid)):
+            ra, ca = grid[a][:2]
+            rb, cb = grid[b][:2]
+            top, bottom = max(ra.start, rb.start), min(ra.stop, rb.stop)
+            left, right = max(ca.start, cb.start), min(ca.stop, cb.stop)
+            if top >= bottom or left >= right:
+                continue
+            pa = estimates[a][..., top-ra.start:bottom-ra.start, left-ca.start:right-ca.start]
+            pb = estimates[b][..., top-rb.start:bottom-rb.start, left-cb.start:right-cb.start]
+            values.append((pa-pb).abs().mean())
+    return torch.stack(values).mean()
+
+
+def start_steps(settings, exact, outside, scale, device):
+    """Per-latent first denoising step (soft strength, as in Differential Diffusion).
+
+    Pixels of the editable rim and the near guide start at the configured strength.
+    With `far_strength`, the strength ramps up with the distance outside the anchor over
+    `far_ramp_px`, so far guide pixels (long reflections, flat blurs) start from noise.
+    """
+    steps = settings["steps"]
+    strength = np.full(exact.shape, settings["strength"], "f4")
+    if "far_strength" in settings:
+        low, high = settings["far_ramp_px"]
+        ramp = smoothstep((outside-low)/(high-low))
+        strength += (settings["far_strength"]-settings["strength"])*ramp.astype("f4")
+    strength = torch.from_numpy(strength).to(device)[None, None]
+    strength = torch.nn.functional.max_pool2d(strength, scale, scale)
+    begin = steps-torch.clamp(torch.round(steps*strength), min=1)
+    return begin.to(torch.int64)
+
+
+@torch.inference_mode()
+def outpaint(pipe, scene, settings, guide, exact, outside=None):
+    h, w = guide.shape[:2]
     device = torch.device("cuda")
     pipe.vae.enable_tiling()
     pipe.vae.to(torch.float32)
     image = torch.from_numpy(guide).to(device=device, dtype=torch.float32).permute(2,0,1)[None]/127.5-1.
     clean = pipe.vae.encode(image).latent_dist.mode()*pipe.vae.config.scaling_factor
     scale = pipe.vae_scale_factor
-    latent_tile = tile//scale
-    advance = (w-tile)//scale
-    assert latent_tile+advance == clean.shape[-1]
-    windows = [(slice(0,latent_tile), 0), (slice(advance,advance+latent_tile), advance*scale)]
-    weight = window_weights(latent_tile, latent_tile-advance, device)
+    grid, (tile_w, tile_h) = tile_grid(settings, clean.shape, scale, device)
     edit = torch.from_numpy((~exact).astype("f4")).to(device)[None,None]
     edit = torch.nn.functional.max_pool2d(edit, scale, scale) > 0
     noise = torch.randn(clean.shape, generator=torch.Generator("cpu").manual_seed(settings["seed"]),
@@ -81,11 +186,12 @@ def outpaint(pipe, scene, settings, guide, exact):
     )
     embedding = torch.cat([n,p])
     text = torch.cat([pooled_n,pooled])
-    conditions = [torch.tensor([[h,w,0,start,h,tile]],device=device,dtype=embedding.dtype).repeat(2,1)
-                  for _, start in windows]
+    conditions = [torch.tensor([[h,w,top,left,tile_h,tile_w]],device=device,dtype=embedding.dtype).repeat(2,1)
+                  for _, _, top, left, _ in grid]
     scheduler = EulerDiscreteScheduler.from_config(pipe.scheduler.config, use_karras_sigmas=True)
     scheduler.set_timesteps(settings["steps"], device=device)
-    begin = settings["steps"]-max(1, round(settings["steps"]*settings["strength"]))
+    first = start_steps(settings, exact, outside, scale, device)
+    begin = int(first[edit].min())
     scheduler.set_begin_index(begin)
     timesteps = scheduler.timesteps[begin:]
     latent = clean + noise*scheduler.sigmas[begin].to(device)
@@ -95,30 +201,32 @@ def outpaint(pipe, scene, settings, guide, exact):
         normalized = scheduler.scale_model_input(latent,t)
         estimates = []
         fusion = torch.zeros_like(latent)
-        for k, ((crop, _), gain) in enumerate(zip(windows,weight,strict=True)):
-            local = normalized[...,crop]
+        for k, (rows, crop, _, _, gain) in enumerate(grid):
+            local = normalized[...,rows,crop]
             model_in = torch.cat([local,local]).to(pipe.unet.dtype)
             raw = pipe.unet(model_in, t, encoder_hidden_states=embedding,
                             added_cond_kwargs={"text_embeds":text,"time_ids":conditions[k]},
                             return_dict=False)[0].float()
             no, yes = raw.chunk(2)
             epsilon = no+settings["guidance"]*(yes-no)
-            predicted_clean = latent[...,crop]-sigma*epsilon
+            predicted_clean = latent[...,rows,crop]-sigma*epsilon
             estimates.append(predicted_clean)
-            fusion[...,crop] += gain*predicted_clean
-        shared = latent_tile-advance
-        disagreement = (estimates[0][...,-shared:]-estimates[1][...,:shared]).abs().mean()
+            fusion[...,rows,crop] += gain*predicted_clean
+        disagreement = overlap_disagreement(grid, estimates)
         overlaps.append(float(disagreement))
         joint_epsilon = (latent-fusion)/sigma
         latent = scheduler.step(joint_epsilon,t,latent,return_dict=False)[0]
         reference = clean + noise*scheduler.sigmas[begin+i+1].to(device)
-        latent = torch.where(edit, latent, reference)
+        latent = torch.where(edit & (first <= begin+i+1), latent, reference)
         if i % 6 == 0:
             print(f"Shared denoising step {i+1}/{len(timesteps)}", flush=True)
     pixels = pipe.vae.decode(latent.float()/pipe.vae.config.scaling_factor,return_dict=False)[0]
     image = pipe.image_processor.postprocess(pixels,output_type="pil")[0]
     return np.array(image), {"steps":len(timesteps), "first_overlap_x0_difference":overlaps[0],
-                            "last_overlap_x0_difference":overlaps[-1], "tile_overlap_px":shared*scale}
+                            "last_overlap_x0_difference":overlaps[-1],
+                            "tile_overlap_px":(grid[0][1].stop-grid[1][1].start)*scale,
+                            "tiles":[len({g[3] for g in grid}),len({g[2] for g in grid})],
+                            "tile_px":[tile_w,tile_h]}
 
 
 def cut_scores(renderer, before, new, route, size):
@@ -159,10 +267,14 @@ def main():
         parser.add_argument("--"+key,type=Path,required=True)
     parser.add_argument("--scene",required=True)
     parser.add_argument("--baseline",type=Path)
+    parser.add_argument("--canvas",type=Path,
+                        help="JSON whose keys replace the synchronization settings (canvas size, tiles)")
     args = parser.parse_args()
     set_all = json.loads(args.input.read_text(encoding="utf-8"))
     scene = set_all["build"] | set_all["scenes"][args.scene] | {"id":args.scene}
     cfg = set_all["synchronization"]
+    if args.canvas:
+        cfg = cfg | json.loads(args.canvas.read_text(encoding="utf-8"))
     output = args.output
     output.mkdir(parents=True,exist_ok=True)
     torch.set_num_threads(4)
@@ -171,14 +283,18 @@ def main():
     width,height = cfg["size_px"]
     image_size = tuple(scene["frame_px"])
     initial_camera = camera_at(0,0,0,size=tuple(scene["size_px"]))
-    panoramic = panorama_camera((0,0,0), {"reference_size_px":scene["size_px"],"size_px":cfg["size_px"]})
+    panoramic = panorama_camera((0,0,0), {"reference_size_px":scene["size_px"],"size_px":cfg["size_px"],
+                                          "projection":cfg.get("projection","perspective")})
+    cylinder = cfg.get("projection") == "cylinder"
     print(scene["title"], torch.cuda.get_device_name(0), flush=True)
     with meter:
         with meter.measure("synchronized_panorama"):
             pipe = load_pipeline(args.sdxl,"cuda")
             anchor = sample(pipe,scene,scene["seed"])
-            guide,exact,distance,(top,left) = panorama_input(anchor,width,height,cfg["context_rim_px"])
-            rgb, sync = outpaint(pipe,scene,cfg,guide,exact)
+            guide,exact,distance,placement = panorama_input(anchor,width,height,cfg["context_rim_px"],
+                                                            panoramic.intrinsic[0,0] if cylinder else None)
+            outside = nearest(distance > 0)[0] if "far_strength" in cfg else None
+            rgb, sync = outpaint(pipe,scene,cfg,guide,exact,outside)
             retain = smoothstep((distance-cfg["context_rim_px"]+18.)/23.)
             canvas = np.rint(retain[...,None]*guide+(1.-retain[...,None])*rgb).astype("u1")
             if not np.array_equal(canvas[distance>=cfg["context_rim_px"]+5],
@@ -193,12 +309,23 @@ def main():
             info = depth.info
             del depth
             torch.cuda.empty_cache()
-            h,w = anchor_z.shape
-            cropped = wide_z[top:top+h,left:left+w]
-            usable = exact[top:top+h,left:left+w] & (anchor_z > .25) & np.isfinite(cropped) & (cropped > .25)
-            gain = float(np.clip(np.median(anchor_z[usable]/cropped[usable]),.55,1.85))
+            if cylinder:
+                map_x,map_y,source,cos = placement
+                reference = cv2.remap(anchor_z.astype("f4"),map_x,map_y,cv2.INTER_NEAREST)/cos[None,:]
+                cropped, keep = wide_z, exact & source
+            else:
+                top,left = placement
+                h,w = anchor_z.shape
+                reference, cropped = anchor_z, wide_z[top:top+h,left:left+w]
+                keep = exact[top:top+h,left:left+w]
+            usable = keep & (reference > .25) & np.isfinite(cropped) & (cropped > .25)
+            gain = float(np.clip(np.median(reference[usable]/cropped[usable]),.55,1.85))
             aligned = (wide_z*gain).clip(.38,108.)
-            cloud = surface(panoramic,canvas,aligned,np.isfinite(aligned),31)
+            if cfg.get("snap_edges") is not None:
+                aligned,_ = snap_edges(aligned,**cfg["snap_edges"])
+            if cfg.get("far_shift"):
+                aligned = push_far(aligned,cfg["far_shift"])
+            cloud = surface(panoramic,canvas,aligned,np.isfinite(aligned),31,**cfg.get("lift",{}))
             empty = cloud.take(slice(0,0))
             world = (cloud,empty)
             checkpoint = output/"world.npz"
@@ -240,6 +367,7 @@ def main():
     export_viewer(scene,path,checkpoint,output)
     write_record(output/"report.json",{
         "scene":args.scene,"references":METHODS,"settings_sha256":checksum(args.input),
+        "canvas_settings":cfg,
         "source_code_sha256":checksum(Path(__file__)),"anchor_sha256":checksum(output/"anchor.png"),
         "world_sha256":checksum(checkpoint),"baseline_sha256":checksum(args.baseline) if args.baseline else None,
         "synchronization":sync,"depth":info,"depth_scale":gain,"gaussians":len(cloud),
