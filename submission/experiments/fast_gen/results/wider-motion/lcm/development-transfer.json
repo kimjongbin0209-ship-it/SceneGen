@@ -1,0 +1,135 @@
+{
+  "manifest_sha256": "8f255c98c001e25f0291236a55f5d911486b2efa3055f663c608600bfc954ee5",
+  "timesteps": [
+    958.0,
+    799,
+    639,
+    479,
+    319,
+    159
+  ],
+  "sigmas": [
+    11.476850509643555,
+    5.087765216827393,
+    2.6347968578338623,
+    1.5091919898986816,
+    0.8890857696533203,
+    0.47645482420921326
+  ],
+  "renoise_bank": 0,
+  "development": {
+    "wider_25": {
+      "mean_terminal_mse": 0.31384677439928055,
+      "examples": [
+        {
+          "id": "paris-boulevard-photo-0",
+          "terminal_mse": 0.31985318660736084
+        },
+        {
+          "id": "paris-boulevard-photo-1",
+          "terminal_mse": 0.3406142294406891
+        },
+        {
+          "id": "paris-boulevard-painted-0",
+          "terminal_mse": 0.35140252113342285
+        },
+        {
+          "id": "paris-boulevard-painted-1",
+          "terminal_mse": 0.2474798560142517
+        },
+        {
+          "id": "times-square-photo-0",
+          "terminal_mse": 0.31092897057533264
+        },
+        {
+          "id": "times-square-photo-1",
+          "terminal_mse": 0.2722828984260559
+        },
+        {
+          "id": "times-square-painted-0",
+          "terminal_mse": 0.3400450348854065
+        },
+        {
+          "id": "times-square-painted-1",
+          "terminal_mse": 0.32816749811172485
+        }
+      ],
+      "seconds": 20.076565830036998,
+      "adapter_sha256": "597958fc0b3ffa7362a4652b2a731434cb7ba9c3c5d8b78b79fb42be331b3741"
+    },
+    "flat_pseudo_huber_500": {
+      "mean_terminal_mse": 0.5546669885516167,
+      "examples": [
+        {
+          "id": "paris-boulevard-photo-0",
+          "terminal_mse": 0.6137057542800903
+        },
+        {
+          "id": "paris-boulevard-photo-1",
+          "terminal_mse": 0.6209273934364319
+        },
+        {
+          "id": "paris-boulevard-painted-0",
+          "terminal_mse": 0.5566701292991638
+        },
+        {
+          "id": "paris-boulevard-painted-1",
+          "terminal_mse": 0.45038384199142456
+        },
+        {
+          "id": "times-square-photo-0",
+          "terminal_mse": 0.5248115062713623
+        },
+        {
+          "id": "times-square-photo-1",
+          "terminal_mse": 0.5053252577781677
+        },
+        {
+          "id": "times-square-painted-0",
+          "terminal_mse": 0.5898867845535278
+        },
+        {
+          "id": "times-square-painted-1",
+          "terminal_mse": 0.5756252408027649
+        }
+      ],
+      "seconds": 20.151237033307552,
+      "adapter_sha256": "a321da8cad2f0a52aa60b117d476d1efae8e7ae54cc322e2e327b46b7cc59e99"
+    }
+  },
+  "memory": {
+    "gpu": "GRID A100D-20C",
+    "visible_devices": 1,
+    "nvidia_smi_start": "GRID A100D-20C, 20480, 415, 550.90.07",
+    "device_total_bytes": 21470511104,
+    "budget_bytes": 20000000000,
+    "allocator_limit_bytes": 17400776704,
+    "device_used_at_start_bytes": 2062352384,
+    "device_used_peak_bytes": 7909408768,
+    "sample_count": 559,
+    "sample_interval_s": 0.075,
+    "torch_version": "2.6.0+cu124",
+    "cuda_version": "12.4",
+    "stages": {
+      "restore_team_lcm_weights": {
+        "sampled_device_peak_bytes": 7557087232,
+        "allocated_peak_bytes": 5264219136,
+        "reserved_peak_bytes": 5414846464,
+        "seconds": 1.532803955487907
+      },
+      "wider_25": {
+        "sampled_device_peak_bytes": 7909408768,
+        "allocated_peak_bytes": 5453117440,
+        "reserved_peak_bytes": 5746196480,
+        "seconds": 20.119477916508913
+      },
+      "flat_pseudo_huber_500": {
+        "sampled_device_peak_bytes": 7909408768,
+        "allocated_peak_bytes": 5453117440,
+        "reserved_peak_bytes": 5746196480,
+        "seconds": 20.194214447401464
+      }
+    },
+    "measurement_error": null
+  }
+}

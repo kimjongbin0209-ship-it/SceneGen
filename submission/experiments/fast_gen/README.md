@@ -170,6 +170,33 @@ python "$study/plot_wider_motion.py" --summary "$work/compared/summary.json" \
 
 세 장면의 새 30→6 LoRA는 무학습 Karras 6 대비 편집 PSNR이 평균 21.64 → 22.81 dB였다. 원래 30스텝 대비 월드 생성과 가림 채움은 평균 174.50 → 149.71초였다. 30스텝 생성 장면을 참조한 정면 깊이 오차는 평균 25.15%였다. Wider-motion 품질 기준으로 30스텝을 사용한다. [세 장면의 원본 지표](results/wider-motion/summary.json) · [품질 그래프](results/wider-motion/fidelity.png) · [커버리지·시간 그래프](results/wider-motion/coverage-and-speed.png) · [장면별 확대와 판단 근거](RESEARCH.md#wider-motion-306-최종-비교)
 
+#### Wider-motion LCM-LoRA
+
+팀이 학습한 별도 6스텝 LoRA로 DDIM 교사 쌍, CFG 증류와 LCM 다단계 추론을 검증할 수 있습니다. 위 네 조건을 재현한 뒤 같은 작업 경로에 LCM 실행을 추가합니다. [학습 기록](results/wider-motion/lcm/training.json) · [LCM을 포함한 다섯 조건](results/wider-motion/lcm/summary.json) · [화질·시간 비교](RESEARCH.md#wider-motion-lcm-lora-재현)
+
+```bash
+python "$study/replay_wider_motion.py" --sdxl "$sdxl" --depth "$depth" \
+  --case lcm6 --output "$work/wider"
+python "$study/compare_wider_motion.py" --runs "$work/wider" --output "$work/compared-lcm" \
+  --published-media "$submission/../docs/media/wider-motion" \
+  --lcm-training "$study/results/wider-motion/lcm/training.json" \
+  --revision 99a558075a922341eecb5ff0bb84f301fd89c17d
+python "$study/plot_wider_motion.py" --summary "$work/compared-lcm/summary.json" \
+  --lcm-training "$study/results/wider-motion/lcm/training.json" --output "$work/lcm-figures"
+```
+
+LCM의 편집 PSNR은 평균 16.64 dB, 정면 깊이 오차는 44.55%였습니다. 세 장면에서 Native 30을 품질 기준으로 선정했습니다. [동일 카메라의 Indigo Lane 3DGS 렌더](results/wider-motion/lcm/anime-indigo-lane/matched-views.jpg) · [수치와 그래프](results/wider-motion/lcm/fidelity.png)
+
+체크포인트를 재학습할 때는 동일한 `$work/teacher`에서 아래 순서로 실행합니다. 새 가중치는 `replay_wider_motion.py`의 `--lcm-adapter`에 지정하고 비교의 `--lcm-training`에도 방금 계산한 학습 기록을 전달합니다.
+
+```bash
+for updates in 1 10 25; do
+  python "$study/train_wider_lcm.py" --sdxl "$sdxl" --cache "$work/teacher" \
+    --manifest "$study/distillation_inputs.json" --settings "$submission/inputs/unified-scene.json" \
+    --output "$work/lcm-training" --stop-after "$updates"
+done
+```
+
 ### 학습 입력과 출처
 
 - 앵커·확장 텍스트·카메라 키프레임은 팀 입력에 포함된다. 정면 시드 `483112`와 파노라마 시드 `483123`를 세 데모에 적용했다. 제출본의 표본 선택 기록은 다섯 독립 빌드 및 네 공유 빌드를 설명한다. [원본 프롬프트·시드](../../inputs/unified-scene.json) · [전진 경로](../../inputs/candidate-tour.json) · [제출 표본 선택](../../evidence/unified/selection.json)

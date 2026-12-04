@@ -1646,3 +1646,52 @@ KCLOUD의 동일 GPU에서 세 제출 장면에 네 조건을 각각 한 번씩 
 - **Alpine Pasture.** 새 LoRA는 축사와 동물이 있는 쪽의 배치를 더 가깝게 생성했다. 무학습과 비교한 정면 깊이 오차가 38.16%에서 24.29%로 줄었다. 오른쪽 숲 윤곽의 작은 형태는 여전히 뭉친다. [카메라 비교](results/wider-motion/meadow/matched-views.jpg) · [혼합 띠 확대](results/wider-motion/meadow/blend-details.jpg) · [넓은 투어](results/wider-motion/meadow/wide-comparison.mp4) · [전진 투어](results/wider-motion/meadow/forward-comparison.mp4)
 
 종점 증류는 25업데이트에서 약 41분 37초, 학습 장치 최고 18.13 GiB였다. 개발 latent MSE는 0.08825 → 0.05626, RGB 손실은 0.04195 → 0.03392였다. 25업데이트 전에 별도로 보존한 세 제출 입력은 체크포인트 선택에 사용하지 않았다. [1·10·25회 학습 곡선](results/wider-motion/distillation-training.png) · [학습 데이터 분할](distillation_inputs.json) · [최종 가중치 체크섬](weights/SHA256SUMS) · [KCLOUD 실행 소스 체크섬](results/wider-motion/source-files.sha256)
+
+### Wider-motion LCM-LoRA 재현
+
+**연구 질문.** 같은 6 × 3 타일 호출에서 한 번씩 clean latent를 예측하고 새 노이즈로 다음 상태를 만드는 LCM-LoRA가, Euler 종점 증류의 처마·창틀·지붕 디테일과 최종 3D 장면을 개선하는가? 이전 평면 여섯 스텝 learned crop과 PDD의 학생 중간 상태 질의, 앞선 4스텝 LCM 실험은 각각 원래 기록을 참고한다. [분할 crop 재현](results/reproduction/after-wider-merge.json) · [PDD 대조](results/distillation/stage-4/summary.json) · [평면 LCM 실측](#4차-보완-최종-실측)
+
+팀이 생성한 30스텝 종점 latent에 새 노이즈를 더해 학습 지점에 놓는다. 학습 시 고정 SDXL Base의 양·음 CFG를 계산하고, 50노드 격자의 20 timestep 간격을 DDIM으로 건너뛴다. 학생은 양성 프롬프트로 앞 지점의 clean 출력을 예측하고, 뒤 지점에서 같은 학생의 stop-gradient consistency 출력을 맞춘다. 팀 rank-4 attention LoRA에 편집 마스크 MSE를 적용한다. 두 지점에서 원본 guide와 기하 기반 거리별 강도 마스크를 적용한다. 논문의 경계 계수와 저자 SDXL LoRA 구현의 CFG 증류·자체 타깃을 유지했다. [LCM-LoRA 방법](https://arxiv.org/html/2311.05556v1#S3.SS1) · [저자의 SDXL 학습 코드](https://github.com/luosiallen/latent-consistency-model/blob/main/LCM_Training_Script/consistency_distillation/train_lcm_distill_lora_sdxl_wds.py#L1108-L1215) · [팀 학습 코드](train_wider_lcm.py)
+
+추론의 첫 latent와 원래 보호 코어를 유지한다. 6회 시작 timestep은 `[958, 799, 639, 479, 319, 159]`다. 양성 프롬프트 배치 한 장으로 세 타일을 계산한다. 마지막을 제외한 다섯 번은 장면 시드로 계산한 새 노이즈를 넣는다. 따라서 파노라마 U-Net은 18회이고 조건 샘플은 18개다. Euler의 CFG 배치는 같은 18회에 조건 샘플 36개를 계산한다. 학습, 중간 갱신, CFG가 함께 달라지는 방법 비교다. 팀 학습 32개, 개발 8개를 고정하고 최종 세 장면에서 같은 카메라·투어로 검증한다. [원통 LCM 샘플러](wider_lcm.py) · [공통 추론과 검증](compare_wider_motion.py) · [CreativeGen 자체 가속 규정](https://generative-models.kaist.ac.kr/creativegen/#faq)
+
+기존 네 조건을 만든 소스는 커밋 `896cdc70e9481a4270d3f716410de32210d97ebe`에서 확인할 수 있다. 다섯 조건을 합쳐 비교할 때 추가된 코드의 소스와 체크섬은 LCM 실행 기록에서 확인할 수 있다. [기존 KCLOUD 체크섬](results/wider-motion/source-files.sha256) · [LCM KCLOUD 체크섬](results/wider-motion/lcm/source-files.sha256)
+
+KCLOUD에서 학습을 1·10·25 업데이트에서 중간 점검했다. 소형 세 타일 대조에서 분할 그래디언트의 최대 절대차는 0이었다. 6회의 샘플링을 같은 시드로 반복했을 때 입력을 보호한 latent와 출력이 동일했다.
+
+| 업데이트 | 개발 8개 평균 편집 latent MSE | 학습 손실 | 그래디언트 L2 | 업데이트 시간 |
+| ---: | ---: | ---: | ---: | ---: |
+| 0 | 0.320204 | — | — | — |
+| 1 | 0.318539 | 0.000724 | 0.005670 | 17.01초 |
+| 10 | 0.315864 | 0.000353 | 0.004578 | 15.91초 |
+| 25 | 0.313847 | 0.000326 | 0.002594 | 15.20초 |
+
+25회 옵티마이저 시간은 409.1초, 학습 장치 최고치는 7.86 GiB였다. 개발의 무학습 LCM 대비 종점 오차가 약 2.0% 줄었고, 같은 기준으로 먼저 측정한 Euler 종점 증류의 개발 오차는 0.05626이었다. 첫 시험 추론에서 6회로 새 Euler 스케줄을 초기화하면 leading spacing이 시작 sigma를 11.47685에서 5.90645로 바꾸는 것을 확인했다. 해당 시험 출력을 비교에서 제외하고 원본 30스텝 스케줄의 시작점을 사용하는 코드로 다시 실행했다. [업데이트 수치](results/wider-motion/lcm/training.json) · [학습 그래프](results/wider-motion/lcm/lcm-training.png) · [원본 30스텝 시작점 적용](wider_lcm.py)
+
+같은 시작 입력으로 재실행한 Tea Terraces에서는 중앙의 차밭과 마을이 유지됐다. LCM의 새 영역에서는 왼쪽 돌담과 오른쪽 붉은 지붕 집의 형태가 색 번짐으로 바뀌었다. 넓은 투어의 최저 커버리지는 99.75%였다. Indigo Lane에서도 중앙 도로와 먼 집은 유지됐고, LCM이 채운 왼쪽 처마와 오른쪽 창틀의 선은 거의 사라졌다. [Tea 파노라마](results/wider-motion/lcm/ghibli-tea-valley/panoramas.jpg) · [Tea 같은 카메라 화면](results/wider-motion/lcm/ghibli-tea-valley/matched-views.jpg) · [Indigo 접합 띠 확대](results/wider-motion/lcm/anime-indigo-lane/blend-details.jpg) · [Indigo 같은 카메라 화면](results/wider-motion/lcm/anime-indigo-lane/matched-views.jpg)
+
+#### LCM과 같은 카메라에서 최종 비교
+
+세 장면에서 다섯 조건, 총 15개 결과를 비교했다. 시작 sigma 진단용 첫 LCM 실행 1건을 별도로 기록했다. 원통 LCM의 가이드·편집 마스크·시드·초기 latent 입력 해시는 무학습 Euler의 것과 일치했다. 두 투어는 모든 조건에서 24 fps로 361·313프레임이었다. 표의 깊이·색 오차는 같은 장면의 Native 30 출력을 참조해 잰 값이다. [원본 수치와 해시](results/wider-motion/lcm/summary.json) · [타일 검증](results/wider-motion/lcm/lcm-kernel-check.txt)
+
+| 조건 | 편집 PSNR ↑ | 접합 띠 기울기 MAE ↓ | 정면 깊이 AbsRel ↓ | 전진 마지막 깊이 AbsRel ↓ | 월드 생성·채움 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Native 30 | 참조 | 참조 | 참조 | 참조 | 174.50초 |
+| 무학습 Karras 6 | 21.64 dB | 3.79 | 24.80% | 26.14% | 156.13초 |
+| 기존 masked Euler 6 전이 | 23.18 dB | 3.83 | 29.64% | 33.91% | 160.61초 |
+| 새 30→6 종점 증류 | 22.81 dB | 3.57 | 25.15% | 28.13% | 149.71초 |
+| 새 LCM-LoRA 6 | 16.64 dB | 3.76 | 44.55% | 43.12% | 154.60초 |
+
+LCM 파노라마 시간은 앵커 포함 12.23초였다. 월드 생성·채움은 Tea Terraces 120.28초, Indigo Lane 146.58초, Alpine Pasture 196.95초였다. 세 장면의 가림 채움 U-Net은 각각 0·128·512회였다. 두 투어를 모두 내보내기까지의 평균 시간은 Native 30 517.51초, 종점 증류 472.60초, LCM 502.80초였다. LCM 추론에서 기록된 장치 전체 최고치는 17.36 GiB였다. [시간과 커버리지](results/wider-motion/lcm/coverage-and-speed.png) · [오차 그래프](results/wider-motion/lcm/fidelity.png)
+
+| LCM 장면 | 편집 PSNR | 정면 깊이 AbsRel | 넓은 투어 최저 커버리지 | 전진 투어 최저 커버리지 |
+| --- | ---: | ---: | ---: | ---: |
+| Tea Terraces | 16.13 dB | 39.56% | 99.746% | 100.000% |
+| Indigo Lane | 15.15 dB | 46.02% | 99.985% | 99.819% |
+| Alpine Pasture | 18.63 dB | 48.06% | 99.092% | 98.680% |
+
+Alpine Pasture의 정면에서 중앙의 축사와 동물은 남았지만, 좌우 회전에서 양옆의 초지와 숲이 넓은 색 번짐으로 보였다. 오른쪽 깊이 오차는 64.31%였다. [같은 카메라 화면](results/wider-motion/lcm/meadow/matched-views.jpg) · [넓은 투어](results/wider-motion/lcm/meadow/wide-comparison.mp4) · [전진 투어](results/wider-motion/lcm/meadow/forward-comparison.mp4)
+
+이전 평면 LCM 500업데이트의 팀 가중치도 개발 8개에서 같은 6스텝 시간표와 재노이즈 시드로 실행했다. 이전 가중치의 종점 MSE는 0.55467, 새 원통 25회 가중치는 0.31385였다. 각 계측은 약 20초였다. 학습 도메인이 다른 가중치를 옮기는 효과를 측정했다. [개발 전이와 가중치 해시](results/wider-motion/lcm/development-transfer.json) · [기존 500회 학습 기록](results/lcm-revision/huber-training.json)
+
+Wider-motion 품질 기준은 Native 30으로 유지했다. 6스텝 가속 비교에는 종점 증류를 함께 제공한다. LCM 비교의 수치는 세 장면과 정해진 재노이즈 시드 한 묶음, 25업데이트에 해당한다. [재현 명령](README.md#wider-motion-lcm-lora) · [CreativeGen 자체 가속 FAQ](https://generative-models.kaist.ac.kr/creativegen/#faq)
