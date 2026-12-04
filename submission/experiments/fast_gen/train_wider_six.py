@@ -1,6 +1,7 @@
 """Distill six-step Karras Euler on the same three-tile canvas as the native 30-step teacher."""
 
 import argparse
+from contextlib import contextmanager
 import gc
 from math import isfinite
 from pathlib import Path
@@ -106,7 +107,7 @@ def backward_rollout(model, states, predictions, params, incoming):
 
 
 def rgb_vjp(vae, terminal, canvas, target, scale_loss):
-    """Replay a single VAE tile and offload its saved decoder activations to host memory."""
+    """Differentiate the native blend, then replay one checkpointed VAE tile at a time."""
     scale = vae.config.scaling_factor
     z = terminal.detach() / scale
     regions = vae_tile_regions(vae, z.shape)
@@ -119,11 +120,31 @@ def rgb_vjp(vae, terminal, canvas, target, scale_loss):
     for row in regions:
         for y, x in row:
             latent = z[..., y, x].detach().requires_grad_()
-            with torch.autograd.graph.save_on_cpu(pin_memory=True):
-                tile = decode_vae_tile(vae, latent)
+            tile = decode_vae_tile(vae, latent)
             direction, = torch.autograd.grad(tile, latent, next(directions))
             gradient[..., y, x].add_(direction)
     return float(loss.detach()), gradient / scale
+
+
+@contextmanager
+def decoder_only(unet):
+    """Free SDXL U-Net device memory during VAE backpropagation."""
+    unet.to("cpu")
+    torch.cuda.empty_cache()
+    try:
+        yield
+    finally:
+        torch.cuda.empty_cache()
+        unet.to("cuda")
+
+
+def supervised_rollouts(unet, rows, metadata):
+    rollouts = []
+    for row in rows:
+        model = make_prediction(unet, row, metadata)
+        states, predictions = rollout(model)
+        rollouts.append((model, states, predictions))
+    return rollouts
 
 
 def endpoint_vjps(model, terminal, vae, canvas, target, scale_loss, alpha, diagnose):
@@ -176,11 +197,13 @@ def prepare(args, meter, output, unet, vae, canvas, params, train, dev, metadata
         save_file(bank, str(targets_path))
     gradients = []
     with meter.measure("gradient_calibration"):
-        for row in calibrators(train):
-            model = make_prediction(unet, row, metadata)
-            states, raw = rollout(model)
-            mse, rgb, incoming = endpoint_vjps(model, states[-1], vae, canvas,
-                                               rgb_target(bank, row[0]["id"]), lambda loss: loss * 64, 0., True)
+        calibration_rows = calibrators(train)
+        rollouts = supervised_rollouts(unet, calibration_rows, metadata)
+        with decoder_only(unet):
+            losses = [endpoint_vjps(model, states[-1], vae, canvas, rgb_target(bank, row[0]["id"]),
+                                    lambda loss: loss * 64, 0., True)
+                      for row, (model, states, raw) in zip(calibration_rows, rollouts, strict=True)]
+        for row, (model, states, raw), (mse, rgb, incoming) in zip(calibration_rows, rollouts, losses, strict=True):
             first, second = backward_rollout(model, states, raw, params, incoming)
             norms = norm(first) / 64, norm(second) / 64
             if any(not isfinite(n) or n <= 0 for n in norms):
@@ -206,11 +229,12 @@ def update(unet, vae, canvas, params, optimizer, scaler, batch, bank, alpha, ste
 
     mse_values, rgb_values = [], []
     totals = [[torch.zeros_like(p) for p in params] for _ in range(2 if diagnose else 1)]
-    for row in batch:
-        model = make_prediction(unet, row, metadata)
-        states, raw = rollout(model)
-        mse, rgb, incoming = endpoint_vjps(model, states[-1], vae, canvas,
-                                           rgb_target(bank, row[0]["id"]), scale_loss, alpha, diagnose)
+    rollouts = supervised_rollouts(unet, batch, metadata)
+    with decoder_only(unet):
+        losses = [endpoint_vjps(model, states[-1], vae, canvas, rgb_target(bank, row[0]["id"]),
+                                scale_loss, alpha, diagnose)
+                  for row, (model, states, raw) in zip(batch, rollouts, strict=True)]
+    for (model, states, raw), (mse, rgb, incoming) in zip(rollouts, losses, strict=True):
         effects = backward_rollout(model, states, raw, params, incoming)
         for total, effect in zip(totals, effects, strict=True):
             for grad, increment in zip(total, effect, strict=True):
@@ -288,6 +312,7 @@ def main():
     parser.add_argument("--stop-after", type=int, choices=(1, 10, UPDATES), default=UPDATES)
     args = parser.parse_args()
     torch.set_num_threads(4)
+    torch.__future__.set_swap_module_params_on_conversion(True)
     output = args.output
     output.mkdir(parents=True, exist_ok=True)
     cache_report = args.cache / "cache-report.json"
@@ -303,7 +328,7 @@ def main():
               "teacher_updates": 30, "student_updates": STUDENT_UPDATES, "tiles_per_update": 3,
               "updates": UPDATES, "accumulation": ACCUMULATION, "learning_rate": LEARNING_RATE,
               "rgb_gradient_ratio": RGB_RATIO, "rgb_pooling": BLOCKS,
-              "rgb_backward": "serial native VAE tiles with CPU activation offload"}
+              "rgb_backward": "checkpointed native VAE tiles with alternate model residency"}
     report_path, checkpoint = output / "training.json", output / "checkpoint.pt"
     random_order = random.Random(SEED)
     order = []
@@ -314,7 +339,6 @@ def main():
         with meter.measure("load_training_models"):
             unet, adapters = load_unet(args)
             vae = load_vae(args)
-            vae.disable_gradient_checkpointing()
             params = tuple(lora.parameters(adapters))
             optimizer = torch.optim.AdamW(params, lr=LEARNING_RATE, weight_decay=.01, fused=True)
             scaler = torch.amp.GradScaler("cuda", init_scale=64., growth_interval=2000)
