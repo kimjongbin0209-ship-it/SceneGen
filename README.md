@@ -4,9 +4,14 @@
 
 KAIST AIC313 / CS378 CreativeGen, Fall 2026
 
-[Wider-motion demo](docs/media/wider-motion/wide-compare-tea.mp4) · [Evaluation and figures](docs/results.md) · [Reproduce on KCLOUD](submission/README.md#reproduce-on-kcloud) · [Verified submission archive](submission/CreativeGen-source-data.zip)
+| Tea Terraces | Indigo Lane |
+| :---: | :---: |
+| [![Animated Tea Terraces camera tour](docs/media/scenegen/tours/ghibli-tea-valley.webp)](docs/media/scenegen/tours/ghibli-tea-valley.mp4?raw=true) | [![Animated Indigo Lane camera tour](docs/media/scenegen/tours/anime-indigo-lane.webp)](docs/media/scenegen/tours/anime-indigo-lane.mp4?raw=true) |
+| Ghibli-inspired painted terraces · [Play the original MP4](docs/media/scenegen/tours/ghibli-tea-valley.mp4?raw=true) | Japanese anime-style village · [Play the original MP4](docs/media/scenegen/tours/anime-indigo-lane.mp4?raw=true) |
 
-![Tea Terraces viewed from the wider camera route](docs/media/scenegen/tea-wider-tour-frame.jpg)
+Both tours render the persistent Gaussians along the recorded 361-frame camera route using the 30-step wider configuration. [Video and figure provenance](docs/media/scenegen/figure-sources.json)
+
+[Wider workflow](#wider-pipeline) · [Camera envelope and geometry](#wider-motion-and-shape-preservation) · [FastGen](#fastgen) · [Reproduce on KCLOUD](submission/README.md#reproduce-on-kcloud) · [Verified submission archive](submission/CreativeGen-source-data.zip)
 
 ## Abstract
 
@@ -18,20 +23,38 @@ We evaluate camera mobility and geometry together. The motion envelope measures 
 
 The system combines established techniques for coupled diffusion, spatially varying edit strength, panoramic lifting, and disocclusion repair. The project contribution is their camera-aware integration and evaluation for translating and rotating through outdoor scenes on a single 20 GB vGPU. [MultiDiffusion](https://arxiv.org/abs/2302.08113) · [SyncTweedies](https://arxiv.org/abs/2403.14370) · [Differential Diffusion](https://arxiv.org/abs/2306.00950) · [DreamScene360](https://arxiv.org/abs/2404.06903) · [LucidDreamer](https://arxiv.org/abs/2311.13384)
 
+## Wider pipeline
+
+![Wider model diagram showing three SDXL crops fused into one Euler step, anchor-calibrated DA2 depth, shape correction, Gaussian backprojection, and a repeated background fill loop](docs/media/scenegen/wider-workflow.png)
+
+*Figure 1. The 30-step wider pipeline with recorded intermediates from Tea Terraces. The two disocclusion panels use the same camera. Magenta marks unsupported pixels.*
+
+**Synchronized panorama.** SDXL Base 1.0 produces the anchor from a team prompt and seed. We warp it at the fixed focal length onto a 2,048 × 1,024 cylinder. The VAE encodes a reflected and softened guide into the canvas latent. The three 1,024 × 1,024 crops overlap by 512 px with their neighbors. At each timestep, the frozen U-Net predicts a clean latent for each crop, and the sampler takes one Euler step with their cosine-weighted fusion.
+
+$$
+\widehat{z}_0(x) = \sum_{j:\,x\in C_j} w_j(x)\,\widehat{z}_{0,j}(x),
+\qquad \sum_{j:\,x\in C_j} w_j(x) = 1.
+$$
+
+The edit strength rises from 0.84 to 1.0 as the distance outside the anchor increases across the 32–160 px ramp. Each step restores the noised guide in the protected core and in pixels whose edit step has yet to start. One decode and an anchor-core blend produce the RGB panorama. [SDXL](https://arxiv.org/abs/2307.01952) · [Shared sampler](submission/synchronized_scene.py) · [Canvas presets](submission/inputs/canvas)
+
+**Calibrated depth and Gaussian lift.** DA2 predicts anchor and panorama depth. We convert the reprojected anchor depth into cylindrical radial distance, $r_a=z_a/\cos\theta$, and use the median ratio $r_a/z_p$ on valid overlap to set the panorama scale. After snapping depth edges, a bilateral filter estimates the coarse log-depth surface $b=B(\ell)$ for $\ell=\log r$. We remap it with a capped-slope disparity-derived function $\phi$ and add back the original local relief.
+
+$$
+\ell' = \phi(b) + (\ell-b).
+$$
+
+At each valid pixel, we backproject the panorama color and corrected depth along the corresponding cylindrical ray to build the foreground Gaussians. [Depth Anything V2](https://arxiv.org/abs/2406.09414) · [Depth correction](submission/src/reconstruction/far_depth.py) · [3D Gaussian Splatting](https://repo-sam.inria.fr/fungraph/3d-gaussian-splatting/)
+
+**Disocclusion repair.** For each prescribed camera, gsplat renders the foreground and accumulated background. Pixels with alpha below 0.8 or depth at most 0.1 m are unsupported. When they cover at least 0.3% of the image, we dilate their mask by 4 px and fill it with the SDXL Base components. DA2 estimates fill depth and we fit its median gain on supported pixels around the mask. We lift masked pixels into the background and carry the updated field to the next pose. At the illustrated Tea Terraces pose, the unsupported fraction falls from 13.55% to 0.00%. [Repair implementation](submission/fill_disocclusion.py) · [Intermediate-output contact sheet](docs/media/scenegen/workflow.png) · [Figure provenance](docs/media/scenegen/figure-sources.json)
+
 ## Building the original baseline
 
 The independent-view comparison generates and lifts the side views separately. We adapted LucidDreamer’s alignment for their overlaps by projecting matched landmarks onto camera rays and interpolating depth corrections before repairing the overlap color. Roof lines and colors could still disagree when crossing a join. The flat baseline uses two overlapping crops on one 1,792 × 768 latent canvas. It first assembles the panorama, then estimates and calibrates depth on the anchor overlap, and lifts the RGB-D result once into a shared Gaussian field. [LucidDreamer alignment](https://arxiv.org/html/2311.13384#S3.SS1) · [Pinned upstream code](https://github.com/luciddreamer-cvlab/LucidDreamer/blob/4ddf48563140c4254c8ce566955d12531b46829c/luciddreamer.py#L451-L484) · [Team alignment implementation](submission/align_lucid_scene_depth.py)
 
+![History of the baseline comparing separate image lifts and LucidDreamer overlap correction with one synchronized flat panorama and Gaussian lift](docs/media/scenegen/baseline-workflow.png)
+
 In the fixed-geometry Tea Terraces control, synchronized updates lowered final overlap latent MAE from **0.11657 to 0.00454** and the rendered RGB jump at the old seam probes from **9.55 to 8.77**. The camera, noise, and Gaussian geometry were held fixed. The wider-motion study starts with that synchronized baseline and targets the remaining holes and depth distortions exposed by larger camera moves. [Controlled ablation and matched renders](submission/comparison/tea-terraces/README.md)
-
-## Model workflow
-
-![Six SceneGen stages with actual Tea Terraces outputs for the anchor, cylindrical guide, shared panorama, corrected depth, disocclusion fill, and final tour](docs/media/scenegen/workflow.png)
-
-1. **Generate the anchor.** SDXL Base 1.0 produces a front-facing image from the team's prompt and seed. The wider presets reproject the anchor at its fixed focal length onto a 2,048 × 1,024 cylinder and protect its central region. [SDXL](https://arxiv.org/abs/2307.01952) · [Scene inputs](submission/inputs/unified-scene.json)
-2. **Denoise a shared panorama.** Three overlapping 1,024 × 1,024 views read the same latent and noise. Cosine blending combines their clean predictions before each Euler update. Edit strength increases with distance outside the anchor, and the protected latent is restored after each update. [Shared sampler](submission/synchronized_scene.py) · [Wider presets](submission/inputs/canvas)
-3. **Correct depth and lift a Gaussian field.** Depth Anything V2 estimates anchor and panorama depth. The median depth ratio on their valid overlap sets the panorama scale. A bilateral decomposition of log depth preserves local relief while remapping the coarse surface, and depth-edge snapping limits stretched silhouettes. We then lift the RGB-D panorama into Gaussians. [Depth Anything V2](https://arxiv.org/abs/2406.09414) · [Depth correction](submission/src/reconstruction/far_depth.py) · [3D Gaussian Splatting](https://repo-sam.inria.fr/fungraph/3d-gaussian-splatting/)
-4. **Repair disocclusions and render.** Unsupported pixels at prescribed cameras define a mask for SDXL Base. Depth from the resulting fill aligns to valid depth around the mask, and the new Gaussians go into a persistent background layer. The six-panel figure uses the recorded Tea Terraces run. At the illustrated turning pose, the hole fraction falls from 13.55% to 0.00%. [Fill implementation](submission/fill_disocclusion.py) · [Figure provenance](docs/media/scenegen/figure-sources.json)
 
 ## Wider motion and shape preservation
 
@@ -45,13 +68,31 @@ We sweep one axis at a time from the anchor camera and report the last tested st
 
 ![Axis-wise motion, worst-frame coverage, and geometry-only depth stretch](docs/media/wider-motion/motion-and-geometry.png)
 
+### Staged Tea Terraces comparison
+
+The two-tile cylinder extends yaw at the original 1,792 × 768 resolution. The three-tile canvas extends yaw further, while filling disocclusions brings the lateral envelope from 2 m to 5 m. The last row combines dense lifting, final depth correction, and the full fill schedule. [Staged measurements](docs/wider-motion.md#이동-범위)
+
+| Configuration | Yaw | Backward | Lateral | Forward |
+| --- | ---: | ---: | ---: | ---: |
+| Submitted flat canvas | ±15° | 2 m | 2 m | 2 m |
+| Two-tile cylinder | ±40° | 2 m | 4 m | 8 m |
+| Three-tile cylinder | ±50° | 5 m | 2 m | 8 m |
+| Three-tile cylinder with stride-two fill | ±50° | 6 m | 5 m | 8 m |
+| Final shape-preserving wider configuration | ±50° | 6 m | 5 m | ≥12 m |
+
+The forward value for the stride-two fill comes from a separate diagnostic run. The fixed-RGB control below isolates the depth-remapping change. [Wider study records](docs/wider-motion.md#이동-범위)
+
 The stretch control holds the panorama RGB and corresponding pixels fixed. The reported upper-decile depth-axis stretch changes from **7.1× to 1.6×** for Tea Terraces, **1.8× to 1.6×** for Indigo Lane, and **3.1× to 1.9×** for Alpine Pasture when the shape-preserving correction replaces the initial disparity shift. Top-down splat views expose the stretched foreground in the initial correction. At 8 m forward, the fixed-camera rendering also shows why a pixel-coverage score alone can favor a blurred view. [Top-down geometry](docs/media/scenegen/tea-depth-shape.jpg) · [Same-camera renderings at 8 m](docs/media/scenegen/tea-at-eight-meters.jpg)
 
 The flat and cylindrical pipelines generate different content beyond the anchor. The measured envelope describes pixel support on the sampled axes. The stretch diagnostic measures relative deformation within a generated scene. The results describe three authored scenes with fixed seeds and static geometry. [Recorded camera and scene data](submission/experiments/fast_gen/results/wider-motion/summary.json)
 
 ## FastGen
 
-The two representative accelerations use the same Tea Terraces anchor and their respective canvas camera paths. Times and depth errors below average the three evaluation scenes.
+The flat accelerator changes only the shared Euler Karras schedule. The wider accelerator distills the 30-step endpoint into a six-step rank-four LoRA student with the same conditioning and initial noise. The fitting uses masked latent MSE and a multiscale RGB term. Inference loads the resulting adapter and runs the existing wider reconstruction and repair stages. [Training implementation](submission/experiments/fast_gen/train_wider_six.py) · [Evaluation record](submission/experiments/fast_gen/results/wider-motion/summary.json)
+
+![FastGen routes comparing flat Karras sampling with offline wider LoRA distillation and six-step inference](docs/media/scenegen/fastgen-workflow.png)
+
+The two illustrated tours share the Tea Terraces anchor and use their canvas-specific camera paths. Times and depth errors below average the three evaluation scenes.
 
 | Canvas and representative | Panorama U-Net calls | Timing | Depth fidelity |
 | --- | ---: | --- | --- |
@@ -60,7 +101,7 @@ The two representative accelerations use the same Tea Terraces anchor and their 
 
 ![Representative Tea Terraces frames from the original 12-step and wider six-step courses](docs/media/scenegen/fastgen-scenes.jpg)
 
-The original timing adds the matched panorama, DA2 and lift, and 97-frame render stages. The wider time includes disocclusion repair, whose work varies with the resulting geometry. The wider LoRA uses latent endpoint MSE and multiscale RGB supervision against team-generated 30-step trajectories. The training split has 32 inputs and the development split has eight. The three showcase scenes define the fixed evaluation set. [Original-canvas graph](docs/media/wider-motion/flat-fastgen.png) · [Wider-canvas measurements](submission/experiments/fast_gen/results/wider-motion/summary.json) · [Training inputs](submission/experiments/fast_gen/distillation_inputs.json)
+The original timing adds the matched panorama, DA2 and lift, and 97-frame render stages. The wider time includes disocclusion repair, whose work varies with the resulting geometry. The training split has 32 inputs and the development split has eight. The three showcase scenes define the fixed evaluation set. [Original-canvas graph](docs/media/wider-motion/flat-fastgen.png) · [Wider-canvas measurements](submission/experiments/fast_gen/results/wider-motion/summary.json) · [Training inputs](submission/experiments/fast_gen/distillation_inputs.json)
 
 [Original 12-step tour](submission/experiments/fast_gen/results/error-roi/demo/ghibli-tea-valley/karras12-forward.mp4) · [Wider six-step tour](docs/media/wider-motion/tea-terraces-distilled6-wide.mp4) · [Full FastGen research log](submission/experiments/fast_gen/RESEARCH.md)
 

@@ -11,7 +11,33 @@
       -35
     ],
     "fill_sheet_row_one_based": 3,
-    "tour_frame_zero_based": 144
+    "tour_frame_zero_based": 144,
+    "diagrams": {
+      "baseline-workflow.png": {
+        "implementations": [
+          "submission/align_lucid_scene_depth.py",
+          "submission/synchronized_scene.py"
+        ],
+        "flat_render_source": "submission/candidates/ghibli-tea-valley/tour.mp4",
+        "flat_render_frame_zero_based": 78
+      },
+      "wider-workflow.png": {
+        "implementations": [
+          "submission/synchronized_scene.py",
+          "submission/src/reconstruction/far_depth.py",
+          "submission/fill_disocclusion.py"
+        ],
+        "corrected_depth_source": "panorama-depth.png"
+      },
+      "fastgen-workflow.png": {
+        "implementations": [
+          "submission/experiments/fast_gen/run.py",
+          "submission/experiments/fast_gen/cache_wider_teacher.py",
+          "submission/experiments/fast_gen/train_wider_six.py"
+        ],
+        "representative_frames": "fastgen"
+      }
+    }
   },
   "forward_comparison": {
     "source": "docs/media/wider-motion/forward-tea.jpg",
@@ -45,7 +71,9 @@
     "forward-tea.jpg": "87c45b39a8ce1832e13b7ccad9a903191040228ec525ee3f9ccd22d3c9b39a30",
     "top-tea.jpg": "13f1c18b2d6b93bf9f37a82a7d8b41019c7ab67e0463a6c2ab655a09d88732ca",
     "flat-karras12-frame-100.png": "e4cf7edc866cd90630cecad526551bb9ded6a963fc28bf1c4d7d00914e209de0",
-    "distilled6-frame-144.png": "64273d4f2021ba48ab5965bfe7d76ae0105dc18ac9717777aa4c67897597d71a"
+    "distilled6-frame-144.png": "64273d4f2021ba48ab5965bfe7d76ae0105dc18ac9717777aa4c67897597d71a",
+    "anchor-depth.png": "399086b9f4216d09d346086291006d26d7d182160c9bdd67f524b6c6e61a7f2e",
+    "flat-25-frame-78.png": "8146633352836b1006a7d0cd3ae8444a7a40e40aaf3a8be43d13733280818c9f"
   },
   "figure_sha256": {
     "tea-at-eight-meters.jpg": "af0b3c610e1c253b6c14f8e96062fa854b3f4384b43f0a714c7f77a4774bf426",
@@ -53,12 +81,53 @@
     "tea-wider-tour-frame.jpg": "e8b4018fb5edea2499fff3642b27bd7199ffc57f6f569a41969ed082cbac4e83",
     "fastgen-scenes.jpg": "006ea3a0bc79016e741d38977314cf107ed6dabd5ea9f31a1f4091ddb53c9666",
     "workflow.png": "f3d313271334bfe5bad9a0d64e1074ead2436dcd385b6e1cfdc902832559439a",
-    "fastgen-timing.png": "3f8f62d24ca38615a0227c92393d08d6e36cb639db1de9d569d301a6e9ac011d"
+    "fastgen-timing.png": "3f8f62d24ca38615a0227c92393d08d6e36cb639db1de9d569d301a6e9ac011d",
+    "baseline-workflow.png": "0877a12e19f615651866bbafae30ee5d3a0f4917c7cb52fdcd83ae5fc5f9cf43",
+    "wider-workflow.png": "9089c278e5c6b343befb3ad1d66c79302ae84c020a4d9579ff4a4bcbfce3472e",
+    "fastgen-workflow.png": "cc23ebec323d0cab1ba2d622950c65c1aec9380044a236c8172c17ac55423cd2"
   },
   "fastgen_timing": {
     "flat": "submission/experiments/fast_gen/results/reproduction/flat-fastgen-timing.json",
     "wider": "submission/experiments/fast_gen/results/wider-motion/summary.json",
     "flat_metric": "measured_stage_total_seconds",
     "wider_metric": "world_generation_and_fill"
+  },
+  "front_page_tours": {
+    "ghibli-tea-valley": {
+      "condition": "native",
+      "shared_steps": 30,
+      "render_route": "wide",
+      "render_dimensions": [
+        960,
+        540
+      ],
+      "render_fps": 24,
+      "render_frames": 361,
+      "record": "submission/experiments/fast_gen/results/wider-motion/summary.json",
+      "mp4": "tours/ghibli-tea-valley.mp4",
+      "mp4_sha256": "2721bcc6d06e6f413ff8e3e2d428e249b7a8153c39c92acba083f664048fa4e9",
+      "animated_preview": "tours/ghibli-tea-valley.webp",
+      "animated_preview_sha256": "039606e731e5ae8a32540c32e489b4bc6906985c501b903207f68f955467c543",
+      "animated_preview_sample_fps": 10,
+      "animated_preview_webp_frames": 144
+    },
+    "anime-indigo-lane": {
+      "condition": "native",
+      "shared_steps": 30,
+      "render_route": "wide",
+      "render_dimensions": [
+        960,
+        540
+      ],
+      "render_fps": 24,
+      "render_frames": 361,
+      "record": "submission/experiments/fast_gen/results/wider-motion/summary.json",
+      "mp4": "tours/anime-indigo-lane.mp4",
+      "mp4_sha256": "51736fa2914f7fcebac28b795aeeeaa17bb25bf477b287b6ad7b7ede29d06a41",
+      "animated_preview": "tours/anime-indigo-lane.webp",
+      "animated_preview_sha256": "08a1583814688b3263c98efd4477cda2a518dcc8455b2e7dd69cf5ecb22d4a2e",
+      "animated_preview_sample_fps": 10,
+      "animated_preview_webp_frames": 145
+    }
   }
 }
