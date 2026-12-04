@@ -18,6 +18,12 @@ We evaluate camera mobility and geometry together. The motion envelope measures 
 
 The system combines established techniques for coupled diffusion, spatially varying edit strength, panoramic lifting, and disocclusion repair. The project contribution is their camera-aware integration and evaluation for translating and rotating through outdoor scenes on a single 20 GB vGPU. [MultiDiffusion](https://arxiv.org/abs/2302.08113) · [SyncTweedies](https://arxiv.org/abs/2403.14370) · [Differential Diffusion](https://arxiv.org/abs/2306.00950) · [DreamScene360](https://arxiv.org/abs/2404.06903) · [LucidDreamer](https://arxiv.org/abs/2311.13384)
 
+## Building the original baseline
+
+Independent side-view outpainting generated the left and right views separately, then aligned depth and repaired color in the overlap. Roof lines and colors could still disagree when the camera crossed a join. The original flat baseline instead updates **two overlapping crops on one 1,792 × 768 latent canvas**, calibrates the panorama depth to one anchor scale, and lifts the panorama once into a shared Gaussian field. [Original comparison and reproduction](submission/README.md#independent-comparison-and-indigo-lane-audit)
+
+In the fixed-geometry Tea Terraces control, synchronized updates lowered final overlap latent MAE from **0.11657 to 0.00454** and the rendered RGB jump at the old seam probes from **9.55 to 8.77**. The camera, noise, and Gaussian geometry were held fixed. The wider-motion study starts with that synchronized baseline and targets the remaining holes and depth distortions exposed by larger camera moves. [Controlled ablation and matched renders](submission/comparison/tea-terraces/README.md)
+
 ## Model workflow
 
 ![Six SceneGen stages with actual Tea Terraces outputs for the anchor, cylindrical guide, shared panorama, corrected depth, disocclusion fill, and final tour](docs/media/scenegen/workflow.png)
