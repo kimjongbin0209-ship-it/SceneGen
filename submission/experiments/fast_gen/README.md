@@ -1,12 +1,42 @@
-# 제출본의 공유 파노라마 샘플링 19·40스텝 비교
+# 공유 파노라마 샘플링 가속 연구
 
-후속 연구 질문, 선행 연구, ablation 순서와 새 결과는 [공유 파노라마 FastGen 연구 기록](RESEARCH.md)에 모은다.
+CreativeGen의 `submission/final` 커밋 `b3ee82c`를 기반으로 한다. SDXL Base의 공유 파노라마 샘플링을 단축하고, 생성한 파노라마를 DA2와 3D Gaussian Splatting으로 옮긴 뒤 같은 카메라에서 재현 충실도를 비교했다. 개발 입력, 실패 사례, 선행 연구와 원본 수치는 [연구 기록](RESEARCH.md)에 있다.
 
 ## 연구 질문
 
-동일한 초기 장면과 생성 조건에서, 제출본이 시선을 돌렸을 때 보여 주는 새 영역을 몇 스텝으로 생성해야 기존 장면의 외관과 구조를 유지할 수 있는가?
+같은 프롬프트·시드·카메라에서 새로 보이는 영역을 더 적은 샘플링으로 생성하면서, 접합과 시점 이동의 구조를 얼마나 보존할 수 있는가?
 
 ## 결과와 기준 선택
+
+**12스텝 Euler Karras를 공통 가속 대조로 유지했다.** 25스텝은 제출 레시피, 19스텝은 같은 시드의 재현 참조다. 6스텝 학습 crop은 개발 8개에서 12스텝과 같은 수의 장면이 복귀 깊이 5% 성능 기준을 통과했다. 실제 제출 데모에서는 12스텝이 **3/3**, 6스텝 학습 crop이 **1/3**을 통과했다. 이 오차는 19스텝 DA2 렌더에 대한 재현 오차다. 교사에서도 차량과 창틀의 번짐이 관찰됐다. [개발 8개 수치](results/error-roi/development/summary.json) · [교사 품질과 확대](RESEARCH.md#6스텝-masked-euler의-원해상도-디테일-손실)
+
+| 개발 조건 | 편집 PSNR | 평균 / 최악 복귀 깊이 오차 | 5% 통과 | 파노라마 / 전체 U-Net |
+| --- | ---: | ---: | ---: | ---: |
+| 12 Euler Karras | 31.98 dB | 2.87% / 9.48% | 7/8 | 24 / 57 |
+| 6 Euler LoRA, 편집 영역 전체 재확산 | 28.58 dB | 4.05% / 12.64% | 6/8 | 12 / 45 |
+| 6 Euler LoRA, 학습 crop | 28.35 dB | 3.94% / 12.19% | 7/8 | 12 / 45 |
+
+### 제출 장면의 같은 카메라 데모
+
+영상은 왼쪽부터 제출 25스텝, 12스텝 Karras, 6스텝 학습 crop이다. 97프레임 비교 경로와 289프레임 전진 경로를 각각 기록했다. [시드·카메라·전체 시간](results/error-roi/demo/summary.json)
+
+| 장면 | 복귀 깊이 오차 12스텝 / 6스텝 | 97프레임 비교 | 12초 전진 비교 | 6스텝 단독 |
+| --- | ---: | --- | --- | --- |
+| Tea Terraces | 3.06% / 4.09% | [영상](results/error-roi/demo/ghibli-tea-valley/matched-97.mp4) | [영상](results/error-roi/demo/ghibli-tea-valley/matched-forward.mp4) | [영상](results/error-roi/demo/ghibli-tea-valley/selected-forward.mp4) |
+| Indigo Lane | 3.87% / 6.18% | [영상](results/error-roi/demo/anime-indigo-lane/matched-97.mp4) | [영상](results/error-roi/demo/anime-indigo-lane/matched-forward.mp4) | [영상](results/error-roi/demo/anime-indigo-lane/selected-forward.mp4) |
+| Alpine Pasture | 3.70% / 11.27% | [영상](results/error-roi/demo/meadow/matched-97.mp4) | [영상](results/error-roi/demo/meadow/matched-forward.mp4) | [영상](results/error-roi/demo/meadow/selected-forward.mp4) |
+
+### 6스텝 후속 대조
+
+| 대조 | 관찰 | 코드와 결과 |
+| --- | --- | --- |
+| 종점 MSE와 다중 스케일 RGB | RGB 보조를 더한 조건은 기존 6스텝에서 복귀 오차를 줄였다. | [학습](train_six_steps.py) · [수치](results/six-step/summary.json) |
+| Euler·DPM++·후반 masked diffusion | 전체 마스크 재확산은 기존 Euler LoRA의 평균 복귀 오차를 4.59%에서 4.05%로 낮췄다. | [계측](stage.py) · [수치](results/solver-mask/summary.json) |
+| 원해상도 디테일 손실 | 같은 업데이트에서 접합 기울기 오차는 1.730에서 1.696으로 내려갔고 평균 복귀 오차는 4.93%에서 5.13%로 높아졌다. | [학습](train_masked_detail.py) · [차량 확대](results/masked-detail/times-square-photo-0/detail-regions.jpg) · [수치](results/masked-detail/summary.json) |
+| 5스텝 뒤 경량 잔차 보정 | 두 번 보정은 전체 masked Euler보다 파노라마 약 0.28초를 줄였고, 5스텝 제안보다 접합 오차가 컸다. | [보정기](residual_head.py) · [수치](results/residual-head/summary.json) |
+| 학습 오차 위치와 실제 U-Net crop | 같은 면적에서 학습 crop은 실제 잔차의 23.74%, 기하 crop은 21.66%를 포착했다. 같은 학습 마스크의 전체 입력 대비 국소 U-Net 호출의 시간 절감은 확인하지 못했다. | [오차 예측](roi_policy.py) · [국소 입력](roi_stage.py) · [수치](results/error-roi/development/summary.json) |
+
+### 19·40스텝 초기 비교
 
 **19스텝을 후속 가속 실험의 기준으로 채택한다.** 두 장면에서 19스텝이 40스텝보다 제출 25스텝의 새 영역과 정면 재방문 RGB에 가까웠다. Indigo Lane에서 왼쪽으로 돌리면 기존 처마에 이어지는 건물 전면이 보이고, 오른쪽의 긴 지붕과 흰 벽도 접합 구간을 가로질러 이어진다. Tea Terraces에서 오른쪽의 산등성이와 차밭 윤곽이 세 조건에 공통으로 이어진다.
 
@@ -41,6 +71,66 @@
 - 전체 벽시계 시간에는 모델 로딩과 깊이 추정, 3DGS, 투어·PLY·뷰어 내보내기가 포함된다. 파노라마 샘플링 시간에는 VAE와 프롬프트 인코딩, 디코딩이 들어간다. Indigo Lane은 19→40, Tea Terraces는 40→19 순으로 같은 GPU에서 각 조건을 한 번 실행했다.
 
 ## KCLOUD 재현
+
+### 새 체크아웃에서 12·6스텝 생성
+
+[제출 README의 KCLOUD 환경 설정](../../README.md#reproduce-on-kcloud)을 적용한 뒤 `submission`에서 실행한다. 두 조건은 같은 원본 텍스트·시드·카메라 파일을 사용한다. 6스텝은 이 디렉터리의 [팀 학습 가중치](weights/SHA256SUMS)를 읽는다.
+
+```bash
+submission="$PWD"
+study="$submission/experiments/fast_gen"
+sdxl="$submission/models/SDXL"
+depth="$submission/models/DA2-small"
+work="$(mktemp -d)"
+export PYTHONPATH="$submission:$submission/src:$study"
+
+(cd "$study/weights" && sha256sum -c SHA256SUMS)
+scenes=(--scene ghibli-tea-valley --scene anime-indigo-lane --scene meadow)
+inputs=(--source "$submission" --input "$submission/inputs/unified-scene.json"
+        --sdxl "$sdxl" --depth "$depth")
+
+python "$study/run.py" "${inputs[@]}" "${scenes[@]}" \
+  --steps 12 --record-latents --output "$work/karras12"
+
+python "$study/run.py" "${inputs[@]}" "${scenes[@]}" \
+  --steps 6 --teacher-indices 0 2 6 8 12 17 --record-latents --masked-restart \
+  --adapter "$study/weights/six-step-mse-rgb.safetensors" --roi-mode learned-crop \
+  --roi-weights "$study/weights/roi-error-predictor.safetensors" --output "$work/learned-crop"
+
+for method in karras12 learned-crop; do
+  steps=12
+  if [ "$method" = learned-crop ]; then steps=6; fi
+  for scene in ghibli-tea-valley anime-indigo-lane meadow; do
+    python "$submission/render_candidate_tour.py" --scene "$scene" \
+      --input "$submission/inputs/candidate-tour.json" \
+      --world "$work/$method/$scene/$steps/$scene/world.npz" \
+      --output "$work/forward/$method/$scene"
+  done
+done
+```
+
+각 생성 폴더에 파노라마, `world.npz`, `scene.ply`, `viewer.html`, 97프레임 MP4와 실제 스케줄 기록이 남는다. `forward`에는 289프레임 MP4와 카메라·지원율 기록이 저장된다. CUDA 사전 로드가 필요한 KCLOUD 설정은 `run.py`에 기존 부트스트랩 경로를 `--cuda-bootstrap`으로 전달하고, 전진 렌더는 `python "$bootstrap" "$submission/render_candidate_tour.py" ...`로 실행한다. [검증 비교와 예상 해시](results/error-roi/demo/summary.json)
+
+### 학습 입력과 출처
+
+- 앵커·확장 텍스트·카메라 키프레임은 팀 입력에 포함된다. 정면 시드 `483112`와 파노라마 시드 `483123`를 세 데모에 적용했다. 제출본의 표본 선택 기록은 다섯 독립 빌드 및 네 공유 빌드를 설명한다. [원본 프롬프트·시드](../../inputs/unified-scene.json) · [전진 경로](../../inputs/candidate-tour.json) · [제출 표본 선택](../../evidence/unified/selection.json)
+- 6스텝 LoRA는 팀 장면 32개를 학습하고 8개를 개발에 사용했다. 오차 예측기는 별도 학습 4계열 16개로 학습했다. Codex를 코드 작성과 텍스트 프롬프트 초안에 사용했다. RGB와 교사 latent는 SDXL Base로 생성했다. [LoRA 입력과 출처](distillation_inputs.json) · [오차 예측 입력](residual_train_inputs.json) · [픽셀·latent 감독](train_six_steps.py) · [오차 지도 학습](train_roi_policy.py)
+- 잠금 분할은 새 4계열 8개다. 위의 세 데모는 기존 제출 입력이다. 가중치와 학습 로그는 기존 6스텝 MSE+RGB 25회 체크포인트와 개발에서 선택한 오차 예측기에 대응한다. [잠금 분할](rollout_holdout.json) · [LoRA 학습 기록](results/six-step/mse-rgb-training.json) · [오차 예측 학습 기록](results/error-roi/policy/training.json)
+- SDXL Base 1.0과 DA2 Metric Outdoor Small의 리비전 및 파일 체크섬을 고정했다. 가속 설정은 팀이 학습한 두 모듈을 사용한다. 입력·방법·모델의 출처는 제출 README와 연구 기록에 있다. [모델 다운로드·검증](../../models.py) · [제출 출처](../../README.md#sources) · [CreativeGen 안내](https://generative-models.kaist.ac.kr/creativegen/#important-notes)
+
+### 기록된 KCLOUD ablation의 실행 순서
+
+아래 실행층은 이미 생성한 KCLOUD 교사 캐시와 `runtime.sh`를 사용한다. 각 단계의 초기화, 기존 배치 경로, 학습 및 평가 결과를 연구 기록에 명시했다.
+
+| 비교 | 실행 스크립트 | 단계 |
+| --- | --- | --- |
+| 6스텝 MSE와 RGB | [run_six_steps_kcloud.sh](run_six_steps_kcloud.sh) | `pilot` → `train` → `evaluate` |
+| solver와 전체 마스크 재확산 | [run_solver_mask_kcloud.sh](run_solver_mask_kcloud.sh) | `pilot` → `evaluate` |
+| 원해상도 디테일 | [run_masked_detail_kcloud.sh](run_masked_detail_kcloud.sh) | `train` → `evaluate` |
+| 경량 잔차 | [run_residual_head_kcloud.sh](run_residual_head_kcloud.sh) | `train` → `evaluate` |
+| 오차 예측 crop과 원래 데모 | [run_error_roi_kcloud.sh](run_error_roi_kcloud.sh) | `train` → `evaluate` → `demo` |
+
+### 19·40스텝 초기 비교 재현
 
 [제출본의 모델과 CUDA 설정](../../README.md#reproduce-on-kcloud)을 사용한다. 서버에서 검증된 SDXL Base, DA2 Metric Outdoor Small, GRID A100D-20C, PyTorch 2.6.0+cu124, Diffusers 0.36.0, gsplat 1.5.3, FFmpeg 7.0.2를 썼다. `study`는 이 디렉터리, `submission`은 제출 코드 디렉터리, `reference`는 제출본의 25스텝 재현 결과가 있는 디렉터리다.
 

@@ -1,0 +1,476 @@
+{
+  "gpu": "GRID A100D-20C",
+  "torch": "2.6.0+cu124",
+  "gsplat": "1.5.3",
+  "hashes": {
+    "source": "97dc9e209fcca30db2ce14e132a12d791f21fadfdf1e4a1114d2d315dd93a265",
+    "manifest": "8f255c98c001e25f0291236a55f5d911486b2efa3055f663c608600bfc954ee5",
+    "adapters": {
+      "teacher": null,
+      "karras12": null,
+      "base6": null,
+      "mse": "4a7226953f0e670d60d4b5d1e025788b503ceff88fdddc81ad6a119e690e2bb7",
+      "mse-rgb": "b0d0b9f8ce5060dab6d4113a99d964ffe4172d55d6b3184a54d8f6e310ef57ce"
+    },
+    "calibration": "4d986764514dc77ed7a4f44263bd109c133b8b40553ed99e1ad8fa8461d7f744"
+  },
+  "development_size": 8,
+  "primary_runs_per_case": 8,
+  "additional_reverse_scenes": [
+    "paris-boulevard-photo-0",
+    "times-square-photo-0"
+  ],
+  "measurements": {
+    "gpu": "GRID A100D-20C",
+    "visible_devices": 1,
+    "nvidia_smi_start": "GRID A100D-20C, 20480, 415, 550.90.07",
+    "device_total_bytes": 21470511104,
+    "budget_bytes": 20000000000,
+    "allocator_limit_bytes": 17400776704,
+    "device_used_at_start_bytes": 2062352384,
+    "device_used_peak_bytes": 2238709760,
+    "sample_count": 524,
+    "sample_interval_s": 0.075,
+    "torch_version": "2.6.0+cu124",
+    "cuda_version": "12.4",
+    "stages": {
+      "paris-boulevard-photo-0": {
+        "sampled_device_peak_bytes": 2217738240,
+        "allocated_peak_bytes": 61001728,
+        "reserved_peak_bytes": 75497472,
+        "seconds": 3.2205740408971906
+      },
+      "paris-boulevard-photo-1": {
+        "sampled_device_peak_bytes": 2217738240,
+        "allocated_peak_bytes": 59660800,
+        "reserved_peak_bytes": 75497472,
+        "seconds": 2.5337501745671034
+      },
+      "paris-boulevard-painted-0": {
+        "sampled_device_peak_bytes": 2217738240,
+        "allocated_peak_bytes": 60954624,
+        "reserved_peak_bytes": 75497472,
+        "seconds": 2.526743666268885
+      },
+      "paris-boulevard-painted-1": {
+        "sampled_device_peak_bytes": 2217738240,
+        "allocated_peak_bytes": 61029376,
+        "reserved_peak_bytes": 75497472,
+        "seconds": 2.666707026772201
+      },
+      "times-square-photo-0": {
+        "sampled_device_peak_bytes": 2238709760,
+        "allocated_peak_bytes": 62548992,
+        "reserved_peak_bytes": 96468992,
+        "seconds": 2.571218352764845
+      },
+      "times-square-photo-1": {
+        "sampled_device_peak_bytes": 2238709760,
+        "allocated_peak_bytes": 59666944,
+        "reserved_peak_bytes": 96468992,
+        "seconds": 3.0131501890718937
+      },
+      "times-square-painted-0": {
+        "sampled_device_peak_bytes": 2238709760,
+        "allocated_peak_bytes": 59739648,
+        "reserved_peak_bytes": 96468992,
+        "seconds": 2.6562925837934017
+      },
+      "times-square-painted-1": {
+        "sampled_device_peak_bytes": 2238709760,
+        "allocated_peak_bytes": 62409728,
+        "reserved_peak_bytes": 96468992,
+        "seconds": 2.7653595888987184
+      }
+    },
+    "measurement_error": null
+  },
+  "conditions": {
+    "teacher": {
+      "steps": 19,
+      "editable_psnr_db": "inf",
+      "blend_gradient_mae_8bit": 0.0,
+      "mean_depth_absrel": {
+        "left": 0.0,
+        "right": 0.0,
+        "forward": 0.0,
+        "return": 0.0
+      },
+      "mean_fixed_support_depth_absrel": {
+        "left": 0.0,
+        "right": 0.0,
+        "forward": 0.0,
+        "return": 0.0
+      },
+      "mean_return_common_stable_fraction": 0.9669053819444444,
+      "worst_return_depth_absrel": 0.0,
+      "return_at_or_below_5_percent": 8,
+      "return_below_1_percent": 8,
+      "min_path_coverage": 0.9584201388888889,
+      "mean_path_coverage": 0.9967159857451954,
+      "coverage_failures_vs_12": [],
+      "mean_wall_seconds": 45.009897522162646,
+      "median_wall_seconds": 43.59863773919642,
+      "mean_outpaint_cuda_seconds": 5.473966613769531,
+      "mean_stage_seconds": {
+        "synchronized_panorama": 14.115878471289761,
+        "single_rgbd_lift": 4.287994774756953,
+        "matched_route": 15.80589675810188
+      },
+      "vram_peak_bytes": 17408131072,
+      "total_unet_calls": 71,
+      "paired_timing": {
+        "teacher": {
+          "wall_delta_seconds": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "median_wall_delta_seconds": 0.0,
+          "mean_wall_delta_seconds": 0.0,
+          "faster_count": 0,
+          "reverse_wall_delta_seconds": [
+            0.0,
+            0.0
+          ]
+        },
+        "karras12": {
+          "wall_delta_seconds": [
+            5.37081507127732,
+            0.6975243091583252,
+            -1.936662388034165,
+            1.2599902441725135,
+            3.7886969121173024,
+            2.8347557382658124,
+            2.1116499658674,
+            1.8915323885157704
+          ],
+          "median_wall_delta_seconds": 2.0015911771915853,
+          "mean_wall_delta_seconds": 2.002287780167535,
+          "faster_count": 1,
+          "reverse_wall_delta_seconds": [
+            -0.949624908156693,
+            1.9830885138362646
+          ]
+        }
+      }
+    },
+    "karras12": {
+      "steps": 12,
+      "editable_psnr_db": 31.984116813740933,
+      "blend_gradient_mae_8bit": 1.3097622721928277,
+      "mean_depth_absrel": {
+        "left": 0.02525751368375495,
+        "right": 0.02766411507036537,
+        "forward": 0.02973288029897958,
+        "return": 0.028658776252996176
+      },
+      "mean_fixed_support_depth_absrel": {
+        "left": 0.024826069711707532,
+        "right": 0.027260848495643586,
+        "forward": 0.028844549553468823,
+        "return": 0.028239716833923012
+      },
+      "mean_return_common_stable_fraction": 0.9629294463734568,
+      "worst_return_depth_absrel": 0.09484086185693741,
+      "return_at_or_below_5_percent": 7,
+      "return_below_1_percent": 2,
+      "min_path_coverage": 0.9644733796296296,
+      "mean_path_coverage": 0.997447486616234,
+      "coverage_failures_vs_12": [],
+      "mean_wall_seconds": 43.00760974199511,
+      "median_wall_seconds": 41.959571433253586,
+      "mean_outpaint_cuda_seconds": 3.7313963623046873,
+      "mean_stage_seconds": {
+        "synchronized_panorama": 12.345286712283269,
+        "single_rgbd_lift": 4.1728114483412355,
+        "matched_route": 15.457424957421608
+      },
+      "vram_peak_bytes": 17408131072,
+      "total_unet_calls": 57,
+      "paired_timing": {
+        "teacher": {
+          "wall_delta_seconds": [
+            -5.37081507127732,
+            -0.6975243091583252,
+            1.936662388034165,
+            -1.2599902441725135,
+            -3.7886969121173024,
+            -2.8347557382658124,
+            -2.1116499658674,
+            -1.8915323885157704
+          ],
+          "median_wall_delta_seconds": -2.0015911771915853,
+          "mean_wall_delta_seconds": -2.002287780167535,
+          "faster_count": 7,
+          "reverse_wall_delta_seconds": [
+            0.949624908156693,
+            -1.9830885138362646
+          ]
+        },
+        "karras12": {
+          "wall_delta_seconds": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "median_wall_delta_seconds": 0.0,
+          "mean_wall_delta_seconds": 0.0,
+          "faster_count": 0,
+          "reverse_wall_delta_seconds": [
+            0.0,
+            0.0
+          ]
+        }
+      }
+    },
+    "base6": {
+      "steps": 6,
+      "editable_psnr_db": 27.0296444575581,
+      "blend_gradient_mae_8bit": 2.0830897266313935,
+      "mean_depth_absrel": {
+        "left": 0.06997281825169921,
+        "right": 0.06960224499925971,
+        "forward": 0.07685970445163548,
+        "return": 0.06662624469026923
+      },
+      "mean_fixed_support_depth_absrel": {
+        "left": 0.06738250749185681,
+        "right": 0.06853106315247715,
+        "forward": 0.07391441753134131,
+        "return": 0.06612186902202666
+      },
+      "mean_return_common_stable_fraction": 0.9604099151234567,
+      "worst_return_depth_absrel": 0.25329098105430603,
+      "return_at_or_below_5_percent": 6,
+      "return_below_1_percent": 0,
+      "min_path_coverage": 0.972434413580247,
+      "mean_path_coverage": 0.9984930212509546,
+      "coverage_failures_vs_12": [],
+      "mean_wall_seconds": 40.92612761631608,
+      "median_wall_seconds": 40.19028220651671,
+      "mean_outpaint_cuda_seconds": 2.325677749633789,
+      "mean_stage_seconds": {
+        "synchronized_panorama": 10.840221356251277,
+        "single_rgbd_lift": 4.131429810193367,
+        "matched_route": 15.17795437562745
+      },
+      "vram_peak_bytes": 17410228224,
+      "total_unet_calls": 45,
+      "paired_timing": {
+        "teacher": {
+          "wall_delta_seconds": [
+            -11.12241272535175,
+            -4.388151680119336,
+            -1.360343687236309,
+            -4.157730636186898,
+            -0.8249086812138557,
+            -4.56890866253525,
+            -2.340138149447739,
+            -3.9075650246813893
+          ],
+          "median_wall_delta_seconds": -4.0326478304341435,
+          "mean_wall_delta_seconds": -4.083769905846566,
+          "faster_count": 8,
+          "reverse_wall_delta_seconds": [
+            -0.6945234313607216,
+            -1.9190207151696086
+          ]
+        },
+        "karras12": {
+          "wall_delta_seconds": [
+            -5.7515976540744305,
+            -3.6906273709610105,
+            -3.297006075270474,
+            -2.8977403920143843,
+            2.9637882309034467,
+            -1.7341529242694378,
+            -0.22848818358033895,
+            -2.016032636165619
+          ],
+          "median_wall_delta_seconds": -2.4568865140900016,
+          "mean_wall_delta_seconds": -2.081482125679031,
+          "faster_count": 7,
+          "reverse_wall_delta_seconds": [
+            -1.6441483395174146,
+            0.06406779866665602
+          ]
+        }
+      }
+    },
+    "mse": {
+      "steps": 6,
+      "editable_psnr_db": 28.321297053089587,
+      "blend_gradient_mae_8bit": 1.8037617577895355,
+      "mean_depth_absrel": {
+        "left": 0.06092925928533077,
+        "right": 0.05122620449401438,
+        "forward": 0.054323799442499876,
+        "return": 0.04924600920639932
+      },
+      "mean_fixed_support_depth_absrel": {
+        "left": 0.057996521005406976,
+        "right": 0.05081618146505207,
+        "forward": 0.05311259732116014,
+        "return": 0.04895142652094364
+      },
+      "mean_return_common_stable_fraction": 0.9584389467592592,
+      "worst_return_depth_absrel": 0.16724196076393127,
+      "return_at_or_below_5_percent": 5,
+      "return_below_1_percent": 0,
+      "min_path_coverage": 0.9754243827160494,
+      "mean_path_coverage": 0.9973780546009927,
+      "coverage_failures_vs_12": [
+        {
+          "scene": "times-square-painted-1",
+          "min_path_coverage_delta": -0.0066126543209876765,
+          "shared_return_depth_delta": -0.010339506172839519
+        }
+      ],
+      "mean_wall_seconds": 42.238105715136044,
+      "median_wall_seconds": 41.08873370056972,
+      "mean_outpaint_cuda_seconds": 2.7454495544433595,
+      "mean_stage_seconds": {
+        "synchronized_panorama": 11.619130372768268,
+        "single_rgbd_lift": 4.187923045246862,
+        "matched_route": 15.494700180599466
+      },
+      "vram_peak_bytes": 17427005440,
+      "total_unet_calls": 45,
+      "paired_timing": {
+        "teacher": {
+          "wall_delta_seconds": [
+            -6.970446609891951,
+            -0.15406589582562447,
+            -0.8728646207600832,
+            -0.1339060952886939,
+            -2.820763608440757,
+            -3.4810319282114506,
+            -2.2014051023870707,
+            -5.539850595407188
+          ],
+          "median_wall_delta_seconds": -2.5110843554139137,
+          "mean_wall_delta_seconds": -2.7717918070266023,
+          "faster_count": 8,
+          "reverse_wall_delta_seconds": [
+            -4.517538185231388,
+            -3.1395462341606617
+          ]
+        },
+        "karras12": {
+          "wall_delta_seconds": [
+            -1.5996315386146307,
+            0.5434584133327007,
+            -2.809527008794248,
+            1.1260841488838196,
+            0.9679333036765456,
+            -0.6462761899456382,
+            -0.08975513651967049,
+            -3.6483182068914175
+          ],
+          "median_wall_delta_seconds": -0.36801566323265433,
+          "mean_wall_delta_seconds": -0.7695040268590674,
+          "faster_count": 5,
+          "reverse_wall_delta_seconds": [
+            -5.467163093388081,
+            -1.156457720324397
+          ]
+        }
+      }
+    },
+    "mse-rgb": {
+      "steps": 6,
+      "editable_psnr_db": 28.51797020381745,
+      "blend_gradient_mae_8bit": 1.8103391387419165,
+      "mean_depth_absrel": {
+        "left": 0.06773545884061605,
+        "right": 0.04866642283741385,
+        "forward": 0.049952597357332706,
+        "return": 0.045903188991360366
+      },
+      "mean_fixed_support_depth_absrel": {
+        "left": 0.06240973575040698,
+        "right": 0.0483683591010049,
+        "forward": 0.0490174574078992,
+        "return": 0.04559254820924252
+      },
+      "mean_return_common_stable_fraction": 0.9589467592592593,
+      "worst_return_depth_absrel": 0.15722520649433136,
+      "return_at_or_below_5_percent": 6,
+      "return_below_1_percent": 0,
+      "min_path_coverage": 0.975414737654321,
+      "mean_path_coverage": 0.9973165772758368,
+      "coverage_failures_vs_12": [],
+      "mean_wall_seconds": 42.68725589790847,
+      "median_wall_seconds": 41.85945539595559,
+      "mean_outpaint_cuda_seconds": 2.8680825805664063,
+      "mean_stage_seconds": {
+        "synchronized_panorama": 11.908607432385907,
+        "single_rgbd_lift": 4.592951640021056,
+        "matched_route": 15.306661975802854
+      },
+      "vram_peak_bytes": 17427005440,
+      "total_unet_calls": 45,
+      "paired_timing": {
+        "teacher": {
+          "wall_delta_seconds": [
+            -6.055785606615245,
+            -1.9729265244677663,
+            -2.14346825145185,
+            -2.6085489047691226,
+            -0.8500197762623429,
+            -3.1757311392575502,
+            -0.10461645293980837,
+            -1.6700363382697105
+          ],
+          "median_wall_delta_seconds": -2.058197387959808,
+          "mean_wall_delta_seconds": -2.3226416242541745,
+          "faster_count": 8,
+          "reverse_wall_delta_seconds": [
+            6.360291027463973,
+            -3.8602180061861873
+          ]
+        },
+        "karras12": {
+          "wall_delta_seconds": [
+            -0.684970535337925,
+            -1.275402215309441,
+            -4.080130639486015,
+            -1.3485586605966091,
+            2.9386771358549595,
+            -0.34097540099173784,
+            2.007033512927592,
+            0.2214960502460599
+          ],
+          "median_wall_delta_seconds": -0.5129729681648314,
+          "mean_wall_delta_seconds": -0.3203538440866396,
+          "faster_count": 5,
+          "reverse_wall_delta_seconds": [
+            5.41066611930728,
+            -1.8771294923499227
+          ]
+        }
+      }
+    }
+  },
+  "scenes": [
+    "paris-boulevard-photo-0",
+    "paris-boulevard-photo-1",
+    "paris-boulevard-painted-0",
+    "paris-boulevard-painted-1",
+    "times-square-photo-0",
+    "times-square-photo-1",
+    "times-square-painted-0",
+    "times-square-painted-1"
+  ]
+}

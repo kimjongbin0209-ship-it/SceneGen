@@ -1,0 +1,853 @@
+{
+  "weights_sha256": "c9a787713c497bd9171d065b3740876db4e6c39fe8eda4ab6009118f199e3a47",
+  "prefix_cache_sha256": "d8b1d1f1b8b005aad2c503df959c0d062babb03c038990837606ed991c22970e",
+  "source": {
+    "manifest_sha256": "2462c9ef6a45dccd0da1afc84728983dc8909e404a363e1e8b696b3b0f6d9970",
+    "original_manifest_sha256": "8f255c98c001e25f0291236a55f5d911486b2efa3055f663c608600bfc954ee5",
+    "heldout_sha256": "6caa9a6ddb05322e3b3b9d085bfc37bb7e3aa2275b2873355fa463b62dff13c2",
+    "prefix_adapter_sha256": "b0d0b9f8ce5060dab6d4113a99d964ffe4172d55d6b3184a54d8f6e310ef57ce",
+    "source_sha256": "97dc9e209fcca30db2ce14e132a12d791f21fadfdf1e4a1114d2d315dd93a265",
+    "prefix": [
+      0,
+      2,
+      6,
+      8,
+      12
+    ],
+    "code_sha256": {
+      "train_residual_head.py": "0e40e4bbf19f4e52e4c0805ce8157d9c4353c58255fc62e27001c7393d3f0f92",
+      "residual_head.py": "42047d5ae0c01e073b7e32a70e366dd2b0b867c8f34a161f244c977122c7b169",
+      "residual_stage.py": "8280a4f755c71da9518ae0718b13806b215bd8265ecd5a947f8c5feb45a9333b"
+    }
+  },
+  "trained_ids": [
+    "brick-tram-depot-painted-0",
+    "brick-tram-depot-painted-1",
+    "brick-tram-depot-photo-0",
+    "brick-tram-depot-photo-1",
+    "covered-market-arcade-painted-0",
+    "covered-market-arcade-painted-1",
+    "covered-market-arcade-photo-0",
+    "covered-market-arcade-photo-1",
+    "granite-terrace-village-painted-0",
+    "granite-terrace-village-painted-1",
+    "granite-terrace-village-photo-0",
+    "granite-terrace-village-photo-1",
+    "lakeside-watermill-painted-0",
+    "lakeside-watermill-painted-1",
+    "lakeside-watermill-photo-0",
+    "lakeside-watermill-photo-1"
+  ],
+  "held_family_checks": [
+    {
+      "family": "brick-tram-depot",
+      "train_ids": [
+        "covered-market-arcade-painted-0",
+        "covered-market-arcade-painted-1",
+        "covered-market-arcade-photo-0",
+        "covered-market-arcade-photo-1",
+        "granite-terrace-village-painted-0",
+        "granite-terrace-village-painted-1",
+        "granite-terrace-village-photo-0",
+        "granite-terrace-village-photo-1",
+        "lakeside-watermill-painted-0",
+        "lakeside-watermill-painted-1",
+        "lakeside-watermill-photo-0",
+        "lakeside-watermill-photo-1"
+      ],
+      "validation": [
+        {
+          "id": "brick-tram-depot-painted-0",
+          "boxes_yx": {
+            "geometry": [
+              [
+                28,
+                20
+              ],
+              [
+                28,
+                164
+              ]
+            ],
+            "learned": [
+              [
+                44,
+                16
+              ],
+              [
+                44,
+                168
+              ]
+            ],
+            "oracle": [
+              [
+                40,
+                0
+              ],
+              [
+                40,
+                164
+              ]
+            ]
+          },
+          "energy_fraction": {
+            "geometry": 0.2196418226694448,
+            "learned": 0.2749704997199195,
+            "oracle": 0.31491989651574903
+          }
+        },
+        {
+          "id": "brick-tram-depot-painted-1",
+          "boxes_yx": {
+            "geometry": [
+              [
+                28,
+                20
+              ],
+              [
+                28,
+                164
+              ]
+            ],
+            "learned": [
+              [
+                56,
+                20
+              ],
+              [
+                48,
+                168
+              ]
+            ],
+            "oracle": [
+              [
+                4,
+                0
+              ],
+              [
+                56,
+                164
+              ]
+            ]
+          },
+          "energy_fraction": {
+            "geometry": 0.14123917950249265,
+            "learned": 0.1773527788435963,
+            "oracle": 0.25222269734155717
+          }
+        },
+        {
+          "id": "brick-tram-depot-photo-0",
+          "boxes_yx": {
+            "geometry": [
+              [
+                28,
+                20
+              ],
+              [
+                28,
+                164
+              ]
+            ],
+            "learned": [
+              [
+                52,
+                4
+              ],
+              [
+                32,
+                180
+              ]
+            ],
+            "oracle": [
+              [
+                52,
+                16
+              ],
+              [
+                32,
+                184
+              ]
+            ]
+          },
+          "energy_fraction": {
+            "geometry": 0.360540225023752,
+            "learned": 0.4085760150797999,
+            "oracle": 0.43897504829919026
+          }
+        },
+        {
+          "id": "brick-tram-depot-photo-1",
+          "boxes_yx": {
+            "geometry": [
+              [
+                28,
+                20
+              ],
+              [
+                28,
+                164
+              ]
+            ],
+            "learned": [
+              [
+                20,
+                16
+              ],
+              [
+                4,
+                164
+              ]
+            ],
+            "oracle": [
+              [
+                12,
+                16
+              ],
+              [
+                0,
+                164
+              ]
+            ]
+          },
+          "energy_fraction": {
+            "geometry": 0.22728469542106677,
+            "learned": 0.26885806293197406,
+            "oracle": 0.3006111210405816
+          }
+        }
+      ],
+      "training": {
+        "first": 0.1418696790933609,
+        "last_10_mean": 0.1530284121632576,
+        "updates": 160
+      }
+    },
+    {
+      "family": "covered-market-arcade",
+      "train_ids": [
+        "brick-tram-depot-painted-0",
+        "brick-tram-depot-painted-1",
+        "brick-tram-depot-photo-0",
+        "brick-tram-depot-photo-1",
+        "granite-terrace-village-painted-0",
+        "granite-terrace-village-painted-1",
+        "granite-terrace-village-photo-0",
+        "granite-terrace-village-photo-1",
+        "lakeside-watermill-painted-0",
+        "lakeside-watermill-painted-1",
+        "lakeside-watermill-photo-0",
+        "lakeside-watermill-photo-1"
+      ],
+      "validation": [
+        {
+          "id": "covered-market-arcade-painted-0",
+          "boxes_yx": {
+            "geometry": [
+              [
+                28,
+                20
+              ],
+              [
+                28,
+                164
+              ]
+            ],
+            "learned": [
+              [
+                0,
+                20
+              ],
+              [
+                52,
+                164
+              ]
+            ],
+            "oracle": [
+              [
+                44,
+                20
+              ],
+              [
+                44,
+                180
+              ]
+            ]
+          },
+          "energy_fraction": {
+            "geometry": 0.20229942690719058,
+            "learned": 0.18243431312523561,
+            "oracle": 0.24841293320871874
+          }
+        },
+        {
+          "id": "covered-market-arcade-painted-1",
+          "boxes_yx": {
+            "geometry": [
+              [
+                28,
+                20
+              ],
+              [
+                28,
+                164
+              ]
+            ],
+            "learned": [
+              [
+                36,
+                20
+              ],
+              [
+                40,
+                164
+              ]
+            ],
+            "oracle": [
+              [
+                36,
+                4
+              ],
+              [
+                0,
+                164
+              ]
+            ]
+          },
+          "energy_fraction": {
+            "geometry": 0.20863020527097223,
+            "learned": 0.1958645478203107,
+            "oracle": 0.306274777049745
+          }
+        },
+        {
+          "id": "covered-market-arcade-photo-0",
+          "boxes_yx": {
+            "geometry": [
+              [
+                28,
+                20
+              ],
+              [
+                28,
+                164
+              ]
+            ],
+            "learned": [
+              [
+                24,
+                20
+              ],
+              [
+                16,
+                164
+              ]
+            ],
+            "oracle": [
+              [
+                16,
+                20
+              ],
+              [
+                12,
+                172
+              ]
+            ]
+          },
+          "energy_fraction": {
+            "geometry": 0.2761830617727942,
+            "learned": 0.2844270284553595,
+            "oracle": 0.2917950648762532
+          }
+        },
+        {
+          "id": "covered-market-arcade-photo-1",
+          "boxes_yx": {
+            "geometry": [
+              [
+                28,
+                20
+              ],
+              [
+                28,
+                164
+              ]
+            ],
+            "learned": [
+              [
+                48,
+                20
+              ],
+              [
+                32,
+                180
+              ]
+            ],
+            "oracle": [
+              [
+                52,
+                0
+              ],
+              [
+                44,
+                180
+              ]
+            ]
+          },
+          "energy_fraction": {
+            "geometry": 0.18493323137023085,
+            "learned": 0.2369422980585829,
+            "oracle": 0.3034925642347563
+          }
+        }
+      ],
+      "training": {
+        "first": 0.1418696790933609,
+        "last_10_mean": 0.15546026900410653,
+        "updates": 160
+      }
+    },
+    {
+      "family": "granite-terrace-village",
+      "train_ids": [
+        "brick-tram-depot-painted-0",
+        "brick-tram-depot-painted-1",
+        "brick-tram-depot-photo-0",
+        "brick-tram-depot-photo-1",
+        "covered-market-arcade-painted-0",
+        "covered-market-arcade-painted-1",
+        "covered-market-arcade-photo-0",
+        "covered-market-arcade-photo-1",
+        "lakeside-watermill-painted-0",
+        "lakeside-watermill-painted-1",
+        "lakeside-watermill-photo-0",
+        "lakeside-watermill-photo-1"
+      ],
+      "validation": [
+        {
+          "id": "granite-terrace-village-painted-0",
+          "boxes_yx": {
+            "geometry": [
+              [
+                28,
+                20
+              ],
+              [
+                28,
+                164
+              ]
+            ],
+            "learned": [
+              [
+                40,
+                0
+              ],
+              [
+                40,
+                164
+              ]
+            ],
+            "oracle": [
+              [
+                12,
+                20
+              ],
+              [
+                28,
+                164
+              ]
+            ]
+          },
+          "energy_fraction": {
+            "geometry": 0.3027543797522064,
+            "learned": 0.21943220767186009,
+            "oracle": 0.31056303151162296
+          }
+        },
+        {
+          "id": "granite-terrace-village-painted-1",
+          "boxes_yx": {
+            "geometry": [
+              [
+                28,
+                20
+              ],
+              [
+                28,
+                164
+              ]
+            ],
+            "learned": [
+              [
+                12,
+                8
+              ],
+              [
+                0,
+                164
+              ]
+            ],
+            "oracle": [
+              [
+                24,
+                20
+              ],
+              [
+                0,
+                184
+              ]
+            ]
+          },
+          "energy_fraction": {
+            "geometry": 0.2890724506176794,
+            "learned": 0.3018428369624876,
+            "oracle": 0.3503423720315967
+          }
+        },
+        {
+          "id": "granite-terrace-village-photo-0",
+          "boxes_yx": {
+            "geometry": [
+              [
+                28,
+                20
+              ],
+              [
+                28,
+                164
+              ]
+            ],
+            "learned": [
+              [
+                36,
+                0
+              ],
+              [
+                36,
+                180
+              ]
+            ],
+            "oracle": [
+              [
+                56,
+                0
+              ],
+              [
+                32,
+                168
+              ]
+            ]
+          },
+          "energy_fraction": {
+            "geometry": 0.21514301196587438,
+            "learned": 0.20085174130935354,
+            "oracle": 0.22655391624546536
+          }
+        },
+        {
+          "id": "granite-terrace-village-photo-1",
+          "boxes_yx": {
+            "geometry": [
+              [
+                28,
+                20
+              ],
+              [
+                28,
+                164
+              ]
+            ],
+            "learned": [
+              [
+                56,
+                20
+              ],
+              [
+                24,
+                164
+              ]
+            ],
+            "oracle": [
+              [
+                28,
+                8
+              ],
+              [
+                4,
+                164
+              ]
+            ]
+          },
+          "energy_fraction": {
+            "geometry": 0.1786160797307767,
+            "learned": 0.16869535290381035,
+            "oracle": 0.1971433310527492
+          }
+        }
+      ],
+      "training": {
+        "first": 0.1418696790933609,
+        "last_10_mean": 0.1684053897857666,
+        "updates": 160
+      }
+    },
+    {
+      "family": "lakeside-watermill",
+      "train_ids": [
+        "brick-tram-depot-painted-0",
+        "brick-tram-depot-painted-1",
+        "brick-tram-depot-photo-0",
+        "brick-tram-depot-photo-1",
+        "covered-market-arcade-painted-0",
+        "covered-market-arcade-painted-1",
+        "covered-market-arcade-photo-0",
+        "covered-market-arcade-photo-1",
+        "granite-terrace-village-painted-0",
+        "granite-terrace-village-painted-1",
+        "granite-terrace-village-photo-0",
+        "granite-terrace-village-photo-1"
+      ],
+      "validation": [
+        {
+          "id": "lakeside-watermill-painted-0",
+          "boxes_yx": {
+            "geometry": [
+              [
+                28,
+                20
+              ],
+              [
+                28,
+                164
+              ]
+            ],
+            "learned": [
+              [
+                44,
+                20
+              ],
+              [
+                8,
+                180
+              ]
+            ],
+            "oracle": [
+              [
+                40,
+                20
+              ],
+              [
+                12,
+                184
+              ]
+            ]
+          },
+          "energy_fraction": {
+            "geometry": 0.24458734144366873,
+            "learned": 0.26152131372596477,
+            "oracle": 0.2817259634752778
+          }
+        },
+        {
+          "id": "lakeside-watermill-painted-1",
+          "boxes_yx": {
+            "geometry": [
+              [
+                28,
+                20
+              ],
+              [
+                28,
+                164
+              ]
+            ],
+            "learned": [
+              [
+                52,
+                20
+              ],
+              [
+                44,
+                168
+              ]
+            ],
+            "oracle": [
+              [
+                56,
+                4
+              ],
+              [
+                32,
+                184
+              ]
+            ]
+          },
+          "energy_fraction": {
+            "geometry": 0.20433082555079674,
+            "learned": 0.282293350656778,
+            "oracle": 0.32125692455360333
+          }
+        },
+        {
+          "id": "lakeside-watermill-photo-0",
+          "boxes_yx": {
+            "geometry": [
+              [
+                28,
+                20
+              ],
+              [
+                28,
+                164
+              ]
+            ],
+            "learned": [
+              [
+                48,
+                12
+              ],
+              [
+                20,
+                168
+              ]
+            ],
+            "oracle": [
+              [
+                44,
+                20
+              ],
+              [
+                0,
+                164
+              ]
+            ]
+          },
+          "energy_fraction": {
+            "geometry": 0.2390624157554878,
+            "learned": 0.24440697146056914,
+            "oracle": 0.2542662993190172
+          }
+        },
+        {
+          "id": "lakeside-watermill-photo-1",
+          "boxes_yx": {
+            "geometry": [
+              [
+                28,
+                20
+              ],
+              [
+                28,
+                164
+              ]
+            ],
+            "learned": [
+              [
+                36,
+                0
+              ],
+              [
+                32,
+                180
+              ]
+            ],
+            "oracle": [
+              [
+                40,
+                4
+              ],
+              [
+                36,
+                168
+              ]
+            ]
+          },
+          "energy_fraction": {
+            "geometry": 0.25686544729952937,
+            "learned": 0.2861201990796548,
+            "oracle": 0.29914180225871645
+          }
+        }
+      ],
+      "training": {
+        "first": 0.15566115081310272,
+        "last_10_mean": 0.17414226233959199,
+        "updates": 160
+      }
+    }
+  ],
+  "held_family_mean_energy_fraction": {
+    "geometry": 0.23444898750337273,
+    "learned": 0.24966184486282855,
+    "oracle": 0.2936061089384125
+  },
+  "training": {
+    "first": 0.20948182046413422,
+    "last_10_mean": 0.16623630821704866,
+    "updates": 160
+  },
+  "seed": 378130,
+  "learning_rate": 0.0003,
+  "batch": 4,
+  "design": {
+    "core_latent": 40,
+    "crop_latent": 80,
+    "stride": 4,
+    "feather": 4,
+    "error_scale": 0.02,
+    "parameters": 23881
+  },
+  "vram": {
+    "gpu": "GRID A100D-20C",
+    "visible_devices": 1,
+    "nvidia_smi_start": "GRID A100D-20C, 20480, 415, 550.90.07",
+    "device_total_bytes": 21470511104,
+    "budget_bytes": 20000000000,
+    "allocator_limit_bytes": 17400776704,
+    "device_used_at_start_bytes": 2062352384,
+    "device_used_peak_bytes": 2316304384,
+    "sample_count": 51,
+    "sample_interval_s": 0.075,
+    "torch_version": "2.6.0+cu124",
+    "cuda_version": "12.4",
+    "stages": {
+      "load_frozen_cache": {
+        "sampled_device_peak_bytes": 2163212288,
+        "allocated_peak_bytes": 19181568,
+        "reserved_peak_bytes": 20971520,
+        "seconds": 0.1466641202569008
+      },
+      "holdout_brick-tram-depot": {
+        "sampled_device_peak_bytes": 2316304384,
+        "allocated_peak_bytes": 128280064,
+        "reserved_peak_bytes": 167772160,
+        "seconds": 1.000235746614635
+      },
+      "holdout_covered-market-arcade": {
+        "sampled_device_peak_bytes": 2316304384,
+        "allocated_peak_bytes": 128478720,
+        "reserved_peak_bytes": 167772160,
+        "seconds": 0.4857583427801728
+      },
+      "holdout_granite-terrace-village": {
+        "sampled_device_peak_bytes": 2316304384,
+        "allocated_peak_bytes": 128478720,
+        "reserved_peak_bytes": 167772160,
+        "seconds": 0.4863588307052851
+      },
+      "holdout_lakeside-watermill": {
+        "sampled_device_peak_bytes": 2316304384,
+        "allocated_peak_bytes": 128478720,
+        "reserved_peak_bytes": 167772160,
+        "seconds": 0.48057968355715275
+      },
+      "all_training": {
+        "sampled_device_peak_bytes": 2316304384,
+        "allocated_peak_bytes": 128478720,
+        "reserved_peak_bytes": 167772160,
+        "seconds": 0.4702971549704671
+      }
+    },
+    "measurement_error": null
+  }
+}

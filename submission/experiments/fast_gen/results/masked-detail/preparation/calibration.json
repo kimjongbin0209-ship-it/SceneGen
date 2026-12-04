@@ -1,0 +1,263 @@
+{
+  "config": {
+    "manifest_sha256": "8f255c98c001e25f0291236a55f5d911486b2efa3055f663c608600bfc954ee5",
+    "holdout_sha256": "6caa9a6ddb05322e3b3b9d085bfc37bb7e3aa2275b2873355fa463b62dff13c2",
+    "source_sha256": "97dc9e209fcca30db2ce14e132a12d791f21fadfdf1e4a1114d2d315dd93a265",
+    "grid": [
+      0,
+      2,
+      6,
+      8,
+      12,
+      17,
+      19
+    ],
+    "seed": 378130,
+    "rank": 4,
+    "accumulation": 4,
+    "updates": 25,
+    "learning_rate": 0.0001,
+    "blocks": [
+      4,
+      16
+    ],
+    "sdxl_unet_sha256": "83e012a805b84c7ca28e5646747c90a243c65c8ba4f070e2d7ddc9d74661e139",
+    "sdxl_vae_sha256": "bcb60880a46b63dea58e9bc591abe15f8350bde47b405f9c38f4be70c6161e68",
+    "initial_checkpoint_sha256": "11973e001e241dbce4ee548cf0055a5721460bf155ede28bf143bfbdfa39bf08",
+    "initial_adapter_sha256": "b0d0b9f8ce5060dab6d4113a99d964ffe4172d55d6b3184a54d8f6e310ef57ce",
+    "old_rgb_targets_sha256": "993a06b30d539482a968ea25e0cc56b483fc09ef178a1a3a3d6194be53600116",
+    "old_rgb_weight": 0.6393328064280372,
+    "additional_updates": 10,
+    "restart_from": 12,
+    "restart_at": 17,
+    "target_detail_gradient_ratio": 0.15,
+    "code_sha256": {
+      "train_masked_detail.py": "6b32dfde5b3949a2c73647d56e491ea70aa2c81775a08e64d4d8729812685f00",
+      "train_six_steps.py": "8b6669b58f287df97471db849f0be7894aa00cc0c7f2cb2c2faafd9a93794b8f",
+      "stage.py": "5495bef57c30150e79d016466ee974df6a9f0872a21795fc4c5fbcec84e44ada"
+    }
+  },
+  "detail_weight": 1.4009385776315677,
+  "train_examples": [
+    {
+      "id": "amusement-park-photo-0",
+      "losses": {
+        "terminal_mse": 0.019226787611842155,
+        "pooled_rgb": 0.018965084105730057,
+        "detail": 0.006893172860145569
+      },
+      "old_norm": 0.3955225348472595,
+      "detail_norm": 0.03722848370671272,
+      "old_detail_cosine": 0.6400072288820924
+    },
+    {
+      "id": "amusement-park-painted-0",
+      "losses": {
+        "terminal_mse": 0.01510282140225172,
+        "pooled_rgb": 0.010026281699538231,
+        "detail": 0.005884438753128052
+      },
+      "old_norm": 0.4788334369659424,
+      "detail_norm": 0.038171347230672836,
+      "old_detail_cosine": 0.6849398498025696
+    },
+    {
+      "id": "arles-plaza-photo-0",
+      "losses": {
+        "terminal_mse": 0.02913823164999485,
+        "pooled_rgb": 0.016168272122740746,
+        "detail": 0.01311496552079916
+      },
+      "old_norm": 0.38546445965766907,
+      "detail_norm": 0.05592475086450577,
+      "old_detail_cosine": 0.3180869102800309
+    },
+    {
+      "id": "arles-plaza-painted-0",
+      "losses": {
+        "terminal_mse": 0.01288690697401762,
+        "pooled_rgb": 0.010803312063217163,
+        "detail": 0.00432922225445509
+      },
+      "old_norm": 0.23705247044563293,
+      "detail_norm": 0.01709824614226818,
+      "old_detail_cosine": 0.46883894283834543
+    },
+    {
+      "id": "oxford-courtyard-photo-0",
+      "losses": {
+        "terminal_mse": 0.010733400471508503,
+        "pooled_rgb": 0.005340409465134144,
+        "detail": 0.007304664701223373
+      },
+      "old_norm": 0.1615818589925766,
+      "detail_norm": 0.028435513377189636,
+      "old_detail_cosine": 0.10617589770247585
+    },
+    {
+      "id": "oxford-courtyard-painted-0",
+      "losses": {
+        "terminal_mse": 0.014384930022060871,
+        "pooled_rgb": 0.009202986024320126,
+        "detail": 0.003799992147833109
+      },
+      "old_norm": 0.3187390863895416,
+      "detail_norm": 0.028125720098614693,
+      "old_detail_cosine": 0.7249512460369305
+    },
+    {
+      "id": "provence-field-photo-0",
+      "losses": {
+        "terminal_mse": 0.007975009270012379,
+        "pooled_rgb": 0.006174956448376179,
+        "detail": 0.013293619267642498
+      },
+      "old_norm": 0.14050115644931793,
+      "detail_norm": 0.04877477511763573,
+      "old_detail_cosine": -0.22712551287647667
+    },
+    {
+      "id": "provence-field-painted-0",
+      "losses": {
+        "terminal_mse": 0.016166290268301964,
+        "pooled_rgb": 0.011468052864074707,
+        "detail": 0.005718899425119162
+      },
+      "old_norm": 0.6167529821395874,
+      "detail_norm": 0.04994802176952362,
+      "old_detail_cosine": 0.858988047330719
+    }
+  ],
+  "native_parity": {
+    "id": "amusement-park-photo-0",
+    "protected_core_equal": true,
+    "schedule": {
+      "nominal_steps": 7,
+      "effective_steps": 6,
+      "unet_calls": 12,
+      "seed": 721000,
+      "condition_samples": 24,
+      "anchor_unet_calls": 0,
+      "adapter_sha256": "b0d0b9f8ce5060dab6d4113a99d964ffe4172d55d6b3184a54d8f6e310ef57ce",
+      "solver": "euler",
+      "solver_orders": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "teacher_indices": [
+        0,
+        2,
+        6,
+        8,
+        12,
+        17
+      ],
+      "strength": 0.84,
+      "guidance": 5.45,
+      "tile_px": 1152,
+      "guide_sha256": "11b3b8933afd0eeae51171ad32593c81f8d26cb0716d33c888880bfea557b42d",
+      "protected_mask_sha256": "7b7716d1bbd596520b53e291acddcf4c0a699ca0c772c1eea573d79eb1d2a794",
+      "protected_pixels": 331748,
+      "initial_noise_sha256": "2e66be3202562a534e2070a8fac6ac28acf785381acaf28ab142e2ea84688dce",
+      "first_crop_unet_inputs_sha256": [
+        "61a8dcd7c632397d3d7a2be5be4ff95f2cf0488a5e156e532eead02be9a2f8fd",
+        "c82cced0af60c44b40240c896baa9ef25fde910d60c6e46a792999941f17a06a"
+      ],
+      "start_sigma": 5.695816993713379,
+      "terminal_sigma": 0.0,
+      "last_denoise_sigma": 0.060796722769737244,
+      "start_timestep": 823.343505859375,
+      "active_sigmas": [
+        5.695816993713379,
+        3.801050901412964,
+        1.5662671327590942,
+        0.9602118730545044,
+        0.32124626636505127,
+        0.060796722769737244,
+        0.0
+      ],
+      "active_timesteps": [
+        823.343505859375,
+        732.0874633789062,
+        490.1929626464844,
+        341.7462463378906,
+        89.99684143066406,
+        3.3230559825897217
+      ],
+      "outpaint_seconds": 2.2889780439436436,
+      "outpaint_cuda_elapsed_seconds": 2.288777099609375,
+      "masked_restart": {
+        "source_teacher_index": 12,
+        "restart_teacher_index": 17,
+        "sigma": 0.060796722769737244,
+        "pre_restart_sha256": "84bf95e276da96918b185f228817413281c3c470f9f9decd4a2e055b7f4d2507",
+        "post_restart_sha256": "b4e90fb60d878d343e28a12a90bd2972e85f9a560693ead97bef86b7798ea949",
+        "protected_latent_equal": true,
+        "edit_cell_count": 16512,
+        "latent_cell_count": 21504,
+        "edit_change_rms": 0.030039073899388313
+      },
+      "total_unet_calls": 12
+    },
+    "max_abs": {
+      "0": 0.0,
+      "2": 0.0,
+      "6": 0.0,
+      "8": 0.0,
+      "12": 0.0,
+      "17": 0.0,
+      "19": 0.0
+    }
+  },
+  "vram": {
+    "gpu": "GRID A100D-20C",
+    "visible_devices": 1,
+    "nvidia_smi_start": "GRID A100D-20C, 20480, 415, 550.90.07",
+    "device_total_bytes": 21470511104,
+    "budget_bytes": 20000000000,
+    "allocator_limit_bytes": 17400776704,
+    "device_used_at_start_bytes": 2062352384,
+    "device_used_peak_bytes": 19564003328,
+    "sample_count": 2592,
+    "sample_interval_s": 0.075,
+    "torch_version": "2.6.0+cu124",
+    "cuda_version": "12.4",
+    "stages": {
+      "canvas": {
+        "sampled_device_peak_bytes": 2198863872,
+        "allocated_peak_bytes": 44680192,
+        "reserved_peak_bytes": 56623104,
+        "seconds": 8.82865157816559
+      },
+      "load_models": {
+        "sampled_device_peak_bytes": 7945060352,
+        "allocated_peak_bytes": 5609796096,
+        "reserved_peak_bytes": 5802819584,
+        "seconds": 2.2896415553987026
+      },
+      "calibrate": {
+        "sampled_device_peak_bytes": 19564003328,
+        "allocated_peak_bytes": 16414709760,
+        "reserved_peak_bytes": 17387487232,
+        "seconds": 178.7342408290133
+      },
+      "initial_masked_states": {
+        "sampled_device_peak_bytes": 19473301504,
+        "allocated_peak_bytes": 5924042752,
+        "reserved_peak_bytes": 17295212544,
+        "seconds": 1.9426486175507307
+      },
+      "native_parity": {
+        "sampled_device_peak_bytes": 15897657344,
+        "allocated_peak_bytes": 10330309632,
+        "reserved_peak_bytes": 13717471232,
+        "seconds": 5.627020783722401
+      }
+    },
+    "measurement_error": null
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "compact_demo_candidate": "learned-crop",
+  "quality_gate_vs_12_passed": false,
+  "baseline_choice": "karras12",
+  "rank_order": [
+    "coverage failures below -1 pp",
+    "most scenes at or below 5% return AbsRel",
+    "lowest worst return AbsRel",
+    "highest editable PSNR",
+    "lowest seam gradient MAE"
+  ],
+  "rank": {
+    "learned-crop": [
+      0,
+      -7,
+      0.12189602106809616,
+      -28.345975454672555,
+      1.8797137713109935
+    ],
+    "geometry-crop": [
+      0,
+      -7,
+      0.1278201937675476,
+      -28.34860738152991,
+      1.8732223691945915
+    ]
+  },
+  "development_summary_sha256": "17b9f24a9490e4ecc6be778af05ec2daa394f605b729548f7728a97399980155"
+}

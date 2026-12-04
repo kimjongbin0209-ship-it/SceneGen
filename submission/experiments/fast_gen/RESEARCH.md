@@ -1,13 +1,15 @@
 # 공유 파노라마 FastGen 연구 기록
 
+19스텝을 재현 참조로 삼고 **12스텝 Euler Karras**를 공통 가속 대조로 유지했다. 6스텝 학습 crop은 개발 8개에서 복귀 깊이 5% 성능 기준을 7/8에서 충족했고, 제출 세 장면에서는 1/3을 충족했다. [최종 비교와 출처](README.md#결과와-기준-선택) · [원래 카메라 데모](#예측-오차-마스크로-마지막-u-net-crop-줄이기)
+
 [4차 보완 최종 실측](#4차-보완-최종-실측)에서 5% 복귀 깊이 성능 기준을 통과한 가속 대조는 12스텝 무학습 Euler Karras였다. [개발 8개의 교사 latent 교체 진단](#4차-보완-개발-장면의-교사-latent-교체)에서 정상 4스텝의 6→12 구간에서 latent 오차 증가가 가장 컸다. [0→12 피드포워드 A/B 실측](#피드포워드-kcloud-실측)에서는 이 구간을 포함한 처음 두 스텝을 하나로 압축했을 때 복귀 오차와 전체 경과가 모두 증가했다. [후속 손실 검토안](#012-앞-구간의-오차-전달-손실-검토안)은 이 오차가 후반 두 스텝을 거치며 얼마나 남는지 직접 학습하는 대조와 새 평가 분할을 제안한다. [3차 도착점·일관성 증류](#3차-실측-결과)와 [4차 중간 방향 비교](#4차-실측-결과)에서 출발한 [5·6차 검토안](#5차-접합부-손실과-6차-2스텝-증류-검토안)도 기록한다.
 
 ## 연구 질문
 
-1. **같은 정면 앵커·마스크·시작 노이즈에서, 공유 파노라마의 샘플링을 19스텝에서 4스텝이나 2스텝으로 줄여도 새로 보이는 영역과 최종 3DGS의 회전·재방문을 재현할 수 있는가?**
-2. **같은 2·4스텝 예산에서 학생이 실제로 지나가는 중간 상태에 교사의 방향을 가르치면 도착점 지도보다 충실도가 좋아지는가? 앵커 접합부를 따로 감독하면 최종 회전 경계에도 추가 개선이 남는가?**
+1. **같은 정면 앵커·마스크·시작 노이즈에서, 19스텝 파노라마의 확장 영역을 최종 latent와 RGB에서 함께 감독하면 6스텝으로 줄인 뒤에도 최종 3DGS의 회전·재방문을 재현할 수 있는가?**
+2. **6스텝에서 확인된 손실로 4스텝까지 줄일 수 있는가? 4스텝에서 특정 구간의 오차가 커진다면 학생 상태에서 이어서 생성한 교사 신호가 복귀 품질을 회복하는가?**
 
-4스텝을 주력으로 검증하고, 같은 품질 기준을 통과하는 가장 짧은 스케줄을 고른다. 19스텝이 교사와 평가 참조다. 8·12스텝을 포함해 속도와 품질의 변화 폭을 기록한다. [19스텝 기준 선정과 실제 화면](README.md#결과와-기준-선택)
+6스텝이 주목표이고 4스텝은 후속 목표다. 19스텝을 교사와 출력 참조로, 12스텝을 가장 강한 기존 무학습 가속 대조로 사용한다. [6·4스텝 손실 검토안](#196스텝-가속-손실-검토안) · [19스텝 선정과 화면](README.md#결과와-기준-선택)
 
 기준 경로는 제출본의 좌우 crop 예측을 같은 latent에 합치고 매 스텝 보호 영역을 같은 노이즈로 복원한다. 이후 파노라마에서 깊이를 추정해 하나의 3DGS를 만든다. 두 crop을 평가하므로 공유 스텝 2·4·8·12·19는 파노라마 U-Net 평가 4·8·16·24·38회다. 정면 앵커 생성과 3DGS 저장도 전체 시간에 포함한다. [제출 샘플러](../../synchronized_scene.py#L59) · [스텝 계측](stage.py)
 
@@ -34,7 +36,7 @@
 
 처음에는 \(L_{\mathrm{end}}+\lambda_{\mathrm{dir}}L_{\mathrm{dir}}\)로 중간 지도의 효과를 확인한다. 접합부 항 \(\lambda_{\mathrm{seam}}L_{\mathrm{seam}}\)은 다음 대조에서 추가한다. 두 가중치의 0이 각 비교의 대조군이다. 교사 질의는 학습 비용으로 기록하며, 배포 모델은 학생의 2·4스텝 예산으로 렌더한다. [PDD 학습 알고리즘](https://arxiv.org/html/2607.26004#S3) · [PTD 곡선과 손실](https://arxiv.org/html/2610.11498#S3.SS2)
 
-## 권장 ablation 순서
+## 초기 2·4스텝 ablation 설계
 
 | 순서 | 바꿀 변수 | 확인할 결과 |
 | --- | --- | --- |
@@ -47,12 +49,12 @@
 | 6 | **2스텝 확장.** 같은 종점과 시간표에서 교사 시작 상태와 학생 시작 상태를 대조한다. 개발 오차가 남는 양상에 따라 학습용 곡률을 검토한다. | 자체 첫 스텝 결과에 대한 학습 효과와, 필요시 같은 교사 질의수에서 곡률의 추가 효과. [6차 검토안](#6차-2스텝-도착점-증류) |
 | 7 | **시스템 시간.** 선택된 품질 설정에서 프롬프트·VAE·교사 latent 캐시, 두 crop 배치 처리, 커널 최적화와 비동기 내보내기를 한 항씩 확인한다. | 논리적인 crop 평가 수, GPU 순전파·파노라마 시간, 3DGS 준비 시간과 영상 포함 벽시계 시간. 배치 처리 전후의 픽셀과 VRAM, 캐시 전후의 첫 실행과 반복 실행을 기록한다. |
 
-2·4스텝에서 도착점·방향·접합부를 같은 스케줄로 비교하는 것이 본문 실험이다. CFG의 시간별 조절, 구간마다 다른 교사 질의 수, DMD2나 TurboFill 같은 분포 손실은 어떤 품질이 남아 있는지 본 뒤 한 요인씩 추가할 후속 대조다. [DMD2](https://arxiv.org/abs/2405.14867) · [TurboFill](https://arxiv.org/abs/2504.00996)
+초기에는 2·4스텝에서 도착점·방향·접합부를 같은 스케줄로 비교하도록 설계했다. CFG의 시간별 조절, 구간마다 다른 교사 질의 수, DMD2나 TurboFill 같은 분포 손실은 어떤 품질이 남아 있는지 본 뒤 한 요인씩 추가할 후속 대조다. [DMD2](https://arxiv.org/abs/2405.14867) · [TurboFill](https://arxiv.org/abs/2504.00996)
 
 ## 판정과 기록 방식
 
 - **입력과 예산**은 팀이 작성한 동일 프롬프트·앵커·가이드·보호 마스크·시드·시작 노이즈·카메라·해상도를 기록한다. 각 조건이 파노라마와 최종 3DGS에 사용한 U-Net 호출을 계측한다. 중간 교사 질의, 정면 앵커, 추론 보정이나 refiner 호출이 있으면 단계별로 합계를 남긴다.
-- **훈련과 검증**은 장면과 프롬프트 계열로 나눈다. 개발 장면에서 sigma와 손실 가중치, 성능 기준를 정한 뒤 홀드아웃 장면에 고정해 적용한다. 20 GB KCLOUD에서 각 훈련 방식의 메모리와 시간을 확인한다. 교사는 gradient를 끄고, 첫 시도에서는 캐시한 공동 latent와 학습용 LoRA만 사용한다.
+- **훈련과 검증**은 장면과 프롬프트 계열로 나눈다. 개발 장면에서 sigma와 손실 가중치, 성능 기준을 정한 뒤 홀드아웃 장면에 고정해 적용한다. 20 GB KCLOUD에서 각 훈련 방식의 메모리와 시간을 확인한다. 교사는 gradient를 끄고, 첫 시도에서는 캐시한 공동 latent와 학습용 LoRA만 사용한다.
 - **품질**은 19스텝 기준과 비교한다. 새 영역 PSNR, 접합부 기울기 오차, 동일 좌우 카메라의 확대 렌더, 재방문 RGB·깊이, 공통 지지 영역과 경로 커버리지를 함께 기록한다. 공통 지지 영역에서만 계산되는 오차는 커버리지 변화와 함께 해석한다. 이 기준은 교사 씬 재현을 측정한다.
 - **시간**의 기존 기준은 19스텝 파노라마 약 4.56초와 전체 41.6~42.3초다. 파노라마가 전체의 약 11%이므로 씬 생성과 영상 내보내기 각각에서 실제 개선 폭을 측정한다. [기존 결과와 타이밍](README.md#결과와-기준-선택)
 - **과제 범위**는 CreativeGen 제출본에서 출발한 가속 연구다. CreativeGen 공개 안내는 허용 SDXL Base와 팀 학습 어댑터를 명시한다. 문헌의 TurboFill·DMD2·LCM-LoRA는 방법 참고용이다. 자체 교사 신호는 팀 입력으로 허용 모델을 실행해 직접 계산하는 설계이며, 공개 안내의 학습 데이터 조항은 이런 증류 타깃을 별도로 명시하지 않는다. 별도 과제인 FastGen Challenge는 포켓몬 데이터와 처음부터 학습한 모델의 기준을 사용한다. [CreativeGen 규정](https://generative-models.kaist.ac.kr/creativegen/#important-notes) · [FastGen Challenge](https://generative-models.kaist.ac.kr/fastgen/)
@@ -83,6 +85,16 @@
 | 2026-12-03 | 19스텝 종점 지도 검토 | 같은 공유 샘플링 경로에서 최종 도착점 단독과 중간 상태 보조를 대조하고, 종점 그래디언트를 앞·후반으로 전달하는 설계를 작성했다. [검토안](#19스텝-종점-중심의-전체-경로-증류-검토안) |
 | 2026-12-03 | 전체 경로 증류 파일럿 통과 | 종점 단독과 중간 지도 보조가 모두 10회까지 같은 가중치와 입력에서 정상적으로 학습되었고, 최종 손실이 두 어댑터에 전달됐다. [파일럿 수치](#19스텝-종점-학습-kcloud-파일럿) |
 | 2026-12-03 | 전체 경로 증류 비교 완료 | 개발 8개에서 두 조건 모두 평균 복귀 오차가 약 9.5%로 낮아졌다. 중간 지도 조건은 최악 24.33%로 앞섰고 5% 성능 기준은 두 조건 모두 2/8이었다. [실측과 화면](#19스텝-종점-학습-kcloud-실측) |
+| 2026-12-03 | 6스텝 손실 검토 | 기존 실측과 소수 스텝 증류·인페인팅·3D 복원 문헌을 대조했다. 6스텝에서 종점 latent 단독과 확장부 다중 스케일 RGB 보조를 우선 비교하고, 품질과 시간 기준을 통과하면 4스텝을 검증한다. [검토안](#196스텝-가속-손실-검토안) |
+| 2026-12-03 | 6스텝 파일럿 통과 | 동일 초기값에서 두 손실이 10회까지 정상적으로 학습됐다. 최대 피크는 18.23 GiB였다. [KCLOUD 파일럿](#6스텝-kcloud-파일럿-실측) |
+| 2026-12-03 | 6스텝 25회 학습 완료 | 두 학습 조건의 25회 예제 순서와 배포 순전파를 대조했다. 개발 latent MSE는 종점 단독 0.02917, MSE+RGB 0.02814였다. [25회 로그와 시간](#6스텝-25회-학습-실측) |
+| 2026-12-03 | 6스텝 개발 평가 완료 | MSE+RGB는 복귀 평균 4.59%, 5% 성능 기준 6/8이었다. 12 무학습은 2.87%, 7/8이었다. 동일 카메라 화면과 전체 시간 50회 기록을 보존했다. [비교 실측과 화면](#6스텝-개발-8개-kcloud-렌더-실측) |
+| 2026-12-03 | 6스텝 디테일·시간 검토 | 차량 윤곽은 리프팅 전부터 흐렸다. 같은 호출 수의 원해상도 윤곽 손실 대조와, 전체 시간의 렌더·내보내기 비용 계측을 우선 검토한다. [후속 설계](#6스텝-디테일-복원과-전체-시간-검토안) |
+| 2026-12-03 | 마스크 확산과 solver 검토 | 후반 masked diffusion을 전체 두 crop의 마스크 복원으로 정의했다. 과거 4스텝 DPM++(2M) 결과를 확인하고 같은 sigma·호출 수에서 6스텝 Euler/DPM++ 대조를 정리했다. [마스크 확산](#후반-masked-diffusion-대조) · [solver 대조](#기존-solver와-6스텝-대조) |
+| 2026-12-03 | solver·마스크 파일럿 통과 | 두 장면에서 새 Euler가 기존 결과를 재현했고, 6스텝 DPM++의 차수와 마지막 masked restart의 잠긴 보호 영역을 확인했다. [파일럿 실측](#6스텝-solver마스크-kcloud-파일럿) |
+| 2026-12-03 | solver·마스크 개발 평가 완료 | DPM++는 두 가중치에서 평균 복귀 오차를 높였다. 마지막 masked Euler는 4.05%·6/8로 6스텝 중 앞섰고, 12스텝 대비 품질 조건이 4스텝으로 넘어갈 수준에 들지 않았다. [실측과 화면](#6스텝-solver마스크-개발-8개-실측) |
+| 2026-12-04 | 디테일 손실과 경량 종점 보정 | 디테일 항은 접합 지표를 낮췄고 복귀 오차는 높아졌다. 5회 경량 보정에서 파노라마 시간은 줄었으며 차량 디테일 회복은 확인되지 않았다. [서버 결과와 확대](#6스텝-masked-euler의-원해상도-디테일-손실) |
+| 2026-12-04 | 오차 마스크 crop과 제출 데모 | 같은 면적에서 학습 위치의 오차 포착률이 늘었고, 실제 crop은 속도 개선을 보여주지 못했다. 학습 crop과 12스텝의 원래 세 장면 투어를 재현했다. [실측과 영상](#예측-오차-마스크로-마지막-u-net-crop-줄이기) |
 
 후속 기록은 이 표에 연구 질문의 변경, 시행한 대조, 결론, 코드 커밋, 서버 기록과 결과 화면의 링크를 추가한다.
 
@@ -1023,6 +1035,422 @@ bash run_terminal_kcloud.sh evaluate
 ```
 
 각 조건의 앞·후반 어댑터, 체크포인트와 원본 생성은 서버 배치에 보관했다. [실험 실행](run_terminal_kcloud.sh) · [학습 코드](train_terminal.py) · [비교 코드](compare_rollout.py)
+
+## 19→6스텝 가속 손실 검토안
+
+2026-12-03 문헌·기존 실측 검토. **19스텝을 같은 시드의 교사로 사용하고, 6스텝에서는 최종 편집 latent MSE에 합성 RGB의 다중 스케일 손실을 하나만 더한다. 6스텝이 품질과 시간 기준을 통과하면 같은 설계를 4스텝에 검증한다.** 도로·파사드·차량이 새 영역 안에서 차지하는 위치와 형태를 직접 감독하고, 그 개선이 DA2와 3DGS를 거친 뒤에도 남는지 확인하는 설계다.
+
+### 기존 실측이 지지하는 변경
+
+| KCLOUD 증거 | 설계에 반영할 판단 |
+| --- | --- |
+| 기존 제출 세 장면에서 무학습 Euler 8스텝 복귀 AbsRel 평균은 5.31%, 12스텝은 3.54%였다. 12스텝은 세 장면에서 모두 5% 이내였다. 기존 4스텝 도착점 LoRA는 평균 7.75%, 최악 14.62%였다. | 6스텝에서 무학습·학습의 차이와 12스텝 대비 실제 시간 절감을 함께 보는 것이 우선이다. [고정 스텝 실측](#1차-고정-karras-스텝-비교-결과) · [4스텝 LoRA 실측](#3차-실측-결과) |
+| 같은 개발 8개에서 3스텝을 끝까지 학습할 때 종점만 쓴 복귀 평균은 9.52%, 중간 latent를 추가한 평균은 9.45%였다. 둘 다 2/8만 5% 이내였다. 두 조건의 개발 종점 MSE는 25회에 50회보다 낮았다. | 두 새 조건 모두 학생을 끝까지 진행시키고 종점을 감독한다. 새 보조 항은 최종 이미지에 둔다. 첫 비교는 25회까지 같은 업데이트를 하고 체크포인트를 고른다. [기존 3스텝 수치](#19스텝-종점-학습-kcloud-실측) |
+| 개발 두 장면의 23px 접합부와 교차하는 latent 312셀을 교체했을 때, 전체 \(T_{12}\) 교체가 줄인 복귀 오차 중 Paris 0.6%, Times Square 11.9%를 회복했다. Times Square 우회전에서는 상가 하단과 흰 차량의 번짐이 두 종점 학습 조건에 모두 남아 있다. | 두 장면의 국소 교체 진단은 확장된 영역 전체를 감독할 이유를 준다. 접합부와 세부 질감은 따로 평가한다. [교체 위치와 실측](#kcloud-접합부-교체-실측) · [Times Square 좌·우·복귀](results/terminal-rollout/times-square-photo-0/matched-views.jpg) · [접합 확대](results/terminal-rollout/times-square-photo-0/blend-details.jpg) |
+| 기존 4스텝의 편집 latent 오차 증가는 \(6\to12\)에서 가장 컸다. \(T_6\)을 넣으면 같은 구간을 지난 뒤의 오차도 감소했다. | 6스텝 후보에서는 \(0\to6\)과 \(6\to12\)에 각각 한 번씩 호출을 추가한다. 4스텝 후속에서는 학생이 실제로 밟은 상태에서 어느 구간이 여전히 문제인지 다시 잰다. [4스텝 교사 상태 교체](#4차-보완-개발-장면의-교사-latent-교체) |
+
+### 선행 연구와 적용 범위
+
+소수 스텝 ODE 증류와 시간표, 마스크 기반 인페인팅, 쌍을 맞춘 RGB 복원, 3D 복원, 학생 상태에서의 교사 질의로 나누어 17개 질의로 탐색했다. 아래 비교는 논문 원문의 목적함수, 표와 실험 설정에 근거한다.
+
+| 근거 | 이번 설계에 적용하는 판단 |
+| --- | --- |
+| **Progressive Distillation, SFD, Align Your Steps** | Progressive Distillation은 교사의 두 결정적 이동을 한 번으로 압축한다. SFD는 교사·학생 이동을 간단한 거리로 비교하고 학생이 밟는 시간 상태와 시간표 설계를 검토한다. Align Your Steps는 좋은 시간표가 solver·모델·데이터에 의존함을 보였다. 6→4는 교사 격자 안에서 진행하고, 어느 loss가 효과가 있는지는 같은 시간표 내부에서 비교한다. [Progressive Distillation](https://arxiv.org/abs/2202.00512) · [SFD §3](https://papers.nips.cc/paper_files/paper/2024/file/47ee3941a6f1d23c39b788e0f450e2a7-Paper-Conference.pdf) · [Align Your Steps](https://proceedings.mlr.press/v235/sabour24a.html) |
+| **MLCM, Hyper-SD, Improved Consistency Training** | MLCM과 Hyper-SD는 긴 역확산을 여러 구간으로 나누어 일관성을 학습한다. Improved Consistency Training은 자기 일관성 회귀에서 Pseudo-Huber를 실험했다. 우리 LCM 비교에서도 Pseudo-Huber는 깊이 오차에서 개선됐고 PSNR·접합 오차에서는 MSE가 조금 앞섰다. 첫 대조의 종점 항에는 기존 MSE를 사용한다. 학습 예제 일부가 그래디언트를 지배한다는 진단이 나오면 같은 타깃에서 MSE와 Pseudo-Huber를 따로 비교한다. [MLCM](https://arxiv.org/html/2406.05768v3) · [Hyper-SD](https://arxiv.org/abs/2404.13686) · [Improved Consistency Training](https://arxiv.org/html/2310.14189) · [팀 LCM 실측](#4차-보완-최종-실측) |
+| **DMD, DMD2, eDMD** | DMD는 같은 시작 노이즈의 교사 이미지에 LPIPS 회귀를 주고 분포 손실을 결합했다. DMD2는 분포 품질 목표에서 이 쌍 회귀를 제거했고, 2026년 eDMD는 최종 **출력 분포** 정합에 학습을 집중했다. 우리 판정은 같은 시드 쌍에서 차량과 건물이 있어야 할 위치까지 보존하는지다. 첫 실험의 타깃으로 같은 시드의 교사 RGB를 선택한다. [DMD §3](https://arxiv.org/html/2311.18828) · [DMD2](https://arxiv.org/html/2405.14867) · [eDMD](https://arxiv.org/html/2611.17194) |
+| **TurboFill, Blended Latent Diffusion, SyncDiffusion** | TurboFill은 소수 스텝 인페인팅의 배경 latent 재구성 항을 제거했을 때 화질 지표가 떨어졌다. Blended Latent Diffusion은 기존 영역을 각 노이즈 상태에서 되살리고, SyncDiffusion은 디코딩된 인접 crop의 일관성에 개입한다. 우리는 제출본의 공유 latent와 보호 복원을 유지하고, 그 제약 아래 바뀔 수 있는 최종 RGB에 지도한다. [TurboFill §4.2와 표 3](https://arxiv.org/html/2504.00996#S4.SS2) · [Blended Latent Diffusion](https://arxiv.org/abs/2206.02779) · [SyncDiffusion](https://arxiv.org/abs/2306.05178) |
+| **Splatent, Pano2World, Acc3D, DIFIX3D+** | Splatent는 3DGS 복원에 latent 재구성과 디코딩 RGB·LPIPS를 함께 적용했다. Pano2World는 파노라마 멀티뷰 생성에 디코딩 LPIPS와 별도의 뷰 간 깊이 재투영을 사용했고, 두 항의 추가 이득을 보고했다. Acc3D의 edge consistency는 높은 SNR 구간의 점수 함수 일관성을 뜻한다. DIFIX3D+는 이미 렌더된 뷰의 아티팩트를 한 스텝으로 보정한다. 3D 품질을 보는 빠른 생성과 RGB 지도는 알려져 있다. 여기서 검증할 효과는 **같은 시드의 파노라마 확장부를 맞추는 학습이, 같은 6스텝에서 고정 리프팅 뒤 회전과 재방문의 충실도까지 개선하는가**다. [Splatent](https://arxiv.org/html/2512.09923) · [Pano2World, 손실과 표 2](https://arxiv.org/html/2607.00832) · [Acc3D](https://openaccess.thecvf.com/content/CVPR2025/html/Liu_Acc3D_Accelerating_Single_Image_to_3D_Diffusion_Models_via_Edge_CVPR_2025_paper.html) · [DIFIX3D+](https://openaccess.thecvf.com/content/CVPR2025/html/Wu_DIFIX3D_Improving_3D_Reconstructions_with_Single-Step_Diffusion_Models_CVPR_2025_paper.html) |
+| **복원·깊이·학습 자료** | 영상 복원에서 사용하는 픽셀·다중 스케일 손실과 RGB 차분은 적용 영역과 스케일에 따라 결과가 달라진다. DA2는 정밀한 합성 깊이 라벨에선 gradient matching으로 경계가 선명해졌다고 보고했다. 팀 이미지의 19스텝 DA2 깊이는 하나의 참조 예측값이므로, RGB 개선 뒤에도 깊이 문제가 남을 때만 깊이 손실을 따로 시험한다. [Zhao et al.](https://arxiv.org/html/1511.08861) · [Mathieu et al.](https://arxiv.org/abs/1511.05440) · [DA2 부록 B.7](https://arxiv.org/html/2406.09414#A2.SS7) |
+| **PDD, PTD, SFD** | PDD와 PTD는 학생이 예측한 경로에서 교사를 질의한다. SFD는 학생과 교사가 각자 궤적을 진행하며 구간 끝을 맞춘다. FlowMap-OPD의 다른 교사·학생 초기값 실험에서는 이동 결과 회귀보다 순간 속도 지도가 효과적이었다. 앞선 팀 실험에서 중간 방향만 추가한 효과가 작았으므로, 4스텝에서 특정 긴 구간이 다시 문제로 확인될 때 학생의 그 시작점에서 교사를 여러 번 진행시킨 구간 끝을 보조 타깃으로 둔다. [PDD §3](https://arxiv.org/html/2607.26004#S3) · [PTD §3](https://arxiv.org/html/2610.11498#S3) · [SFD §3](https://papers.nips.cc/paper_files/paper/2024/file/47ee3941a6f1d23c39b788e0f450e2a7-Paper-Conference.pdf) · [FlowMap-OPD](https://arxiv.org/html/2609.37851) · [팀 중간 방향 대조](#4차-실측-결과) |
+| **DRaFT, AlignProp, GradNorm, PCGrad** | 동결 VAE를 통한 이미지 손실 역전파와 체크포인팅은 앞의 두 연구를 참고한다. 뒤의 두 연구에 따라 손실별 노름과 그래디언트 방향의 코사인을 기록한다. 이번 가중치는 초기 고정 비율이고 코사인은 진단값이다. [DRaFT](https://arxiv.org/html/2309.17400#S4) · [AlignProp](https://arxiv.org/html/2310.03739v2) · [GradNorm](https://proceedings.mlr.press/v80/chen18a.html) · [PCGrad](https://arxiv.org/abs/2001.06782) |
+
+### 첫 손실과 학습 설계
+
+**같은 6스텝에서 최종 latent 단독과 최종 latent + RGB를 비교한다.** \(S_{19}\)는 6스텝의 마지막 학생 상태이고 \(T_{19}\)는 같은 앵커·프롬프트·시드·원시 노이즈를 쓴 19스텝 교사 상태다. 학생은 매 구간 자기 상태에서 시작한다. 베이스 SDXL·VAE·CFG·두 crop·보호 마스크·카메라를 공통으로 두고, 두 학습 조건의 LoRA는 같은 rank-4 영 변화 초기값에서 시작한다. 모든 스텝과 좌우 crop에 한 어댑터를 공유한다. [기존 LoRA 초기화](distill_lora.py#L16) · [교사 캐시](cache_teacher.py#L22)
+
+\[
+L_{19}=\operatorname{mean}_{M}\!\left[(S_{19}-T_{19})^2\right],
+\qquad L_{\rm total}=L_{19}+\lambda_{\rm RGB} L_{\rm RGB}.
+\]
+
+\(M\)은 기존 편집 latent 마스크다. \(D\)는 기존 타일링을 적용한 동결 VAE와 RGB 범위 변환, \(G\)는 가이드, \(r\)은 기존 23px 혼합 함수의 가이드 비율이다. 최종 양자화 앞의 합성 RGB \(I(z)=rG+(1-r)D(z)\)에서 \(U=1[r<1]\)을 쓴다. \(U\)에는 생성 영역과 실제 혼합 띠가 들어간다. 학습에서는 양쪽을 동일한 float 경로로 디코딩한다. 파일럿에서 중간과 최종 양자화에 따른 RGB 차이 및 보호 코어 일치를 점검하고, 평가는 실제 제출 경로의 8비트 RGB로 한다. [제출 VAE 디코딩](../../synchronized_scene.py#L124) · [제출 RGB 혼합](../../synchronized_scene.py#L180)
+
+\[
+L_{\rm RGB}=
+ \frac12\sum_{m\in\{4,16\}}
+ \operatorname{mean}_{q:\bar U_m(q)>0,\ c}
+ \rho_{1/255}\!\left(
+ \frac{\operatorname{AvgPool}_m\!\left[U\{I(S_{19})-I(T_{19})\}\right]_{q,c}}
+      {\bar U_m(q)}
+ \right),\quad
+ \bar U_m=\operatorname{AvgPool}_m(U),\quad
+ \rho_\epsilon(e)=\sqrt{e^2+\epsilon^2}-\epsilon .
+\]
+
+커널·stride를 4, 16px로 맞춘 블록 평균이다. 블록의 편집 픽셀 수로 정규화해 앵커 코어가 보조 손실을 희석하는 효과를 줄인다. 4px 항은 작은 윤곽과 색 대비, 16px 항은 도로와 파사드의 넓은 색·형태 배열에 신호를 준다는 가설이다. \(L_{19}\)를 같이 두고, 작은 윤곽이 흐려지는지는 원해상도 편집 PSNR과 차량·창틀·접합 확대에서 본다. 블록 크기, \(\epsilon=1/255\), 그래디언트 25%는 이 설계의 초기값이다.
+
+\[
+ \lambda_{\rm RGB}=0.25\,
+ \frac{\operatorname{median}_{8\ \rm train}\|\nabla_\theta L_{19}\|_2}
+      {\operatorname{median}_{8\ \rm train}\|\nabla_\theta L_{\rm RGB}\|_2}.
+\]
+
+기존 학습 분할 네 계열에서 두 입력씩 골라 같은 초기 가중치에서 계산한다. 분모가 충분히 크고 유한한지 확인한 뒤 고정한다. 첫 1·10 업데이트에 두 항의 원시·가중 노름, 코사인, 실제 가중치 변화, 피크 VRAM과 업데이트 시간을 남긴다. 6회 전체 그래프의 메모리가 크면 각 스텝 입력을 고정해 저장한 뒤 동결 VAE 입력에서 계산한 종점 그래디언트를 한 스텝씩 재계산해 역전파한다. Euler 갱신과 보호 복원까지 미분하고 각 호출의 공유 LoRA 그래디언트를 합한다. 메모리와 당시 가중치의 배포 순전파 일치는 KCLOUD 파일럿에서 확인한다. 공통 초기값, AdamW 설정, 배치와 데이터 순서를 사용한다. 손실 항의 주 비교는 업데이트 25회에서 하고, 0·10·25회 결과를 함께 기록해 개발 품질로 6스텝 후보를 고른다. [기존 종점 역전파와 계측](train_terminal.py#L74) · [교사와 학생 입력 분할](distillation_inputs.json)
+
+### 비교 순서와 판정
+
+| 순서 | 공유 Euler 시간표와 조건 | 판정 |
+| --- | --- | --- |
+| 1. 기준 재현 | 19 교사, 12 무학습 Karras, 6 무학습 \([0,2,6,8,12,17,19]\)을 같은 개발 8개에서 비교한다. | 참조와 저스텝의 새 영역, 보호 코어, 공통 깊이 지원율을 확인한다. 6스텝 시작 \(\sigma=5.6958\) 및 종료 0, 내부 \(\sigma\approx3.8011,1.5663,0.9602,0.3212,0.0608\)을 기록한다. 별도 시간표를 비교할 경우 같은 시작 \(\sigma\)의 6 Karras를 별도 무학습 대조로 둔다. [교사 시간표 실측](results/step-sweep/anime-indigo-lane/measurements.json) |
+| 2. 6스텝 손실 ablation | 같은 6스텝에서 무학습, \(L_{19}\), \(L_{19}+\lambda_{\rm RGB}L_{\rm RGB}\)를 비교한다. 파노라마 호출은 모두 12회다. | 무학습 대비 학습 효과와 latent 단독 대비 RGB 효과를 따로 잰다. 12 무학습·19와 비교해 6에서 품질과 전체 시간 기준을 검증한다. |
+| 3. 잔여 오류 대조 | 최종 RGB는 개선되고 접합부만 흐리면 기존 23px 띠의 가로·세로 **부호 있는** RGB 차분을 맞추는 항을 추가한다. RGB는 개선됐는데 깊이가 어긋나면 교사에서 고정한 유효 영역의 앵커 정렬 \(\log d\) 차이를 별도 항으로 시험한다. | 남은 오류에 맞춰 손실 항 하나를 추가하고, 그 가중치도 학습 예제에서 기존 총손실 그래디언트의 25%를 초기 기준으로 맞춘다. DA2 항은 동결 모델의 RGB 입력에 미분 가능한 전처리가 필요하다. 앵커 깊이/파노라마 깊이 중앙값 배율과 범위를 실제 리프팅과 대조한다. 19스텝 DA2는 대리 신호이므로 직접 감독 효과는 좌·우·전진·복귀 3DGS와 커버리지까지 확인한다. [접합 손실 정의](#5차-4스텝-접합부-감독) · [현재 DA2 추론 경로](../../src/reconstruction/depth.py#L36) · [제출 정합](../../synchronized_scene.py#L197) |
+| 4. 4스텝 확장 | 6스텝 후보가 개발 품질·시간 기준에 들면 \([0,6,12,17,19]\)에서 무학습, 6스텝 우승 가중치의 그대로 적용, 같은 6스텝 우승 가중치에서 시작한 \(L_{19}\)와 \(L_{19}+\lambda_{\rm RGB}L_{\rm RGB}\)를 비교한다. | 새 4스텝 경로에서 기준을 다시 적용한다. 특정 구간에서만 오차가 크게 늘면 학생이 실제로 밟은 시작 상태 \(S_i\)를 고정해 원래 교사 Euler를 \(j\)까지 진행한 \(Q^T_{i\to j}(\mathrm{sg}\,S_i)\)와 \(S_j\)의 편집 latent 차이를 보조로 지도한다. 종점 \(T_{19}\)를 유지하고 추가 교사 호출은 학습 비용에 기록한다. |
+
+**품질 및 데이터.** 주 판정은 19스텝 대비 **장면별 복귀 깊이 AbsRel 5% 이하**인 성능 기준이다. 평균·최악·통과 수를 함께 내고, 1% 미만은 별도 도전 수치다. 공통 안정 깊이의 면적과 97프레임 최저 커버리지를 12 무학습과 대조해 각 장면에서의 하락 1%p를 초기 경계값으로 둔다. 편집 PSNR, 접합 RGB 기울기, 좌·우·전진·복귀 화면과 깊이, 실패 장면 확대를 같은 카메라로 함께 남긴다. 개발에서 커버리지 조건을 먼저 적용하고, 5% 통과 수, 최악 복귀 오차, 편집 PSNR 순으로 후보를 고른다. 기존 두 개발 계열의 8개는 모델 선택에 쓰고, 네 계열의 새 8개는 조건과 체크포인트가 정해질 때까지 잠근다. 새 분할에서는 동일 입력으로 12스텝 대조도 새로 계측한다. [평가 코드](compare_rollout.py) · [새 평가 잠금](rollout_holdout.json) · [기존 평가 규약](#판정과-기록-방식)
+
+**비용.** 앵커 33회와 파노라마 두 crop을 포함한 예상 U-Net 호출은 19·12·6·4스텝에서 각각 71·57·45·41회다. 19→6의 파노라마 호출 감소는 68%이며, 기존 19스텝 파노라마 구간은 전체 43.69초 중 4.58초였다. 새 비교는 같은 KCLOUD GPU에서 교대 순서로 반복해 19·12 대비 파노라마 CUDA, DA2, 리프팅·렌더·내보내기와 전체 벽시계 시간을 각각 기록한다. 짝별 시간과 중앙값을 함께 기록한다. 6스텝의 시간 성능 기준은 12스텝과 짝지은 전체 벽시계 차이의 중앙값이 음수인 경우다. [기존 호출·실측](#1차-고정-karras-스텝-비교-결과) · [짝별 시간 집계](compare_rollout.py#L29)
+
+**과제 출처.** 허용 SDXL Base와 팀이 만든 프롬프트·시드·앵커에서 직접 계산한 19스텝 타깃을 사용한다. DA2는 기존 고정 인식 모델로 유지한다. 생성 가중치는 허용 SDXL Base와 자체 학습 LoRA로 한정한다. 자체 교사 latent의 과제 반영은 기존 확인 절차에 따르고, 입력·가중치·분할·생성 해시를 기록한다. [CreativeGen 공개 규정](https://generative-models.kaist.ac.kr/creativegen/#important-notes)
+
+### 6스텝 KCLOUD 파일럿 실측
+
+2026-12-03 KCLOUD GRID A100D-20C에서 19스텝 교사 캐시와 팀 학습 32개·개발 8개를 사용했다. 6스텝 Euler의 두 학습 조건은 같은 rank-4 영 변화 초기값, 예제 순서, 누적 4, AdamW 학습률 \(10^{-4}\)을 공유한다. 개발·평가 분할과 별개인 학습 8개에서 RGB 가중치를 **0.63933281**로 고정했다. 초기 AMP 스케일러 오류를 수정한 뒤 같은 초기 가중치에서 파일럿을 재시작했다. [학습 코드](train_six_steps.py) · [초기화와 가중치](results/six-step/calibration.json)
+
+동결 VAE의 미분 가능한 타일 혼합 출력은 기존 VAE와 일치했다. 교사의 최종 8비트 파노라마도 파일럿 확인 장면의 캐시와 모든 채널에서 일치했다. 양자화 전 합성값과 8비트 경로의 최대 차이는 0.992 RGB 단위 이하였다. 동일 초기 가중치의 제출 Euler와 학습 순전파는 **0·2·6·8·12·17·19** 모두에서 latent 최대 절대 차이 0을 기록했다. [VAE와 배포 순전파 비교](results/six-step/calibration.json)
+
+| 조건 | 업데이트 | 종점 MSE 그래디언트 노름 | RGB 그래디언트 노름 | 가중 RGB 노름 | 두 항 코사인 | 피크 VRAM | 시간 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 종점 MSE | 1 | 0.5620 | 0.2294 | 0.0000 | 0.878 | 18.23 GiB | 86.87초 |
+| 종점 MSE | 10 | 0.1439 | 0.1035 | 0.0000 | 0.711 | 18.02 GiB | 83.45초 |
+| MSE+RGB | 1 | 0.5645 | 0.2349 | 0.1502 | 0.881 | 18.23 GiB | 83.63초 |
+| MSE+RGB | 10 | 0.0974 | 0.0991 | 0.0634 | 0.658 | 18.02 GiB | 111.33초 |
+
+각 노름은 누적 배치의 AMP 배수를 제거한 값이다. MSE 단독의 RGB 노름은 학습 가중치가 0인 상태의 진단값이다. 두 조건에서 첫 업데이트의 LoRA 변화가 확인됐고, 10회 모두 GPU 한도 20 GB 이내였다. 10회 최적화 시간은 MSE **9분 41초**, MSE+RGB **11분 50초**였다. 개발 8개의 최종 latent MSE는 공통 시작값 0.04120에서 각각 0.03141, 0.03096이었다. 실제 카메라 품질과 전체 생성 시간은 25회 체크포인트 비교에서 판정한다. [1·10회 그래디언트와 메모리 원본](results/six-step/pilot-summary.json)
+
+### 6스텝 25회 학습 실측
+
+두 조건 모두 KCLOUD의 10회 체크포인트에서 25회까지 이어서 학습했다. 25회에 걸쳐 학습 예제 순서가 일치했다. 각 학습 어댑터를 제출 샘플러에 넣어 확인한 개발 입력의 모든 상태에서 학습 순전파와 latent 최대 절대 차이는 0이었다. [종점 MSE 학습 로그](results/six-step/mse-training.json) · [MSE+RGB 학습 로그](results/six-step/mse-rgb-training.json)
+
+| 조건 | 개발 0회 latent MSE / RGB 손실 | 개발 10회 | 개발 25회 | 25회 최적화 시간 |
+| --- | ---: | ---: | ---: | ---: |
+| 종점 MSE | 0.04120 / 0.01896 | 0.03141 / 0.01685 | 0.02917 / 0.01576 | 25분 29초 |
+| MSE+RGB | 0.04120 / 0.01896 | 0.03096 / 0.01665 | 0.02814 / 0.01498 | 31분 37초 |
+
+시간은 실제 옵티마이저 업데이트 구간의 합이다. RGB 보조의 추가 이득 판정은 다섯 조건의 동일 카메라 렌더와 짝별 전체 생성 시간을 사용한다.
+
+### 6스텝 개발 8개 KCLOUD 렌더 실측
+
+KCLOUD GRID A100D-20C에서 19 교사, 12 무학습 Karras, 6 무학습, 6 종점 MSE, 6 MSE+RGB를 개발 8개에 적용했다. 각 장면의 기준 계측에서 다섯 조건의 순서를 회전시켰고, Paris Boulevard 사진 0과 Times Square 사진 0을 역순으로 다시 실행해 총 **50회**를 계측했다. 표의 시간은 장면당 기준 실행 한 건으로 집계한다. 역순 재실행 10건은 각 기준 실행과 파노라마 및 3DGS 해시가 일치했다. 19스텝은 개발 8개 모두 기존 캐시의 파노라마를 재현했다. 장면 안에서 앵커·마스크·원시 노이즈·첫 U-Net 입력과 97프레임 카메라 경로가 일치했다. [실행 순서와 해시](results/six-step/inference-index.json) · [개발 전체 집계](results/six-step/summary.json)
+
+| 조건 | 편집 PSNR ↑ | 접합 기울기 MAE ↓ | 복귀 AbsRel 평균 / 최악 ↓ | 5% 통과 | 경로 최저 커버리지 ↑ | 파노라마 / 전체 평균 시간 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 19 교사 | 기준 | 0.000 | 0.00% / 0.00% | 8/8 | 95.84% | 5.47 / 45.01초 |
+| 12 무학습 Karras | 31.98 dB | 1.310 | 2.87% / 9.48% | 7/8 | 96.45% | 3.73 / 43.01초 |
+| 6 무학습 | 27.03 dB | 2.083 | 6.66% / 25.33% | 6/8 | 97.24% | 2.33 / 40.93초 |
+| 6 종점 MSE | 28.32 dB | 1.804 | 4.92% / 16.72% | 5/8 | 97.54% | 2.75 / 42.24초 |
+| 6 MSE+RGB | 28.52 dB | 1.810 | 4.59% / 15.72% | 6/8 | 97.54% | 2.87 / 42.69초 |
+
+복귀 AbsRel은 같은 시점의 19스텝이 만든 깊이와 비교한 상대 오차다. 다섯 조건에서 공통으로 안정적인 영역만 사용해도 복귀 평균은 6 무학습 **6.61%**, 6 MSE **4.90%**, 6 MSE+RGB **4.56%**, 12 Karras **2.82%**였다. MSE+RGB는 12 대비 경로 최저 커버리지와 복귀 공통 깊이 지원율의 장면별 1%p 제한을 모두 만족했다. 종점 MSE 단독은 Times Square 회화 1의 공통 깊이 지원율이 1.03%p 낮았다. [동일 카메라 평가 코드](evaluate_six_steps.py) · [지원율과 커버리지 원본](results/six-step/summary.json)
+
+| 개발 입력 | 12 복귀 | 6 무학습 | 6 MSE | 6 MSE+RGB | 같은 카메라 | 접합 확대 | 수치 |
+| --- | ---: | ---: | ---: | ---: | --- | --- | --- |
+| paris-boulevard-photo-0 | 2.05% | 2.24% | 2.10% | 2.08% | [좌·우·전진·복귀](results/six-step/paris-boulevard-photo-0/matched-views.jpg) | [확대](results/six-step/paris-boulevard-photo-0/blend-details.jpg) · [회전](results/six-step/paris-boulevard-photo-0/turn-details.jpg) | [JSON](results/six-step/paris-boulevard-photo-0/measurements.json) |
+| paris-boulevard-photo-1 | 4.28% | 4.05% | 4.77% | 5.14% | [좌·우·전진·복귀](results/six-step/paris-boulevard-photo-1/matched-views.jpg) | [확대](results/six-step/paris-boulevard-photo-1/blend-details.jpg) · [회전](results/six-step/paris-boulevard-photo-1/turn-details.jpg) | [JSON](results/six-step/paris-boulevard-photo-1/measurements.json) |
+| paris-boulevard-painted-0 | 1.71% | 4.70% | 5.57% | 4.37% | [좌·우·전진·복귀](results/six-step/paris-boulevard-painted-0/matched-views.jpg) | [확대](results/six-step/paris-boulevard-painted-0/blend-details.jpg) · [회전](results/six-step/paris-boulevard-painted-0/turn-details.jpg) | [JSON](results/six-step/paris-boulevard-painted-0/measurements.json) |
+| paris-boulevard-painted-1 | 0.97% | 3.49% | 1.61% | 1.47% | [좌·우·전진·복귀](results/six-step/paris-boulevard-painted-1/matched-views.jpg) | [확대](results/six-step/paris-boulevard-painted-1/blend-details.jpg) · [회전](results/six-step/paris-boulevard-painted-1/turn-details.jpg) | [JSON](results/six-step/paris-boulevard-painted-1/measurements.json) |
+| times-square-photo-0 | 9.48% | 25.33% | 16.72% | 15.72% | [좌·우·전진·복귀](results/six-step/times-square-photo-0/matched-views.jpg) | [확대](results/six-step/times-square-photo-0/blend-details.jpg) · [회전](results/six-step/times-square-photo-0/turn-details.jpg) | [JSON](results/six-step/times-square-photo-0/measurements.json) |
+| times-square-photo-1 | 0.45% | 1.98% | 1.37% | 1.53% | [좌·우·전진·복귀](results/six-step/times-square-photo-1/matched-views.jpg) | [확대](results/six-step/times-square-photo-1/blend-details.jpg) · [회전](results/six-step/times-square-photo-1/turn-details.jpg) | [JSON](results/six-step/times-square-photo-1/measurements.json) |
+| times-square-painted-0 | 1.13% | 2.50% | 1.97% | 1.72% | [좌·우·전진·복귀](results/six-step/times-square-painted-0/matched-views.jpg) | [확대](results/six-step/times-square-painted-0/blend-details.jpg) · [회전](results/six-step/times-square-painted-0/turn-details.jpg) | [JSON](results/six-step/times-square-painted-0/measurements.json) |
+| times-square-painted-1 | 2.85% | 9.01% | 5.27% | 4.69% | [좌·우·전진·복귀](results/six-step/times-square-painted-1/matched-views.jpg) | [확대](results/six-step/times-square-painted-1/blend-details.jpg) · [회전](results/six-step/times-square-painted-1/turn-details.jpg) | [JSON](results/six-step/times-square-painted-1/measurements.json) |
+
+**RGB 항을 추가한 효과.** 같은 6스텝 종점 MSE 대비 편집 PSNR은 **28.32 → 28.52 dB**, 복귀 평균·최악 오차는 **4.92% → 4.59%**, **16.72% → 15.72%**로 개선됐다. 복귀 오차는 8개 중 6개에서 낮아졌다. 접합부 기울기 오차는 **1.804 → 1.810**이었고 좌회전 평균 깊이 오차는 **6.09% → 6.77%**로 증가했다. Paris 사진 1도 4.77%에서 5.14%로 넘었다. 따라서 이 설정의 RGB 지도는 6스텝의 복귀·편집을 일부 회복했고, 접합부와 좌회전까지 일관되게 개선하진 못했다. [종점 단독·RGB 보조 집계](results/six-step/summary.json) · [Paris 사진 1 회전 확대](results/six-step/paris-boulevard-photo-1/turn-details.jpg)
+
+**화면 근거.** Times Square 사진 0 우회전의 흰 차는 6 무학습에서 형태가 크게 번진다. 두 학습 조건에서는 윤곽이 조금 돌아오지만 차체·쇼윈도 경계에 번짐이 남는다. 파노라마 접합부 확대에서도 12스텝의 상가 기둥과 차량 윤곽이 더 선명하다. 이 장면의 복귀 오차는 **25.33% → 16.72% → 15.72%**, 12스텝은 **9.48%**였다. Times Square 회화 1은 MSE+RGB에서 전경 차량의 앞면이 더 읽히고 복귀 오차가 **9.01% → 5.27% → 4.69%**로 낮아졌다. [사진 0 우회전 확대](results/six-step/times-square-photo-0/turn-details.jpg) · [사진 0 접합 확대](results/six-step/times-square-photo-0/blend-details.jpg) · [회화 1 좌·우·전진·복귀](results/six-step/times-square-painted-1/matched-views.jpg)
+
+| 조건 | 19 대비 전체 시간 차이 중앙값 | 12 대비 전체 시간 차이 중앙값 | 12보다 빠른 장면 |
+| --- | ---: | ---: | ---: |
+| 19 교사 | +0.00초 | +2.00초 | 1/8 |
+| 12 무학습 Karras | -2.00초 | +0.00초 | 0/8 |
+| 6 무학습 | -4.03초 | -2.46초 | 7/8 |
+| 6 종점 MSE | -2.51초 | -0.37초 | 5/8 |
+| 6 MSE+RGB | -2.06초 | -0.51초 | 5/8 |
+
+**시간과 채택.** 6 MSE+RGB의 파노라마 U-Net 호출은 38회에서 12회로, 앵커를 포함한 전체 호출은 71회에서 45회로 줄었다. 파노라마 CUDA 평균 시간은 19·12·6 MSE+RGB가 각각 **5.47·3.73·2.87초**였고, 전체 평균은 **45.01·43.01·42.69초**였다. 12 대비 짝별 차이 중앙값은 **−0.51초**이고 5/8에서 빨랐다. 역순 재실행의 12 대비 차이는 Paris 사진 0에서 **+5.41초**, Times Square 사진 0에서 **−1.88초**였다. 두 장면에서 시간 차이의 부호가 달랐고, 기준 실행에서의 12 대비 전체 시간 절감도 작았다. 최고 6스텝 후보는 MSE+RGB지만, 장면별 5% 성능 기준은 **6/8**로 12 무학습의 **7/8**에 못 미쳤고 최악 장면도 6스텝에서 더 큰 오차가 남았다. 현재 가속 기준은 12 무학습으로 유지하는 것이 타당하다. 6스텝의 장면별 품질 기준이 충족되면 이 후보로 4스텝을 검토한다. [구간별 시간과 짝별 원시 차이](results/six-step/summary.json)
+
+**재현.** KCLOUD 원본은 **/root/creativegen-fast-gen.keAeG6/da2-sixsteps.E8BvFN**이다. 기존 런타임 아래 새 배치에 학습·평가 스크립트와 고정 평가 매니페스트를 두고 아래를 차례로 실행한다. 파일럿 첫 시도의 AMP 초기화와 렌더 첫 시도의 개발 입력 경로를 수정한 뒤 재실행했다. 이전 평가용으로 검증한 런처를 재사용하며, 실패 로그와 최종 어댑터 및 월드는 원격 배치에 보관했다. [학습 코드](train_six_steps.py) · [평가 코드](evaluate_six_steps.py) · [KCLOUD 실행](run_six_steps_kcloud.sh) · [평가 잠금](rollout_holdout.json)
+
+```bash
+bash run_six_steps_kcloud.sh pilot
+bash run_six_steps_kcloud.sh train
+bash run_six_steps_kcloud.sh evaluate
+```
+
+## 6스텝 디테일 복원과 전체 시간 검토안
+
+2026-12-03 기존 KCLOUD 결과를 근거로 한 후속 설계다. **같은 6스텝에서 확장부의 작은 물체 윤곽을 직접 감독하면, 파노라마와 실제 회전 렌더의 디테일을 함께 회복할 수 있는가?** 후속 질문은 **학생이 이미 만든 장면의 남은 오차를 경량 보정으로 줄이면서, 마지막 U-Net 업데이트까지 대체할 수 있는가?**다.
+
+### 화면과 기존 손실
+
+Times Square 사진 0의 우측 흰 차량은 6스텝의 최종 파노라마에서 이미 앞유리와 차체 윤곽이 뭉개진다. 회전 렌더에서도 차와 상가 기둥 경계가 흐리다. 6 MSE+RGB의 복귀 AbsRel은 15.72%, 우회전은 16.09%였다. 같은 입력의 12스텝은 각각 9.48%, 7.31%다. 기존 RGB 보조 항은 4px·16px 블록 평균을 비교하므로 블록 안에서 상쇄되는 밝기·색 차이는 이 항에 전달되지 않는다. 작은 구조를 원해상도에서 직접 감독하는 것을 먼저 대조한다. [리프팅 직전 파노라마 확대](results/six-step/times-square-photo-0/blend-details.jpg) · [3DGS 회전 확대](results/six-step/times-square-photo-0/turn-details.jpg) · [장면별 원본](results/six-step/times-square-photo-0/measurements.json) · [기존 RGB 손실](train_six_steps.py#L113)
+
+### 첫 ablation은 작은 윤곽의 직접 감독
+
+개발 결과에서 선택한 **6스텝 MSE+RGB 25회** 체크포인트의 가중치와 옵티마이저 상태에서 두 조건을 시작한다. 한 조건은 기존 손실로 계속 학습하고, 다른 조건은 같은 학습 예제·업데이트 순서로 원해상도 디테일 항을 하나 추가한다. 두 조건 모두 제출 합성의 양자화 전 RGB와 19스텝의 같은 시드 교사 RGB를 쓴다. Euler 격자 \(0\to2\to6\to8\to12\to17\to19\)의 파노라마 U-Net 호출은 양쪽 모두 12회다.
+
+\[
+L_{\rm detail}=\frac{1}{2}\sum_{s\in\{1,2\}}
+ \operatorname{mean}_{U_s,\ c,\ d\in\{x,y\}}
+ \rho_{1/255}\!\left(\nabla_d I_S^{(s)}-\nabla_d I_T^{(s)}\right).
+\]
+
+\(I^{(1)}\)은 원해상도 합성 RGB, \(I^{(2)}\)는 2배 평균 축소한 합성 RGB다. \(U_s\)는 두 차분 위치가 모두 기존 편집 영역에 속하는 유효 쌍이다. 2배 축소에 쓰는 블록도 모든 픽셀이 편집 영역에 속할 때 유효하다. \(\nabla_d\)는 부호를 보존한 가로·세로 1픽셀 차분이며, \(\rho\)는 기존 RGB 항과 같은 Charbonnier다. 주 대조는 \(L_{\rm old}=L_{19}+\lambda_{\rm RGB} L_{\rm RGB}\)와 \(L_{\rm old}+\lambda_{\rm detail} L_{\rm detail}\)이다. 광범위한 배치와 색을 지도하는 기존 항에 작은 윤곽의 위치·대비를 직접 맞추는 신호를 더한다. [영상 차분을 이용한 복원 손실](https://arxiv.org/abs/1511.05440) · [세부 묘사 가중과 latent 보정을 사용한 FiDeSR](https://arxiv.org/html/2603.02692#S3)
+
+기존 학습 계열에서 사진·회화 한 개씩 뽑은 8개로 \(\lambda_{\rm detail}\)을 초기 기존 총손실 그래디언트의 **15%**에 맞추는 것을 첫 설계값으로 둔다. 공통 초기값에서 각 항의 노름 중앙값을 사용해 가중치를 한 번 정한다. KCLOUD 1·10회에 항별 노름·코사인·시간·VRAM을 기록한다. 먼저 10회로 짧게 대조해 원해상도 윤곽이 회복되는지 확인하고, 확인되면 같은 초기값과 예제 순서로 더 긴 학습 대조를 검토한다. 19 교사, 12 무학습과 기존 6 체크포인트를 개발 8개에서 공통 참조로 둔다.
+
+| 후속 대조 | 바꾸는 변수 | 확인할 효과 |
+| --- | --- | --- |
+| **오차가 큰 위치의 손실 가중** | 같은 디테일 손실에서 균등 가중과 오차 가중을 비교한다. 학습 장면의 부호 있는 기울기 오차의 절댓값을 채널 평균해 \(E_s\)를 구한다. \(w_s=\mathrm{sg}[1+\mathrm{clip}(E_s/(\mathrm{mean}_{U_s}E_s+\epsilon),0,2)]\)를 적용하고 가중치 합으로 나눈다. | 가중치의 그래디언트를 끊고 두 조건에서 같은 보조 항 계수를 사용한다. 큰 오차를 좇다가 이미 이어져 있던 선이 더 어긋나는지도 19스텝과 대조한다. 오차 지도는 학습 손실을 배분하는 데 쓰며 추론 연산량은 같다. [FiDeSR의 detail-aware weighting](https://arxiv.org/html/2603.02692#S3.SS3) |
+| **학생 상태에서 잔차를 한 번 또는 두 번 보정** | 5번의 공유 업데이트 \(0\to2\to6\to8\to12\to17\)에서 마지막으로 계산한 합성 clean 예측 \(\hat x_{0,12}\)를 보호 잠금한 초기 결과 \(z^0\)로 둔다. 경량 head는 \(z^j\), 학생의 \(z_{17}\), 공유 가이드와 편집 마스크를 입력으로 받아 \(\Delta_j\)를 예측하고, \(z^{j+1}=\Pi(z^j+\Delta_j)\)로 보정한다. \(\Pi\)는 종점의 보호 영역 투영이다. | 5스텝 초기 결과, 한 번의 head, 두 번의 갱신을 비교한다. 두 번째 입력은 첫 보정이 실제 만든 \(z^1\)을 쓴다. 학습 타깃은 편집 영역의 \(\mathrm{sg}(T_{19}-z^j)\)다. 첫 출력의 잔차 MSE에 작은 보조 비중을 주고 마지막에 종점·RGB·디테일을 평가한다. 한 번과 두 번 모두 파노라마 U-Net은 10회이고 앵커 포함 43회다. head 연산과 전체 지연도 잰다. 반복 자체의 효과는 비슷한 연산량의 단일 head와 비교해 판정한다. [InDI의 반복적 복원](https://arxiv.org/abs/2303.11435) · [FiDeSR latent 잔차 보정](https://arxiv.org/html/2603.02692#S3.SS4) |
+| **Masked diffusion으로 후반 복원** | 같은 두 파노라마 crop을 사용해 잠정 clean latent를 다시 노이즈 상태로 올린다. 편집 마스크 안의 latent를 업데이트하고 바깥은 해당 sigma의 기준 latent로 복원한다. | 기존 6스텝의 마지막 공유 업데이트와, 같은 한 번의 masked 재확산으로 교체한 경우를 비교한다. crop 축소는 국소 연산을 줄이는 후속 후보로 둔다. [후반 masked diffusion 설계](#후반-masked-diffusion-대조) |
+
+고정된 학생 예측 \(z\)에서 잔차 MSE는 \(\|\Delta-(T-z)\|^2=\|z+\Delta-T\|^2\)다. 잔차 방식으로부터 기대하는 차이는 가벼운 head가 **이전 예측을 입력으로 받는 것**, 두 번째 학습 입력이 **실제 첫 보정 결과인 것**, 그리고 기존 마지막 U-Net을 **대체하는 것**에서 나온다. 첫 시도는 원해상도 손실 대조이며, 평가 화면에서 남은 실패가 확인될 때 후속 대조를 고른다.
+
+**데이터와 평가.** 교사 latent·RGB·실제 차이는 팀 학습 입력의 감독값이다. 보정 head와 마스크 선택은 추론 시점의 학생 상태, 팀 가이드·마스크·시드에서 계산한다. 별도 head를 학습할 경우 가능하면 현재 6스텝 LoRA가 본 적 없는 팀 학습 전용 계열의 학생 출력에서 잔차를 만들고, 기존 32개만 사용할 경우 계열별 교차 예측으로 잔차를 만든다. 개발 8개는 모델 비교에 쓰고 새 평가 8개는 조건과 가중치를 고른 뒤 개봉한다. 동일 카메라에서 교사만 보고 사전에 표시한 차량·창틀 영역은 순수 평가용으로 사용한다. 검증용 교사 참조 및 ROI가 생성, 보정 위치 선택이나 학습 가중치 산정에 섞이지 않도록 기록한다. 파노라마와 좌·우·복귀의 ROI RGB·기울기 오차, 전역 편집 PSNR, 접합부 MAE, 복귀 5% 성능 기준, 공통 안정 깊이 및 97프레임 커버리지를 함께 본다. 학습 보정은 허용 SDXL의 파노라마 VAE 디코딩 전에 같은 해상도의 latent에 적용하는 팀 학습 모듈로 설계한다. [고정 입력 분할](distillation_inputs.json) · [평가 잠금](rollout_holdout.json) · [CreativeGen 규정](https://generative-models.kaist.ac.kr/creativegen/#important-notes)
+
+### 후반 masked diffusion 대조
+
+현재 제출 파노라마는 두 crop에 SDXL Base를 적용하고, 매 스텝 편집 마스크 \(M\) 밖을 원래 가이드의 같은 sigma 노이즈 상태로 복원한다. 이 동작은 masked latent blending에 해당한다. 후속 질문은 **초반에 학생이 만든 잠정 clean 결과를 마스크에서 다시 확산시킨 뒤 복원하면, 기존 마지막 Euler 업데이트보다 차량·창틀이 19스텝에 가깝게 돌아오는가**다. [현재 파노라마와 보호 복원](../../synchronized_scene.py#L59) · [Blended Latent Diffusion](https://arxiv.org/abs/2206.02779) · [RePaint](https://arxiv.org/abs/2201.09865) · [SDEdit의 재노이즈·복원](https://arxiv.org/abs/2108.01073)
+
+1. **기존 6스텝 Euler.** 처음 5회의 학생 경로 \(0\to2\to6\to8\to12\to17\)에서 얻은 \(S_{17}\)을 그대로 마지막 \(\sigma_{17}\to0\) 업데이트에 넣는다.
+2. **후반 masked diffusion.** 같은 처음 5회에서 마지막으로 구한 합성 clean 예측을 종점 보호 마스크로 투영한 \(b\)로 시작한다. \(b\)의 편집 영역을 기존 시작 노이즈 \(\epsilon\)으로 \(\sigma_{17}\approx0.0608\)까지 다시 올리고 같은 마지막 timestep에서 Euler로 복원한다. 보호 영역 \(1-M\)은 네트워크 입력에서 \(b+\sigma\epsilon\)의 해당 부분을 문맥으로 공급하고 매 업데이트 뒤 기준으로 투영한다. 갱신 후 \(u_{\sigma'}=M\hat u_{\sigma'}+(1-M)(b+\sigma'\epsilon)\)이며, \(\sigma'=0\)에서 마스크 밖은 \(b\)다. 두 경우 모두 6번의 공유 업데이트, 파노라마 U-Net 12회다.
+
+첫 대조에서는 기존 기하 편집 마스크 전체를 사용한다. 작은 영역으로 범위를 좁히면, 같은 잠정 결과에 같은 sigma와 노이즈를 사용하고 기존 편집 마스크 \(M\)과 더 작은 보정 마스크 \(R\subseteq M\)의 투영을 대조한다. \(R\)은 팀이 입력 단계에서 정한 마스크 또는 학생 상태에서 계산한 마스크다. 교사 결과는 학습 타깃이나 실행 후 평가에 사용한다. U-Net의 입력 크기와 호출 수를 공유해 디테일·경계 효과를 읽고, crop 가속은 이 결과 뒤에 평가한다. 1회 복원이 너무 약하면 기존 6회 안에서 마지막 두 구간 \(\sigma_{12}\to\sigma_{17}\to0\)을 masked diffusion으로 바꾸는 대조를 검토한다.
+
+잠정 결과를 다시 확산한 효과는 접합부와 차량·창틀 확대에서 먼저 본다. 기존 앵커 코어의 픽셀 동일성을 확인하고, \(R\)을 사용하면 VAE 디코딩 후 \(R\) 바깥 RGB의 변화도 잰다. 학습형이 필요하면 같은 학생 재노이즈 입력을 사용하고, 마스크와 고정 문맥 \(b\)를 자체 보정 모듈에 명시적으로 전달한다. 교사 \(T_{19}\)와의 종점 MSE 및 디테일 항은 마스크 안에 적용한다. 실제 추론 입력은 학생 추정 \(b\), 팀 마스크·프롬프트·시드에서 계산한다.
+
+### 기존 solver와 6스텝 대조
+
+| 단계 | 실측에 사용한 solver 및 시간표 |
+| --- | --- |
+| 정면 앵커 | **DPM-Solver++ Multistep + Karras**. 현재 레시피는 공통 33 U-Net 호출이다. 구현은 Diffusers 기본 2차·midpoint 설정을 사용하는 DPM++ 경로다. [앵커 로더](../../src/reconstruction/sdxl.py#L8) · [Diffusers 0.36.0 기본값](https://huggingface.co/docs/diffusers/v0.36.0/en/api/schedulers/multistep_dpm_solver) |
+| 파노라마 19·12·6 | **Euler**. 19는 교사 Karras, 12는 시작 sigma를 맞춘 Karras, 최근 6스텝은 교사 격자 \(0,2,6,8,12,17,19\)다. 세 6스텝 조건의 추론과 두 LoRA의 학습 경로가 Euler였다. [6스텝 실측](#6스텝-개발-8개-kcloud-렌더-실측) · [학습의 Euler 갱신](train_rollout.py#L38) |
+| 과거 4스텝 solver 대조 | **Euler vs. DPM-Solver++(2M, midpoint)**. \(0,6,12,17,19\)의 같은 sigma·timestep과 파노라마 U-Net 8회로 비교했다. DPM++은 VP 좌표 변환을 거쳐 \(1,2,2,1\)차로 갱신했다. 별도의 4차 LCM 실험에서도 LCM과 Euler를 비교했으며 LCM은 재노이즈를 포함했다. [4스텝 solver 실측](#2차-동일-호출-수-노이즈-배치와-solver-비교) · [기존 DPM++ 구현](stage.py#L93) · [LCM 실측](#4차-보완-최종-실측) |
+
+과거 같은 4스텝 격자에서 DPM++의 평균 복귀 AbsRel은 **17.96% → 16.62%**, 새 영역 PSNR은 **21.69 → 22.31 dB**였다. Tea Terraces 복귀 오차는 **8.39% → 8.58%**였고 Alpine Pasture의 최저 커버리지는 **99.995% → 97.797%**로 내려갔다. 해당 시간은 장면당 한 번의 실행으로, 파노라마 **1.61 → 1.57초**, 전체 **39.64 → 40.76초**였다. 이번 solver 대조는 같은 호출 수의 화질부터 검증하고 시간은 짝별로 반복 계측한다. [이전 3장면 수치](results/schedule-ablation/summary.json) · [이전 카메라 화면](results/schedule-ablation/camera-overview.jpg)
+
+CFG가 있는 SDXL에서 **DPM++(2M, midpoint)**를 첫 대조로 잡는다. 관측한 clean 예측의 이력을 써서 추가 U-Net 평가 없이 2차 갱신이 가능하다. DPM-Solver++ 원문의 대표적인 guided 결과는 15~20스텝이다. 6스텝에서의 성능은 우리 마스크 투영과 Euler 위에서 학습한 LoRA에 따라 확인해야 한다. Euler와 DPM++는 sigma 사이의 이동 규칙이고 Karras는 sigma 배치다. 같은 격자에서 효과를 확인한 뒤 시간표까지 함께 바꾸는 대조를 고려한다. UniPC는 모델 호출을 추가하지 않는 predictor-corrector 후보로 다음 순서에 둔다. [DPM-Solver++](https://arxiv.org/abs/2211.01095) · [Diffusers 0.36.0 권장값](https://huggingface.co/docs/diffusers/v0.36.0/en/api/schedulers/multistep_dpm_solver) · [Align Your Steps](https://proceedings.mlr.press/v235/sabour24a.html) · [UniPC](https://arxiv.org/abs/2302.04867)
+
+**첫 대조.** 동일한 6스텝 격자에서 \(\{\mathrm{Euler},\mathrm{DPM++(2M)}\}\times\{\mathrm{무학습},\mathrm{기존\ MSE+RGB\ LoRA}\}\) 네 조건을 구성한다. Paris Boulevard 사진 0과 Times Square 사진 0에서 sigma·fractional timestep·시드·초기 latent·첫 두 crop 입력 해시·보호 복원·실제 solver 차수를 확인한다. 6회 DPM++의 예상 차수는 \(1,2,2,2,2,1\)이다. 두 경우 모두 파노라마 12회, 앵커 포함 총 45회다. 이어서 개발 8개에서 접합부·차량 확대, 좌·우·복귀 깊이, 커버리지, 파노라마 및 전체 시간을 같은 설정으로 대조한다. 무학습 쌍은 solver 효과를, 기존 LoRA 쌍은 Euler 학습 가중치의 추론 solver 교체 효과를 본다. DPM++에 이점이 보이면 그 시간 적분 경로로 학습한 조건을 비교할 수 있다. [현재 6스텝 평가 코드](evaluate_six_steps.py#L145) · [시간 격자 공유와 VP 변환](stage.py#L56)
+
+디테일 손실과 후반 masked diffusion의 초기 대조에서는 Euler를 사용한다. 새로 노이즈를 넣는 전환에서는 이전 solver의 이력을 초기화한다. 마지막 한 구간만 복원하는 경우 DPM++(2M)도 1차 갱신이므로, 다단계 solver 효과는 위의 6회 전체 대조에서 판정한다. [첫·마지막 갱신 구현](https://github.com/huggingface/diffusers/blob/v0.36.0/src/diffusers/schedulers/scheduling_dpmsolver_multistep.py#L1098-L1126)
+
+### 6스텝 solver·마스크 KCLOUD 파일럿
+
+개발 두 입력에 다섯 조건을 실행했다. 모든 조건의 파노라마·전체 U-Net 호출은 각각 **12·45회**였다. DPM++는 두 가중치에서 **1·2·2·2·2·1차**를 기록했다. 새 Euler 무학습과 Euler LoRA는 두 장면 모두 앞선 6스텝 파노라마·3DGS·경로 커버리지를 재현했다. masked Euler LoRA는 첫 5회 입력과 재노이즈 직전 latent까지 기존 Euler LoRA와 일치했고, 마지막 편집 latent만 바뀌었다. 기존 앵커 코어도 동일했다. [파일럿 집계](results/solver-mask/pilot-summary.json) · [호출과 paired latent 검증](evaluate_solver_mask.py#L57)
+
+| 개발 입력 | 6 Euler 무학습 | 6 DPM++ 무학습 | 6 Euler LoRA | 6 DPM++ LoRA | 6 masked Euler LoRA |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Paris Boulevard 사진 0 | 2.24% | 4.24% | 2.08% | 7.29% | 2.07% |
+| Times Square 사진 0 | 25.33% | 9.90% | 15.72% | 10.80% | 12.64% |
+
+표는 19스텝 대비 복귀 깊이 AbsRel이다. Times Square에서는 DPM++의 흰 차와 기둥 윤곽이 더 뚜렷해졌고 Paris에서는 DPM++의 우회전에 새 전경 왜곡이 보인다. 마스크 재확산은 Times Square 복귀를 개선했고, 좌회전 오차는 32.39%에서 36.03%로 올라갔다. 호출·보호 검증을 통과해 다섯 조건을 개발 8개로 확대했다.
+
+### 6스텝 solver·마스크 개발 8개 실측
+
+2026-12-03 KCLOUD GRID A100D-20C에서 개발 8개에 6스텝 다섯 조건을 실행했다. 본 실행 40회에 Paris Boulevard 사진 0과 Times Square 사진 0의 역순 반복 10회를 더했다. 파일럿의 첫 실행은 본 비교에 사용했다. 19·12 Euler는 이전 실행의 동일 입력 파노라마와 3DGS를 품질 참조로 사용했다. 새 다섯 조건의 시간은 같은 실행 묶음의 Euler 대조와 짝지었다. 다섯 조건의 파노라마 U-Net은 12회, 정면 앵커 포함 45회다. 양쪽 DPM++의 실제 차수는 **1·2·2·2·2·1**이었다. [실행 순서와 출처 해시](results/solver-mask/inference-index.json) · [전체 집계](results/solver-mask/summary.json)
+
+| 조건 | 편집 PSNR ↑ | 접합 기울기 MAE ↓ | 복귀 AbsRel 평균 / 최악 ↓ | 5% 통과 | 경로 최저 커버리지 ↑ | 파노라마 / 전체 평균 시간 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 19 Euler 교사 | 기준 | 0.000 | 0.00% / 0.00% | 8/8 | 95.84% | 기존 품질 참조 |
+| 12 Euler Karras | 31.98 dB | 1.310 | 2.87% / 9.48% | 7/8 | 96.45% | 기존 품질 참조 |
+| 6 Euler 무학습 | 27.03 dB | 2.083 | 6.66% / 25.33% | 6/8 | 97.24% | 2.22 / 40.57초 |
+| 6 DPM++ 무학습 | 22.72 dB | 2.614 | 7.54% / 11.76% | 3/8 | 94.30% | 2.15 / 41.03초 |
+| 6 Euler LoRA | 28.52 dB | 1.810 | 4.59% / 15.72% | 6/8 | 97.54% | 2.46 / 41.24초 |
+| 6 DPM++ LoRA | 21.98 dB | 2.832 | 8.17% / 10.80% | 1/8 | 96.59% | 2.74 / 41.64초 |
+| 6 masked Euler LoRA | 28.58 dB | 1.721 | 4.05% / 12.64% | 6/8 | 97.41% | 2.48 / 40.84초 |
+
+복귀 깊이 AbsRel은 같은 카메라의 19스텝 렌더 대비 상대 오차다. 일곱 조건에 공통인 안정 깊이 픽셀로 다시 계산하면 평균은 **12 Euler 2.77%, 6 Euler 무학습 6.56%, 6 DPM++ 무학습 7.43%, 6 Euler LoRA 4.52%, 6 DPM++ LoRA 8.05%, 6 masked Euler LoRA 3.97%**다. 새 Euler 대조 두 조건은 개발 8개에서 기존 파노라마·3DGS·커버리지를 재현했고, 두 장면의 역순 반복에서도 다섯 조건의 파노라마·3DGS·커버리지가 일치했다. [공통 깊이와 원본 수치](results/solver-mask/summary.json)
+
+| 개발 입력 | 12 대조 | 6 Euler 무학습 | 6 DPM++ 무학습 | 6 Euler LoRA | 6 DPM++ LoRA | 6 masked LoRA | 화면과 지표 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | --- |
+| paris-boulevard-photo-0 | 2.05% | 2.24% | 4.24% | 2.08% | 7.29% | 2.07% | [카메라](results/solver-mask/paris-boulevard-photo-0/matched-views.jpg) · [접합](results/solver-mask/paris-boulevard-photo-0/blend-details.jpg) · [회전 확대](results/solver-mask/paris-boulevard-photo-0/turn-details.jpg) · [JSON](results/solver-mask/paris-boulevard-photo-0/measurements.json) |
+| paris-boulevard-photo-1 | 4.28% | 4.05% | 8.75% | 5.14% | 8.68% | 5.38% | [카메라](results/solver-mask/paris-boulevard-photo-1/matched-views.jpg) · [접합](results/solver-mask/paris-boulevard-photo-1/blend-details.jpg) · [회전 확대](results/solver-mask/paris-boulevard-photo-1/turn-details.jpg) · [JSON](results/solver-mask/paris-boulevard-photo-1/measurements.json) |
+| paris-boulevard-painted-0 | 1.71% | 4.70% | 3.68% | 4.37% | 8.84% | 3.58% | [카메라](results/solver-mask/paris-boulevard-painted-0/matched-views.jpg) · [접합](results/solver-mask/paris-boulevard-painted-0/blend-details.jpg) · [회전 확대](results/solver-mask/paris-boulevard-painted-0/turn-details.jpg) · [JSON](results/solver-mask/paris-boulevard-painted-0/measurements.json) |
+| paris-boulevard-painted-1 | 0.97% | 3.49% | 11.76% | 1.47% | 9.59% | 1.46% | [카메라](results/solver-mask/paris-boulevard-painted-1/matched-views.jpg) · [접합](results/solver-mask/paris-boulevard-painted-1/blend-details.jpg) · [회전 확대](results/solver-mask/paris-boulevard-painted-1/turn-details.jpg) · [JSON](results/solver-mask/paris-boulevard-painted-1/measurements.json) |
+| times-square-photo-0 | 9.48% | 25.33% | 9.90% | 15.72% | 10.80% | 12.64% | [카메라](results/solver-mask/times-square-photo-0/matched-views.jpg) · [접합](results/solver-mask/times-square-photo-0/blend-details.jpg) · [회전 확대](results/solver-mask/times-square-photo-0/turn-details.jpg) · [JSON](results/solver-mask/times-square-photo-0/measurements.json) |
+| times-square-photo-1 | 0.45% | 1.98% | 1.40% | 1.53% | 1.15% | 1.52% | [카메라](results/solver-mask/times-square-photo-1/matched-views.jpg) · [접합](results/solver-mask/times-square-photo-1/blend-details.jpg) · [회전 확대](results/solver-mask/times-square-photo-1/turn-details.jpg) · [JSON](results/solver-mask/times-square-photo-1/measurements.json) |
+| times-square-painted-0 | 1.13% | 2.50% | 9.66% | 1.72% | 9.67% | 1.67% | [카메라](results/solver-mask/times-square-painted-0/matched-views.jpg) · [접합](results/solver-mask/times-square-painted-0/blend-details.jpg) · [회전 확대](results/solver-mask/times-square-painted-0/turn-details.jpg) · [JSON](results/solver-mask/times-square-painted-0/measurements.json) |
+| times-square-painted-1 | 2.85% | 9.01% | 10.89% | 4.69% | 9.32% | 4.06% | [카메라](results/solver-mask/times-square-painted-1/matched-views.jpg) · [접합](results/solver-mask/times-square-painted-1/blend-details.jpg) · [회전 확대](results/solver-mask/times-square-painted-1/turn-details.jpg) · [JSON](results/solver-mask/times-square-painted-1/measurements.json) |
+
+**Solver 효과.** 같은 시간표에서 DPM++는 무학습과 LoRA 모두 평균 복귀 오차를 높였다. 무학습 최악값은 **25.33% → 11.76%**로 줄었고 Times Square 사진 0에서는 두 가중치 모두 개선됐다. 반면 편집 PSNR은 무학습 **27.03 → 22.72 dB**, LoRA **28.52 → 21.98 dB**였다. Times Square 사진 0에서는 DPM++의 흰 차 정면이 뚜렷해지면서 차체의 모양·방향과 주변 기둥이 달라진다. Paris 사진 1의 건물 창틀과 전경, Times Square 회화 0의 매장 기둥과 간판에도 교사와 다른 구조·명암이 보인다. 같은 6스텝 격자에서 19스텝 장면의 충실도를 우선하면 Euler 쪽이 앞섰다. [Times Square 차량 확대](results/solver-mask/times-square-photo-0/turn-details.jpg) · [Paris 회전 확대](results/solver-mask/paris-boulevard-photo-1/turn-details.jpg) · [Times Square 회화 파노라마 접합](results/solver-mask/times-square-painted-0/blend-details.jpg)
+
+**마스크 효과.** 마지막 masked 재확산은 기존 Euler LoRA 대비 **복귀 7/8, 접합 기울기 8/8**에서 오차를 낮췄다. 평균 복귀는 **4.59% → 4.05%**, 최악은 **15.72% → 12.64%**, 접합 기울기 MAE는 **1.810 → 1.721**이었다. 우회전 평균 오차는 **4.87% → 4.25%**였고 좌회전은 **6.77% → 7.13%**로 높아졌다. Times Square 사진 0에서 우회전은 **16.09% → 12.34%**였으나 차체의 번짐이 남는다. Paris 사진 1에서는 복귀가 **5.14% → 5.38%**로 악화했다. 기존 편집 마스크를 사용한 이 조건에서 직전 5회 latent와 재노이즈 직전의 마지막 latent 해시가 Euler 대조와 일치했다. 보호 latent와 앵커 코어도 일치했다. [차량·기둥 확대](results/solver-mask/times-square-photo-0/turn-details.jpg) · [Paris 수치](results/solver-mask/paris-boulevard-photo-1/measurements.json) · [마지막 마스크 투영의 구현](stage.py#L67)
+
+| 같은 예산의 변경 | 복귀 오차 변화 평균 | 개선 장면 | 파노라마 시간 차이 중앙값 | 전체 시간 차이 중앙값 | 역순 2개 전체 시간 차이 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 6 Euler 무학습 → 6 DPM++ 무학습 | +0.87%p | 3/8 | +0.01초 | +0.33초 | -1.96, +0.02초 |
+| 6 Euler LoRA → 6 DPM++ LoRA | +3.58%p | 2/8 | +0.31초 | +0.09초 | +0.65, -2.50초 |
+| 6 Euler LoRA → 6 masked Euler LoRA | -0.54%p | 7/8 | -0.01초 | -0.17초 | +0.86, -6.28초 |
+
+**시간과 4스텝 판정.** masked Euler의 전체 시간 차이 중앙값은 같은 LoRA의 Euler에서 **−0.17초**, 파노라마 차이는 **−0.01초**였다. 역순 반복의 전체 시간 차이는 **+0.86초**와 **−6.28초**로 실행별 편차가 있었다. 가장 충실한 6스텝은 masked Euler LoRA였으나 5% 성능 기준을 **6/8**에서 통과했고, 12스텝의 **7/8**과 최악 **9.48%**에 미치지 못했다. Paris 사진 1은 12 대비 경로 최저 커버리지가 **1.45%p** 낮았고, Times Square 회화 1의 복귀 공통 깊이 지원율은 **1.13%p** 낮았다. 합의한 6스텝 품질 조건에서 4스텝 진입은 보류한다. [장면별 지원율과 시간 차이](results/solver-mask/summary.json)
+
+**재현.** KCLOUD 원본은 **/root/creativegen-fast-gen.keAeG6/da2-solver-mask.YOLL2t**다. 이전 6스텝 배치 **da2-sixsteps.E8BvFN**의 25회 MSE+RGB 어댑터와 19·12 품질 참조, 기존 교사 캐시를 사용했다. 새 실험 폴더에 실행 및 평가 파일과 stage·run의 계측 코드를 두고 `bash run_solver_mask_kcloud.sh pilot`, `bash run_solver_mask_kcloud.sh evaluate`를 순서대로 실행한다. 실행 코드는 원본 제출 샘플러를 호출하며, masked 조건의 마지막 초기 상태는 실험 스케줄러에서 조절한다. [KCLOUD 실행](run_solver_mask_kcloud.sh) · [조건·감사·평가](evaluate_solver_mask.py) · [solver·마스크 계측](stage.py)
+
+### 6스텝 masked Euler의 원해상도 디테일 손실
+
+2026-12-04. **같은 6번의 masked Euler 업데이트에서 RGB 차분을 직접 맞추면, 리프팅 전의 자동차와 창틀 윤곽이 복귀 및 회전 화면에서도 회복되는가?** 기존 6스텝의 팀 학습 MSE+RGB 25회 체크포인트에서 가중치·AdamW 상태·AMP 스케일러를 복구했다. 두 조건은 \(0\to2\to6\to8\to12\to17\to19\), 마지막 편집 latent의 재노이즈, 배치 4개 및 이전 25회 이후의 예제 순서를 공유한다. 기존 손실 조건은 종점 MSE와 4·16px RGB 항을 사용한다. 디테일 조건은 두 항에 1·2배 해상도의 부호 있는 RGB 차분 손실을 더했다. 파노라마 U-Net은 12회, 앵커까지 45회다. [학습 코드](train_masked_detail.py) · [기존 참고 결과](results/solver-mask/summary.json) · [영상 차분 손실](https://arxiv.org/abs/1511.05440)
+
+기존 4개 학습 계열에서 사진·회화 한 개씩으로 \(\lambda_{\rm detail}=1.40093858\)을 고정했다. 이 값은 가중 디테일 노름 중앙값을 기존 총손실 노름 중앙값의 15%에 맞춘 결과다. 재방문 성능은 같은 19스텝 결과에 대한 깊이 오차이며, 5%는 장면별 성능 기준이다. 차량·창틀 ROI는 19스텝의 기존 확대에서 개발 결과를 보기 전에 고정했다. ROI에 포함되는 공통 RGB 지원 픽셀과 차분을 계측한다. 개발 8개에서 19·12·기존 6은 보관본을 참조하고, 두 학습 조건은 같은 KCLOUD에서 실행 순서를 바꿔 시간도 잰다. [고정 확대 위치와 평가 코드](evaluate_masked_detail.py) · [기존 데이터 분할](distillation_inputs.json) · [평가 잠금](rollout_holdout.json)
+
+**KCLOUD 그래디언트 및 학습 시간.** 공통 보정의 그래디언트 계산은 178.7초였다. 아래 노름은 각 손실의 배치 평균으로부터 계산한 LoRA 그래디언트의 원시 노름이다. 두 조건의 첫 순전파 손실은 세 항에서 일치했다. GPU 역전파에서 항별 노름의 실행 간 차이는 1% 이내였다. 디테일 조건의 초기 보정값은 8개 예제 중앙값 기준이며, 실제 첫 배치에서는 기존 총손실 노름의 28.3%였다. 10회에서는 기존 총손실과 디테일 그래디언트의 코사인이 0.004, 노름 비는 22.4%였다. 초기 어댑터 및 두 학습 결과의 학습·네이티브 상태 비교에서 최대 절대차는 0이었다. [가중치 보정](results/masked-detail/preparation/calibration.json) · [기존 손실 업데이트 JSON](results/masked-detail/train/continue-loss/training.json) · [디테일 손실 업데이트 JSON](results/masked-detail/train/detail/training.json)
+
+| 조건 | 추가 업데이트 | 종점 MSE 노름 | 평균 RGB 노름 | 디테일 노름 | 피크 GiB | 업데이트 시간 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 기존 손실 | 1 | 0.08914 | 0.06037 | 0.02342 | 18.22 | 121.94초 |
+| 디테일 추가 | 1 | 0.08943 | 0.05981 | 0.02349 | 18.22 | 115.32초 |
+| 기존 손실 | 10 | 0.07393 | 0.05542 | 0.01843 | 18.11 | 114.58초 |
+| 디테일 추가 | 10 | 0.06933 | 0.06110 | 0.01563 | 18.13 | 114.49초 |
+
+추가 10회 학습 업데이트 합계는 기존 손실 **670.4초**, 디테일 추가 **690.0초**였다. 1·10회에는 항별 역전파를 따로 계측했다. 기존 손실 조건의 디테일 노름은 진단용이며 이 항의 학습 가중치는 0이다.
+
+**KCLOUD 개발 8개 결과.** 19스텝을 기준으로 같은 시점의 깊이 AbsRel, 실제 RGB 접합 기울기 MAE와 전체 생성 시간을 비교했다. 전체 생성 시간은 프로세스 시작부터 97프레임 경로·뷰어·PLY 내보내기까지다. 보관본의 시간은 당시 기록이다. [전체 집계](results/masked-detail/summary.json)
+
+| 조건 | 편집 PSNR ↑ | 편집 기울기 MAE ↓ | 접합 기울기 MAE ↓ | 좌·우 깊이 오차 ↓ | 평균·최악 복귀 ↓ | 복귀 5% 통과 | 경로 최저 커버리지 ↑ | 전체 시간 중앙값 |
+| --- | ---: | ---: | ---: | --- | --- | ---: | ---: | ---: |
+| 12 Karras | 31.98 | 1.826 | 1.310 | 2.53% · 2.77% | 2.87% · 9.48% | 7/8 | 96.45% | 41.96초 |
+| 6 masked Euler 시작값 | 28.58 | 2.438 | 1.721 | 7.13% · 4.25% | 4.05% · 12.64% | 6/8 | 97.41% | 40.80초 |
+| 6 masked Euler 기존 손실 | 28.67 | 2.410 | 1.730 | 4.71% · 5.14% | 4.93% · 19.51% | 6/8 | 96.67% | 40.63초 |
+| 6 masked Euler 디테일 추가 | 28.71 | 2.359 | 1.696 | 4.79% · 5.40% | 5.13% · 20.47% | 6/8 | 96.47% | 40.39초 |
+
+**판정.** 디테일 손실을 추가하면 기존 손실 대조의 편집 및 접합 기울기 오차가 모두 8/8에서 줄어든다. 복귀 오차 우세는 1/8이다. 모든 방법이 공유하는 안정 깊이 영역(복귀 평균 95.49%)에서 복귀 오차가 4.89%에서 5.06%로 증가했다. Times Square 사진 0의 차량 파노라마 기울기 오차는 2.550에서 2.518이지만 우회전에서 3.777에서 3.810으로 증가했다. 확대의 앞유리와 차체 하단 번짐도 남았다. Paris 사진 1의 창틀 우회전 기울기는 3.159에서 3.141로 소폭 개선했고 복귀 오차는 5.38%에서 6.01%로 증가했다. 기존 6 masked Euler가 복귀 기준의 6스텝 후보이고, 12 Karras가 현재 품질 기준을 가장 잘 충족하는 단축 대조군이다. 복귀 및 차량 디테일을 우선하는 이 결과에서는 추가 위치 가중을 뒷받침할 근거가 약하다. [차량의 파노라마·우회전 확대](results/masked-detail/times-square-photo-0/detail-regions.jpg) · [창틀 확대](results/masked-detail/paris-boulevard-photo-1/detail-regions.jpg)
+
+**19스텝 교사 품질.** 초기 19·40 비교는 두 장면에서 제출 25스텝 출력과의 재현 충실도를 확인했다. 현재 개발의 Times Square 사진 0에서는 19스텝에서도 차체 하단과 앞유리 디테일이 리프팅 전 파노라마에서 이미 흐리다. 우회전 렌더에서는 차체의 번짐과 바닥 왜곡이 더 보인다. Paris 사진 1도 우회전에서 파노라마의 가는 창 분할선 일부가 흐려진다. 이 비교에서 PSNR, 기울기 MAE, DA2 깊이 오차는 19스텝 **재현 충실도**를 나타낸다. 19스텝 자체의 선명도와 회전 일관성은 이 확대 화면을 근거로 판단했다. [19스텝의 선택 기준](README.md#결과와-기준-선택) · [차량 리프팅 전후](results/masked-detail/times-square-photo-0/detail-regions.jpg) · [창틀 리프팅 전후](results/masked-detail/paris-boulevard-photo-1/detail-regions.jpg)
+
+**시간.** 추가 손실과 기존 손실의 짝별 전체 시간 차이 중앙값은 **−0.05초**, 평균은 **+0.006초**였다. 파노라마 CUDA 시간 차이 중앙값은 **−0.10초**였다. 같은 45회 U-Net 예산의 차이이며, 전체 가속은 확인되지 않았다. 12 대비 경로·깊이 지원율 기준은 두 새 조건에서 Times Square 회화 1이 미달했다. [짝별 시간 및 커버리지](results/masked-detail/summary.json)
+
+| 개발 장면 | 기존 6 → 추가 학습 기존 손실 → 디테일 추가 복귀 오차 | 화면과 수치 |
+| --- | --- | --- |
+| paris-boulevard-photo-0 | 2.07% → 1.97% → 1.97% | [좌·우·복귀](results/masked-detail/paris-boulevard-photo-0/matched-views.jpg) · [접합](results/masked-detail/paris-boulevard-photo-0/blend-details.jpg) · [회전 확대](results/masked-detail/paris-boulevard-photo-0/turn-details.jpg) · [수치](results/masked-detail/paris-boulevard-photo-0/measurements.json) |
+| paris-boulevard-photo-1 | 5.38% → 5.38% → 6.01% | [좌·우·복귀](results/masked-detail/paris-boulevard-photo-1/matched-views.jpg) · [접합](results/masked-detail/paris-boulevard-photo-1/blend-details.jpg) · [회전 확대](results/masked-detail/paris-boulevard-photo-1/turn-details.jpg) · [수치](results/masked-detail/paris-boulevard-photo-1/measurements.json) |
+| paris-boulevard-painted-0 | 3.58% → 3.89% → 3.90% | [좌·우·복귀](results/masked-detail/paris-boulevard-painted-0/matched-views.jpg) · [접합](results/masked-detail/paris-boulevard-painted-0/blend-details.jpg) · [회전 확대](results/masked-detail/paris-boulevard-painted-0/turn-details.jpg) · [수치](results/masked-detail/paris-boulevard-painted-0/measurements.json) |
+| paris-boulevard-painted-1 | 1.46% → 1.65% → 1.75% | [좌·우·복귀](results/masked-detail/paris-boulevard-painted-1/matched-views.jpg) · [접합](results/masked-detail/paris-boulevard-painted-1/blend-details.jpg) · [회전 확대](results/masked-detail/paris-boulevard-painted-1/turn-details.jpg) · [수치](results/masked-detail/paris-boulevard-painted-1/measurements.json) |
+| times-square-photo-0 | 12.64% → 19.51% → 20.47% | [좌·우·복귀](results/masked-detail/times-square-photo-0/matched-views.jpg) · [접합](results/masked-detail/times-square-photo-0/blend-details.jpg) · [회전 확대](results/masked-detail/times-square-photo-0/turn-details.jpg) · [수치](results/masked-detail/times-square-photo-0/measurements.json) |
+| times-square-photo-1 | 1.52% → 1.22% → 1.25% | [좌·우·복귀](results/masked-detail/times-square-photo-1/matched-views.jpg) · [접합](results/masked-detail/times-square-photo-1/blend-details.jpg) · [회전 확대](results/masked-detail/times-square-photo-1/turn-details.jpg) · [수치](results/masked-detail/times-square-photo-1/measurements.json) |
+| times-square-painted-0 | 1.67% → 1.93% → 1.68% | [좌·우·복귀](results/masked-detail/times-square-painted-0/matched-views.jpg) · [접합](results/masked-detail/times-square-painted-0/blend-details.jpg) · [회전 확대](results/masked-detail/times-square-painted-0/turn-details.jpg) · [수치](results/masked-detail/times-square-painted-0/measurements.json) |
+| times-square-painted-1 | 4.06% → 3.88% → 3.97% | [좌·우·복귀](results/masked-detail/times-square-painted-1/matched-views.jpg) · [접합](results/masked-detail/times-square-painted-1/blend-details.jpg) · [회전 확대](results/masked-detail/times-square-painted-1/turn-details.jpg) · [수치](results/masked-detail/times-square-painted-1/measurements.json) |
+
+**재현.** KCLOUD 원본은 `/root/creativegen-fast-gen.keAeG6/da2-masked-detail.vJjdgq`다. 이 실험의 스크립트와 공통 stage·run·6스텝 모듈을 새 배치 폴더에 복사하고 `bash run_masked_detail_kcloud.sh train`, `bash run_masked_detail_kcloud.sh evaluate`를 실행한다. [실행 스크립트](run_masked_detail_kcloud.sh) · [학습과 개발 원본 집계](results/masked-detail/summary.json)
+
+### 다섯 번의 Euler 업데이트와 경량 종점 보정
+
+2026-12-04. **마지막 SDXL 업데이트를 작고 반복 가능한 보정기로 대체하면, 앞 5회가 만든 파노라마의 디테일을 복구하면서 실측 생성 시간도 줄일 수 있는가?** 이전 \(0\to12\) 피드포워드는 그 이후 SDXL 업데이트를 사용했다. 이번에는 기존 masked Euler 25회 LoRA를 고정하고, 처음 5번의 공유 경로 \(0\to2\to6\to8\to12\to17\)가 만드는 잠정 clean과 masked Euler의 마지막 입력 \(z_{17}\)을 보존한다. 5회 제안, 가벼운 1회, 연산량을 맞춘 1회, 가중치를 공유한 2회를 비교한다. head는 현재 값·\(z_{17}\)·가이드·마스크로 편집 영역의 잔차를 추정한다. 2회 조건의 두 번째 입력은 첫 출력이다. [InDI의 반복적 복원](https://arxiv.org/abs/2303.11435) · [FiDeSR의 latent 잔차 보정](https://arxiv.org/html/2603.02692#S3.SS4) · [head 구현](residual_head.py) · [실제 마지막 U-Net 대체](residual_stage.py)
+
+| 조건 | 3×3 합성곱 MAC | 파노라마 U-Net | 앵커 포함 U-Net |
+| --- | ---: | ---: | ---: |
+| 6 masked Euler | 별도 head 없음 | 12 | 45 |
+| 5회 제안 | 0 | 10 | 43 |
+| 경량 1회 | 0.898G | 10 | 43 |
+| 연산량을 맞춘 1회 | 1.841G | 10 | 43 |
+| 가중치 공유 2회 | 1.796G | 10 | 43 |
+
+새 학습 전용 4개 계열을 텍스트·시드로 구성하고 각 계열의 사진·회화와 두 시드에서 총 16개를 생성한다. 프롬프트의 초안 작성에 Codex를 사용했고, 앵커·교사와 학생 latent는 KCLOUD의 SDXL Base에서 생성한다. 원래 LoRA 학습·개발·잠금 평가와 계열·ID·시드가 겹치지 않는다. 팀 학습 head에는 편집 latent의 종점 MSE를 적용한다. 2회 모델은 첫 결과 20%, 최종 결과 80%를 감독한다. 조건별 AdamW 100회, 배치 4, 학습률 \(3\times10^{-4}\)를 고정했다. 새 학습 16개에서만 교사 latent를 정답으로 읽고, 개발의 회전·복귀 평가와 시간 계측에는 기존의 고정된 개발 입력을 쓴다. [학습 입력](residual_train_inputs.json) · [학습 및 분할 검사](train_residual_head.py) · [평가](evaluate_residual_head.py) · [CreativeGen 규정](https://generative-models.kaist.ac.kr/creativegen/#important-notes)
+
+**KCLOUD 학습과 네이티브 확인.** 자체 SDXL Base 교사 캐시 16개 생성에 137.6초가 걸렸다. 기존 LoRA를 고정한 파노라마 제안과 17번 입력 latent가 학습용 캐시와 실제 파이프라인에서 일치했다. 경량 1회·연산량을 맞춘 1회·공유 2회의 head 업데이트 합계는 각각 1.05·1.26·1.31초였다. 피크 VRAM은 2.19·2.30·2.30 GiB였다. 업데이트 계측에서 모델 초기화와 프로세스 시작은 제외했다. 학습·평가 전 과정은 KCLOUD에서 수행했다. [교사 캐시](results/residual-head/teacher-cache/cache-report.json) · [기존 5회 경로 대조](results/residual-head/prefix-cache/index.json) · [경량 1회 로그](results/residual-head/train/head-one/training.json) · [같은 MAC 1회 로그](results/residual-head/train/head-matched/training.json) · [공유 2회 로그](results/residual-head/train/head-two/training.json)
+
+**개발 8개 결과.** 6스텝 masked와 5스텝 네 조건을 개발 장면마다 함께 실행했다. 본 실행 40회와 2개 장면 역순 10회에서 앞 5회 latent, 17번의 입력 조건, 같은 시드, DA2 및 보호 영역을 검사했다. 새 6스텝 대조는 이전 파노라마·월드·커버리지와 일치했다. 19·12스텝은 보관된 품질 참조다. [실행 순서와 해시](results/residual-head/inference/index.json) · [전체 집계](results/residual-head/summary.json)
+
+| 조건 | 편집 PSNR ↑ | 접합 기울기 MAE ↓ | 좌·우 깊이 오차 ↓ | 평균·최악 복귀 ↓ | 복귀 5% 통과 | 경로 최저 커버리지 ↑ | 전체 시간 중앙값 |
+| --- | ---: | ---: | --- | --- | ---: | ---: | ---: |
+| 12 Karras | 31.98 | 1.310 | 2.53% · 2.77% | 2.87% · 9.48% | 7/8 | 96.45% | 41.96초 |
+| 6 masked Euler | 28.58 | 1.721 | 7.13% · 4.25% | 4.05% · 12.64% | 6/8 | 97.41% | 40.67초 |
+| 5회 제안 | 28.31 | 1.884 | 5.29% · 4.47% | 4.03% · 12.31% | 7/8 | 97.27% | 40.04초 |
+| 경량 1회 | 28.02 | 1.927 | 7.08% · 4.39% | 4.20% · 12.18% | 6/8 | 97.33% | 39.90초 |
+| 연산량을 맞춘 1회 | 28.01 | 1.932 | 7.18% · 4.39% | 4.20% · 11.88% | 6/8 | 97.32% | 39.89초 |
+| 가중치 공유 2회 | 27.97 | 1.938 | 6.75% · 4.34% | 4.15% · 11.78% | 6/8 | 97.31% | 39.59초 |
+
+**판정.** 5회 제안의 평균 복귀 오차는 6 masked Euler와 비슷했고 접합 오차는 1.721에서 1.884로 높아졌다. 12 기준에서 두 장면의 복귀 공통 깊이 지원율이 1%p 이상 낮았다. 2회 보정의 최악 복귀는 연산량을 맞춘 1회 대비 11.88%에서 11.78%로 내려갔다. 더 낮은 복귀 오차는 4/8에서 관찰됐고 편집 RGB 기울기가 더 나은 장면은 0/8이었다. 차량 우회전 기울기 오차는 5회 제안의 3.870에서 공유 2회의 4.080까지 늘었다. Paris 창틀도 회전 화면에서 흐림이 남았다. 이 설정에서 마지막 SDXL을 경량 head로 대체할 만한 품질 근거는 확보되지 않았다. 빠른 5회 제안은 후속 대조로 남기고 현재 품질 기준은 12 Karras가 가장 잘 충족한다. [차량 확대](results/residual-head/times-square-photo-0/detail-regions.jpg) · [창틀 확대](results/residual-head/paris-boulevard-photo-1/detail-regions.jpg)
+
+**시간.** 6 masked Euler와 비교한 2회 보정의 파노라마 CUDA 시간 차이는 짝별 중앙값 **−0.276초**다. 전체 중앙값 차이는 **−0.53초**였고, 2개 역순 실행에서는 각각 **+0.43초**, **+0.10초**였다. 실제 head 연산 시간 중앙값은 경량 1회 **3.8ms**, 연산량을 맞춘 1회 **14.4ms**, 공유 2회 **4.2ms**였다. 절감한 2회는 파노라마 U-Net 호출이다. 전체 생성 시간이 일관되게 단축됐다는 근거는 약하다. [쌍별 실측](results/residual-head/summary.json)
+
+| 개발 장면 | 기존 6 → 5회 제안 → 같은 MAC 1회 → 공유 2회 복귀 오차 | 화면과 수치 |
+| --- | --- | --- |
+| paris-boulevard-photo-0 | 2.07% → 2.15% → 2.21% → 2.22% | [좌·우·복귀](results/residual-head/paris-boulevard-photo-0/matched-views.jpg) · [접합](results/residual-head/paris-boulevard-photo-0/blend-details.jpg) · [회전 확대](results/residual-head/paris-boulevard-photo-0/turn-details.jpg) · [수치](results/residual-head/paris-boulevard-photo-0/measurements.json) |
+| paris-boulevard-photo-1 | 5.38% → 4.26% → 5.37% → 5.53% | [좌·우·복귀](results/residual-head/paris-boulevard-photo-1/matched-views.jpg) · [접합](results/residual-head/paris-boulevard-photo-1/blend-details.jpg) · [회전 확대](results/residual-head/paris-boulevard-photo-1/turn-details.jpg) · [수치](results/residual-head/paris-boulevard-photo-1/measurements.json) |
+| paris-boulevard-painted-0 | 3.58% → 4.13% → 2.68% → 2.52% | [좌·우·복귀](results/residual-head/paris-boulevard-painted-0/matched-views.jpg) · [접합](results/residual-head/paris-boulevard-painted-0/blend-details.jpg) · [회전 확대](results/residual-head/paris-boulevard-painted-0/turn-details.jpg) · [수치](results/residual-head/paris-boulevard-painted-0/measurements.json) |
+| paris-boulevard-painted-1 | 1.46% → 1.36% → 1.74% → 1.76% | [좌·우·복귀](results/residual-head/paris-boulevard-painted-1/matched-views.jpg) · [접합](results/residual-head/paris-boulevard-painted-1/blend-details.jpg) · [회전 확대](results/residual-head/paris-boulevard-painted-1/turn-details.jpg) · [수치](results/residual-head/paris-boulevard-painted-1/measurements.json) |
+| times-square-photo-0 | 12.64% → 12.32% → 11.88% → 11.78% | [좌·우·복귀](results/residual-head/times-square-photo-0/matched-views.jpg) · [접합](results/residual-head/times-square-photo-0/blend-details.jpg) · [회전 확대](results/residual-head/times-square-photo-0/turn-details.jpg) · [수치](results/residual-head/times-square-photo-0/measurements.json) |
+| times-square-photo-1 | 1.52% → 1.56% → 1.69% → 1.70% | [좌·우·복귀](results/residual-head/times-square-photo-1/matched-views.jpg) · [접합](results/residual-head/times-square-photo-1/blend-details.jpg) · [회전 확대](results/residual-head/times-square-photo-1/turn-details.jpg) · [수치](results/residual-head/times-square-photo-1/measurements.json) |
+| times-square-painted-0 | 1.67% → 1.69% → 3.17% → 3.10% | [좌·우·복귀](results/residual-head/times-square-painted-0/matched-views.jpg) · [접합](results/residual-head/times-square-painted-0/blend-details.jpg) · [회전 확대](results/residual-head/times-square-painted-0/turn-details.jpg) · [수치](results/residual-head/times-square-painted-0/measurements.json) |
+| times-square-painted-1 | 4.06% → 4.79% → 4.90% → 4.57% | [좌·우·복귀](results/residual-head/times-square-painted-1/matched-views.jpg) · [접합](results/residual-head/times-square-painted-1/blend-details.jpg) · [회전 확대](results/residual-head/times-square-painted-1/turn-details.jpg) · [수치](results/residual-head/times-square-painted-1/measurements.json) |
+
+**재현.** KCLOUD 원본은 `/root/creativegen-fast-gen.keAeG6/da2-residual-head.LmVRHB`다. 실험 스크립트와 입력 JSON, 공통 stage·run·6스텝 모듈을 새 배치 폴더에 복사하고 `bash run_residual_head_kcloud.sh train`, `bash run_residual_head_kcloud.sh evaluate`를 차례로 실행한다. 보정 가중치와 생성 원본은 서버 배치에 보관했다. [실행 스크립트](run_residual_head_kcloud.sh) · [입력 프롬프트와 시드](residual_train_inputs.json)
+
+**마스크 후속 대조의 범위.** 기존 masked Euler는 21,504개 중 16,512개 편집 latent 셀을 재노이즈했다. 같은 모델을 두 파노라마 crop에 적용하는 기존 호출 수를 유지했다. 학생이 오류 위치를 고르는 방식은 동일 면적 대조와 국소 crop의 실제 연산을 비교하는 별도 후보로 기록한다. [기존 마스크와 호출 실측](results/solver-mask/times-square-photo-0/measurements.json) · [Differential Diffusion](https://arxiv.org/abs/2306.00950) · [SIGE](https://arxiv.org/abs/2211.02048)
+
+### 예측 오차 마스크로 마지막 U-Net crop 줄이기
+
+2026-12-04. **같은 보정 면적에서 학생의 예측 오차로 고른 국소 마스크가 기하 대조보다 접합과 재방문을 잘 유지하는가? 실제 U-Net 입력을 잘라 얻는 시간 절감은 얼마인가?** 시작값은 기존 6 masked Euler의 25회 MSE+RGB LoRA와 `[0, 2, 6, 8, 12, 17]` 격자다. 앞 5회와 17번 입력에 쓰는 재노이즈를 공유한다. 마지막에 보호한 잠정 clean에서 선택된 영역만 Euler 결과로 보간하며, 가장자리 4 latent 셀을 부드럽게 혼합한다. [기존 전체 마스크 대조](results/solver-mask/summary.json) · [실제 입력 crop과 투영](roi_stage.py) · [Differential Diffusion](https://arxiv.org/abs/2306.00950) · [SIGE](https://arxiv.org/abs/2211.02048)
+
+| 조건 | 마지막 갱신 위치 | 실제 마지막 두 U-Net 입력 |
+| --- | --- | --- |
+| 6 masked Euler | 전체 편집 마스크 | 각각 1152×768 |
+| 기하 crop | 좌우 접합부 가까운 320×320 두 곳 | 각각 640×640 |
+| 학습 crop | 예측 오차가 가장 높은 320×320 두 곳 | 각각 640×640 |
+| 학습 마스크·전체 입력 | 학습 crop과 동일한 두 곳 | 각각 1152×768 |
+
+네 조건 모두 파노라마 12회, 앵커 포함 45회 U-Net을 호출한다. 작은 입력은 마지막 호출의 면적을 53.7% 줄인다. 국소 조건의 선택 면적은 3,200 latent 셀로 고정했고, 기존 동기화 두 타일에서 겹치지 않는 편집 영역을 좌우 한 곳씩 사용한다. 후보는 4셀 간격이며, 국소 입력에는 주변 문맥과 실제 crop 위치·크기를 SDXL의 micro-conditioning으로 넣는다. 동일 학습 마스크의 전체 입력 대조와 비교하면 문맥·crop 조건을 함께 바꿨을 때의 품질과 시간을 확인할 수 있다. [SDXL micro-conditioning](https://arxiv.org/abs/2307.01952) · [오차 점수와 좌표 선택](roi_policy.py)
+
+이전 잔차 보정에 만든 **별도 학습 4계열 16개**의 동결 학생 상태를 이용한다. 입력은 잠정 clean, 재노이즈 latent, 가이드, 편집 마스크다. 학습 타깃은 각 latent 셀의 19스텝 교사 대비 채널 평균 제곱오차를 로그 변환한 값이다. 학습 분할 안에서 한 계열을 빼고 학습하는 교차 확인을 네 번 수행한 뒤 전체 16개로 배포 예측기를 맞춘다. 개발은 기존 8개에서 진행하고, 교사 캐시는 사후 위치 검증과 화면 점수에 사용한다. 출력 마스크와 latent 바깥의 값, 디코딩 뒤 RGB 변화도 검증한다. [학습 코드](train_roi_policy.py) · [고정 학습 입력](residual_train_inputs.json) · [개발 채점](evaluate_error_roi.py) · [CreativeGen 규정](https://generative-models.kaist.ac.kr/creativegen/#important-notes)
+
+개발의 작은 입력 후보 두 조건은 12스텝 대비 커버리지·복귀 깊이 지원율의 1%p 하락 장면 수, 복귀 5% 이하 장면 수, 최악 복귀 오차, 편집 PSNR 순으로 비교한다. 동률은 접합 기울기 MAE로 판정한다. 작은 입력 후보를 개발에서 먼저 고정하고 Tea Terraces, Indigo Lane, Alpine Pasture의 원래 프롬프트·시드로 그 후보와 12스텝을 다시 생성한다. 제출 25스텝과 셋을 나란히 배치해 97프레임 벤치마크와 원래 289프레임 전진 투어를 비교한다. [제출 장면 재현 절차](../../README.md#synchronized-scenes-and-forward-tours) · [97프레임 경로](../../inputs/unified-scene.json) · [289프레임 경로](../../inputs/candidate-tour.json)
+
+**학습 및 위치 검증.** 학습 분할 안의 계열별 교차 검증에서 실제 교사 대비 제곱오차를 포착한 비율은 기하 **23.44%**, 학습 **24.97%**, 실제 오차를 아는 사후 상한 **29.36%**였다. 개발 8개의 두 crop은 편집 영역의 **19.38%**를 가지며, 포착 비율은 기하 **21.66%**, 학습 **23.74%**였다. 학습 위치가 6/8에서 더 많은 오차를 담았다. Times Square 사진 0은 우측 창틀 가운데에서 차량·도로 쪽으로 ROI가 내려갔다. 아래 그림의 노랑은 보정 영역, 청록은 U-Net 입력 문맥, 빨강은 예측기의 점수다. 점수 지도는 보호 영역에도 표시되며 좌표 선택은 편집 셀에서만 수행한다. [계열별 교차 검증](results/error-roi/policy/training.json) · [Times Square 위치 비교](results/error-roi/development/times-square-photo-0/region-selection.jpg)
+
+**개발 8개 실측.** KCLOUD GRID A100D-20C에서 네 조건을 짝지어 본 실행 32회와 두 장면 역순 반복 8회를 수행했다. 12스텝과 5회 제안은 보관된 품질 참조다. 실제 crop 두 입력이 각각 `[2,4,80,80]`임을 U-Net 훅으로 확인했다. 같은 학습 ROI의 전체 입력은 `[2,4,96,144]`였다. 각 조건의 앵커, 시작 노이즈와 sigma, 앞 5회 및 마지막 재노이즈 latent를 검사했다. 모든 국소 조건에서 ROI 바깥 latent는 같은 제안값을 유지했다. 디코딩 뒤 학습 crop의 ROI 바깥 RGB MAE는 8비트 기준 0.084였다. [전체 개발 집계](results/error-roi/development/summary.json) · [짝별 실행과 원본 해시](results/error-roi/inference/index.json)
+
+| 조건 | 편집 PSNR ↑ | 접합 기울기 MAE ↓ | 좌·우 깊이 오차 ↓ | 평균 / 최악 복귀 ↓ | 복귀 5% 통과 | 경로 최저 커버리지 ↑ | 파노라마 평균 / 전체 중앙값 |
+| --- | ---: | ---: | --- | --- | ---: | ---: | --- |
+| 12 Karras | 31.98 | 1.310 | 2.53% / 2.77% | 2.87% / 9.48% | 7/8 | 96.45% | 3.73 / 41.96초 |
+| 5회 제안 | 28.31 | 1.884 | 5.29% / 4.47% | 4.03% / 12.32% | 7/8 | 97.27% | 2.14 / 40.04초 |
+| 6 masked Euler | 28.58 | 1.721 | 7.13% / 4.25% | 4.05% / 12.64% | 6/8 | 97.41% | 2.48 / 39.85초 |
+| 기하 crop | 28.35 | 1.873 | 6.32% / 4.36% | 4.03% / 12.78% | 7/8 | 97.39% | 2.57 / 40.75초 |
+| 학습 crop | 28.35 | 1.880 | 6.13% / 4.29% | 3.94% / 12.19% | 7/8 | 97.39% | 2.65 / 41.15초 |
+| 학습 마스크·전체 입력 | 28.35 | 1.877 | 6.26% / 4.26% | 3.94% / 12.29% | 7/8 | 97.40% | 2.45 / 40.49초 |
+
+**질과 시간 판정.** 작은 입력 두 조건 모두 12스텝 대비 커버리지·깊이 지원율 기준을 충족했고, 학습 crop의 최악 복귀 오차가 더 작아 데모 후보로 확정했다. 학습 crop은 기존 6 masked 대비 복귀 평균 4.05%에서 3.94%였고 접합 오차는 1.721에서 1.880으로 높아졌다. Times Square의 차량 리프팅 전 기울기 오차는 기하 crop 대비 2.640에서 2.601로 줄었고 우회전에서는 3.820에서 3.836으로 늘었다. 두 crop 모두 육안에서 차량 하단과 창틀의 번짐이 남았다. 12스텝의 최악 복귀 9.48%를 기준으로 유지한다. [선택 기록](results/error-roi/selection.json) · [차량 확대](results/error-roi/development/times-square-photo-0/detail-regions.jpg) · [창틀 확대](results/error-roi/development/paris-boulevard-photo-1/detail-regions.jpg)
+
+같은 학습 ROI에서 전체 입력과 crop의 마지막 두 U-Net 시간 중앙값은 **0.263초**와 **0.277초**였다. 작은 입력의 파노라마 CUDA 시간은 짝별 중앙값 **+0.10초**, 전체 시간은 **+0.49초**였고 두 역순 반복의 전체 차이는 **−0.17초**, **−0.52초**였다. 기존 6 masked 대비 학습 crop의 전체 짝별 중앙값은 **+1.51초**였다. 국소 실행의 가속은 확인되지 않았다. 첫 Times Square 짝에서 전체 마스크 런처 파일 누락을 복구했으며 완료된 세 조건을 재사용했다. 그 짝을 제외해도 학습 crop의 전체 중앙값은 같은 학습 ROI의 전체 입력보다 **+0.43초**였다. [짝별 시간과 비교](results/error-roi/development/summary.json)
+
+| 개발 장면 | 기하 crop / 학습 crop 복귀 오차 | 화면과 원본 |
+| --- | --- | --- |
+| times-square-photo-0 | 12.78% / 12.19% | [보정 위치](results/error-roi/development/times-square-photo-0/region-selection.jpg) · [같은 카메라](results/error-roi/development/times-square-photo-0/matched-views.jpg) · [접합](results/error-roi/development/times-square-photo-0/blend-details.jpg) · [수치](results/error-roi/development/times-square-photo-0/measurements.json) |
+| paris-boulevard-photo-0 | 2.17% / 2.18% | [보정 위치](results/error-roi/development/paris-boulevard-photo-0/region-selection.jpg) · [같은 카메라](results/error-roi/development/paris-boulevard-photo-0/matched-views.jpg) · [접합](results/error-roi/development/paris-boulevard-photo-0/blend-details.jpg) · [수치](results/error-roi/development/paris-boulevard-photo-0/measurements.json) |
+| paris-boulevard-photo-1 | 4.07% / 4.10% | [보정 위치](results/error-roi/development/paris-boulevard-photo-1/region-selection.jpg) · [같은 카메라](results/error-roi/development/paris-boulevard-photo-1/matched-views.jpg) · [접합](results/error-roi/development/paris-boulevard-photo-1/blend-details.jpg) · [수치](results/error-roi/development/paris-boulevard-photo-1/measurements.json) |
+| paris-boulevard-painted-0 | 4.07% / 4.03% | [보정 위치](results/error-roi/development/paris-boulevard-painted-0/region-selection.jpg) · [같은 카메라](results/error-roi/development/paris-boulevard-painted-0/matched-views.jpg) · [접합](results/error-roi/development/paris-boulevard-painted-0/blend-details.jpg) · [수치](results/error-roi/development/paris-boulevard-painted-0/measurements.json) |
+| paris-boulevard-painted-1 | 1.30% / 1.41% | [보정 위치](results/error-roi/development/paris-boulevard-painted-1/region-selection.jpg) · [같은 카메라](results/error-roi/development/paris-boulevard-painted-1/matched-views.jpg) · [접합](results/error-roi/development/paris-boulevard-painted-1/blend-details.jpg) · [수치](results/error-roi/development/paris-boulevard-painted-1/measurements.json) |
+| times-square-photo-1 | 1.35% / 1.44% | [보정 위치](results/error-roi/development/times-square-photo-1/region-selection.jpg) · [같은 카메라](results/error-roi/development/times-square-photo-1/matched-views.jpg) · [접합](results/error-roi/development/times-square-photo-1/blend-details.jpg) · [수치](results/error-roi/development/times-square-photo-1/measurements.json) |
+| times-square-painted-0 | 1.74% / 1.63% | [보정 위치](results/error-roi/development/times-square-painted-0/region-selection.jpg) · [같은 카메라](results/error-roi/development/times-square-painted-0/matched-views.jpg) · [접합](results/error-roi/development/times-square-painted-0/blend-details.jpg) · [수치](results/error-roi/development/times-square-painted-0/measurements.json) |
+| times-square-painted-1 | 4.78% / 4.51% | [보정 위치](results/error-roi/development/times-square-painted-1/region-selection.jpg) · [같은 카메라](results/error-roi/development/times-square-painted-1/matched-views.jpg) · [접합](results/error-roi/development/times-square-painted-1/blend-details.jpg) · [수치](results/error-roi/development/times-square-painted-1/measurements.json) |
+
+**제출 장면 데모 재생성.** 개발 선택을 잠근 뒤, 학습 crop과 12 Karras를 본래 앵커·파노라마 시드 및 DA2로 각각 생성했다. 12스텝의 파노라마와 Gaussian 월드가 기존 보관본의 해시와 일치했다. 각 MP4의 왼쪽은 기존 제출 25스텝, 가운데는 재실행한 12스텝, 오른쪽은 학습 crop이다. 카메라 비교 JPG의 왼쪽은 지표에 쓰는 19스텝이다. 벤치마크는 12 fps 97프레임, 전진 투어는 24 fps 289프레임이다. [세 장면의 시드·코드·경로 해시와 측정값](results/error-roi/demo/summary.json)
+
+| 장면 | 복귀 깊이 오차 12 / crop | 97프레임 최저 커버리지 12 / crop | 전체 생성 시간 12 / crop | 289프레임 전진 투어 최저 커버리지 12 / crop | 영상·화면 |
+| --- | ---: | ---: | ---: | ---: | --- |
+| Tea Terraces | 3.06% / 4.09% | 99.92% / 99.95% | 44.48초 / 42.91초 | 99.59% / 99.79% | [12초 비교](results/error-roi/demo/ghibli-tea-valley/matched-forward.mp4) · [97프레임 비교](results/error-roi/demo/ghibli-tea-valley/matched-97.mp4) · [카메라 화면](results/error-roi/demo/ghibli-tea-valley/matched-views.jpg) · [수치](results/error-roi/demo/ghibli-tea-valley/measurements.json) |
+| Indigo Lane | 3.87% / 6.18% | 99.37% / 99.43% | 42.82초 / 41.28초 | 97.64% / 97.43% | [12초 비교](results/error-roi/demo/anime-indigo-lane/matched-forward.mp4) · [97프레임 비교](results/error-roi/demo/anime-indigo-lane/matched-97.mp4) · [카메라 화면](results/error-roi/demo/anime-indigo-lane/matched-views.jpg) · [수치](results/error-roi/demo/anime-indigo-lane/measurements.json) |
+| Alpine Pasture | 3.70% / 11.27% | 100.00% / 100.00% | 40.68초 / 42.97초 | 99.87% / 99.83% | [12초 비교](results/error-roi/demo/meadow/matched-forward.mp4) · [97프레임 비교](results/error-roi/demo/meadow/matched-97.mp4) · [카메라 화면](results/error-roi/demo/meadow/matched-views.jpg) · [수치](results/error-roi/demo/meadow/measurements.json) |
+
+Tea Terraces의 학습 crop에는 왼쪽 건물 지붕과 돌담의 번짐이 남았다. Indigo Lane은 좌회전에서 분홍 수풀과 지붕, 우회전에서 흰 벽과 도로 경계가 퍼졌다. Alpine Pasture는 복귀 RGB의 오두막과 가축 위치가 유사해 보였고, 공통 안정 깊이 98.67%에서 복귀 오차는 **3.71% / 11.27%**였다. 이 장면의 crop 렌더 깊이에 교사/학생 정렬 게인 비율을 사후 적용하면 오차는 **18.63%**였다. 이 진단은 저장된 월드를 사용했으며 원래 렌더 및 채택 점수를 그대로 보고한다. 파노라마 시간은 학습 crop이 세 장면 모두 약 **0.59–0.78초** 짧았고, 전체 생성은 두 장면이 약 1.5초 짧고 Alpine Pasture가 **2.29초** 길었다. 전체 생성에는 97프레임 영상 및 내보내기가 포함된다. 별도 289프레임 전진 렌더에는 장면당 **약 27–28초**가 걸렸다. 세 데모의 복귀 5% 통과가 12스텝 **3/3**, 학습 crop **1/3**이므로 최종 가속 대조는 12 Karras를 유지한다. [Tea Terraces](results/error-roi/demo/ghibli-tea-valley/matched-views.jpg) · [Indigo Lane](results/error-roi/demo/anime-indigo-lane/matched-views.jpg) · [Alpine Pasture](results/error-roi/demo/meadow/matched-views.jpg) · [정렬 게인 진단](results/error-roi/demo/return-scale-check.json)
+
+**재현.** KCLOUD 원본은 `/root/creativegen-fast-gen.keAeG6/da2-error-roi.eHtV4b`다. 이 실험의 Python 파일, 공통 `stage.py`·`run.py`와 실행 스크립트를 동일 런타임 아래 새 배치에 둔다. `bash run_error_roi_kcloud.sh train`, `bash run_error_roi_kcloud.sh evaluate`, `bash run_error_roi_kcloud.sh demo`를 실행한다. 실제 U-Net 입력 trace, 학습 가중치, 생성 파노라마·월드·PLY·영상 원본은 배치에 보관했다. [KCLOUD 실행](run_error_roi_kcloud.sh) · [원래 카메라 데모 재현](replay_roi_baseline.py)
+
+### 전체 시간 개선은 출력까지 같은 조건에서 계측
+
+12스텝의 전체 평균 **43.01초** 중 파노라마 outpaint 구간의 CUDA 계측은 **3.73초**다. 6 MSE+RGB는 이 구간을 **2.87초**로 줄였고, 12스텝 대비 전체 시간 차이 중앙값은 **−0.51초**였다. 다른 비용이 그대로라고 놓으면 12스텝 outpaint 시간을 전부 줄여도 전체 대비 약 **8.7%**다. 이 구간은 U-Net 외에 파노라마 VAE·가이드 처리도 포함한다. 12스텝의 기존 범위에서 카메라 경로 렌더·영상은 **15.46초**, DA2·리프팅·PNG 저장은 **4.17초**였고, 세 내부 계측 구간의 합과 전체 시간 사이에 **11.03초**가 있었다. 이 차이 안에서 프로세스 시작·뷰어·PLY가 각각 얼마나 걸리는지는 새로 계측해야 한다. [단계별 KCLOUD 집계](results/six-step/summary.json) · [출력과 내보내기 진입점](../../run_unified_scene.py#L120) · [파노라마 시간 계측](stage.py#L196)
+
+1. **계측.** 같은 장면과 GPU에서 프로세스 시작, 모델 로드·앵커, 파노라마, DA2·리프팅, 비교 렌더·영상 인코딩, 뷰어·PLY를 분리해 잰다. 프로세스 시작부터 \(world.npz\) 쓰기 완료까지와 기존 산출물 전체 완료 시간 둘 다 기록한다. 기준 실행과 가속 실행에서 같은 산출물을 만든다.
+2. **짧은 추론 대조.** 6스텝의 현재 LoRA는 attention 투영마다 저랭크 선형 연산 두 번과 dtype 변환을 호출한다. 같은 가중치로 앵커 생성 뒤 \(W=W_0+BA\)를 적용하는 경우와 기존 실행의 파노라마 시간·복귀 오차를 짝지어 비교한다. 병합 비용과 FP16 반올림에 따른 출력 차이도 기록한다. [현재 LoRA 순전파](distill_lora.py#L25) · [LoRA §4.1의 병합](https://arxiv.org/html/2106.09685#S4.SS1)
+3. **큰 비용부터 확인.** 97프레임 투어는 각 프레임에서 비교 월드와 생성 월드를 모두 렌더한다. 현재 렌더러는 동일 장면의 가우시안 반경을 뷰마다 다시 계산하고 가시 가우시안 배열을 업로드한다. 정적 배열 재사용이나 내보내기의 중복 로드 중 실제 큰 항을 골라, 동일 픽셀·커버리지에 대해 전후 시간을 잰다. 통과한 최적화는 12스텝과 6스텝 양쪽에 적용해 짝별 중앙값, 장면별 차이 및 역순 반복 결과를 남긴다. [프레임 렌더·인코딩](../../src/reconstruction/rendering.py#L63) · [가우시안 가시성·업로드](../../src/reconstruction/cuda.py#L133) · [뷰어 내보내기](../../src/reconstruction/viewer.py#L37)
 
 ## 5차 접합부 손실과 6차 2스텝 증류 검토안
 

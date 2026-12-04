@@ -1,0 +1,137 @@
+{
+  "hashes": {
+    "source": "97dc9e209fcca30db2ce14e132a12d791f21fadfdf1e4a1114d2d315dd93a265",
+    "manifest": "8f255c98c001e25f0291236a55f5d911486b2efa3055f663c608600bfc954ee5",
+    "adapters": {
+      "teacher": null,
+      "karras12": null,
+      "base6": null,
+      "mse": "4a7226953f0e670d60d4b5d1e025788b503ceff88fdddc81ad6a119e690e2bb7",
+      "mse-rgb": "b0d0b9f8ce5060dab6d4113a99d964ffe4172d55d6b3184a54d8f6e310ef57ce",
+      "learned-crop": "b0d0b9f8ce5060dab6d4113a99d964ffe4172d55d6b3184a54d8f6e310ef57ce",
+      "geometry-crop": "b0d0b9f8ce5060dab6d4113a99d964ffe4172d55d6b3184a54d8f6e310ef57ce",
+      "learned-full": "b0d0b9f8ce5060dab6d4113a99d964ffe4172d55d6b3184a54d8f6e310ef57ce",
+      "masked-rgb6": "b0d0b9f8ce5060dab6d4113a99d964ffe4172d55d6b3184a54d8f6e310ef57ce",
+      "prefix-only": "b0d0b9f8ce5060dab6d4113a99d964ffe4172d55d6b3184a54d8f6e310ef57ce"
+    },
+    "calibration": "4d986764514dc77ed7a4f44263bd109c133b8b40553ed99e1ad8fa8461d7f744",
+    "policy": "c9a787713c497bd9171d065b3740876db4e6c39fe8eda4ab6009118f199e3a47",
+    "training": "8db188b2858eb9286efefb2ed1b26015c962d3276a825158182d014cbc74d10a",
+    "reference_index": "3c10546e4ed9ab480c4701a0f8c6cb2a93d0edc368ada65032608352368a9fc6",
+    "proposal_index": "d2471293ad356769b75d107e7c6c979951ccb96d174ab88b94d3ce413bd6df91",
+    "evaluator": "81fe667de81f9c605cccd793990ae4acd7c6749664aaa0e47887afc2fba846eb",
+    "stage": "6618868ba9fbc5f7079a5c11e3fa12e4eb0901ecd035061d4d66e5114ef76588"
+  },
+  "pairs": [
+    {
+      "scene": "times-square-photo-0",
+      "repeat": 1,
+      "order": [
+        "learned-crop",
+        "geometry-crop",
+        "learned-full",
+        "masked-rgb6"
+      ],
+      "config_sha256": "70e71269bf4c131c9d8c880d2f1dd57f22206a19a8162eb37303c54835aca866"
+    },
+    {
+      "scene": "times-square-photo-0",
+      "repeat": 2,
+      "order": [
+        "masked-rgb6",
+        "learned-full",
+        "geometry-crop",
+        "learned-crop"
+      ],
+      "config_sha256": "70e71269bf4c131c9d8c880d2f1dd57f22206a19a8162eb37303c54835aca866"
+    },
+    {
+      "scene": "paris-boulevard-photo-0",
+      "repeat": 1,
+      "order": [
+        "geometry-crop",
+        "learned-full",
+        "masked-rgb6",
+        "learned-crop"
+      ],
+      "config_sha256": "39ab47b31cfadbb335d74e11ce235d1cb30996434897888420d83977315aedb7"
+    },
+    {
+      "scene": "paris-boulevard-photo-1",
+      "repeat": 1,
+      "order": [
+        "learned-full",
+        "masked-rgb6",
+        "learned-crop",
+        "geometry-crop"
+      ],
+      "config_sha256": "4f7b2c0abe95860d30cd994f041a14b7b64f526c3861e7ae83a4b5ebf1f684c6"
+    },
+    {
+      "scene": "paris-boulevard-photo-1",
+      "repeat": 2,
+      "order": [
+        "geometry-crop",
+        "learned-crop",
+        "masked-rgb6",
+        "learned-full"
+      ],
+      "config_sha256": "4f7b2c0abe95860d30cd994f041a14b7b64f526c3861e7ae83a4b5ebf1f684c6"
+    },
+    {
+      "scene": "paris-boulevard-painted-0",
+      "repeat": 1,
+      "order": [
+        "masked-rgb6",
+        "learned-crop",
+        "geometry-crop",
+        "learned-full"
+      ],
+      "config_sha256": "beff11496179b198d84a958d12c44f85c1d480d0c6866b8085b64be3275d58da"
+    },
+    {
+      "scene": "paris-boulevard-painted-1",
+      "repeat": 1,
+      "order": [
+        "learned-crop",
+        "geometry-crop",
+        "learned-full",
+        "masked-rgb6"
+      ],
+      "config_sha256": "19278e980c23b74508590140f9c46bd9c98926519d42e2e6c13ca68244cee355"
+    },
+    {
+      "scene": "times-square-photo-1",
+      "repeat": 1,
+      "order": [
+        "geometry-crop",
+        "learned-full",
+        "masked-rgb6",
+        "learned-crop"
+      ],
+      "config_sha256": "72bfa44716492d1e61e8c733738bc810a130cc5788532260fff08cc6ea230a9a"
+    },
+    {
+      "scene": "times-square-painted-0",
+      "repeat": 1,
+      "order": [
+        "learned-full",
+        "masked-rgb6",
+        "learned-crop",
+        "geometry-crop"
+      ],
+      "config_sha256": "63d4eb490c20e14440bfa4b1e4b2dc2d18571de3dcf4dc2657a265528736c6db"
+    },
+    {
+      "scene": "times-square-painted-1",
+      "repeat": 1,
+      "order": [
+        "masked-rgb6",
+        "learned-crop",
+        "geometry-crop",
+        "learned-full"
+      ],
+      "config_sha256": "8407ab741cb2829dedd706b0982386663166bdfa041c3e14eb0429507c4b5f1a"
+    }
+  ]
+}

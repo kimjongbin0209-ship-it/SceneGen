@@ -1,0 +1,426 @@
+{
+  "scene": "anime-indigo-lane",
+  "winner": "learned-crop",
+  "poses": {
+    "left": [
+      -0.24,
+      -0.47,
+      -12
+    ],
+    "forward": [
+      1.18,
+      0.03,
+      0
+    ],
+    "right": [
+      -0.24,
+      0.47,
+      12
+    ],
+    "return": [
+      0,
+      0,
+      0
+    ]
+  },
+  "metrics": {
+    "teacher": {
+      "editable_psnr_db": "inf",
+      "outside_psnr_db": "inf",
+      "blend_gradient_mae_8bit": 0.0,
+      "views": {
+        "left": {
+          "rgb_psnr_db": "inf",
+          "depth_absrel": 0.0,
+          "shared_rgb_fraction": 0.9998900462962963,
+          "shared_stable_depth_fraction": 0.9491570216049383,
+          "coverage": 0.9998900462962963,
+          "fixed_support_depth_absrel": 0.0,
+          "fixed_support_fraction": 0.9206616512345679
+        },
+        "right": {
+          "rgb_psnr_db": "inf",
+          "depth_absrel": 0.0,
+          "shared_rgb_fraction": 0.9979629629629629,
+          "shared_stable_depth_fraction": 0.9326851851851852,
+          "coverage": 0.9979629629629629,
+          "fixed_support_depth_absrel": 0.0,
+          "fixed_support_fraction": 0.902193287037037
+        },
+        "forward": {
+          "rgb_psnr_db": "inf",
+          "depth_absrel": 0.0,
+          "shared_rgb_fraction": 0.9923051697530865,
+          "shared_stable_depth_fraction": 0.933539737654321,
+          "coverage": 0.9923051697530865,
+          "fixed_support_depth_absrel": 0.0,
+          "fixed_support_fraction": 0.9016840277777778
+        },
+        "return": {
+          "rgb_psnr_db": "inf",
+          "depth_absrel": 0.0,
+          "shared_rgb_fraction": 1.0,
+          "shared_stable_depth_fraction": 0.9379513888888888,
+          "coverage": 1.0,
+          "fixed_support_depth_absrel": 0.0,
+          "fixed_support_fraction": 0.9110821759259259
+        }
+      },
+      "editable_gradient_mae_8bit": 0.0
+    },
+    "karras12": {
+      "editable_psnr_db": 26.55183144957517,
+      "outside_psnr_db": 26.709435699332307,
+      "blend_gradient_mae_8bit": 2.660899470899471,
+      "views": {
+        "left": {
+          "rgb_psnr_db": 27.738837401703687,
+          "depth_absrel": 0.03802413493394852,
+          "shared_rgb_fraction": 0.9998630401234568,
+          "shared_stable_depth_fraction": 0.9333140432098765,
+          "coverage": 0.9999479166666667,
+          "fixed_support_depth_absrel": 0.03807638958096504,
+          "fixed_support_fraction": 0.9206616512345679
+        },
+        "right": {
+          "rgb_psnr_db": 27.38903297480844,
+          "depth_absrel": 0.04564126953482628,
+          "shared_rgb_fraction": 0.9976485339506173,
+          "shared_stable_depth_fraction": 0.9145293209876543,
+          "coverage": 0.9989930555555555,
+          "fixed_support_depth_absrel": 0.045714087784290314,
+          "fixed_support_fraction": 0.902193287037037
+        },
+        "forward": {
+          "rgb_psnr_db": 29.235184524153954,
+          "depth_absrel": 0.038050081580877304,
+          "shared_rgb_fraction": 0.9901041666666667,
+          "shared_stable_depth_fraction": 0.9152488425925925,
+          "coverage": 0.9937905092592593,
+          "fixed_support_depth_absrel": 0.03805142268538475,
+          "fixed_support_fraction": 0.9016840277777778
+        },
+        "return": {
+          "rgb_psnr_db": 30.02703287629121,
+          "depth_absrel": 0.03867937996983528,
+          "shared_rgb_fraction": 1.0,
+          "shared_stable_depth_fraction": 0.9225887345679012,
+          "coverage": 1.0,
+          "fixed_support_depth_absrel": 0.038673970848321915,
+          "fixed_support_fraction": 0.9110821759259259
+        }
+      },
+      "editable_gradient_mae_8bit": 3.6107355023004195
+    },
+    "learned-crop": {
+      "editable_psnr_db": 22.823190569925536,
+      "outside_psnr_db": 22.782325334413155,
+      "blend_gradient_mae_8bit": 3.3405967078189303,
+      "views": {
+        "left": {
+          "rgb_psnr_db": 24.67392217595348,
+          "depth_absrel": 0.05671670287847519,
+          "shared_rgb_fraction": 0.9992457561728395,
+          "shared_stable_depth_fraction": 0.9264236111111112,
+          "coverage": 0.999320987654321,
+          "fixed_support_depth_absrel": 0.05618593469262123,
+          "fixed_support_fraction": 0.9206616512345679
+        },
+        "right": {
+          "rgb_psnr_db": 25.120699809982717,
+          "depth_absrel": 0.06907577812671661,
+          "shared_rgb_fraction": 0.9974672067901235,
+          "shared_stable_depth_fraction": 0.9103356481481482,
+          "coverage": 0.9989776234567901,
+          "fixed_support_depth_absrel": 0.06818460673093796,
+          "fixed_support_fraction": 0.902193287037037
+        },
+        "forward": {
+          "rgb_psnr_db": 26.122692915697282,
+          "depth_absrel": 0.057446010410785675,
+          "shared_rgb_fraction": 0.9889583333333334,
+          "shared_stable_depth_fraction": 0.9088175154320988,
+          "coverage": 0.9943306327160494,
+          "fixed_support_depth_absrel": 0.05689478665590286,
+          "fixed_support_fraction": 0.9016840277777778
+        },
+        "return": {
+          "rgb_psnr_db": 26.936368163649576,
+          "depth_absrel": 0.061800140887498856,
+          "shared_rgb_fraction": 1.0,
+          "shared_stable_depth_fraction": 0.9169753086419753,
+          "coverage": 1.0,
+          "fixed_support_depth_absrel": 0.06136320158839226,
+          "fixed_support_fraction": 0.9110821759259259
+        }
+      },
+      "editable_gradient_mae_8bit": 5.238351123666515
+    }
+  },
+  "benchmark": {
+    "karras12": {
+      "timing": {
+        "scene": "anime-indigo-lane",
+        "steps": 12,
+        "depth_backend": "da2",
+        "solver": "euler",
+        "wall_seconds": 42.81865878589451,
+        "exit_code": 0
+      },
+      "schedule": {
+        "nominal_steps": 14,
+        "effective_steps": 12,
+        "unet_calls": 24,
+        "seed": 483123,
+        "condition_samples": 48,
+        "anchor_unet_calls": 33,
+        "adapter_sha256": null,
+        "solver": "euler",
+        "solver_orders": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "teacher_indices": null,
+        "strength": 0.84,
+        "guidance": 5.45,
+        "tile_px": 1152,
+        "guide_sha256": "13590a5afcf0dac28c1aa98ed751b9b5554ed5c322dc806dc195bf9272990b56",
+        "protected_mask_sha256": "7b7716d1bbd596520b53e291acddcf4c0a699ca0c772c1eea573d79eb1d2a794",
+        "protected_pixels": 331748,
+        "initial_noise_sha256": "efbfb9ad7bb4251d8050c67b858611cda2e898e960f6a684f6b872cc2faaf33c",
+        "first_crop_unet_inputs_sha256": [
+          "323639ac9cb3a298c4571f5ca58fe5f62c0da1ac3d85ff31df93d462bb4200d6",
+          "741c207d0014adca6fe046cc2efd0f8c4c7e8f34855d57c72a9388e468c40da0"
+        ],
+        "start_sigma": 5.695816993713379,
+        "terminal_sigma": 0.0,
+        "last_denoise_sigma": 0.04131447896361351,
+        "start_timestep": 823.343505859375,
+        "active_sigmas": [
+          5.695816993713379,
+          4.098308563232422,
+          2.901337146759033,
+          2.017455816268921,
+          1.375209927558899,
+          0.9168360829353333,
+          0.5961914658546448,
+          0.3769046664237976,
+          0.23073336482048035,
+          0.13611769676208496,
+          0.07691658288240433,
+          0.04131447896361351,
+          0.0
+        ],
+        "active_timesteps": [
+          823.343505859375,
+          749.950927734375,
+          664.4806518554688,
+          564.7854614257812,
+          450.7853088378906,
+          328.0364074707031,
+          210.2154998779297,
+          114.68251037597656,
+          52.01377868652344,
+          19.474092483520508,
+          5.836738109588623,
+          1.0
+        ],
+        "outpaint_seconds": 3.2746935039758682,
+        "outpaint_cuda_elapsed_seconds": 3.274553955078125,
+        "shared_input_latents_sha256": [
+          "0ec24573c502f080963dd814befcd42efb15e384929cda0f81f8d32fa7e67ab9",
+          "256fcd746892527d53218ce791d61a06be3daef4fc93e1237f94f8d614db429d",
+          "806e1605b5c9633cbd509fef00d545e77025d3bdfa318b87974ab79ac7482c7b",
+          "01147fe4d4faf1edea69847bf45844e3cdf94befc0a2822f415fdf6e8424f485",
+          "90f0e399da5e5f9c0574177496f064e711ff05e735da0b0a4155eb7636784eb8",
+          "fc1376fccaf3a812d4ef53f049058780a3188659fa94bfba65a2ff55dc1a9eef",
+          "92e49b540ed78277523a44a88d2e67dccd1746d3a6a051305b1a27a24a7b0abd",
+          "39e87fc5b3bae6ea85ef0ba8f0f7ab1d676b8d9f6814ae990235b631d082e5dc",
+          "671a8d80028db8eec4ff1870e5243faf4ba71df9647dd3dfb53f767bfd3a915a",
+          "bbfd1cc474e0aa3adf995082340e4f796612869f138f07815b082533a7cf79e1",
+          "86d13a329f52b19b9d7c0a37d65565559392688178ea335cf2db8b8352fb7226",
+          "3e297a3b19c0e32a777a3edf88b2da423a1f255d2810199a39ebf1047d7b2cc2"
+        ],
+        "total_unet_calls": 57
+      },
+      "world_sha256": "cede1560dc89f368e21f5152bd35260dbf4581205ced4b796c0d4bc1c084474e",
+      "path_min_coverage": 0.993713348765432,
+      "anchor_sha256": "b92f34121fc8d2a92d76b471496c2dacd10fe99c0b6581877278250d7d17a5d0"
+    },
+    "learned-crop": {
+      "timing": {
+        "scene": "anime-indigo-lane",
+        "steps": 6,
+        "depth_backend": "da2",
+        "solver": "euler",
+        "wall_seconds": 41.284291384741664,
+        "exit_code": 0
+      },
+      "schedule": {
+        "nominal_steps": 7,
+        "effective_steps": 6,
+        "unet_calls": 12,
+        "seed": 483123,
+        "condition_samples": 24,
+        "anchor_unet_calls": 33,
+        "adapter_sha256": "b0d0b9f8ce5060dab6d4113a99d964ffe4172d55d6b3184a54d8f6e310ef57ce",
+        "solver": "euler",
+        "solver_orders": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "teacher_indices": [
+          0,
+          2,
+          6,
+          8,
+          12,
+          17
+        ],
+        "strength": 0.84,
+        "guidance": 5.45,
+        "tile_px": 1152,
+        "guide_sha256": "13590a5afcf0dac28c1aa98ed751b9b5554ed5c322dc806dc195bf9272990b56",
+        "protected_mask_sha256": "7b7716d1bbd596520b53e291acddcf4c0a699ca0c772c1eea573d79eb1d2a794",
+        "protected_pixels": 331748,
+        "initial_noise_sha256": "efbfb9ad7bb4251d8050c67b858611cda2e898e960f6a684f6b872cc2faaf33c",
+        "first_crop_unet_inputs_sha256": [
+          "323639ac9cb3a298c4571f5ca58fe5f62c0da1ac3d85ff31df93d462bb4200d6",
+          "741c207d0014adca6fe046cc2efd0f8c4c7e8f34855d57c72a9388e468c40da0"
+        ],
+        "start_sigma": 5.695816993713379,
+        "terminal_sigma": 0.0,
+        "last_denoise_sigma": 0.060796722769737244,
+        "start_timestep": 823.343505859375,
+        "active_sigmas": [
+          5.695816993713379,
+          3.801050901412964,
+          1.5662671327590942,
+          0.9602118730545044,
+          0.32124626636505127,
+          0.060796722769737244,
+          0.0
+        ],
+        "active_timesteps": [
+          823.343505859375,
+          732.0874633789062,
+          490.1929626464844,
+          341.7462463378906,
+          89.99684143066406,
+          3.3230559825897217
+        ],
+        "outpaint_seconds": 2.4925354570150375,
+        "outpaint_cuda_elapsed_seconds": 2.4924375,
+        "shared_input_latents_sha256": [
+          "0ec24573c502f080963dd814befcd42efb15e384929cda0f81f8d32fa7e67ab9",
+          "3b45acaab6e26b2f826259eacf3749e89d499fbff6f274f2d6cb00413568762c",
+          "c7d43db6486272721f1599453f3777f0a2e12586c55d12372e89734995810ff4",
+          "55f41115d4d8f716e301f4d9056e348f82567044f1e0bd8efe405eb7d1eaaa86",
+          "e0605285f942b2cf2dc780c619d7aab06960722cd79c89cee4bee50e08142016",
+          "389b345e52be648cff78f61525c5fda409c1d5fda89ed0cace57aee66f55a4b6"
+        ],
+        "masked_restart": {
+          "source_teacher_index": 12,
+          "restart_teacher_index": 17,
+          "sigma": 0.060796722769737244,
+          "pre_restart_sha256": "c3c2cfd523659be0446800cca2674e620cb0be30d031000a52804b48eab8e5ed",
+          "post_restart_sha256": "389b345e52be648cff78f61525c5fda409c1d5fda89ed0cace57aee66f55a4b6",
+          "protected_latent_equal": true,
+          "edit_cell_count": 16512,
+          "latent_cell_count": 21504,
+          "edit_change_rms": 0.02678489312529564
+        },
+        "total_unet_calls": 45,
+        "roi_terminal": {
+          "mode": "learned-crop",
+          "weights_sha256": "c9a787713c497bd9171d065b3740876db4e6c39fe8eda4ab6009118f199e3a47",
+          "proposal_sha256": "09883022f4f2a32bd82da5c6e8ea09a5b935b2843c054f65ec3b7416d3e27fbf",
+          "mask_sha256": "959dacfdae2ba4c81fe20aac6482fb22af82724b7c96246aaaa617e070604dda",
+          "trace_sha256": "207f9a37a36fe676f6f3d5b67f76f21c3a85be12ff64e2314afbe498c786269a",
+          "core_yx_latent": [
+            [
+              56,
+              20
+            ],
+            [
+              56,
+              164
+            ]
+          ],
+          "core_side_latent": 40,
+          "unet_crop_yx_latent": [
+            [
+              16,
+              0
+            ],
+            [
+              16,
+              144
+            ]
+          ],
+          "unet_input_shapes": [
+            [
+              2,
+              4,
+              80,
+              80
+            ],
+            [
+              2,
+              4,
+              80,
+              80
+            ]
+          ],
+          "vae_scale": 8,
+          "updated_cells": 3200,
+          "latent_cells": 21504,
+          "alpha_weight_sum": 2592.0,
+          "latent_outside_equal": true,
+          "selection_cuda_seconds": 0.09154179382324219,
+          "terminal_unet_cuda_seconds": 0.2748160018920898
+        }
+      },
+      "world_sha256": "4b003d711a2a70fe48f5374def07b987e5f98a3d6bd2156b9ba342d6a610b5de",
+      "path_min_coverage": 0.994320987654321,
+      "anchor_sha256": "b92f34121fc8d2a92d76b471496c2dacd10fe99c0b6581877278250d7d17a5d0"
+    }
+  },
+  "forward_tour": {
+    "karras12": {
+      "world_sha256": "cede1560dc89f368e21f5152bd35260dbf4581205ced4b796c0d4bc1c084474e",
+      "frame_count": 289,
+      "fps": 24,
+      "min_support": 0.9763657407407408,
+      "mean_support": 0.9924601114955787,
+      "route_config_sha256": "138f03754a6cd754ce2d21c7b148f50121980c28993a5a933fce65afe144d9f0",
+      "render_seconds": 28.091116092167795
+    },
+    "learned-crop": {
+      "world_sha256": "4b003d711a2a70fe48f5374def07b987e5f98a3d6bd2156b9ba342d6a610b5de",
+      "frame_count": 289,
+      "fps": 24,
+      "min_support": 0.9743132716049383,
+      "mean_support": 0.9923286783395274,
+      "route_config_sha256": "138f03754a6cd754ce2d21c7b148f50121980c28993a5a933fce65afe144d9f0",
+      "render_seconds": 26.791208857670426
+    }
+  },
+  "original_forward_min_support": 0.9709143518518518,
+  "original_25_world_sha256": "1efb389cc35e5b693f7200591463e1a611daf8af3e418996274184b57ed08dc1",
+  "original_12": "/root/creativegen-fast-gen.keAeG6/da2-distillation.yjlKf0/inference/karras12/anime-indigo-lane/12/anime-indigo-lane"
+}

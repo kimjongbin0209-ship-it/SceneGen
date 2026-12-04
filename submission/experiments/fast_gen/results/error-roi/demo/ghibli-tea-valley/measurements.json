@@ -1,0 +1,426 @@
+{
+  "scene": "ghibli-tea-valley",
+  "winner": "learned-crop",
+  "poses": {
+    "left": [
+      -0.24,
+      -0.47,
+      -12
+    ],
+    "forward": [
+      1.18,
+      0.03,
+      0
+    ],
+    "right": [
+      -0.24,
+      0.47,
+      12
+    ],
+    "return": [
+      0,
+      0,
+      0
+    ]
+  },
+  "metrics": {
+    "teacher": {
+      "editable_psnr_db": "inf",
+      "outside_psnr_db": "inf",
+      "blend_gradient_mae_8bit": 0.0,
+      "views": {
+        "left": {
+          "rgb_psnr_db": "inf",
+          "depth_absrel": 0.0,
+          "shared_rgb_fraction": 0.9999691358024692,
+          "shared_stable_depth_fraction": 0.9928452932098766,
+          "coverage": 0.9999691358024692,
+          "fixed_support_depth_absrel": 0.0,
+          "fixed_support_fraction": 0.9917283950617284
+        },
+        "right": {
+          "rgb_psnr_db": "inf",
+          "depth_absrel": 0.0,
+          "shared_rgb_fraction": 1.0,
+          "shared_stable_depth_fraction": 0.9913966049382716,
+          "coverage": 1.0,
+          "fixed_support_depth_absrel": 0.0,
+          "fixed_support_fraction": 0.9879803240740741
+        },
+        "forward": {
+          "rgb_psnr_db": "inf",
+          "depth_absrel": 0.0,
+          "shared_rgb_fraction": 0.998431712962963,
+          "shared_stable_depth_fraction": 0.9888097993827161,
+          "coverage": 0.998431712962963,
+          "fixed_support_depth_absrel": 0.0,
+          "fixed_support_fraction": 0.9871315586419753
+        },
+        "return": {
+          "rgb_psnr_db": "inf",
+          "depth_absrel": 0.0,
+          "shared_rgb_fraction": 1.0,
+          "shared_stable_depth_fraction": 0.989945987654321,
+          "coverage": 1.0,
+          "fixed_support_depth_absrel": 0.0,
+          "fixed_support_fraction": 0.9878587962962962
+        }
+      },
+      "editable_gradient_mae_8bit": 0.0
+    },
+    "karras12": {
+      "editable_psnr_db": 31.29929973222294,
+      "outside_psnr_db": 30.983772744789487,
+      "blend_gradient_mae_8bit": 1.7620752498530277,
+      "views": {
+        "left": {
+          "rgb_psnr_db": 31.988801943001572,
+          "depth_absrel": 0.03364621847867966,
+          "shared_rgb_fraction": 0.9999594907407408,
+          "shared_stable_depth_fraction": 0.9922608024691358,
+          "coverage": 0.9999826388888889,
+          "fixed_support_depth_absrel": 0.03365630656480789,
+          "fixed_support_fraction": 0.9917283950617284
+        },
+        "right": {
+          "rgb_psnr_db": 35.55753121431074,
+          "depth_absrel": 0.03126833215355873,
+          "shared_rgb_fraction": 1.0,
+          "shared_stable_depth_fraction": 0.9906520061728395,
+          "coverage": 1.0,
+          "fixed_support_depth_absrel": 0.03128000348806381,
+          "fixed_support_fraction": 0.9879803240740741
+        },
+        "forward": {
+          "rgb_psnr_db": 33.17617447534589,
+          "depth_absrel": 0.0325799435377121,
+          "shared_rgb_fraction": 0.9982851080246914,
+          "shared_stable_depth_fraction": 0.9875597993827161,
+          "coverage": 0.9991994598765432,
+          "fixed_support_depth_absrel": 0.032576777040958405,
+          "fixed_support_fraction": 0.9871315586419753
+        },
+        "return": {
+          "rgb_psnr_db": 36.985976092833035,
+          "depth_absrel": 0.03055267035961151,
+          "shared_rgb_fraction": 1.0,
+          "shared_stable_depth_fraction": 0.9896103395061728,
+          "coverage": 1.0,
+          "fixed_support_depth_absrel": 0.03057233802974224,
+          "fixed_support_fraction": 0.9878587962962962
+        }
+      },
+      "editable_gradient_mae_8bit": 2.4073166300116284
+    },
+    "learned-crop": {
+      "editable_psnr_db": 28.391593544918045,
+      "outside_psnr_db": 28.260145505724935,
+      "blend_gradient_mae_8bit": 2.6468342151675484,
+      "views": {
+        "left": {
+          "rgb_psnr_db": 30.0176705979927,
+          "depth_absrel": 0.03491189330816269,
+          "shared_rgb_fraction": 0.9999575617283951,
+          "shared_stable_depth_fraction": 0.9921431327160494,
+          "coverage": 0.999988425925926,
+          "fixed_support_depth_absrel": 0.034905366599559784,
+          "fixed_support_fraction": 0.9917283950617284
+        },
+        "right": {
+          "rgb_psnr_db": 32.58859193268285,
+          "depth_absrel": 0.04877177253365517,
+          "shared_rgb_fraction": 1.0,
+          "shared_stable_depth_fraction": 0.9884664351851852,
+          "coverage": 1.0,
+          "fixed_support_depth_absrel": 0.048745255917310715,
+          "fixed_support_fraction": 0.9879803240740741
+        },
+        "forward": {
+          "rgb_psnr_db": 31.451681565764133,
+          "depth_absrel": 0.04265454784035683,
+          "shared_rgb_fraction": 0.9983275462962963,
+          "shared_stable_depth_fraction": 0.988065200617284,
+          "coverage": 0.9997280092592593,
+          "fixed_support_depth_absrel": 0.042605455964803696,
+          "fixed_support_fraction": 0.9871315586419753
+        },
+        "return": {
+          "rgb_psnr_db": 33.41926267425731,
+          "depth_absrel": 0.04093221202492714,
+          "shared_rgb_fraction": 1.0,
+          "shared_stable_depth_fraction": 0.988070987654321,
+          "coverage": 1.0,
+          "fixed_support_depth_absrel": 0.04092847928404808,
+          "fixed_support_fraction": 0.9878587962962962
+        }
+      },
+      "editable_gradient_mae_8bit": 3.2673463648313867
+    }
+  },
+  "benchmark": {
+    "learned-crop": {
+      "timing": {
+        "scene": "ghibli-tea-valley",
+        "steps": 6,
+        "depth_backend": "da2",
+        "solver": "euler",
+        "wall_seconds": 42.911316274665296,
+        "exit_code": 0
+      },
+      "schedule": {
+        "nominal_steps": 7,
+        "effective_steps": 6,
+        "unet_calls": 12,
+        "seed": 483123,
+        "condition_samples": 24,
+        "anchor_unet_calls": 33,
+        "adapter_sha256": "b0d0b9f8ce5060dab6d4113a99d964ffe4172d55d6b3184a54d8f6e310ef57ce",
+        "solver": "euler",
+        "solver_orders": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "teacher_indices": [
+          0,
+          2,
+          6,
+          8,
+          12,
+          17
+        ],
+        "strength": 0.84,
+        "guidance": 5.45,
+        "tile_px": 1152,
+        "guide_sha256": "3be214c2fb6ead7da4f15581c602fa377810875d0a6041c99df08ef191fc4cef",
+        "protected_mask_sha256": "7b7716d1bbd596520b53e291acddcf4c0a699ca0c772c1eea573d79eb1d2a794",
+        "protected_pixels": 331748,
+        "initial_noise_sha256": "efbfb9ad7bb4251d8050c67b858611cda2e898e960f6a684f6b872cc2faaf33c",
+        "first_crop_unet_inputs_sha256": [
+          "e4786e6ea089ce64e1ab1152eb1d64c234f0fa2d869516ff0c18e7d6d0a9d1e0",
+          "2106851b9c574b3a88275d3d172f441a52db2ac7b36b51d4254f074e86f4818a"
+        ],
+        "start_sigma": 5.695816993713379,
+        "terminal_sigma": 0.0,
+        "last_denoise_sigma": 0.060796722769737244,
+        "start_timestep": 823.343505859375,
+        "active_sigmas": [
+          5.695816993713379,
+          3.801050901412964,
+          1.5662671327590942,
+          0.9602118730545044,
+          0.32124626636505127,
+          0.060796722769737244,
+          0.0
+        ],
+        "active_timesteps": [
+          823.343505859375,
+          732.0874633789062,
+          490.1929626464844,
+          341.7462463378906,
+          89.99684143066406,
+          3.3230559825897217
+        ],
+        "outpaint_seconds": 2.401579494588077,
+        "outpaint_cuda_elapsed_seconds": 2.40147216796875,
+        "shared_input_latents_sha256": [
+          "75f14572d0b95e271fd074b42c4c43331e8591eb6d6f03f6eb4dd14252ceb680",
+          "df637599a5e3a079db2545d657626cd218e3783244ae7af6014293e5813f2d59",
+          "d50c0bae9e179d35921f654fa092e9bcda9a7afd57224498da2e00c035b59bbb",
+          "a122998b1c5cc79c973069844cf8b62c4c09946c8eb190ed6ab756bff65d1fb9",
+          "50e952b58d6e62526b4dba6566ebc6d0386b84f0b56525a1b4d1087f13979907",
+          "28d6b7793bf68add576843478dec3b1c7ce674986a295758a35bde338b29a0b9"
+        ],
+        "masked_restart": {
+          "source_teacher_index": 12,
+          "restart_teacher_index": 17,
+          "sigma": 0.060796722769737244,
+          "pre_restart_sha256": "06ff3e90925a35bb83cebfedec0c6e1749d7e86c8e212f420f8e9120add9c861",
+          "post_restart_sha256": "28d6b7793bf68add576843478dec3b1c7ce674986a295758a35bde338b29a0b9",
+          "protected_latent_equal": true,
+          "edit_cell_count": 16512,
+          "latent_cell_count": 21504,
+          "edit_change_rms": 0.02714378945529461
+        },
+        "total_unet_calls": 45,
+        "roi_terminal": {
+          "mode": "learned-crop",
+          "weights_sha256": "c9a787713c497bd9171d065b3740876db4e6c39fe8eda4ab6009118f199e3a47",
+          "proposal_sha256": "abbe4b284a21c561cbcc6b59d0f891fe9e6fed21310f8d1105caeee81350b4c3",
+          "mask_sha256": "b8bd7272946e1e56886714fb648a3abd9392d2ee002169140bb4f45e1185ef55",
+          "trace_sha256": "2f724f6ef2168447e704dc7fd18b6c56e6ef113960dab00c5d3c4759d6c55ec0",
+          "core_yx_latent": [
+            [
+              20,
+              20
+            ],
+            [
+              44,
+              164
+            ]
+          ],
+          "core_side_latent": 40,
+          "unet_crop_yx_latent": [
+            [
+              0,
+              0
+            ],
+            [
+              16,
+              144
+            ]
+          ],
+          "unet_input_shapes": [
+            [
+              2,
+              4,
+              80,
+              80
+            ],
+            [
+              2,
+              4,
+              80,
+              80
+            ]
+          ],
+          "vae_scale": 8,
+          "updated_cells": 3200,
+          "latent_cells": 21504,
+          "alpha_weight_sum": 2592.0,
+          "latent_outside_equal": true,
+          "selection_cuda_seconds": 0.08230143737792969,
+          "terminal_unet_cuda_seconds": 0.26633011627197267
+        }
+      },
+      "world_sha256": "328262930c5fd31271af2ce618046232e337058dfdc25a5ddb1e4b08b995ffc4",
+      "path_min_coverage": 0.9995158179012346,
+      "anchor_sha256": "476cf9c878cb677a317701454f9c9f0e9e04c2dca91b0887e5bc9d84d0fdd95f"
+    },
+    "karras12": {
+      "timing": {
+        "scene": "ghibli-tea-valley",
+        "steps": 12,
+        "depth_backend": "da2",
+        "solver": "euler",
+        "wall_seconds": 44.48368652909994,
+        "exit_code": 0
+      },
+      "schedule": {
+        "nominal_steps": 14,
+        "effective_steps": 12,
+        "unet_calls": 24,
+        "seed": 483123,
+        "condition_samples": 48,
+        "anchor_unet_calls": 33,
+        "adapter_sha256": null,
+        "solver": "euler",
+        "solver_orders": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "teacher_indices": null,
+        "strength": 0.84,
+        "guidance": 5.45,
+        "tile_px": 1152,
+        "guide_sha256": "3be214c2fb6ead7da4f15581c602fa377810875d0a6041c99df08ef191fc4cef",
+        "protected_mask_sha256": "7b7716d1bbd596520b53e291acddcf4c0a699ca0c772c1eea573d79eb1d2a794",
+        "protected_pixels": 331748,
+        "initial_noise_sha256": "efbfb9ad7bb4251d8050c67b858611cda2e898e960f6a684f6b872cc2faaf33c",
+        "first_crop_unet_inputs_sha256": [
+          "e4786e6ea089ce64e1ab1152eb1d64c234f0fa2d869516ff0c18e7d6d0a9d1e0",
+          "2106851b9c574b3a88275d3d172f441a52db2ac7b36b51d4254f074e86f4818a"
+        ],
+        "start_sigma": 5.695816993713379,
+        "terminal_sigma": 0.0,
+        "last_denoise_sigma": 0.04131447896361351,
+        "start_timestep": 823.343505859375,
+        "active_sigmas": [
+          5.695816993713379,
+          4.098308563232422,
+          2.901337146759033,
+          2.017455816268921,
+          1.375209927558899,
+          0.9168360829353333,
+          0.5961914658546448,
+          0.3769046664237976,
+          0.23073336482048035,
+          0.13611769676208496,
+          0.07691658288240433,
+          0.04131447896361351,
+          0.0
+        ],
+        "active_timesteps": [
+          823.343505859375,
+          749.950927734375,
+          664.4806518554688,
+          564.7854614257812,
+          450.7853088378906,
+          328.0364074707031,
+          210.2154998779297,
+          114.68251037597656,
+          52.01377868652344,
+          19.474092483520508,
+          5.836738109588623,
+          1.0
+        ],
+        "outpaint_seconds": 3.1648592092096806,
+        "outpaint_cuda_elapsed_seconds": 3.16472607421875,
+        "shared_input_latents_sha256": [
+          "75f14572d0b95e271fd074b42c4c43331e8591eb6d6f03f6eb4dd14252ceb680",
+          "379a18eae1cd6059d6908207bded82a84e12c23354fbb3583e1ed1d443a6b9c3",
+          "86c3ad31b3f453b7c792a4f5df20c8a49396572ab7bb51afdc6746dd695cb67b",
+          "2bb5c4bd14d0f2f99680421da4e55b37bef227c7296ef93d14a9f1eb2f40b320",
+          "37ae4e8d8391b8326fd2218ace7d049433656d3c89de8ca81d51cd68e6e78f89",
+          "b09b55fe1607c50df399a440537b4e2b579df4ac38472647b80508a8af270f46",
+          "84df6c128c7f9676c8e39abd8ed0daa867764d6cf8dc8712612e2f22b3ca8d8d",
+          "3143d7ea33c189a6c022481843d7f07d397de09c497d1de39673fb07b2baeb55",
+          "a23e889d30da89a881ebdbc7770555a1d69436d19a61744fa0f4bdeb7b991374",
+          "1f36082f1e7bd6c0a434517475fc69787b79ba5dd56131d1e36966f9f4189f2b",
+          "4397950acbc846bc7a67535ac5fbdd37f4168f96d7b809265d9c78f3df243b3f",
+          "216473086c16fc92bfea5491cdd7c70744ce19a81ca3c52333b2c72b5e0718ce"
+        ],
+        "total_unet_calls": 57
+      },
+      "world_sha256": "e07a56e709cfe98a4968a705b43bcef77530ada1a1712748c8aa4a919df4a7b0",
+      "path_min_coverage": 0.9991975308641975,
+      "anchor_sha256": "476cf9c878cb677a317701454f9c9f0e9e04c2dca91b0887e5bc9d84d0fdd95f"
+    }
+  },
+  "forward_tour": {
+    "karras12": {
+      "world_sha256": "e07a56e709cfe98a4968a705b43bcef77530ada1a1712748c8aa4a919df4a7b0",
+      "frame_count": 289,
+      "fps": 24,
+      "min_support": 0.9958757716049382,
+      "mean_support": 0.9989379952689136,
+      "route_config_sha256": "138f03754a6cd754ce2d21c7b148f50121980c28993a5a933fce65afe144d9f0",
+      "render_seconds": 26.618561631068587
+    },
+    "learned-crop": {
+      "world_sha256": "328262930c5fd31271af2ce618046232e337058dfdc25a5ddb1e4b08b995ffc4",
+      "frame_count": 289,
+      "fps": 24,
+      "min_support": 0.9979475308641975,
+      "mean_support": 0.9993079384531589,
+      "route_config_sha256": "138f03754a6cd754ce2d21c7b148f50121980c28993a5a933fce65afe144d9f0",
+      "render_seconds": 28.26324644871056
+    }
+  },
+  "original_forward_min_support": 0.9876967592592593,
+  "original_25_world_sha256": "f2de496f3b310dd9c778d2ae51d2db492ef7a1007f4d76d30dc501aee8ecd4e0",
+  "original_12": "/root/creativegen-fast-gen.keAeG6/da2-distillation.yjlKf0/inference/karras12/ghibli-tea-valley/12/ghibli-tea-valley"
+}

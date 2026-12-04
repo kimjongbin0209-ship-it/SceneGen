@@ -1,0 +1,271 @@
+{
+  "inputs": {
+    "manifest_sha256": "8f255c98c001e25f0291236a55f5d911486b2efa3055f663c608600bfc954ee5",
+    "holdout_sha256": "6caa9a6ddb05322e3b3b9d085bfc37bb7e3aa2275b2873355fa463b62dff13c2",
+    "source_sha256": "97dc9e209fcca30db2ce14e132a12d791f21fadfdf1e4a1114d2d315dd93a265",
+    "grid": [
+      0,
+      2,
+      6,
+      8,
+      12,
+      17,
+      19
+    ],
+    "seed": 378130,
+    "rank": 4,
+    "accumulation": 4,
+    "updates": 25,
+    "learning_rate": 0.0001,
+    "blocks": [
+      4,
+      16
+    ],
+    "sdxl_unet_sha256": "83e012a805b84c7ca28e5646747c90a243c65c8ba4f070e2d7ddc9d74661e139",
+    "sdxl_vae_sha256": "bcb60880a46b63dea58e9bc591abe15f8350bde47b405f9c38f4be70c6161e68"
+  },
+  "rgb_weight": 0.6393328064280372,
+  "target_initial_rgb_gradient_ratio": 0.25,
+  "train_examples": [
+    {
+      "id": "amusement-park-photo-0",
+      "terminal_mse": 0.04434993490576744,
+      "rgb_loss": 0.0273267962038517,
+      "mse_norm": 0.5977559089660645,
+      "rgb_norm": 0.28188183903694153,
+      "cosine": 0.8078590573018909
+    },
+    {
+      "id": "amusement-park-painted-0",
+      "terminal_mse": 0.033127885311841965,
+      "rgb_loss": 0.015548420138657093,
+      "mse_norm": 0.38436436653137207,
+      "rgb_norm": 0.20097616314888,
+      "cosine": 0.6362942280135497
+    },
+    {
+      "id": "arles-plaza-photo-0",
+      "terminal_mse": 0.038330838084220886,
+      "rgb_loss": 0.016501612961292267,
+      "mse_norm": 0.6871750950813293,
+      "rgb_norm": 0.20792335271835327,
+      "cosine": 0.6265145693006215
+    },
+    {
+      "id": "arles-plaza-painted-0",
+      "terminal_mse": 0.03227608650922775,
+      "rgb_loss": 0.018100671470165253,
+      "mse_norm": 0.412988543510437,
+      "rgb_norm": 0.22324161231517792,
+      "cosine": 0.7544747155669724
+    },
+    {
+      "id": "oxford-courtyard-photo-0",
+      "terminal_mse": 0.023334434255957603,
+      "rgb_loss": 0.010478289797902107,
+      "mse_norm": 0.5048757195472717,
+      "rgb_norm": 0.2318587601184845,
+      "cosine": 0.5532748272243896
+    },
+    {
+      "id": "oxford-courtyard-painted-0",
+      "terminal_mse": 0.034260448068380356,
+      "rgb_loss": 0.016085829585790634,
+      "mse_norm": 0.6172336339950562,
+      "rgb_norm": 0.14292819797992706,
+      "cosine": 0.3435734531768329
+    },
+    {
+      "id": "provence-field-photo-0",
+      "terminal_mse": 0.01797228865325451,
+      "rgb_loss": 0.00864926353096962,
+      "mse_norm": 0.18679572641849518,
+      "rgb_norm": 0.15871456265449524,
+      "cosine": 0.28472815939717183
+    },
+    {
+      "id": "provence-field-painted-0",
+      "terminal_mse": 0.04217403382062912,
+      "rgb_loss": 0.018890999257564545,
+      "mse_norm": 0.662960946559906,
+      "rgb_norm": 0.584870457649231,
+      "cosine": 0.8433021539318301
+    }
+  ],
+  "float_vae_parity": {
+    "tiled_float_max_abs": 0.0,
+    "teacher_uint8_max_abs": 0,
+    "teacher_uint8_differing_pixels": 0,
+    "teacher_float_to_native_uint8_max_abs": 0.9913177490234375,
+    "protected_core_equal": true
+  },
+  "native_parity": {
+    "id": "amusement-park-photo-0",
+    "protected_core_equal": true,
+    "schedule": {
+      "nominal_steps": 7,
+      "effective_steps": 6,
+      "unet_calls": 12,
+      "seed": 721000,
+      "condition_samples": 24,
+      "anchor_unet_calls": 0,
+      "adapter_sha256": "6c8e640ea4b666f727a6302a367056875c19b5defd1b0c1e3a02112fa246ffa9",
+      "solver": "euler",
+      "solver_orders": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "teacher_indices": [
+        0,
+        2,
+        6,
+        8,
+        12,
+        17
+      ],
+      "strength": 0.84,
+      "guidance": 5.45,
+      "tile_px": 1152,
+      "guide_sha256": "11b3b8933afd0eeae51171ad32593c81f8d26cb0716d33c888880bfea557b42d",
+      "protected_mask_sha256": "7b7716d1bbd596520b53e291acddcf4c0a699ca0c772c1eea573d79eb1d2a794",
+      "protected_pixels": 331748,
+      "initial_noise_sha256": "2e66be3202562a534e2070a8fac6ac28acf785381acaf28ab142e2ea84688dce",
+      "first_crop_unet_inputs_sha256": [
+        "61a8dcd7c632397d3d7a2be5be4ff95f2cf0488a5e156e532eead02be9a2f8fd",
+        "c82cced0af60c44b40240c896baa9ef25fde910d60c6e46a792999941f17a06a"
+      ],
+      "start_sigma": 5.695816993713379,
+      "terminal_sigma": 0.0,
+      "last_denoise_sigma": 0.060796722769737244,
+      "start_timestep": 823.343505859375,
+      "active_sigmas": [
+        5.695816993713379,
+        3.801050901412964,
+        1.5662671327590942,
+        0.9602118730545044,
+        0.32124626636505127,
+        0.060796722769737244,
+        0.0
+      ],
+      "active_timesteps": [
+        823.343505859375,
+        732.0874633789062,
+        490.1929626464844,
+        341.7462463378906,
+        89.99684143066406,
+        3.3230559825897217
+      ],
+      "outpaint_seconds": 2.356856595724821,
+      "outpaint_cuda_elapsed_seconds": 2.3567529296875,
+      "total_unet_calls": 12
+    },
+    "max_abs": {
+      "0": 0.0,
+      "2": 0.0,
+      "6": 0.0,
+      "8": 0.0,
+      "12": 0.0,
+      "17": 0.0,
+      "19": 0.0
+    }
+  },
+  "initial_adapter_sha256": "6c8e640ea4b666f727a6302a367056875c19b5defd1b0c1e3a02112fa246ffa9",
+  "rgb_targets_sha256": "993a06b30d539482a968ea25e0cc56b483fc09ef178a1a3a3d6194be53600116",
+  "initial_dev": {
+    "mean_terminal_mse": 0.041202778927981853,
+    "mean_rgb_loss": 0.01896246906835586,
+    "examples": [
+      {
+        "id": "paris-boulevard-photo-0",
+        "terminal_mse": 0.059683095663785934,
+        "rgb_loss": 0.026596270501613617
+      },
+      {
+        "id": "paris-boulevard-photo-1",
+        "terminal_mse": 0.06145664304494858,
+        "rgb_loss": 0.025895092636346817
+      },
+      {
+        "id": "paris-boulevard-painted-0",
+        "terminal_mse": 0.0328977033495903,
+        "rgb_loss": 0.016842691227793694
+      },
+      {
+        "id": "paris-boulevard-painted-1",
+        "terminal_mse": 0.035369329154491425,
+        "rgb_loss": 0.01807812601327896
+      },
+      {
+        "id": "times-square-photo-0",
+        "terminal_mse": 0.03292180970311165,
+        "rgb_loss": 0.018708886578679085
+      },
+      {
+        "id": "times-square-photo-1",
+        "terminal_mse": 0.03479877859354019,
+        "rgb_loss": 0.014871347695589066
+      },
+      {
+        "id": "times-square-painted-0",
+        "terminal_mse": 0.03451894596219063,
+        "rgb_loss": 0.01443441305309534
+      },
+      {
+        "id": "times-square-painted-1",
+        "terminal_mse": 0.03797592595219612,
+        "rgb_loss": 0.016272924840450287
+      }
+    ]
+  },
+  "vram": {
+    "gpu": "GRID A100D-20C",
+    "visible_devices": 1,
+    "nvidia_smi_start": "GRID A100D-20C, 20480, 415, 550.90.07",
+    "device_total_bytes": 21470511104,
+    "budget_bytes": 20000000000,
+    "allocator_limit_bytes": 17400776704,
+    "device_used_at_start_bytes": 2062352384,
+    "device_used_peak_bytes": 19287179264,
+    "sample_count": 2844,
+    "sample_interval_s": 0.075,
+    "torch_version": "2.6.0+cu124",
+    "cuda_version": "12.4",
+    "stages": {
+      "load_models": {
+        "sampled_device_peak_bytes": 7930380288,
+        "allocated_peak_bytes": 5599279616,
+        "reserved_peak_bytes": 5788139520,
+        "seconds": 1.838855229318142
+      },
+      "rgb_targets": {
+        "sampled_device_peak_bytes": 13605994496,
+        "allocated_peak_bytes": 8664043520,
+        "reserved_peak_bytes": 11450449920,
+        "seconds": 26.74885508324951
+      },
+      "gradient_calibration": {
+        "sampled_device_peak_bytes": 19287179264,
+        "allocated_peak_bytes": 16310575104,
+        "reserved_peak_bytes": 17110663168,
+        "seconds": 162.5851064454764
+      },
+      "initial_evaluation": {
+        "sampled_device_peak_bytes": 19257294848,
+        "allocated_peak_bytes": 8717811200,
+        "reserved_peak_bytes": 17079205888,
+        "seconds": 19.859496232122183
+      },
+      "native_parity": {
+        "sampled_device_peak_bytes": 15891365888,
+        "allocated_peak_bytes": 10328443904,
+        "reserved_peak_bytes": 13711179776,
+        "seconds": 5.275202088989317
+      }
+    },
+    "measurement_error": null
+  }
+}

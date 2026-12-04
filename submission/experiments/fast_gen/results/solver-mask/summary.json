@@ -1,0 +1,524 @@
+{
+  "gpu": "GRID A100D-20C",
+  "torch": "2.6.0+cu124",
+  "gsplat": "1.5.3",
+  "hashes": {
+    "source": "97dc9e209fcca30db2ce14e132a12d791f21fadfdf1e4a1114d2d315dd93a265",
+    "manifest": "8f255c98c001e25f0291236a55f5d911486b2efa3055f663c608600bfc954ee5",
+    "adapters": {
+      "teacher": null,
+      "karras12": null,
+      "base6": null,
+      "dpm6": null,
+      "mse-rgb": "b0d0b9f8ce5060dab6d4113a99d964ffe4172d55d6b3184a54d8f6e310ef57ce",
+      "dpm-rgb6": "b0d0b9f8ce5060dab6d4113a99d964ffe4172d55d6b3184a54d8f6e310ef57ce",
+      "masked-rgb6": "b0d0b9f8ce5060dab6d4113a99d964ffe4172d55d6b3184a54d8f6e310ef57ce"
+    },
+    "calibration": "4d986764514dc77ed7a4f44263bd109c133b8b40553ed99e1ad8fa8461d7f744",
+    "prior_inference_index": "e737d53a7e2e8b9f18e19bd881ec092495e1e749aaa1e411b892a244957a802c",
+    "instrumentation": "5495bef57c30150e79d016466ee974df6a9f0872a21795fc4c5fbcec84e44ada"
+  },
+  "scenes": [
+    "paris-boulevard-photo-0",
+    "paris-boulevard-photo-1",
+    "paris-boulevard-painted-0",
+    "paris-boulevard-painted-1",
+    "times-square-photo-0",
+    "times-square-photo-1",
+    "times-square-painted-0",
+    "times-square-painted-1"
+  ],
+  "archived_quality_references": [
+    "teacher",
+    "karras12"
+  ],
+  "fresh_primary_runs": 40,
+  "additional_reverse_scenes": [
+    "paris-boulevard-photo-0",
+    "times-square-photo-0"
+  ],
+  "measurements": {
+    "gpu": "GRID A100D-20C",
+    "visible_devices": 1,
+    "nvidia_smi_start": "GRID A100D-20C, 20480, 415, 550.90.07",
+    "device_total_bytes": 21470511104,
+    "budget_bytes": 20000000000,
+    "allocator_limit_bytes": 17400776704,
+    "device_used_at_start_bytes": 2062352384,
+    "device_used_peak_bytes": 2238709760,
+    "sample_count": 711,
+    "sample_interval_s": 0.075,
+    "torch_version": "2.6.0+cu124",
+    "cuda_version": "12.4",
+    "stages": {
+      "paris-boulevard-photo-0": {
+        "sampled_device_peak_bytes": 2217738240,
+        "allocated_peak_bytes": 61045248,
+        "reserved_peak_bytes": 75497472,
+        "seconds": 5.297561049461365
+      },
+      "paris-boulevard-photo-1": {
+        "sampled_device_peak_bytes": 2217738240,
+        "allocated_peak_bytes": 59722240,
+        "reserved_peak_bytes": 75497472,
+        "seconds": 3.4795946329832077
+      },
+      "paris-boulevard-painted-0": {
+        "sampled_device_peak_bytes": 2217738240,
+        "allocated_peak_bytes": 61289472,
+        "reserved_peak_bytes": 75497472,
+        "seconds": 3.423030006699264
+      },
+      "paris-boulevard-painted-1": {
+        "sampled_device_peak_bytes": 2217738240,
+        "allocated_peak_bytes": 61304832,
+        "reserved_peak_bytes": 75497472,
+        "seconds": 3.5476678209379315
+      },
+      "times-square-photo-0": {
+        "sampled_device_peak_bytes": 2238709760,
+        "allocated_peak_bytes": 62832128,
+        "reserved_peak_bytes": 96468992,
+        "seconds": 3.9340664884075522
+      },
+      "times-square-photo-1": {
+        "sampled_device_peak_bytes": 2238709760,
+        "allocated_peak_bytes": 59704320,
+        "reserved_peak_bytes": 96468992,
+        "seconds": 3.397549506276846
+      },
+      "times-square-painted-0": {
+        "sampled_device_peak_bytes": 2238709760,
+        "allocated_peak_bytes": 59841024,
+        "reserved_peak_bytes": 96468992,
+        "seconds": 3.7641103761270642
+      },
+      "times-square-painted-1": {
+        "sampled_device_peak_bytes": 2238709760,
+        "allocated_peak_bytes": 62409728,
+        "reserved_peak_bytes": 96468992,
+        "seconds": 3.621959469281137
+      }
+    },
+    "measurement_error": null
+  },
+  "conditions": {
+    "teacher": {
+      "steps": 19,
+      "editable_psnr_db": "inf",
+      "blend_gradient_mae_8bit": 0.0,
+      "mean_depth_absrel": {
+        "left": 0.0,
+        "right": 0.0,
+        "forward": 0.0,
+        "return": 0.0
+      },
+      "mean_fixed_support_depth_absrel": {
+        "left": 0.0,
+        "right": 0.0,
+        "forward": 0.0,
+        "return": 0.0
+      },
+      "mean_return_common_stable_fraction": 0.9669053819444444,
+      "worst_return_depth_absrel": 0.0,
+      "return_at_or_below_5_percent": 8,
+      "return_below_1_percent": 8,
+      "min_path_coverage": 0.9584201388888889,
+      "mean_path_coverage": 0.9967159857451954,
+      "coverage_failures_vs_12": [],
+      "mean_wall_seconds": 45.009897522162646,
+      "median_wall_seconds": 43.59863773919642,
+      "mean_outpaint_cuda_seconds": 5.473966613769531,
+      "mean_stage_seconds": {
+        "synchronized_panorama": 14.115878471289761,
+        "single_rgbd_lift": 4.287994774756953,
+        "matched_route": 15.80589675810188
+      },
+      "vram_peak_bytes": 17408131072,
+      "total_unet_calls": 71,
+      "paired_timing": {}
+    },
+    "karras12": {
+      "steps": 12,
+      "editable_psnr_db": 31.984116813740933,
+      "blend_gradient_mae_8bit": 1.3097622721928277,
+      "mean_depth_absrel": {
+        "left": 0.02525751368375495,
+        "right": 0.02766411507036537,
+        "forward": 0.02973288029897958,
+        "return": 0.028658776252996176
+      },
+      "mean_fixed_support_depth_absrel": {
+        "left": 0.023944229702465236,
+        "right": 0.026699682173784822,
+        "forward": 0.027399556012824178,
+        "return": 0.02768798259785399
+      },
+      "mean_return_common_stable_fraction": 0.9629294463734568,
+      "worst_return_depth_absrel": 0.09484086185693741,
+      "return_at_or_below_5_percent": 7,
+      "return_below_1_percent": 2,
+      "min_path_coverage": 0.9644733796296296,
+      "mean_path_coverage": 0.997447486616234,
+      "coverage_failures_vs_12": [],
+      "mean_wall_seconds": 43.00760974199511,
+      "median_wall_seconds": 41.959571433253586,
+      "mean_outpaint_cuda_seconds": 3.7313963623046873,
+      "mean_stage_seconds": {
+        "synchronized_panorama": 12.345286712283269,
+        "single_rgbd_lift": 4.1728114483412355,
+        "matched_route": 15.457424957421608
+      },
+      "vram_peak_bytes": 17408131072,
+      "total_unet_calls": 57,
+      "paired_timing": {}
+    },
+    "base6": {
+      "steps": 6,
+      "editable_psnr_db": 27.0296444575581,
+      "blend_gradient_mae_8bit": 2.0830897266313935,
+      "mean_depth_absrel": {
+        "left": 0.06997281825169921,
+        "right": 0.06960224499925971,
+        "forward": 0.07685970445163548,
+        "return": 0.06662624469026923
+      },
+      "mean_fixed_support_depth_absrel": {
+        "left": 0.0669826224911958,
+        "right": 0.06827302766032517,
+        "forward": 0.07326847012154758,
+        "return": 0.06565188593231142
+      },
+      "mean_return_common_stable_fraction": 0.9604099151234567,
+      "worst_return_depth_absrel": 0.25329098105430603,
+      "return_at_or_below_5_percent": 6,
+      "return_below_1_percent": 0,
+      "min_path_coverage": 0.972434413580247,
+      "mean_path_coverage": 0.9984930212509546,
+      "coverage_failures_vs_12": [],
+      "mean_wall_seconds": 40.57012234465219,
+      "median_wall_seconds": 40.16194785013795,
+      "mean_outpaint_cuda_seconds": 2.2174192352294924,
+      "mean_stage_seconds": {
+        "synchronized_panorama": 10.299576812889427,
+        "single_rgbd_lift": 4.119315740303136,
+        "matched_route": 14.882236919365823
+      },
+      "vram_peak_bytes": 17410228224,
+      "total_unet_calls": 45,
+      "paired_timing": {}
+    },
+    "dpm6": {
+      "steps": 6,
+      "editable_psnr_db": 22.7203852237592,
+      "blend_gradient_mae_8bit": 2.6143338477366256,
+      "mean_depth_absrel": {
+        "left": 0.09006207284983248,
+        "right": 0.068591762566939,
+        "forward": 0.07171918253879994,
+        "return": 0.07535569719038904
+      },
+      "mean_fixed_support_depth_absrel": {
+        "left": 0.08753849018830806,
+        "right": 0.06769289961084723,
+        "forward": 0.06994049588683993,
+        "return": 0.07434057025238872
+      },
+      "mean_return_common_stable_fraction": 0.9505975115740741,
+      "worst_return_depth_absrel": 0.11761965602636337,
+      "return_at_or_below_5_percent": 3,
+      "return_below_1_percent": 0,
+      "min_path_coverage": 0.9429996141975309,
+      "mean_path_coverage": 0.9962773765630966,
+      "coverage_failures_vs_12": [
+        {
+          "scene": "paris-boulevard-photo-1",
+          "min_path_coverage_delta": -0.024646990740740726,
+          "shared_return_depth_delta": -0.020887345679012292
+        },
+        {
+          "scene": "paris-boulevard-painted-1",
+          "min_path_coverage_delta": 0.0002893518518518601,
+          "shared_return_depth_delta": -0.021880787037036997
+        },
+        {
+          "scene": "times-square-photo-0",
+          "min_path_coverage_delta": -0.02147376543209878,
+          "shared_return_depth_delta": -0.0077276234567901225
+        },
+        {
+          "scene": "times-square-painted-0",
+          "min_path_coverage_delta": -0.00012538580246912456,
+          "shared_return_depth_delta": -0.02250192901234571
+        },
+        {
+          "scene": "times-square-painted-1",
+          "min_path_coverage_delta": 0.0020794753086419426,
+          "shared_return_depth_delta": -0.01045524691358024
+        }
+      ],
+      "mean_wall_seconds": 41.031646030256525,
+      "median_wall_seconds": 40.51221550628543,
+      "mean_outpaint_cuda_seconds": 2.154896224975586,
+      "mean_stage_seconds": {
+        "synchronized_panorama": 10.432601987151429,
+        "single_rgbd_lift": 4.08634193718899,
+        "matched_route": 15.304032513755374
+      },
+      "vram_peak_bytes": 17410228224,
+      "total_unet_calls": 45,
+      "paired_timing": {
+        "base6": {
+          "wall_delta_seconds": [
+            -0.05918628349900246,
+            0.7282113255932927,
+            2.4025628669187427,
+            -0.43118374794721603,
+            1.9798596752807498,
+            0.8576446920633316,
+            -1.092460734769702,
+            -0.6932583088055253
+          ],
+          "median_wall_delta_seconds": 0.33451252104714513,
+          "mean_wall_delta_seconds": 0.4615236856043339,
+          "faster_count": 4,
+          "reverse_wall_delta_seconds": [
+            -1.9568198239430785,
+            0.015790801495313644
+          ],
+          "outpaint_delta_seconds": [
+            0.012382934570312587,
+            0.17731152343749979,
+            1.2963741455078124,
+            -2.0153331298828125,
+            -0.007032348632812546,
+            0.04871264648437501,
+            0.013482055664062464,
+            -0.026081909179687335
+          ],
+          "median_outpaint_delta_seconds": 0.012932495117187526,
+          "mean_return_absrel_delta": 0.008729452500119805,
+          "return_absrel_improved_count": 3
+        }
+      }
+    },
+    "mse-rgb": {
+      "steps": 6,
+      "editable_psnr_db": 28.51797020381745,
+      "blend_gradient_mae_8bit": 1.8103391387419165,
+      "mean_depth_absrel": {
+        "left": 0.06773545884061605,
+        "right": 0.04866642283741385,
+        "forward": 0.049952597357332706,
+        "return": 0.045903188991360366
+      },
+      "mean_fixed_support_depth_absrel": {
+        "left": 0.06232950638514012,
+        "right": 0.04797826032154262,
+        "forward": 0.04803492920473218,
+        "return": 0.04522195539902896
+      },
+      "mean_return_common_stable_fraction": 0.9589467592592593,
+      "worst_return_depth_absrel": 0.15722520649433136,
+      "return_at_or_below_5_percent": 6,
+      "return_below_1_percent": 0,
+      "min_path_coverage": 0.975414737654321,
+      "mean_path_coverage": 0.9973165772758368,
+      "coverage_failures_vs_12": [],
+      "mean_wall_seconds": 41.24026808468625,
+      "median_wall_seconds": 41.027348975185305,
+      "mean_outpaint_cuda_seconds": 2.4585399169921875,
+      "mean_stage_seconds": {
+        "synchronized_panorama": 10.611722466419451,
+        "single_rgbd_lift": 4.147711947676726,
+        "matched_route": 15.182366447523236
+      },
+      "vram_peak_bytes": 17427005440,
+      "total_unet_calls": 45,
+      "paired_timing": {}
+    },
+    "dpm-rgb6": {
+      "steps": 6,
+      "editable_psnr_db": 21.983694638428062,
+      "blend_gradient_mae_8bit": 2.831735743680188,
+      "mean_depth_absrel": {
+        "left": 0.09568606351967901,
+        "right": 0.08142387354746461,
+        "forward": 0.07374337839428335,
+        "return": 0.08167412818875164
+      },
+      "mean_fixed_support_depth_absrel": {
+        "left": 0.09153350244741887,
+        "right": 0.08007301320321858,
+        "forward": 0.07199557300191373,
+        "return": 0.08049774239771068
+      },
+      "mean_return_common_stable_fraction": 0.9421539834104938,
+      "worst_return_depth_absrel": 0.10799680650234222,
+      "return_at_or_below_5_percent": 1,
+      "return_below_1_percent": 0,
+      "min_path_coverage": 0.9658912037037037,
+      "mean_path_coverage": 0.9947588734567901,
+      "coverage_failures_vs_12": [
+        {
+          "scene": "paris-boulevard-photo-0",
+          "min_path_coverage_delta": -0.02119598765432107,
+          "shared_return_depth_delta": -0.015262345679012301
+        },
+        {
+          "scene": "paris-boulevard-photo-1",
+          "min_path_coverage_delta": -0.01498456790123448,
+          "shared_return_depth_delta": -0.024303626543209833
+        },
+        {
+          "scene": "paris-boulevard-painted-0",
+          "min_path_coverage_delta": -0.019355709876543115,
+          "shared_return_depth_delta": -0.03427083333333336
+        },
+        {
+          "scene": "paris-boulevard-painted-1",
+          "min_path_coverage_delta": -8.680555555562464e-05,
+          "shared_return_depth_delta": -0.013586033950617304
+        },
+        {
+          "scene": "times-square-photo-0",
+          "min_path_coverage_delta": 0.0014178240740740922,
+          "shared_return_depth_delta": -0.015233410493827204
+        },
+        {
+          "scene": "times-square-painted-0",
+          "min_path_coverage_delta": -0.0083854166666667,
+          "shared_return_depth_delta": -0.03160686728395068
+        },
+        {
+          "scene": "times-square-painted-1",
+          "min_path_coverage_delta": -0.010935570987654297,
+          "shared_return_depth_delta": -0.030684799382716066
+        }
+      ],
+      "mean_wall_seconds": 41.63927817996591,
+      "median_wall_seconds": 41.33163535268977,
+      "mean_outpaint_cuda_seconds": 2.7375445251464843,
+      "mean_stage_seconds": {
+        "synchronized_panorama": 11.671202632714994,
+        "single_rgbd_lift": 4.177728898706846,
+        "matched_route": 14.931385551462881
+      },
+      "vram_peak_bytes": 17429102592,
+      "total_unet_calls": 45,
+      "paired_timing": {
+        "mse-rgb": {
+          "wall_delta_seconds": [
+            -0.5874197548255324,
+            0.1514040930196643,
+            4.40298053342849,
+            -1.6359786540269852,
+            1.5984963700175285,
+            -1.144275538623333,
+            0.026439555920660496,
+            0.3804341573268175
+          ],
+          "median_wall_delta_seconds": 0.08892182447016239,
+          "mean_wall_delta_seconds": 0.3990100952796638,
+          "faster_count": 3,
+          "reverse_wall_delta_seconds": [
+            0.6545032812282443,
+            -2.49574080016464
+          ],
+          "outpaint_delta_seconds": [
+            -0.03278076171875011,
+            0.6721535644531249,
+            0.2980834960937502,
+            0.7103564453124998,
+            0.005070556640625057,
+            -0.2795817871093753,
+            0.32596313476562466,
+            0.5327722167968747
+          ],
+          "median_outpaint_delta_seconds": 0.3120233154296874,
+          "mean_return_absrel_delta": 0.03577093919739127,
+          "return_absrel_improved_count": 2
+        }
+      }
+    },
+    "masked-rgb6": {
+      "steps": 6,
+      "editable_psnr_db": 28.58361926312508,
+      "blend_gradient_mae_8bit": 1.7206701940035274,
+      "mean_depth_absrel": {
+        "left": 0.07128057372756302,
+        "right": 0.04247072932776064,
+        "forward": 0.04304455127567053,
+        "return": 0.040485167410224676
+      },
+      "mean_fixed_support_depth_absrel": {
+        "left": 0.06420953129418194,
+        "right": 0.04171517805662006,
+        "forward": 0.04123632749542594,
+        "return": 0.039738048100844026
+      },
+      "mean_return_common_stable_fraction": 0.9585595100308641,
+      "worst_return_depth_absrel": 0.12642639875411987,
+      "return_at_or_below_5_percent": 6,
+      "return_below_1_percent": 0,
+      "min_path_coverage": 0.9740817901234567,
+      "mean_path_coverage": 0.997083828015623,
+      "coverage_failures_vs_12": [
+        {
+          "scene": "paris-boulevard-photo-1",
+          "min_path_coverage_delta": -0.014498456790123404,
+          "shared_return_depth_delta": -0.008643904320987605
+        },
+        {
+          "scene": "times-square-painted-1",
+          "min_path_coverage_delta": -0.005613425925925952,
+          "shared_return_depth_delta": -0.011269290123456788
+        }
+      ],
+      "mean_wall_seconds": 40.841672296402976,
+      "median_wall_seconds": 40.7967394227162,
+      "mean_outpaint_cuda_seconds": 2.4841329345703125,
+      "mean_stage_seconds": {
+        "synchronized_panorama": 10.645260313758627,
+        "single_rgbd_lift": 4.2219410934485495,
+        "matched_route": 15.061350216972642
+      },
+      "vram_peak_bytes": 17429102592,
+      "total_unet_calls": 45,
+      "paired_timing": {
+        "mse-rgb": {
+          "wall_delta_seconds": [
+            0.37091540452092886,
+            0.056560300290584564,
+            -1.4612042009830475,
+            0.8639358505606651,
+            -2.2778479671105742,
+            0.7242478812113404,
+            -0.39241861179471016,
+            -1.0729549629613757
+          ],
+          "median_wall_delta_seconds": -0.1679291557520628,
+          "mean_wall_delta_seconds": -0.3985957882832736,
+          "faster_count": 4,
+          "reverse_wall_delta_seconds": [
+            0.8566475864499807,
+            -6.275287766009569
+          ],
+          "outpaint_delta_seconds": [
+            -0.02378808593750037,
+            0.10439941406249975,
+            -0.2212492675781248,
+            0.6462153320312498,
+            0.013261962890624979,
+            -0.2218991699218753,
+            0.041315185546874744,
+            -0.13351123046875024
+          ],
+          "median_outpaint_delta_seconds": -0.005263061523437695,
+          "mean_return_absrel_delta": -0.00541802158113569,
+          "return_absrel_improved_count": 7
+        }
+      }
+    }
+  }
+}

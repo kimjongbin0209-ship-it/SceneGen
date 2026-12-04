@@ -1,0 +1,79 @@
+{
+  "description": "Diagnostic on the existing return depths. Candidate depth multiplied by g_teacher/g_candidate on the common stable pixels.",
+  "pose": [
+    0,
+    0,
+    0
+  ],
+  "rows": {
+    "ghibli-tea-valley": {
+      "common_stable_fraction": 0.9878587962962962,
+      "conditions": {
+        "teacher": {
+          "alignment_gain": 1.309112787246704,
+          "median_depth_ratio": 1.0,
+          "absrel": 0.0,
+          "absrel_with_teacher_gain": 0.0
+        },
+        "karras12": {
+          "alignment_gain": 1.2906979322433472,
+          "median_depth_ratio": 0.991398811340332,
+          "absrel": 0.03057233802974224,
+          "absrel_with_teacher_gain": 0.030581936240196228
+        },
+        "learned-crop": {
+          "alignment_gain": 1.3696061372756958,
+          "median_depth_ratio": 0.9940117597579956,
+          "absrel": 0.04092847928404808,
+          "absrel_with_teacher_gain": 0.05700099095702171
+        }
+      }
+    },
+    "anime-indigo-lane": {
+      "common_stable_fraction": 0.9110821759259259,
+      "conditions": {
+        "teacher": {
+          "alignment_gain": 0.6896159648895264,
+          "median_depth_ratio": 1.0,
+          "absrel": 0.0,
+          "absrel_with_teacher_gain": 0.0
+        },
+        "karras12": {
+          "alignment_gain": 0.7079136967658997,
+          "median_depth_ratio": 1.006966471672058,
+          "absrel": 0.038673970848321915,
+          "absrel_with_teacher_gain": 0.04056719318032265
+        },
+        "learned-crop": {
+          "alignment_gain": 0.7707339525222778,
+          "median_depth_ratio": 1.0187339782714844,
+          "absrel": 0.06136320158839226,
+          "absrel_with_teacher_gain": 0.092075876891613
+        }
+      }
+    },
+    "meadow": {
+      "common_stable_fraction": 0.9866743827160493,
+      "conditions": {
+        "teacher": {
+          "alignment_gain": 1.0576815605163574,
+          "median_depth_ratio": 1.0,
+          "absrel": 0.0,
+          "absrel_with_teacher_gain": 0.0
+        },
+        "karras12": {
+          "alignment_gain": 1.079253911972046,
+          "median_depth_ratio": 0.9987866282463074,
+          "absrel": 0.037079498171806335,
+          "absrel_with_teacher_gain": 0.039721593260765076
+        },
+        "learned-crop": {
+          "alignment_gain": 1.2317553758621216,
+          "median_depth_ratio": 0.9669719934463501,
+          "absrel": 0.11274250596761703,
+          "absrel_with_teacher_gain": 0.18628542125225067
+        }
+      }
+    }
+  }
+}

@@ -1,6 +1,6 @@
 # Consistent Text-to-3D Scenes from a Shared Latent Panorama
 
-**Tea Terraces at Golden Hour** and **An Evening on Indigo Lane** are the representative results. Both were made with the same SDXL and Depth Anything V2 checkpoints, seeds, mask widths and Gaussian renderer. Each tour lasts about 12 seconds and sweeps left and right while advancing into the scene. The PLY opens directly in SuperSplat. [NeurIPS write-up draft](writeup-draft.pdf) · [LaTeX source](writeup-draft.tex)
+**Tea Terraces at Golden Hour** and **An Evening on Indigo Lane** are the representative results. Both were made with the same SDXL and Depth Anything V2 checkpoints, seeds, mask widths and Gaussian renderer. Each tour lasts about 12 seconds and sweeps left and right while advancing into the scene. The PLY opens directly in SuperSplat.
 
 ## Representative results
 
@@ -143,19 +143,14 @@ python audit_ablation_seams.py --input "$config" --tour-record "$tour_record" \
 
 Use `measurements.json` and `replayed-seams.json` in the study video directory for Table 2. To derive the probe coordinates from a fresh independent world, replace `--pairs-from comparison/tea-terraces/seam-probes.json` with `--baseline "$work/independent/ghibli-tea-valley/final/world.npz"`.
 
-### Write-up figures
+### Source and data package
 
-- **Figure 1.** The source archive includes the architecture schematic.
-- **Figure 2.** Arrange `anchor.png`, `inpaint-guide.png`, `panorama.png` and `panorama-depth.png` from the Tea Terraces shared run, followed by `front.jpg` and the frame at 8.75 s from its forward tour. Place `anchor-depth.png` as the depth inset. Annotate the guide with the two windows at columns 0–1151 and 640–1791 and the protected core inside the 92-pixel anchor rim.
-- **Figure 3.** The three-scene shared run writes `three-scenes.jpg` at the output root.
-- **Figure 4.** Take frame 78 (3.25 s) of `denoising.mp4` and `depth-alignment.mp4` for the top and bottom rows. Remove each 48-pixel title bar, resize the pair to 960 × 270, and keep the full width and rows 59–227. Add the condition labels above each panel.
+The generation inputs are the team prompts, seeds and camera recipes in [unified-scene.json](inputs/unified-scene.json) and [candidate-tour.json](inputs/candidate-tour.json). The original generation and benchmark commands appear above. The [FastGen study](experiments/fast_gen/README.md) adds the 12-step Karras comparison and the six-step learned crop, with commands for the same three scenes. It includes the two team-trained weights and their checksums, the authored training prompts and seeds, numerical evidence, and the benchmark and forward tours. Codex assisted with implementation and text prompt drafts. [CreativeGen source and data requirements](https://generative-models.kaist.ac.kr/creativegen/#what-to-submit)
 
-## Sources
+Run this from the repository root to package the checked-out commit's code and data. The command archives the tracked files in `submission` under one `CreativeGen` directory and omits the earlier archive and the draft typesetting files.
 
-- **Model weights.** SDXL Base 1.0 generates the RGB images. Depth Anything V2 Metric Outdoor Small estimates the depth of the generated anchor and novel views. The model helper pins checkpoint revisions and verifies file hashes. [SDXL paper](https://arxiv.org/abs/2307.01952) · [SDXL Base weights](https://huggingface.co/stabilityai/stable-diffusion-xl-base-1.0) · [Depth Anything V2 paper](https://arxiv.org/abs/2406.09414) · [Metric Outdoor Small weights](https://huggingface.co/depth-anything/Depth-Anything-V2-Metric-Outdoor-Small-hf)
-- **Method references.** Overlapping diffusion crops and shared clean estimates draw on MultiDiffusion and SyncTweedies. The independent baseline uses the cited LucidDreamer camera-ray correction. [MultiDiffusion code](https://github.com/omerbt/MultiDiffusion/blob/master/panorama.py) · [SyncTweedies code](https://github.com/KAIST-Visual-AI-Group/SyncTweedies) · [LucidDreamer code and attribution](https://github.com/luciddreamer-cvlab/LucidDreamer/blob/4ddf48563140c4254c8ce566955d12531b46829c/luciddreamer.py#L427-L487)
-- **Implementation dependencies.** Diffusers and Transformers run the models. gsplat performs CUDA rasterization and FFmpeg encodes the rendered frames. [Diffusers 0.36.0](https://github.com/huggingface/diffusers/tree/v0.36.0) · [Transformers 4.57.3](https://github.com/huggingface/transformers/tree/v4.57.3) · [gsplat paper](https://jmlr.org/papers/v26/24-1476.html) · [gsplat 1.5.3](https://github.com/nerfstudio-project/gsplat/tree/v1.5.3) · [FFmpeg](https://ffmpeg.org/)
-
-## Write-up
-
-The draft uses the included NeurIPS 2026 preprint style on A4. Run `latexmk -pdf writeup-draft.tex`. Replace the team and student placeholders before saving the final file as `Team_{TEAM ID}_writeup.pdf`. [NeurIPS template](https://neurips.cc/Conferences/2026/CallForPapers) · [CreativeGen submission instructions](https://generative-models.kaist.ac.kr/creativegen/#what-to-submit)
+```bash
+git archive --format=zip --prefix=CreativeGen/ --output=CreativeGen-source-data.zip HEAD:submission \
+  . ':(exclude)CreativeGen-source-data.zip' ':(exclude)writeup-draft.pdf' \
+  ':(exclude)writeup-draft.tex' ':(exclude)neurips_2026.sty'
+```

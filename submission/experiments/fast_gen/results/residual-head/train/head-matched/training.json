@@ -1,0 +1,2037 @@
+{
+  "manifest_sha256": "2462c9ef6a45dccd0da1afc84728983dc8909e404a363e1e8b696b3b0f6d9970",
+  "original_manifest_sha256": "8f255c98c001e25f0291236a55f5d911486b2efa3055f663c608600bfc954ee5",
+  "heldout_sha256": "6caa9a6ddb05322e3b3b9d085bfc37bb7e3aa2275b2873355fa463b62dff13c2",
+  "prefix_adapter_sha256": "b0d0b9f8ce5060dab6d4113a99d964ffe4172d55d6b3184a54d8f6e310ef57ce",
+  "source_sha256": "97dc9e209fcca30db2ce14e132a12d791f21fadfdf1e4a1114d2d315dd93a265",
+  "prefix": [
+    0,
+    2,
+    6,
+    8,
+    12
+  ],
+  "code_sha256": {
+    "train_residual_head.py": "0e40e4bbf19f4e52e4c0805ce8157d9c4353c58255fc62e27001c7393d3f0f92",
+    "residual_head.py": "42047d5ae0c01e073b7e32a70e366dd2b0b867c8f34a161f244c977122c7b169",
+    "residual_stage.py": "8280a4f755c71da9518ae0718b13806b215bd8265ecd5a947f8c5feb45a9333b"
+  },
+  "case": "head-matched",
+  "prefix_cache_sha256": "d8b1d1f1b8b005aad2c503df959c0d062babb03c038990837606ed991c22970e",
+  "head_sha256": "05b0f030d10cba3e151da3117a6e7e8a99587019f859277e78c4728d06018903",
+  "config": [
+    30,
+    5,
+    1
+  ],
+  "parameters": 85924,
+  "conv_macs": 1840527360,
+  "updates": [
+    {
+      "step": 1,
+      "loss": 0.0386691652238369,
+      "gradient_norm": 0.03605936840176582,
+      "examples": [
+        "granite-terrace-village-photo-1",
+        "brick-tram-depot-photo-1",
+        "covered-market-arcade-photo-1",
+        "lakeside-watermill-painted-1"
+      ],
+      "terminal_mse_by_pass": [
+        0.0386691652238369
+      ],
+      "vram": {
+        "sampled_device_peak_bytes": 2463105024,
+        "allocated_peak_bytes": 270223360,
+        "reserved_peak_bytes": 314572800,
+        "seconds": 0.44855053536593914
+      }
+    },
+    {
+      "step": 2,
+      "loss": 0.040328215807676315,
+      "gradient_norm": 0.029142634943127632,
+      "examples": [
+        "lakeside-watermill-photo-1",
+        "granite-terrace-village-painted-1",
+        "lakeside-watermill-painted-0",
+        "covered-market-arcade-photo-0"
+      ],
+      "terminal_mse_by_pass": [
+        0.040328215807676315
+      ],
+      "vram": {
+        "sampled_device_peak_bytes": 2465202176,
+        "allocated_peak_bytes": 270000640,
+        "reserved_peak_bytes": 316669952,
+        "seconds": 0.011222396045923233
+      }
+    },
+    {
+      "step": 3,
+      "loss": 0.03473390266299248,
+      "gradient_norm": 0.03357957676053047,
+      "examples": [
+        "granite-terrace-village-photo-0",
+        "brick-tram-depot-photo-0",
+        "brick-tram-depot-painted-0",
+        "covered-market-arcade-painted-0"
+      ],
+      "terminal_mse_by_pass": [
+        0.03473390266299248
+      ],
+      "vram": {
+        "sampled_device_peak_bytes": 2465202176,
+        "allocated_peak_bytes": 268755456,
+        "reserved_peak_bytes": 316669952,
+        "seconds": 0.008622570894658566
+      }
+    },
+    {
+      "step": 4,
+      "loss": 0.04683241993188858,
+      "gradient_norm": 0.02499130368232727,
+      "examples": [
+        "granite-terrace-village-painted-0",
+        "brick-tram-depot-painted-1",
+        "covered-market-arcade-painted-1",
+        "lakeside-watermill-photo-0"
+      ],
+      "terminal_mse_by_pass": [
+        0.04683241993188858
+      ],
+      "vram": {
+        "sampled_device_peak_bytes": 2465202176,
+        "allocated_peak_bytes": 269787648,
+        "reserved_peak_bytes": 316669952,
+        "seconds": 0.009034428745508194
+      }
+    },
+    {
+      "step": 5,
+      "loss": 0.04613139107823372,
+      "gradient_norm": 0.020961863920092583,
+      "examples": [
+        "granite-terrace-village-painted-0",
+        "brick-tram-depot-painted-1",
+        "granite-terrace-village-photo-0",
+        "covered-market-arcade-painted-1"
+      ],
+      "terminal_mse_by_pass": [
+        0.04613139107823372
+      ],
+      "vram": {
+        "sampled_device_peak_bytes": 2465202176,
+        "allocated_peak_bytes": 270344704,
+        "reserved_peak_bytes": 316669952,
+        "seconds": 0.008608054369688034
+      }
+    },
+    {
+      "step": 6,
+      "loss": 0.0392293781042099,
+      "gradient_norm": 0.020073719322681427,
+      "examples": [
+        "lakeside-watermill-photo-1",
+        "lakeside-watermill-painted-0",
+        "granite-terrace-village-painted-1",
+        "brick-tram-depot-photo-1"
+      ],
+      "terminal_mse_by_pass": [
+        0.0392293781042099
+      ],
+      "vram": {
+        "sampled_device_peak_bytes": 2465202176,
+        "allocated_peak_bytes": 268755456,
+        "reserved_peak_bytes": 316669952,
+        "seconds": 0.008236600086092949
+      }
+    },
+    {
+      "step": 7,
+      "loss": 0.032562755048274994,
+      "gradient_norm": 0.027605412527918816,
+      "examples": [
+        "lakeside-watermill-photo-0",
+        "covered-market-arcade-painted-0",
+        "lakeside-watermill-painted-1",
+        "granite-terrace-village-photo-1"
+      ],
+      "terminal_mse_by_pass": [
+        0.032562755048274994
+      ],
+      "vram": {
+        "sampled_device_peak_bytes": 2465202176,
+        "allocated_peak_bytes": 269787648,
+        "reserved_peak_bytes": 316669952,
+        "seconds": 0.008087779395282269
+      }
+    },
+    {
+      "step": 8,
+      "loss": 0.04066196829080582,
+      "gradient_norm": 0.020158903673291206,
+      "examples": [
+        "brick-tram-depot-painted-0",
+        "covered-market-arcade-photo-1",
+        "brick-tram-depot-photo-0",
+        "covered-market-arcade-photo-0"
+      ],
+      "terminal_mse_by_pass": [
+        0.04066196829080582
+      ],
+      "vram": {
+        "sampled_device_peak_bytes": 2465202176,
+        "allocated_peak_bytes": 270705152,
+        "reserved_peak_bytes": 316669952,
+        "seconds": 0.008427632041275501
+      }
+    },
+    {
+      "step": 9,
+      "loss": 0.04684289172291756,
+      "gradient_norm": 0.020668312907218933,
+      "examples": [
+        "granite-terrace-village-photo-0",
+        "lakeside-watermill-painted-0",
+        "brick-tram-depot-painted-1",
+        "covered-market-arcade-painted-1"
+      ],
+      "terminal_mse_by_pass": [
+        0.04684289172291756
+      ],
+      "vram": {
+        "sampled_device_peak_bytes": 2465202176,
+        "allocated_peak_bytes": 268755456,
+        "reserved_peak_bytes": 316669952,
+        "seconds": 0.00799133162945509
+      }
+    },
+    {
+      "step": 10,
+      "loss": 0.029093321412801743,
+      "gradient_norm": 0.020885702222585678,
+      "examples": [
+        "lakeside-watermill-painted-1",
+        "covered-market-arcade-painted-0",
+        "lakeside-watermill-photo-0",
+        "lakeside-watermill-photo-1"
+      ],
+      "terminal_mse_by_pass": [
+        0.029093321412801743
+      ],
+      "vram": {
+        "sampled_device_peak_bytes": 2465202176,
+        "allocated_peak_bytes": 268755456,
+        "reserved_peak_bytes": 316669952,
+        "seconds": 0.008104939945042133
+      }
+    },
+    {
+      "step": 11,
+      "loss": 0.04355880990624428,
+      "gradient_norm": 0.01825348101556301,
+      "examples": [
+        "granite-terrace-village-painted-1",
+        "covered-market-arcade-photo-1",
+        "brick-tram-depot-painted-0",
+        "brick-tram-depot-photo-1"
+      ],
+      "terminal_mse_by_pass": [
+        0.04355880990624428
+      ],
+      "vram": {
+        "sampled_device_peak_bytes": 2465202176,
+        "allocated_peak_bytes": 270705152,
+        "reserved_peak_bytes": 316669952,
+        "seconds": 0.008585997857153416
+      }
+    },
+    {
+      "step": 12,
+      "loss": 0.037661854177713394,
+      "gradient_norm": 0.025847848504781723,
+      "examples": [
+        "granite-terrace-village-photo-1",
+        "covered-market-arcade-photo-0",
+        "granite-terrace-village-painted-0",
+        "brick-tram-depot-photo-0"
+      ],
+      "terminal_mse_by_pass": [
+        0.037661854177713394
+      ],
+      "vram": {
+        "sampled_device_peak_bytes": 2465202176,
+        "allocated_peak_bytes": 268755456,
+        "reserved_peak_bytes": 316669952,
+        "seconds": 0.007654004730284214
+      }
+    },
+    {
+      "step": 13,
+      "loss": 0.045275215059518814,
+      "gradient_norm": 0.02235988900065422,
+      "examples": [
+        "granite-terrace-village-painted-0",
+        "brick-tram-depot-painted-0",
+        "covered-market-arcade-photo-0",
+        "brick-tram-depot-photo-1"
+      ],
+      "terminal_mse_by_pass": [
+        0.045275215059518814
+      ],
+      "vram": {
+        "sampled_device_peak_bytes": 2465202176,
+        "allocated_peak_bytes": 268755456,
+        "reserved_peak_bytes": 316669952,
+        "seconds": 0.007448584772646427
+      }
+    },
+    {
+      "step": 14,
+      "loss": 0.02880793996155262,
+      "gradient_norm": 0.022841986268758774,
+      "examples": [
+        "granite-terrace-village-photo-0",
+        "lakeside-watermill-photo-0",
+        "lakeside-watermill-painted-1",
+        "covered-market-arcade-painted-0"
+      ],
+      "terminal_mse_by_pass": [
+        0.02880793996155262
+      ],
+      "vram": {
+        "sampled_device_peak_bytes": 2465202176,
+        "allocated_peak_bytes": 269672960,
+        "reserved_peak_bytes": 316669952,
+        "seconds": 0.00828246958553791
+      }
+    },
+    {
+      "step": 15,
+      "loss": 0.05031844228506088,
+      "gradient_norm": 0.022788669914007187,
+      "examples": [
+        "covered-market-arcade-painted-1",
+        "covered-market-arcade-photo-1",
+        "brick-tram-depot-painted-1",
+        "granite-terrace-village-painted-1"
+      ],
+      "terminal_mse_by_pass": [
+        0.05031844228506088
+      ],
+      "vram": {
+        "sampled_device_peak_bytes": 2465202176,
+        "allocated_peak_bytes": 268755456,
+        "reserved_peak_bytes": 316669952,
+        "seconds": 0.008108213543891907
+      }
+    },
+    {
+      "step": 16,
+      "loss": 0.03151345252990723,
+      "gradient_norm": 0.020452680066227913,
+      "examples": [
+        "lakeside-watermill-photo-1",
+        "lakeside-watermill-painted-0",
+        "brick-tram-depot-photo-0",
+        "granite-terrace-village-photo-1"
+      ],
+      "terminal_mse_by_pass": [
+        0.03151345252990723
+      ],
+      "vram": {
+        "sampled_device_peak_bytes": 2465202176,
+        "allocated_peak_bytes": 269672960,
+        "reserved_peak_bytes": 316669952,
+        "seconds": 0.007758505642414093
+      }
+    },
+    {
+      "step": 17,
+      "loss": 0.0453551784157753,
+      "gradient_norm": 0.019878925755620003,
+      "examples": [
+        "brick-tram-depot-painted-1",
+        "brick-tram-depot-painted-0",
+        "granite-terrace-village-photo-0",
+        "covered-market-arcade-painted-1"
+      ],
+      "terminal_mse_by_pass": [
+        0.0453551784157753
+      ],
+      "vram": {
+        "sampled_device_peak_bytes": 2465202176,
+        "allocated_peak_bytes": 268755456,
+        "reserved_peak_bytes": 316669952,
+        "seconds": 0.008224953897297382
+      }
+    },
+    {
+      "step": 18,
+      "loss": 0.034739915281534195,
+      "gradient_norm": 0.01952153444290161,
+      "examples": [
+        "covered-market-arcade-painted-0",
+        "lakeside-watermill-painted-1",
+        "granite-terrace-village-painted-1",
+        "lakeside-watermill-photo-0"
+      ],
+      "terminal_mse_by_pass": [
+        0.034739915281534195
+      ],
+      "vram": {
+        "sampled_device_peak_bytes": 2465202176,
+        "allocated_peak_bytes": 268755456,
+        "reserved_peak_bytes": 316669952,
+        "seconds": 0.008792432025074959
+      }
+    },
+    {
+      "step": 19,
+      "loss": 0.033377330750226974,
+      "gradient_norm": 0.02254306897521019,
+      "examples": [
+        "brick-tram-depot-photo-1",
+        "lakeside-watermill-photo-1",
+        "granite-terrace-village-painted-0",
+        "brick-tram-depot-photo-0"
+      ],
+      "terminal_mse_by_pass": [
+        0.033377330750226974
+      ],
+      "vram": {
+        "sampled_device_peak_bytes": 2465202176,
+        "allocated_peak_bytes": 269672960,
+        "reserved_peak_bytes": 316669952,
+        "seconds": 0.00832963827997446
+      }
+    },
+    {
+      "step": 20,
+      "loss": 0.04107186570763588,
+      "gradient_norm": 0.02632908523082733,
+      "examples": [
+        "covered-market-arcade-photo-1",
+        "covered-market-arcade-photo-0",
+        "granite-terrace-village-photo-1",
+        "lakeside-watermill-painted-0"
+      ],
+      "terminal_mse_by_pass": [
+        0.04107186570763588
+      ],
+      "vram": {
+        "sampled_device_peak_bytes": 2465202176,
+        "allocated_peak_bytes": 268755456,
+        "reserved_peak_bytes": 316669952,
+        "seconds": 0.00841936282813549
+      }
+    },
+    {
+      "step": 21,
+      "loss": 0.0348396971821785,
+      "gradient_norm": 0.04099180921912193,
+      "examples": [
+        "granite-terrace-village-photo-1",
+        "brick-tram-depot-photo-1",
+        "granite-terrace-village-photo-0",
+        "lakeside-watermill-painted-0"
+      ],
+      "terminal_mse_by_pass": [
+        0.0348396971821785
+      ],
+      "vram": {
+        "sampled_device_peak_bytes": 2465202176,
+        "allocated_peak_bytes": 269672960,
+        "reserved_peak_bytes": 316669952,
+        "seconds": 0.007983054965734482
+      }
+    },
+    {
+      "step": 22,
+      "loss": 0.029833411797881126,
+      "gradient_norm": 0.027053307741880417,
+      "examples": [
+        "covered-market-arcade-photo-1",
+        "lakeside-watermill-photo-1",
+        "covered-market-arcade-photo-0",
+        "lakeside-watermill-photo-0"
+      ],
+      "terminal_mse_by_pass": [
+        0.029833411797881126
+      ],
+      "vram": {
+        "sampled_device_peak_bytes": 2465202176,
+        "allocated_peak_bytes": 268755456,
+        "reserved_peak_bytes": 316669952,
+        "seconds": 0.008091920986771584
+      }
+    },
+    {
+      "step": 23,
+      "loss": 0.03980789706110954,
+      "gradient_norm": 0.05141986533999443,
+      "examples": [
+        "covered-market-arcade-painted-0",
+        "brick-tram-depot-photo-0",
+        "granite-terrace-village-painted-1",
+        "granite-terrace-village-painted-0"
+      ],
+      "terminal_mse_by_pass": [
+        0.03980789706110954
+      ],
+      "vram": {
+        "sampled_device_peak_bytes": 2465202176,
+        "allocated_peak_bytes": 269672960,
+        "reserved_peak_bytes": 316669952,
+        "seconds": 0.009736155159771442
+      }
+    },
+    {
+      "step": 24,
+      "loss": 0.04937679320573807,
+      "gradient_norm": 0.026087461039423943,
+      "examples": [
+        "lakeside-watermill-painted-1",
+        "brick-tram-depot-painted-1",
+        "brick-tram-depot-painted-0",
+        "covered-market-arcade-painted-1"
+      ],
+      "terminal_mse_by_pass": [
+        0.04937679320573807
+      ],
+      "vram": {
+        "sampled_device_peak_bytes": 2465202176,
+        "allocated_peak_bytes": 269672960,
+        "reserved_peak_bytes": 316669952,
+        "seconds": 0.008648228831589222
+      }
+    },
+    {
+      "step": 25,
+      "loss": 0.03098333068192005,
+      "gradient_norm": 0.03130339831113815,
+      "examples": [
+        "granite-terrace-village-photo-0",
+        "lakeside-watermill-painted-1",
+        "granite-terrace-village-painted-0",
+        "brick-tram-depot-photo-0"
+      ],
+      "terminal_mse_by_pass": [
+        0.03098333068192005
+      ],
+      "vram": {
+        "sampled_device_peak_bytes": 2465202176,
+        "allocated_peak_bytes": 268755456,
+        "reserved_peak_bytes": 316669952,
+        "seconds": 0.008534962311387062
+      }
+    },
+    {
+      "step": 26,
+      "loss": 0.04584966599941254,
+      "gradient_norm": 0.030319754034280777,
+      "examples": [
+        "brick-tram-depot-painted-0",
+        "covered-market-arcade-photo-0",
+        "granite-terrace-village-painted-1",
+        "lakeside-watermill-painted-0"
+      ],
+      "terminal_mse_by_pass": [
+        0.04584966599941254
+      ],
+      "vram": {
+        "sampled_device_peak_bytes": 2465202176,
+        "allocated_peak_bytes": 269672960,
+        "reserved_peak_bytes": 316669952,
+        "seconds": 0.007801924832165241
+      }
+    },
+    {
+      "step": 27,
+      "loss": 0.035158682614564896,
+      "gradient_norm": 0.06058802455663681,
+      "examples": [
+        "covered-market-arcade-painted-1",
+        "lakeside-watermill-photo-0",
+        "granite-terrace-village-photo-1",
+        "brick-tram-depot-photo-1"
+      ],
+      "terminal_mse_by_pass": [
+        0.035158682614564896
+      ],
+      "vram": {
+        "sampled_device_peak_bytes": 2465202176,
+        "allocated_peak_bytes": 268755456,
+        "reserved_peak_bytes": 316669952,
+        "seconds": 0.008799498900771141
+      }
+    },
+    {
+      "step": 28,
+      "loss": 0.04087379202246666,
+      "gradient_norm": 0.025714511051774025,
+      "examples": [
+        "covered-market-arcade-photo-1",
+        "lakeside-watermill-photo-1",
+        "brick-tram-depot-painted-1",
+        "covered-market-arcade-painted-0"
+      ],
+      "terminal_mse_by_pass": [
+        0.04087379202246666
+      ],
+      "vram": {
+        "sampled_device_peak_bytes": 2465202176,
+        "allocated_peak_bytes": 268755456,
+        "reserved_peak_bytes": 316669952,
+        "seconds": 0.008169696666300297
+      }
+    },
+    {
+      "step": 29,
+      "loss": 0.038668353110551834,
+      "gradient_norm": 0.06080245599150658,
+      "examples": [
+        "brick-tram-depot-photo-0",
+        "covered-market-arcade-painted-0",
+        "granite-terrace-village-painted-1",
+        "covered-market-arcade-photo-0"
+      ],
+      "terminal_mse_by_pass": [
+        0.038668353110551834
+      ],
+      "vram": {
+        "sampled_device_peak_bytes": 2465202176,
+        "allocated_peak_bytes": 269672960,
+        "reserved_peak_bytes": 316669952,
+        "seconds": 0.007870875298976898
+      }
+    },
+    {
+      "step": 30,
+      "loss": 0.03787636011838913,
+      "gradient_norm": 0.016507217660546303,
+      "examples": [
+        "covered-market-arcade-painted-1",
+        "lakeside-watermill-photo-1",
+        "lakeside-watermill-photo-0",
+        "brick-tram-depot-painted-1"
+      ],
+      "terminal_mse_by_pass": [
+        0.03787636011838913
+      ],
+      "vram": {
+        "sampled_device_peak_bytes": 2465202176,
+        "allocated_peak_bytes": 268755456,
+        "reserved_peak_bytes": 316669952,
+        "seconds": 0.008446875959634781
+      }
+    },
+    {
+      "step": 31,
+      "loss": 0.029426248744130135,
+      "gradient_norm": 0.08328430354595184,
+      "examples": [
+        "granite-terrace-village-photo-1",
+        "granite-terrace-village-photo-0",
+        "lakeside-watermill-painted-1",
+        "covered-market-arcade-photo-1"
+      ],
+      "terminal_mse_by_pass": [
+        0.029426248744130135
+      ],
+      "vram": {
+        "sampled_device_peak_bytes": 2465202176,
+        "allocated_peak_bytes": 269672960,
+        "reserved_peak_bytes": 316669952,
+        "seconds": 0.007901842705905437
+      }
+    },
+    {
+      "step": 32,
+      "loss": 0.04640742763876915,
+      "gradient_norm": 0.03858241066336632,
+      "examples": [
+        "brick-tram-depot-photo-1",
+        "brick-tram-depot-painted-0",
+        "lakeside-watermill-painted-0",
+        "granite-terrace-village-painted-0"
+      ],
+      "terminal_mse_by_pass": [
+        0.04640742763876915
+      ],
+      "vram": {
+        "sampled_device_peak_bytes": 2465202176,
+        "allocated_peak_bytes": 268755456,
+        "reserved_peak_bytes": 316669952,
+        "seconds": 0.00799015536904335
+      }
+    },
+    {
+      "step": 33,
+      "loss": 0.04549539461731911,
+      "gradient_norm": 0.03744959831237793,
+      "examples": [
+        "brick-tram-depot-painted-1",
+        "granite-terrace-village-painted-0",
+        "lakeside-watermill-photo-0",
+        "covered-market-arcade-painted-1"
+      ],
+      "terminal_mse_by_pass": [
+        0.04549539461731911
+      ],
+      "vram": {
+        "sampled_device_peak_bytes": 2465202176,
+        "allocated_peak_bytes": 269672960,
+        "reserved_peak_bytes": 316669952,
+        "seconds": 0.008457929827272892
+      }
+    },
+    {
+      "step": 34,
+      "loss": 0.028771910816431046,
+      "gradient_norm": 0.04533717408776283,
+      "examples": [
+        "brick-tram-depot-photo-1",
+        "granite-terrace-village-photo-0",
+        "covered-market-arcade-painted-0",
+        "lakeside-watermill-photo-1"
+      ],
+      "terminal_mse_by_pass": [
+        0.028771910816431046
+      ],
+      "vram": {
+        "sampled_device_peak_bytes": 2465202176,
+        "allocated_peak_bytes": 269672960,
+        "reserved_peak_bytes": 316669952,
+        "seconds": 0.00774706806987524
+      }
+    },
+    {
+      "step": 35,
+      "loss": 0.03569445386528969,
+      "gradient_norm": 0.03831418603658676,
+      "examples": [
+        "brick-tram-depot-photo-0",
+        "covered-market-arcade-photo-0",
+        "brick-tram-depot-painted-0",
+        "granite-terrace-village-photo-1"
+      ],
+      "terminal_mse_by_pass": [
+        0.03569445386528969
+      ],
+      "vram": {
+        "sampled_device_peak_bytes": 2465202176,
+        "allocated_peak_bytes": 268755456,
+        "reserved_peak_bytes": 316669952,
+        "seconds": 0.00788260530680418
+      }
+    },
+    {
+      "step": 36,
+      "loss": 0.041995078325271606,
+      "gradient_norm": 0.07128416001796722,
+      "examples": [
+        "lakeside-watermill-painted-0",
+        "lakeside-watermill-painted-1",
+        "covered-market-arcade-photo-1",
+        "granite-terrace-village-painted-1"
+      ],
+      "terminal_mse_by_pass": [
+        0.041995078325271606
+      ],
+      "vram": {
+        "sampled_device_peak_bytes": 2465202176,
+        "allocated_peak_bytes": 269672960,
+        "reserved_peak_bytes": 316669952,
+        "seconds": 0.008600369095802307
+      }
+    },
+    {
+      "step": 37,
+      "loss": 0.035099003463983536,
+      "gradient_norm": 0.0873735323548317,
+      "examples": [
+        "lakeside-watermill-painted-0",
+        "granite-terrace-village-photo-0",
+        "covered-market-arcade-photo-1",
+        "lakeside-watermill-painted-1"
+      ],
+      "terminal_mse_by_pass": [
+        0.035099003463983536
+      ],
+      "vram": {
+        "sampled_device_peak_bytes": 2465202176,
+        "allocated_peak_bytes": 268755456,
+        "reserved_peak_bytes": 316669952,
+        "seconds": 0.007749226875603199
+      }
+    },
+    {
+      "step": 38,
+      "loss": 0.037773679941892624,
+      "gradient_norm": 0.05724209547042847,
+      "examples": [
+        "covered-market-arcade-painted-0",
+        "lakeside-watermill-photo-1",
+        "granite-terrace-village-photo-1",
+        "brick-tram-depot-painted-1"
+      ],
+      "terminal_mse_by_pass": [
+        0.037773679941892624
+      ],
+      "vram": {
+        "sampled_device_peak_bytes": 2465202176,
+        "allocated_peak_bytes": 268755456,
+        "reserved_peak_bytes": 316669952,
+        "seconds": 0.008111010305583477
+      }
+    },
+    {
+      "step": 39,
+      "loss": 0.03847750648856163,
+      "gradient_norm": 0.05064551532268524,
+      "examples": [
+        "brick-tram-depot-photo-1",
+        "granite-terrace-village-painted-1",
+        "lakeside-watermill-photo-0",
+        "covered-market-arcade-painted-1"
+      ],
+      "terminal_mse_by_pass": [
+        0.03847750648856163
+      ],
+      "vram": {
+        "sampled_device_peak_bytes": 2465202176,
+        "allocated_peak_bytes": 269672960,
+        "reserved_peak_bytes": 316669952,
+        "seconds": 0.007838917896151543
+      }
+    },
+    {
+      "step": 40,
+      "loss": 0.040472473949193954,
+      "gradient_norm": 0.08944649249315262,
+      "examples": [
+        "brick-tram-depot-photo-0",
+        "covered-market-arcade-photo-0",
+        "brick-tram-depot-painted-0",
+        "granite-terrace-village-painted-0"
+      ],
+      "terminal_mse_by_pass": [
+        0.040472473949193954
+      ],
+      "vram": {
+        "sampled_device_peak_bytes": 2465202176,
+        "allocated_peak_bytes": 268755456,
+        "reserved_peak_bytes": 316669952,
+        "seconds": 0.00831812247633934
+      }
+    },
+    {
+      "step": 41,
+      "loss": 0.05174306780099869,
+      "gradient_norm": 0.02317545935511589,
+      "examples": [
+        "granite-terrace-village-painted-1",
+        "brick-tram-depot-painted-0",
+        "brick-tram-depot-painted-1",
+        "covered-market-arcade-painted-1"
+      ],
+      "terminal_mse_by_pass": [
+        0.05174306780099869
+      ],
+      "vram": {
+        "sampled_device_peak_bytes": 2465202176,
+        "allocated_peak_bytes": 269672960,
+        "reserved_peak_bytes": 316669952,
+        "seconds": 0.008340963162481785
+      }
+    },
+    {
+      "step": 42,
+      "loss": 0.03702327981591225,
+      "gradient_norm": 0.03008732758462429,
+      "examples": [
+        "granite-terrace-village-painted-0",
+        "lakeside-watermill-painted-1",
+        "brick-tram-depot-photo-0",
+        "covered-market-arcade-painted-0"
+      ],
+      "terminal_mse_by_pass": [
+        0.03702327981591225
+      ],
+      "vram": {
+        "sampled_device_peak_bytes": 2465202176,
+        "allocated_peak_bytes": 268755456,
+        "reserved_peak_bytes": 316669952,
+        "seconds": 0.007735949009656906
+      }
+    },
+    {
+      "step": 43,
+      "loss": 0.025532610714435577,
+      "gradient_norm": 0.08448652178049088,
+      "examples": [
+        "granite-terrace-village-photo-1",
+        "brick-tram-depot-photo-1",
+        "lakeside-watermill-photo-0",
+        "lakeside-watermill-photo-1"
+      ],
+      "terminal_mse_by_pass": [
+        0.025532610714435577
+      ],
+      "vram": {
+        "sampled_device_peak_bytes": 2465202176,
+        "allocated_peak_bytes": 269672960,
+        "reserved_peak_bytes": 316669952,
+        "seconds": 0.00828621257096529
+      }
+    },
+    {
+      "step": 44,
+      "loss": 0.037178296595811844,
+      "gradient_norm": 0.08589144051074982,
+      "examples": [
+        "granite-terrace-village-photo-0",
+        "covered-market-arcade-photo-1",
+        "lakeside-watermill-painted-0",
+        "covered-market-arcade-photo-0"
+      ],
+      "terminal_mse_by_pass": [
+        0.037178296595811844
+      ],
+      "vram": {
+        "sampled_device_peak_bytes": 2465202176,
+        "allocated_peak_bytes": 269672960,
+        "reserved_peak_bytes": 316669952,
+        "seconds": 0.007982254028320312
+      }
+    },
+    {
+      "step": 45,
+      "loss": 0.03564830869436264,
+      "gradient_norm": 0.02291835844516754,
+      "examples": [
+        "lakeside-watermill-photo-1",
+        "brick-tram-depot-painted-0",
+        "granite-terrace-village-photo-0",
+        "brick-tram-depot-painted-1"
+      ],
+      "terminal_mse_by_pass": [
+        0.03564830869436264
+      ],
+      "vram": {
+        "sampled_device_peak_bytes": 2465202176,
+        "allocated_peak_bytes": 268755456,
+        "reserved_peak_bytes": 316669952,
+        "seconds": 0.007459133863449097
+      }
+    },
+    {
+      "step": 46,
+      "loss": 0.041405580937862396,
+      "gradient_norm": 0.023716861382126808,
+      "examples": [
+        "covered-market-arcade-photo-0",
+        "lakeside-watermill-painted-0",
+        "covered-market-arcade-photo-1",
+        "lakeside-watermill-painted-1"
+      ],
+      "terminal_mse_by_pass": [
+        0.041405580937862396
+      ],
+      "vram": {
+        "sampled_device_peak_bytes": 2465202176,
+        "allocated_peak_bytes": 269672960,
+        "reserved_peak_bytes": 316669952,
+        "seconds": 0.008330137468874454
+      }
+    },
+    {
+      "step": 47,
+      "loss": 0.03092225454747677,
+      "gradient_norm": 0.05966615676879883,
+      "examples": [
+        "granite-terrace-village-photo-1",
+        "covered-market-arcade-painted-1",
+        "brick-tram-depot-photo-0",
+        "lakeside-watermill-photo-0"
+      ],
+      "terminal_mse_by_pass": [
+        0.03092225454747677
+      ],
+      "vram": {
+        "sampled_device_peak_bytes": 2465202176,
+        "allocated_peak_bytes": 268755456,
+        "reserved_peak_bytes": 316669952,
+        "seconds": 0.008187158033251762
+      }
+    },
+    {
+      "step": 48,
+      "loss": 0.043220825493335724,
+      "gradient_norm": 0.0519050732254982,
+      "examples": [
+        "brick-tram-depot-photo-1",
+        "covered-market-arcade-painted-0",
+        "granite-terrace-village-painted-0",
+        "granite-terrace-village-painted-1"
+      ],
+      "terminal_mse_by_pass": [
+        0.043220825493335724
+      ],
+      "vram": {
+        "sampled_device_peak_bytes": 2465202176,
+        "allocated_peak_bytes": 268755456,
+        "reserved_peak_bytes": 316669952,
+        "seconds": 0.008286871016025543
+      }
+    },
+    {
+      "step": 49,
+      "loss": 0.03822898864746094,
+      "gradient_norm": 0.04627196863293648,
+      "examples": [
+        "granite-terrace-village-painted-0",
+        "covered-market-arcade-photo-1",
+        "lakeside-watermill-photo-1",
+        "lakeside-watermill-painted-0"
+      ],
+      "terminal_mse_by_pass": [
+        0.03822898864746094
+      ],
+      "vram": {
+        "sampled_device_peak_bytes": 2465202176,
+        "allocated_peak_bytes": 269672960,
+        "reserved_peak_bytes": 316669952,
+        "seconds": 0.008230282925069332
+      }
+    },
+    {
+      "step": 50,
+      "loss": 0.026805810630321503,
+      "gradient_norm": 0.029313502833247185,
+      "examples": [
+        "granite-terrace-village-photo-0",
+        "covered-market-arcade-photo-0",
+        "lakeside-watermill-painted-1",
+        "lakeside-watermill-photo-0"
+      ],
+      "terminal_mse_by_pass": [
+        0.026805810630321503
+      ],
+      "vram": {
+        "sampled_device_peak_bytes": 2465202176,
+        "allocated_peak_bytes": 268755456,
+        "reserved_peak_bytes": 316669952,
+        "seconds": 0.007793007418513298
+      }
+    },
+    {
+      "step": 51,
+      "loss": 0.04554017260670662,
+      "gradient_norm": 0.036829374730587006,
+      "examples": [
+        "granite-terrace-village-painted-1",
+        "brick-tram-depot-painted-1",
+        "granite-terrace-village-photo-1",
+        "brick-tram-depot-painted-0"
+      ],
+      "terminal_mse_by_pass": [
+        0.04554017260670662
+      ],
+      "vram": {
+        "sampled_device_peak_bytes": 2465202176,
+        "allocated_peak_bytes": 269672960,
+        "reserved_peak_bytes": 316669952,
+        "seconds": 0.00785062275826931
+      }
+    },
+    {
+      "step": 52,
+      "loss": 0.0402694009244442,
+      "gradient_norm": 0.029721800237894058,
+      "examples": [
+        "brick-tram-depot-photo-1",
+        "covered-market-arcade-painted-0",
+        "covered-market-arcade-painted-1",
+        "brick-tram-depot-photo-0"
+      ],
+      "terminal_mse_by_pass": [
+        0.0402694009244442
+      ],
+      "vram": {
+        "sampled_device_peak_bytes": 2465202176,
+        "allocated_peak_bytes": 268755456,
+        "reserved_peak_bytes": 316669952,
+        "seconds": 0.008526421152055264
+      }
+    },
+    {
+      "step": 53,
+      "loss": 0.04216880351305008,
+      "gradient_norm": 0.013803054578602314,
+      "examples": [
+        "brick-tram-depot-painted-1",
+        "brick-tram-depot-painted-0",
+        "lakeside-watermill-photo-1",
+        "covered-market-arcade-painted-0"
+      ],
+      "terminal_mse_by_pass": [
+        0.04216880351305008
+      ],
+      "vram": {
+        "sampled_device_peak_bytes": 2465202176,
+        "allocated_peak_bytes": 269672960,
+        "reserved_peak_bytes": 316669952,
+        "seconds": 0.0078123873099684715
+      }
+    },
+    {
+      "step": 54,
+      "loss": 0.03372194617986679,
+      "gradient_norm": 0.05496031418442726,
+      "examples": [
+        "covered-market-arcade-photo-1",
+        "brick-tram-depot-photo-0",
+        "covered-market-arcade-photo-0",
+        "granite-terrace-village-photo-1"
+      ],
+      "terminal_mse_by_pass": [
+        0.03372194617986679
+      ],
+      "vram": {
+        "sampled_device_peak_bytes": 2465202176,
+        "allocated_peak_bytes": 269672960,
+        "reserved_peak_bytes": 316669952,
+        "seconds": 0.0078120362013578415
+      }
+    },
+    {
+      "step": 55,
+      "loss": 0.03261113166809082,
+      "gradient_norm": 0.09632649272680283,
+      "examples": [
+        "lakeside-watermill-photo-0",
+        "lakeside-watermill-painted-0",
+        "granite-terrace-village-painted-0",
+        "granite-terrace-village-photo-0"
+      ],
+      "terminal_mse_by_pass": [
+        0.03261113166809082
+      ],
+      "vram": {
+        "sampled_device_peak_bytes": 2465202176,
+        "allocated_peak_bytes": 268755456,
+        "reserved_peak_bytes": 316669952,
+        "seconds": 0.008464324288070202
+      }
+    },
+    {
+      "step": 56,
+      "loss": 0.04224376752972603,
+      "gradient_norm": 0.013052642345428467,
+      "examples": [
+        "brick-tram-depot-photo-1",
+        "granite-terrace-village-painted-1",
+        "covered-market-arcade-painted-1",
+        "lakeside-watermill-painted-1"
+      ],
+      "terminal_mse_by_pass": [
+        0.04224376752972603
+      ],
+      "vram": {
+        "sampled_device_peak_bytes": 2465202176,
+        "allocated_peak_bytes": 269672960,
+        "reserved_peak_bytes": 316669952,
+        "seconds": 0.007790849544107914
+      }
+    },
+    {
+      "step": 57,
+      "loss": 0.041350845247507095,
+      "gradient_norm": 0.06211596354842186,
+      "examples": [
+        "brick-tram-depot-painted-0",
+        "covered-market-arcade-photo-0",
+        "lakeside-watermill-painted-0",
+        "brick-tram-depot-photo-0"
+      ],
+      "terminal_mse_by_pass": [
+        0.041350845247507095
+      ],
+      "vram": {
+        "sampled_device_peak_bytes": 2465202176,
+        "allocated_peak_bytes": 268755456,
+        "reserved_peak_bytes": 316669952,
+        "seconds": 0.007560587488114834
+      }
+    },
+    {
+      "step": 58,
+      "loss": 0.03997289761900902,
+      "gradient_norm": 0.04710833355784416,
+      "examples": [
+        "brick-tram-depot-painted-1",
+        "granite-terrace-village-photo-0",
+        "granite-terrace-village-photo-1",
+        "covered-market-arcade-painted-1"
+      ],
+      "terminal_mse_by_pass": [
+        0.03997289761900902
+      ],
+      "vram": {
+        "sampled_device_peak_bytes": 2465202176,
+        "allocated_peak_bytes": 268755456,
+        "reserved_peak_bytes": 316669952,
+        "seconds": 0.008636009879410267
+      }
+    },
+    {
+      "step": 59,
+      "loss": 0.038830362260341644,
+      "gradient_norm": 0.04001389816403389,
+      "examples": [
+        "covered-market-arcade-painted-0",
+        "lakeside-watermill-painted-1",
+        "brick-tram-depot-photo-1",
+        "covered-market-arcade-photo-1"
+      ],
+      "terminal_mse_by_pass": [
+        0.038830362260341644
+      ],
+      "vram": {
+        "sampled_device_peak_bytes": 2465202176,
+        "allocated_peak_bytes": 269672960,
+        "reserved_peak_bytes": 316669952,
+        "seconds": 0.008381985127925873
+      }
+    },
+    {
+      "step": 60,
+      "loss": 0.03050101362168789,
+      "gradient_norm": 0.0668727308511734,
+      "examples": [
+        "lakeside-watermill-photo-1",
+        "granite-terrace-village-painted-1",
+        "granite-terrace-village-painted-0",
+        "lakeside-watermill-photo-0"
+      ],
+      "terminal_mse_by_pass": [
+        0.03050101362168789
+      ],
+      "vram": {
+        "sampled_device_peak_bytes": 2465202176,
+        "allocated_peak_bytes": 268755456,
+        "reserved_peak_bytes": 316669952,
+        "seconds": 0.008546095341444016
+      }
+    },
+    {
+      "step": 61,
+      "loss": 0.0366448312997818,
+      "gradient_norm": 0.022837989032268524,
+      "examples": [
+        "lakeside-watermill-painted-0",
+        "brick-tram-depot-painted-1",
+        "lakeside-watermill-photo-1",
+        "granite-terrace-village-photo-0"
+      ],
+      "terminal_mse_by_pass": [
+        0.0366448312997818
+      ],
+      "vram": {
+        "sampled_device_peak_bytes": 2465202176,
+        "allocated_peak_bytes": 269672960,
+        "reserved_peak_bytes": 316669952,
+        "seconds": 0.008381698280572891
+      }
+    },
+    {
+      "step": 62,
+      "loss": 0.034781649708747864,
+      "gradient_norm": 0.042448122054338455,
+      "examples": [
+        "granite-terrace-village-painted-1",
+        "granite-terrace-village-photo-1",
+        "covered-market-arcade-painted-1",
+        "lakeside-watermill-photo-0"
+      ],
+      "terminal_mse_by_pass": [
+        0.034781649708747864
+      ],
+      "vram": {
+        "sampled_device_peak_bytes": 2465202176,
+        "allocated_peak_bytes": 268755456,
+        "reserved_peak_bytes": 316669952,
+        "seconds": 0.007737044245004654
+      }
+    },
+    {
+      "step": 63,
+      "loss": 0.04177316650748253,
+      "gradient_norm": 0.021902740001678467,
+      "examples": [
+        "lakeside-watermill-painted-1",
+        "covered-market-arcade-photo-0",
+        "brick-tram-depot-painted-0",
+        "granite-terrace-village-painted-0"
+      ],
+      "terminal_mse_by_pass": [
+        0.04177316650748253
+      ],
+      "vram": {
+        "sampled_device_peak_bytes": 2465202176,
+        "allocated_peak_bytes": 269672960,
+        "reserved_peak_bytes": 316669952,
+        "seconds": 0.007401526905596256
+      }
+    },
+    {
+      "step": 64,
+      "loss": 0.03708421811461449,
+      "gradient_norm": 0.05014176294207573,
+      "examples": [
+        "brick-tram-depot-photo-1",
+        "covered-market-arcade-photo-1",
+        "brick-tram-depot-photo-0",
+        "covered-market-arcade-painted-0"
+      ],
+      "terminal_mse_by_pass": [
+        0.03708421811461449
+      ],
+      "vram": {
+        "sampled_device_peak_bytes": 2465202176,
+        "allocated_peak_bytes": 269672960,
+        "reserved_peak_bytes": 316669952,
+        "seconds": 0.00861099548637867
+      }
+    },
+    {
+      "step": 65,
+      "loss": 0.043488286435604095,
+      "gradient_norm": 0.029630333185195923,
+      "examples": [
+        "brick-tram-depot-painted-1",
+        "brick-tram-depot-photo-1",
+        "brick-tram-depot-photo-0",
+        "covered-market-arcade-painted-0"
+      ],
+      "terminal_mse_by_pass": [
+        0.043488286435604095
+      ],
+      "vram": {
+        "sampled_device_peak_bytes": 2465202176,
+        "allocated_peak_bytes": 268755456,
+        "reserved_peak_bytes": 316669952,
+        "seconds": 0.00848524272441864
+      }
+    },
+    {
+      "step": 66,
+      "loss": 0.03048522025346756,
+      "gradient_norm": 0.0823187530040741,
+      "examples": [
+        "brick-tram-depot-painted-0",
+        "lakeside-watermill-painted-1",
+        "granite-terrace-village-photo-1",
+        "granite-terrace-village-photo-0"
+      ],
+      "terminal_mse_by_pass": [
+        0.03048522025346756
+      ],
+      "vram": {
+        "sampled_device_peak_bytes": 2465202176,
+        "allocated_peak_bytes": 269672960,
+        "reserved_peak_bytes": 316669952,
+        "seconds": 0.008315134793519974
+      }
+    },
+    {
+      "step": 67,
+      "loss": 0.04155350476503372,
+      "gradient_norm": 0.028272274881601334,
+      "examples": [
+        "lakeside-watermill-photo-0",
+        "granite-terrace-village-painted-0",
+        "covered-market-arcade-painted-1",
+        "lakeside-watermill-painted-0"
+      ],
+      "terminal_mse_by_pass": [
+        0.04155350476503372
+      ],
+      "vram": {
+        "sampled_device_peak_bytes": 2465202176,
+        "allocated_peak_bytes": 268755456,
+        "reserved_peak_bytes": 316669952,
+        "seconds": 0.008563032373785973
+      }
+    },
+    {
+      "step": 68,
+      "loss": 0.03475099056959152,
+      "gradient_norm": 0.05760515108704567,
+      "examples": [
+        "covered-market-arcade-photo-1",
+        "covered-market-arcade-photo-0",
+        "lakeside-watermill-photo-1",
+        "granite-terrace-village-painted-1"
+      ],
+      "terminal_mse_by_pass": [
+        0.03475099056959152
+      ],
+      "vram": {
+        "sampled_device_peak_bytes": 2465202176,
+        "allocated_peak_bytes": 268755456,
+        "reserved_peak_bytes": 316669952,
+        "seconds": 0.007661883719265461
+      }
+    },
+    {
+      "step": 69,
+      "loss": 0.03856245055794716,
+      "gradient_norm": 0.05435677990317345,
+      "examples": [
+        "brick-tram-depot-painted-1",
+        "brick-tram-depot-painted-0",
+        "lakeside-watermill-photo-0",
+        "brick-tram-depot-photo-0"
+      ],
+      "terminal_mse_by_pass": [
+        0.03856245055794716
+      ],
+      "vram": {
+        "sampled_device_peak_bytes": 2465202176,
+        "allocated_peak_bytes": 269672960,
+        "reserved_peak_bytes": 316669952,
+        "seconds": 0.008291998878121376
+      }
+    },
+    {
+      "step": 70,
+      "loss": 0.037382952868938446,
+      "gradient_norm": 0.028527112677693367,
+      "examples": [
+        "brick-tram-depot-photo-1",
+        "lakeside-watermill-painted-0",
+        "granite-terrace-village-photo-0",
+        "granite-terrace-village-painted-1"
+      ],
+      "terminal_mse_by_pass": [
+        0.037382952868938446
+      ],
+      "vram": {
+        "sampled_device_peak_bytes": 2465202176,
+        "allocated_peak_bytes": 268755456,
+        "reserved_peak_bytes": 316669952,
+        "seconds": 0.008515414781868458
+      }
+    },
+    {
+      "step": 71,
+      "loss": 0.03409364074468613,
+      "gradient_norm": 0.054367728531360626,
+      "examples": [
+        "covered-market-arcade-painted-1",
+        "granite-terrace-village-photo-1",
+        "covered-market-arcade-painted-0",
+        "lakeside-watermill-photo-1"
+      ],
+      "terminal_mse_by_pass": [
+        0.03409364074468613
+      ],
+      "vram": {
+        "sampled_device_peak_bytes": 2465202176,
+        "allocated_peak_bytes": 269672960,
+        "reserved_peak_bytes": 316669952,
+        "seconds": 0.007677536457777023
+      }
+    },
+    {
+      "step": 72,
+      "loss": 0.039991896599531174,
+      "gradient_norm": 0.03128182888031006,
+      "examples": [
+        "covered-market-arcade-photo-1",
+        "granite-terrace-village-painted-0",
+        "covered-market-arcade-photo-0",
+        "lakeside-watermill-painted-1"
+      ],
+      "terminal_mse_by_pass": [
+        0.039991896599531174
+      ],
+      "vram": {
+        "sampled_device_peak_bytes": 2465202176,
+        "allocated_peak_bytes": 268755456,
+        "reserved_peak_bytes": 316669952,
+        "seconds": 0.007902144454419613
+      }
+    },
+    {
+      "step": 73,
+      "loss": 0.03267966955900192,
+      "gradient_norm": 0.06088317558169365,
+      "examples": [
+        "covered-market-arcade-painted-0",
+        "granite-terrace-village-photo-0",
+        "granite-terrace-village-painted-0",
+        "granite-terrace-village-photo-1"
+      ],
+      "terminal_mse_by_pass": [
+        0.03267966955900192
+      ],
+      "vram": {
+        "sampled_device_peak_bytes": 2465202176,
+        "allocated_peak_bytes": 269672960,
+        "reserved_peak_bytes": 316669952,
+        "seconds": 0.008589646779000759
+      }
+    },
+    {
+      "step": 74,
+      "loss": 0.03726021945476532,
+      "gradient_norm": 0.04399946704506874,
+      "examples": [
+        "covered-market-arcade-photo-1",
+        "brick-tram-depot-photo-0",
+        "brick-tram-depot-photo-1",
+        "granite-terrace-village-painted-1"
+      ],
+      "terminal_mse_by_pass": [
+        0.03726021945476532
+      ],
+      "vram": {
+        "sampled_device_peak_bytes": 2465202176,
+        "allocated_peak_bytes": 269672960,
+        "reserved_peak_bytes": 316669952,
+        "seconds": 0.008439927361905575
+      }
+    },
+    {
+      "step": 75,
+      "loss": 0.043049734085798264,
+      "gradient_norm": 0.02693449892103672,
+      "examples": [
+        "covered-market-arcade-painted-1",
+        "covered-market-arcade-photo-0",
+        "brick-tram-depot-painted-0",
+        "lakeside-watermill-painted-1"
+      ],
+      "terminal_mse_by_pass": [
+        0.043049734085798264
+      ],
+      "vram": {
+        "sampled_device_peak_bytes": 2465202176,
+        "allocated_peak_bytes": 268755456,
+        "reserved_peak_bytes": 316669952,
+        "seconds": 0.008191184140741825
+      }
+    },
+    {
+      "step": 76,
+      "loss": 0.03697708249092102,
+      "gradient_norm": 0.06971903890371323,
+      "examples": [
+        "lakeside-watermill-photo-0",
+        "brick-tram-depot-painted-1",
+        "lakeside-watermill-photo-1",
+        "lakeside-watermill-painted-0"
+      ],
+      "terminal_mse_by_pass": [
+        0.03697708249092102
+      ],
+      "vram": {
+        "sampled_device_peak_bytes": 2465202176,
+        "allocated_peak_bytes": 269672960,
+        "reserved_peak_bytes": 316669952,
+        "seconds": 0.007672942243516445
+      }
+    },
+    {
+      "step": 77,
+      "loss": 0.024791352450847626,
+      "gradient_norm": 0.07722314447164536,
+      "examples": [
+        "granite-terrace-village-photo-1",
+        "lakeside-watermill-photo-0",
+        "lakeside-watermill-photo-1",
+        "brick-tram-depot-photo-1"
+      ],
+      "terminal_mse_by_pass": [
+        0.024791352450847626
+      ],
+      "vram": {
+        "sampled_device_peak_bytes": 2465202176,
+        "allocated_peak_bytes": 268755456,
+        "reserved_peak_bytes": 316669952,
+        "seconds": 0.00824747420847416
+      }
+    },
+    {
+      "step": 78,
+      "loss": 0.035573214292526245,
+      "gradient_norm": 0.05117996782064438,
+      "examples": [
+        "covered-market-arcade-painted-0",
+        "covered-market-arcade-photo-1",
+        "brick-tram-depot-painted-0",
+        "granite-terrace-village-photo-0"
+      ],
+      "terminal_mse_by_pass": [
+        0.035573214292526245
+      ],
+      "vram": {
+        "sampled_device_peak_bytes": 2465202176,
+        "allocated_peak_bytes": 268755456,
+        "reserved_peak_bytes": 316669952,
+        "seconds": 0.008264906704425812
+      }
+    },
+    {
+      "step": 79,
+      "loss": 0.04590177908539772,
+      "gradient_norm": 0.05665569007396698,
+      "examples": [
+        "covered-market-arcade-photo-0",
+        "lakeside-watermill-painted-0",
+        "brick-tram-depot-photo-0",
+        "brick-tram-depot-painted-1"
+      ],
+      "terminal_mse_by_pass": [
+        0.04590177908539772
+      ],
+      "vram": {
+        "sampled_device_peak_bytes": 2465202176,
+        "allocated_peak_bytes": 269672960,
+        "reserved_peak_bytes": 316669952,
+        "seconds": 0.008487053215503693
+      }
+    },
+    {
+      "step": 80,
+      "loss": 0.04366461560130119,
+      "gradient_norm": 0.04839375615119934,
+      "examples": [
+        "lakeside-watermill-painted-1",
+        "covered-market-arcade-painted-1",
+        "granite-terrace-village-painted-1",
+        "granite-terrace-village-painted-0"
+      ],
+      "terminal_mse_by_pass": [
+        0.04366461560130119
+      ],
+      "vram": {
+        "sampled_device_peak_bytes": 2465202176,
+        "allocated_peak_bytes": 268755456,
+        "reserved_peak_bytes": 316669952,
+        "seconds": 0.008362490683794022
+      }
+    },
+    {
+      "step": 81,
+      "loss": 0.034890301525592804,
+      "gradient_norm": 0.05212665721774101,
+      "examples": [
+        "covered-market-arcade-photo-0",
+        "brick-tram-depot-photo-1",
+        "lakeside-watermill-photo-1",
+        "granite-terrace-village-painted-1"
+      ],
+      "terminal_mse_by_pass": [
+        0.034890301525592804
+      ],
+      "vram": {
+        "sampled_device_peak_bytes": 2465202176,
+        "allocated_peak_bytes": 269672960,
+        "reserved_peak_bytes": 316669952,
+        "seconds": 0.007730614393949509
+      }
+    },
+    {
+      "step": 82,
+      "loss": 0.040333088487386703,
+      "gradient_norm": 0.06207124516367912,
+      "examples": [
+        "covered-market-arcade-painted-1",
+        "covered-market-arcade-painted-0",
+        "lakeside-watermill-painted-0",
+        "lakeside-watermill-photo-0"
+      ],
+      "terminal_mse_by_pass": [
+        0.040333088487386703
+      ],
+      "vram": {
+        "sampled_device_peak_bytes": 2465202176,
+        "allocated_peak_bytes": 268755456,
+        "reserved_peak_bytes": 316669952,
+        "seconds": 0.007871370762586594
+      }
+    },
+    {
+      "step": 83,
+      "loss": 0.028504962101578712,
+      "gradient_norm": 0.09732761234045029,
+      "examples": [
+        "granite-terrace-village-photo-1",
+        "covered-market-arcade-photo-1",
+        "granite-terrace-village-photo-0",
+        "lakeside-watermill-painted-1"
+      ],
+      "terminal_mse_by_pass": [
+        0.028504962101578712
+      ],
+      "vram": {
+        "sampled_device_peak_bytes": 2465202176,
+        "allocated_peak_bytes": 269672960,
+        "reserved_peak_bytes": 316669952,
+        "seconds": 0.008518578484654427
+      }
+    },
+    {
+      "step": 84,
+      "loss": 0.04602670297026634,
+      "gradient_norm": 0.036430615931749344,
+      "examples": [
+        "brick-tram-depot-photo-0",
+        "granite-terrace-village-painted-0",
+        "brick-tram-depot-painted-0",
+        "brick-tram-depot-painted-1"
+      ],
+      "terminal_mse_by_pass": [
+        0.04602670297026634
+      ],
+      "vram": {
+        "sampled_device_peak_bytes": 2465202176,
+        "allocated_peak_bytes": 269672960,
+        "reserved_peak_bytes": 316669952,
+        "seconds": 0.007809166796505451
+      }
+    },
+    {
+      "step": 85,
+      "loss": 0.03622528538107872,
+      "gradient_norm": 0.0550914965569973,
+      "examples": [
+        "granite-terrace-village-painted-1",
+        "brick-tram-depot-painted-0",
+        "lakeside-watermill-photo-1",
+        "brick-tram-depot-photo-1"
+      ],
+      "terminal_mse_by_pass": [
+        0.03622528538107872
+      ],
+      "vram": {
+        "sampled_device_peak_bytes": 2465202176,
+        "allocated_peak_bytes": 268755456,
+        "reserved_peak_bytes": 316669952,
+        "seconds": 0.00745766144245863
+      }
+    },
+    {
+      "step": 86,
+      "loss": 0.04799649864435196,
+      "gradient_norm": 0.037098996341228485,
+      "examples": [
+        "granite-terrace-village-painted-0",
+        "covered-market-arcade-photo-1",
+        "brick-tram-depot-painted-1",
+        "covered-market-arcade-photo-0"
+      ],
+      "terminal_mse_by_pass": [
+        0.04799649864435196
+      ],
+      "vram": {
+        "sampled_device_peak_bytes": 2465202176,
+        "allocated_peak_bytes": 269672960,
+        "reserved_peak_bytes": 316669952,
+        "seconds": 0.008073591627180576
+      }
+    },
+    {
+      "step": 87,
+      "loss": 0.028879297897219658,
+      "gradient_norm": 0.05294225364923477,
+      "examples": [
+        "granite-terrace-village-photo-0",
+        "lakeside-watermill-photo-0",
+        "covered-market-arcade-painted-1",
+        "lakeside-watermill-painted-1"
+      ],
+      "terminal_mse_by_pass": [
+        0.028879297897219658
+      ],
+      "vram": {
+        "sampled_device_peak_bytes": 2465202176,
+        "allocated_peak_bytes": 268755456,
+        "reserved_peak_bytes": 316669952,
+        "seconds": 0.00874133501201868
+      }
+    },
+    {
+      "step": 88,
+      "loss": 0.03644012287259102,
+      "gradient_norm": 0.02199821174144745,
+      "examples": [
+        "brick-tram-depot-photo-0",
+        "granite-terrace-village-photo-1",
+        "covered-market-arcade-painted-0",
+        "lakeside-watermill-painted-0"
+      ],
+      "terminal_mse_by_pass": [
+        0.03644012287259102
+      ],
+      "vram": {
+        "sampled_device_peak_bytes": 2465202176,
+        "allocated_peak_bytes": 268755456,
+        "reserved_peak_bytes": 316669952,
+        "seconds": 0.008677026256918907
+      }
+    },
+    {
+      "step": 89,
+      "loss": 0.029726441949605942,
+      "gradient_norm": 0.04891697317361832,
+      "examples": [
+        "brick-tram-depot-painted-0",
+        "covered-market-arcade-painted-0",
+        "lakeside-watermill-photo-0",
+        "granite-terrace-village-photo-0"
+      ],
+      "terminal_mse_by_pass": [
+        0.029726441949605942
+      ],
+      "vram": {
+        "sampled_device_peak_bytes": 2465202176,
+        "allocated_peak_bytes": 269672960,
+        "reserved_peak_bytes": 316669952,
+        "seconds": 0.009510808624327183
+      }
+    },
+    {
+      "step": 90,
+      "loss": 0.042948827147483826,
+      "gradient_norm": 0.029668161645531654,
+      "examples": [
+        "lakeside-watermill-painted-1",
+        "granite-terrace-village-painted-0",
+        "covered-market-arcade-painted-1",
+        "brick-tram-depot-photo-1"
+      ],
+      "terminal_mse_by_pass": [
+        0.042948827147483826
+      ],
+      "vram": {
+        "sampled_device_peak_bytes": 2465202176,
+        "allocated_peak_bytes": 268755456,
+        "reserved_peak_bytes": 316669952,
+        "seconds": 0.007914038375020027
+      }
+    },
+    {
+      "step": 91,
+      "loss": 0.043502744287252426,
+      "gradient_norm": 0.024895668029785156,
+      "examples": [
+        "covered-market-arcade-photo-1",
+        "brick-tram-depot-painted-1",
+        "granite-terrace-village-painted-1",
+        "granite-terrace-village-photo-1"
+      ],
+      "terminal_mse_by_pass": [
+        0.043502744287252426
+      ],
+      "vram": {
+        "sampled_device_peak_bytes": 2465202176,
+        "allocated_peak_bytes": 269672960,
+        "reserved_peak_bytes": 316669952,
+        "seconds": 0.007954146713018417
+      }
+    },
+    {
+      "step": 92,
+      "loss": 0.03326879069209099,
+      "gradient_norm": 0.06708219647407532,
+      "examples": [
+        "brick-tram-depot-photo-0",
+        "lakeside-watermill-painted-0",
+        "lakeside-watermill-photo-1",
+        "covered-market-arcade-photo-0"
+      ],
+      "terminal_mse_by_pass": [
+        0.03326879069209099
+      ],
+      "vram": {
+        "sampled_device_peak_bytes": 2465202176,
+        "allocated_peak_bytes": 268755456,
+        "reserved_peak_bytes": 316669952,
+        "seconds": 0.008518791757524014
+      }
+    },
+    {
+      "step": 93,
+      "loss": 0.0363224595785141,
+      "gradient_norm": 0.019921602681279182,
+      "examples": [
+        "lakeside-watermill-painted-1",
+        "granite-terrace-village-photo-1",
+        "covered-market-arcade-photo-1",
+        "granite-terrace-village-painted-0"
+      ],
+      "terminal_mse_by_pass": [
+        0.0363224595785141
+      ],
+      "vram": {
+        "sampled_device_peak_bytes": 2465202176,
+        "allocated_peak_bytes": 269672960,
+        "reserved_peak_bytes": 316669952,
+        "seconds": 0.007787835784256458
+      }
+    },
+    {
+      "step": 94,
+      "loss": 0.036927834153175354,
+      "gradient_norm": 0.05295068398118019,
+      "examples": [
+        "brick-tram-depot-painted-1",
+        "brick-tram-depot-photo-1",
+        "brick-tram-depot-photo-0",
+        "lakeside-watermill-photo-0"
+      ],
+      "terminal_mse_by_pass": [
+        0.036927834153175354
+      ],
+      "vram": {
+        "sampled_device_peak_bytes": 2465202176,
+        "allocated_peak_bytes": 269672960,
+        "reserved_peak_bytes": 316669952,
+        "seconds": 0.007467393763363361
+      }
+    },
+    {
+      "step": 95,
+      "loss": 0.038939133286476135,
+      "gradient_norm": 0.06373337656259537,
+      "examples": [
+        "granite-terrace-village-photo-0",
+        "granite-terrace-village-painted-1",
+        "brick-tram-depot-painted-0",
+        "covered-market-arcade-painted-1"
+      ],
+      "terminal_mse_by_pass": [
+        0.038939133286476135
+      ],
+      "vram": {
+        "sampled_device_peak_bytes": 2465202176,
+        "allocated_peak_bytes": 268755456,
+        "reserved_peak_bytes": 316669952,
+        "seconds": 0.007882235571742058
+      }
+    },
+    {
+      "step": 96,
+      "loss": 0.037144072353839874,
+      "gradient_norm": 0.044726092368364334,
+      "examples": [
+        "covered-market-arcade-painted-0",
+        "covered-market-arcade-photo-0",
+        "lakeside-watermill-photo-1",
+        "lakeside-watermill-painted-0"
+      ],
+      "terminal_mse_by_pass": [
+        0.037144072353839874
+      ],
+      "vram": {
+        "sampled_device_peak_bytes": 2465202176,
+        "allocated_peak_bytes": 269672960,
+        "reserved_peak_bytes": 316669952,
+        "seconds": 0.008498381823301315
+      }
+    },
+    {
+      "step": 97,
+      "loss": 0.03718354180455208,
+      "gradient_norm": 0.020989276468753815,
+      "examples": [
+        "lakeside-watermill-photo-0",
+        "brick-tram-depot-painted-1",
+        "brick-tram-depot-photo-0",
+        "covered-market-arcade-painted-0"
+      ],
+      "terminal_mse_by_pass": [
+        0.03718354180455208
+      ],
+      "vram": {
+        "sampled_device_peak_bytes": 2465202176,
+        "allocated_peak_bytes": 268755456,
+        "reserved_peak_bytes": 316669952,
+        "seconds": 0.008373835124075413
+      }
+    },
+    {
+      "step": 98,
+      "loss": 0.03529878333210945,
+      "gradient_norm": 0.052955206483602524,
+      "examples": [
+        "lakeside-watermill-painted-1",
+        "granite-terrace-village-painted-1",
+        "granite-terrace-village-photo-0",
+        "lakeside-watermill-painted-0"
+      ],
+      "terminal_mse_by_pass": [
+        0.03529878333210945
+      ],
+      "vram": {
+        "sampled_device_peak_bytes": 2465202176,
+        "allocated_peak_bytes": 268755456,
+        "reserved_peak_bytes": 316669952,
+        "seconds": 0.0075899939984083176
+      }
+    },
+    {
+      "step": 99,
+      "loss": 0.0379960760474205,
+      "gradient_norm": 0.048948198556900024,
+      "examples": [
+        "lakeside-watermill-photo-1",
+        "covered-market-arcade-photo-1",
+        "covered-market-arcade-painted-1",
+        "brick-tram-depot-painted-0"
+      ],
+      "terminal_mse_by_pass": [
+        0.0379960760474205
+      ],
+      "vram": {
+        "sampled_device_peak_bytes": 2465202176,
+        "allocated_peak_bytes": 269672960,
+        "reserved_peak_bytes": 316669952,
+        "seconds": 0.007455364800989628
+      }
+    },
+    {
+      "step": 100,
+      "loss": 0.038690969347953796,
+      "gradient_norm": 0.04738447442650795,
+      "examples": [
+        "brick-tram-depot-photo-1",
+        "granite-terrace-village-photo-1",
+        "covered-market-arcade-photo-0",
+        "granite-terrace-village-painted-0"
+      ],
+      "terminal_mse_by_pass": [
+        0.038690969347953796
+      ],
+      "vram": {
+        "sampled_device_peak_bytes": 2465202176,
+        "allocated_peak_bytes": 268755456,
+        "reserved_peak_bytes": 316669952,
+        "seconds": 0.008583166636526585
+      }
+    }
+  ],
+  "batch_size": 4,
+  "learning_rate": 0.0003,
+  "seed": 378130,
+  "first_pass_weight": null,
+  "optimizer_seconds": 1.261398778297007,
+  "mean_last_ten_sample_mse": 0.03752744048833847
+}
