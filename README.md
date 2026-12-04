@@ -64,6 +64,24 @@ The original timing adds the matched panorama, DA2 and lift, and 97-frame render
 
 [Original 12-step tour](submission/experiments/fast_gen/results/error-roi/demo/ghibli-tea-valley/karras12-forward.mp4) · [Wider six-step tour](docs/media/wider-motion/tea-terraces-distilled6-wide.mp4) · [Full FastGen research log](submission/experiments/fast_gen/RESEARCH.md)
 
+![Per-scene times for the 12-step flat and six-step wider runs](docs/media/scenegen/fastgen-timing.png)
+
+<details>
+<summary>Additional FastGen evidence</summary>
+
+**Original canvas.** The staged comparison shows timing, forward calls, and return-view depth for the submitted 25 steps, Karras 12, and the learned six-step crop.
+
+![The original-canvas sampling study](docs/media/wider-motion/flat-fastgen.png)
+
+**Wider canvas.** The plots compare untrained Karras, a transferred masked Euler adapter, and the 30-step endpoint-distilled adapter. The same 30-step scene supplies the reference for their RGB and depth errors.
+
+![Wider-motion fidelity](submission/experiments/fast_gen/results/wider-motion/fidelity.png)
+![Wider-motion timing and coverage](submission/experiments/fast_gen/results/wider-motion/coverage-and-speed.png)
+
+**LCM comparison.** The team LCM-LoRA reached 16.64 dB mean editable-region PSNR and 44.55% mean front-view depth AbsRel in the three-scene study. The render and training records preserve this comparison alongside the chosen Euler endpoint student. [LCM comparison figures](submission/experiments/fast_gen/results/wider-motion/lcm/fidelity.png) · [Ablation record](submission/experiments/fast_gen/RESEARCH.md#wider-motion-lcm-lora-재현)
+
+</details>
+
 ## Experiments and reproduction
 
 Use the [KCLOUD setup](submission/README.md#reproduce-on-kcloud) to install dependencies and verify SDXL Base 1.0 and Depth Anything V2 Metric Outdoor Small. From the `submission` directory, run the 30-step wider pipeline for all three scenes.
