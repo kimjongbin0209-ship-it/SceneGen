@@ -1,0 +1,5 @@
+2026-12-04T07:42:43Z waiting for the 30-step teacher cache
+2026-12-04T07:42:43Z training through optimizer update 1
+train-vjp.sh: line 21: 1305761 Killed                  "$python" -u "$bootstrap" "$study/train_wider_six.py" --sdxl "$runtime/model-cache/SDXL" --cache "$check/teacher" --settings "$submission/inputs/unified-scene.json" --manifest "$study/distillation_inputs.json" --output "$check/training" --stop-after "$steps"
+2026-12-04T07:43:59Z FAILED at line 24
+[7866482.053096] Out of memory: Killed process 1305761 (python) total-vm:51925452kB, anon-rss:1464980kB, file-rss:80128kB, shmem-rss:24612496kB, UID:0 pgtables:54672kB oom_score_adj:0

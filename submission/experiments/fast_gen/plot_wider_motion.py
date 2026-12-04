@@ -118,7 +118,7 @@ def training_figure(report, output):
     fig, ax = plt.subplots(2, 2, figsize=(12, 7), layout="constrained")
     fig.suptitle("Wider-motion 30→6 attention LoRA training", fontweight="bold")
     for i, (field, title) in enumerate((("terminal_mse", "Masked endpoint MSE"), ("rgb_loss", "Multi-scale RGB loss"))):
-        ax[0, i].plot(labels, [row[field] for row in steps], color=COLORS["karras6"], label="Training batches")
+        ax[0, i].plot(labels, [row[field] for row in steps], color=COLORS["karras6"], marker=".", markersize=3, label="Training batches")
         ax[0, i].plot(list(development), [row["mean_" + field] for row in development.values()], "-o",
                       color=COLORS["distilled6"], label="Development scenes")
         ax[0, i].set_title(title, loc="left", fontweight="semibold")
@@ -134,14 +134,16 @@ def training_figure(report, output):
     memory = ax[1, 1]
     timing = memory.twinx()
     memory.plot(labels, [row["vram"]["sampled_device_peak_bytes"] / 2**30 for row in steps],
-                color=COLORS["native"])
+                color=COLORS["native"], marker="o", markersize=4)
     memory.axhline(20_000_000_000 / 2**30, color="#8A4444", linestyle="--", linewidth=1)
-    timing.plot(labels, [row["seconds"] for row in steps], color=COLORS["masked6"])
+    timing.plot(labels, [row["seconds"] for row in steps], color=COLORS["masked6"], marker="x", markersize=5)
     memory.set_title("Device memory and wall time per update", loc="left", fontweight="semibold")
     memory.set_ylabel("Peak VRAM (GiB)", color=COLORS["native"])
     timing.set_ylabel("Seconds", color=COLORS["masked6"])
     for panel in ax.flat:
         panel.set_xlabel("Optimizer update")
+        panel.set_xlim(-.25, max(labels) + .25)
+        panel.xaxis.set_major_locator(MaxNLocator(nbins=6, integer=True))
         panel.grid(alpha=.25)
     save(fig, output / "distillation-training.png")
 

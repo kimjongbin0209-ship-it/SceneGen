@@ -1,0 +1,1040 @@
+{
+  "config": {
+    "teacher_cache_report_sha256": "bedb176492f2c27b6f1ba008056cbe39c0bd86ca1c1d62543546ffc4594adf55",
+    "manifest_sha256": "8f255c98c001e25f0291236a55f5d911486b2efa3055f663c608600bfc954ee5",
+    "student_schedule": {
+      "start_sigma": 11.476850509643555,
+      "terminal_sigma": 0.0,
+      "last_denoise_sigma": 0.04131447896361351,
+      "start_timestep": 958.0,
+      "active_sigmas": [
+        11.476850509643555,
+        5.057287693023682,
+        1.9987214803695679,
+        0.685212254524231,
+        0.19352157413959503,
+        0.04131447896361351,
+        0.0
+      ],
+      "active_timesteps": [
+        958.0,
+        797.6807250976562,
+        562.1017456054688,
+        245.90635681152344,
+        37.99884796142578,
+        1.0
+      ]
+    },
+    "rank": 4,
+    "seed": 378130,
+    "teacher_updates": 30,
+    "student_updates": 6,
+    "tiles_per_update": 3,
+    "updates": 25,
+    "accumulation": 4,
+    "learning_rate": 0.0001,
+    "rgb_gradient_ratio": 0.25,
+    "rgb_pooling": [
+      4,
+      16
+    ],
+    "rgb_backward": "checkpointed native VAE tiles with alternate model residency"
+  },
+  "updates": [
+    {
+      "terminal_mse": 0.07959271967411041,
+      "rgb_loss": 0.04705834109336138,
+      "weighted_loss": 0.1008381223065182,
+      "loss_gradients": {
+        "terminal_norm": 0.4622546136379242,
+        "rgb_norm": 0.29100900888442993,
+        "weighted_rgb_norm": 0.13138167261658618,
+        "cosine": 0.4912294875960881
+      },
+      "preclip_gradient_norm": 0.5390797257423401,
+      "loss_scale": 64.0,
+      "first_parameter_change_norm": 0.16283828020095825,
+      "step": 1,
+      "examples": [
+        "oxford-courtyard-photo-2",
+        "amusement-park-photo-3",
+        "arles-plaza-photo-2",
+        "oxford-courtyard-photo-3"
+      ],
+      "seconds": 133.8036257736385,
+      "vram": {
+        "sampled_device_peak_bytes": 19310772224,
+        "allocated_peak_bytes": 14781245952,
+        "reserved_peak_bytes": 17131634688,
+        "seconds": 133.8036257736385
+      }
+    },
+    {
+      "terminal_mse": 0.11282730475068092,
+      "rgb_loss": 0.05457859206944704,
+      "weighted_loss": 0.1374678708370388,
+      "preclip_gradient_norm": 0.9003087878227234,
+      "loss_scale": 64.0,
+      "step": 2,
+      "examples": [
+        "provence-field-painted-1",
+        "arles-plaza-photo-3",
+        "provence-field-painted-2",
+        "arles-plaza-photo-1"
+      ],
+      "seconds": 103.5070670787245,
+      "vram": {
+        "sampled_device_peak_bytes": 18882953216,
+        "allocated_peak_bytes": 14780115456,
+        "reserved_peak_bytes": 16714301440,
+        "seconds": 103.5070670787245
+      }
+    },
+    {
+      "terminal_mse": 0.06743309460580349,
+      "rgb_loss": 0.036753193475306034,
+      "weighted_loss": 0.0840260380727336,
+      "preclip_gradient_norm": 0.45138686895370483,
+      "loss_scale": 64.0,
+      "step": 3,
+      "examples": [
+        "oxford-courtyard-painted-2",
+        "provence-field-photo-0",
+        "amusement-park-photo-2",
+        "arles-plaza-photo-0"
+      ],
+      "seconds": 96.29347649030387,
+      "vram": {
+        "sampled_device_peak_bytes": 19447087104,
+        "allocated_peak_bytes": 14780115456,
+        "reserved_peak_bytes": 17267949568,
+        "seconds": 96.29347649030387
+      }
+    },
+    {
+      "terminal_mse": 0.06230039708316326,
+      "rgb_loss": 0.033017583191394806,
+      "weighted_loss": 0.07720682668845932,
+      "preclip_gradient_norm": 0.5699028968811035,
+      "loss_scale": 64.0,
+      "step": 4,
+      "examples": [
+        "amusement-park-photo-1",
+        "provence-field-painted-3",
+        "oxford-courtyard-painted-3",
+        "amusement-park-painted-2"
+      ],
+      "seconds": 94.8581000957638,
+      "vram": {
+        "sampled_device_peak_bytes": 19451281408,
+        "allocated_peak_bytes": 14780115456,
+        "reserved_peak_bytes": 17272143872,
+        "seconds": 94.8581000957638
+      }
+    },
+    {
+      "terminal_mse": 0.06869758386164904,
+      "rgb_loss": 0.041402955539524555,
+      "weighted_loss": 0.08738975277733077,
+      "preclip_gradient_norm": 0.5721922516822815,
+      "loss_scale": 64.0,
+      "step": 5,
+      "examples": [
+        "amusement-park-photo-0",
+        "provence-field-photo-2",
+        "amusement-park-painted-1",
+        "provence-field-photo-1"
+      ],
+      "seconds": 95.63834130577743,
+      "vram": {
+        "sampled_device_peak_bytes": 19449184256,
+        "allocated_peak_bytes": 14780115456,
+        "reserved_peak_bytes": 17270046720,
+        "seconds": 95.63834130577743
+      }
+    },
+    {
+      "terminal_mse": 0.055385430343449116,
+      "rgb_loss": 0.03251961525529623,
+      "weighted_loss": 0.07006704264633637,
+      "preclip_gradient_norm": 0.290630578994751,
+      "loss_scale": 64.0,
+      "step": 6,
+      "examples": [
+        "oxford-courtyard-painted-0",
+        "amusement-park-painted-3",
+        "arles-plaza-painted-2",
+        "arles-plaza-painted-0"
+      ],
+      "seconds": 97.96062962710857,
+      "vram": {
+        "sampled_device_peak_bytes": 19449184256,
+        "allocated_peak_bytes": 14780115456,
+        "reserved_peak_bytes": 17270046720,
+        "seconds": 97.96062962710857
+      }
+    },
+    {
+      "terminal_mse": 0.05644289776682854,
+      "rgb_loss": 0.036874582059681416,
+      "weighted_loss": 0.0730906444692768,
+      "preclip_gradient_norm": 0.3131740093231201,
+      "loss_scale": 64.0,
+      "step": 7,
+      "examples": [
+        "provence-field-painted-0",
+        "arles-plaza-painted-1",
+        "oxford-courtyard-photo-1",
+        "oxford-courtyard-photo-0"
+      ],
+      "seconds": 96.81460955366492,
+      "vram": {
+        "sampled_device_peak_bytes": 19449184256,
+        "allocated_peak_bytes": 14780115456,
+        "reserved_peak_bytes": 17270046720,
+        "seconds": 96.81460955366492
+      }
+    },
+    {
+      "terminal_mse": 0.0462059723213315,
+      "rgb_loss": 0.030487685929983854,
+      "weighted_loss": 0.059970230641187075,
+      "preclip_gradient_norm": 0.3276408016681671,
+      "loss_scale": 64.0,
+      "step": 8,
+      "examples": [
+        "provence-field-photo-3",
+        "amusement-park-painted-0",
+        "arles-plaza-painted-3",
+        "oxford-courtyard-painted-1"
+      ],
+      "seconds": 97.54938032105565,
+      "vram": {
+        "sampled_device_peak_bytes": 19449184256,
+        "allocated_peak_bytes": 14780115456,
+        "reserved_peak_bytes": 17270046720,
+        "seconds": 97.54938032105565
+      }
+    },
+    {
+      "terminal_mse": 0.05214083194732666,
+      "rgb_loss": 0.032882217317819595,
+      "weighted_loss": 0.06698614799825652,
+      "preclip_gradient_norm": 0.314175009727478,
+      "loss_scale": 64.0,
+      "step": 9,
+      "examples": [
+        "oxford-courtyard-photo-1",
+        "provence-field-painted-1",
+        "amusement-park-painted-3",
+        "arles-plaza-painted-3"
+      ],
+      "seconds": 99.23853166028857,
+      "vram": {
+        "sampled_device_peak_bytes": 19449184256,
+        "allocated_peak_bytes": 14780115456,
+        "reserved_peak_bytes": 17270046720,
+        "seconds": 99.23853166028857
+      }
+    },
+    {
+      "terminal_mse": 0.04237132240086794,
+      "rgb_loss": 0.029984583146870136,
+      "weighted_loss": 0.05590844519183757,
+      "loss_gradients": {
+        "terminal_norm": 0.18058528006076813,
+        "rgb_norm": 0.20878112316131592,
+        "weighted_rgb_norm": 0.09425829556567647,
+        "cosine": 0.614139283243559
+      },
+      "preclip_gradient_norm": 0.24980595707893372,
+      "loss_scale": 64.0,
+      "step": 10,
+      "examples": [
+        "oxford-courtyard-photo-0",
+        "arles-plaza-painted-0",
+        "oxford-courtyard-painted-2",
+        "arles-plaza-painted-2"
+      ],
+      "seconds": 131.9400773337111,
+      "vram": {
+        "sampled_device_peak_bytes": 19472252928,
+        "allocated_peak_bytes": 14804912640,
+        "reserved_peak_bytes": 17293115392,
+        "seconds": 131.9400773337111
+      }
+    },
+    {
+      "terminal_mse": 0.05269403196871281,
+      "rgb_loss": 0.03886812552809715,
+      "weighted_loss": 0.0702418026130946,
+      "preclip_gradient_norm": 0.30422213673591614,
+      "loss_scale": 64.0,
+      "step": 11,
+      "examples": [
+        "oxford-courtyard-photo-2",
+        "provence-field-painted-2",
+        "provence-field-photo-1",
+        "arles-plaza-photo-2"
+      ],
+      "seconds": 99.67860853485763,
+      "vram": {
+        "sampled_device_peak_bytes": 18882953216,
+        "allocated_peak_bytes": 14780115456,
+        "reserved_peak_bytes": 16714301440,
+        "seconds": 99.67860853485763
+      }
+    },
+    {
+      "terminal_mse": 0.04287282098084688,
+      "rgb_loss": 0.02668242948129773,
+      "weighted_loss": 0.05491912232445648,
+      "preclip_gradient_norm": 0.26219096779823303,
+      "loss_scale": 64.0,
+      "step": 12,
+      "examples": [
+        "amusement-park-painted-1",
+        "arles-plaza-painted-1",
+        "provence-field-painted-0",
+        "provence-field-painted-3"
+      ],
+      "seconds": 96.35868121590465,
+      "vram": {
+        "sampled_device_peak_bytes": 19447087104,
+        "allocated_peak_bytes": 14780115456,
+        "reserved_peak_bytes": 17267949568,
+        "seconds": 96.35868121590465
+      }
+    },
+    {
+      "terminal_mse": 0.06006663478910923,
+      "rgb_loss": 0.038265717681497335,
+      "weighted_loss": 0.0773424367037701,
+      "preclip_gradient_norm": 0.6903012990951538,
+      "loss_scale": 64.0,
+      "step": 13,
+      "examples": [
+        "arles-plaza-photo-0",
+        "oxford-courtyard-photo-3",
+        "amusement-park-photo-2",
+        "amusement-park-painted-0"
+      ],
+      "seconds": 95.67242138646543,
+      "vram": {
+        "sampled_device_peak_bytes": 19451281408,
+        "allocated_peak_bytes": 14780115456,
+        "reserved_peak_bytes": 17272143872,
+        "seconds": 95.67242138646543
+      }
+    },
+    {
+      "terminal_mse": 0.07491568475961685,
+      "rgb_loss": 0.05038071749731898,
+      "weighted_loss": 0.09766103878764339,
+      "preclip_gradient_norm": 0.6343780755996704,
+      "loss_scale": 64.0,
+      "step": 14,
+      "examples": [
+        "amusement-park-photo-1",
+        "provence-field-photo-3",
+        "arles-plaza-photo-3",
+        "arles-plaza-photo-1"
+      ],
+      "seconds": 97.15986660961062,
+      "vram": {
+        "sampled_device_peak_bytes": 19449184256,
+        "allocated_peak_bytes": 14780115456,
+        "reserved_peak_bytes": 17270046720,
+        "seconds": 97.15986660961062
+      }
+    },
+    {
+      "terminal_mse": 0.03883747011423111,
+      "rgb_loss": 0.028247904498130083,
+      "weighted_loss": 0.05159053557809718,
+      "preclip_gradient_norm": 0.20093724131584167,
+      "loss_scale": 64.0,
+      "step": 15,
+      "examples": [
+        "amusement-park-painted-2",
+        "amusement-park-photo-3",
+        "provence-field-photo-0",
+        "oxford-courtyard-painted-1"
+      ],
+      "seconds": 95.62177618499845,
+      "vram": {
+        "sampled_device_peak_bytes": 19449184256,
+        "allocated_peak_bytes": 14780115456,
+        "reserved_peak_bytes": 17270046720,
+        "seconds": 95.62177618499845
+      }
+    },
+    {
+      "terminal_mse": 0.05587063729763031,
+      "rgb_loss": 0.03343621036037803,
+      "weighted_loss": 0.07096606427408887,
+      "preclip_gradient_norm": 0.20589138567447662,
+      "loss_scale": 64.0,
+      "step": 16,
+      "examples": [
+        "provence-field-photo-2",
+        "oxford-courtyard-painted-0",
+        "amusement-park-photo-0",
+        "oxford-courtyard-painted-3"
+      ],
+      "seconds": 93.11515337508172,
+      "vram": {
+        "sampled_device_peak_bytes": 19449184256,
+        "allocated_peak_bytes": 14780115456,
+        "reserved_peak_bytes": 17270046720,
+        "seconds": 93.11515337508172
+      }
+    },
+    {
+      "terminal_mse": 0.04071920504793525,
+      "rgb_loss": 0.029192812740802765,
+      "weighted_loss": 0.05389886770158399,
+      "preclip_gradient_norm": 0.24503758549690247,
+      "loss_scale": 64.0,
+      "step": 17,
+      "examples": [
+        "amusement-park-painted-3",
+        "amusement-park-painted-0",
+        "oxford-courtyard-photo-1",
+        "arles-plaza-painted-3"
+      ],
+      "seconds": 94.51262144744396,
+      "vram": {
+        "sampled_device_peak_bytes": 19449184256,
+        "allocated_peak_bytes": 14780115456,
+        "reserved_peak_bytes": 17270046720,
+        "seconds": 94.51262144744396
+      }
+    },
+    {
+      "terminal_mse": 0.03869305457919836,
+      "rgb_loss": 0.0259167505428195,
+      "weighted_loss": 0.050393675285599536,
+      "preclip_gradient_norm": 0.1715492159128189,
+      "loss_scale": 64.0,
+      "step": 18,
+      "examples": [
+        "arles-plaza-painted-0",
+        "provence-field-painted-3",
+        "provence-field-photo-3",
+        "oxford-courtyard-painted-0"
+      ],
+      "seconds": 97.90462268143892,
+      "vram": {
+        "sampled_device_peak_bytes": 19449184256,
+        "allocated_peak_bytes": 14780115456,
+        "reserved_peak_bytes": 17270046720,
+        "seconds": 97.90462268143892
+      }
+    },
+    {
+      "terminal_mse": 0.04224147368222475,
+      "rgb_loss": 0.027883119881153107,
+      "weighted_loss": 0.054829850041423725,
+      "preclip_gradient_norm": 0.3165872395038605,
+      "loss_scale": 64.0,
+      "step": 19,
+      "examples": [
+        "provence-field-painted-0",
+        "amusement-park-photo-2",
+        "amusement-park-painted-1",
+        "oxford-courtyard-painted-3"
+      ],
+      "seconds": 96.46908217668533,
+      "vram": {
+        "sampled_device_peak_bytes": 19449184256,
+        "allocated_peak_bytes": 14780115456,
+        "reserved_peak_bytes": 17270046720,
+        "seconds": 96.46908217668533
+      }
+    },
+    {
+      "terminal_mse": 0.036082630045711994,
+      "rgb_loss": 0.025945841800421476,
+      "weighted_loss": 0.04779638456572574,
+      "preclip_gradient_norm": 0.1729045957326889,
+      "loss_scale": 64.0,
+      "step": 20,
+      "examples": [
+        "amusement-park-photo-3",
+        "provence-field-photo-0",
+        "amusement-park-photo-1",
+        "arles-plaza-painted-2"
+      ],
+      "seconds": 97.8301893575117,
+      "vram": {
+        "sampled_device_peak_bytes": 19449184256,
+        "allocated_peak_bytes": 14780115456,
+        "reserved_peak_bytes": 17270046720,
+        "seconds": 97.8301893575117
+      }
+    },
+    {
+      "terminal_mse": 0.03441488975659013,
+      "rgb_loss": 0.026047980412840843,
+      "weighted_loss": 0.0461747567381728,
+      "preclip_gradient_norm": 0.23013247549533844,
+      "loss_scale": 64.0,
+      "step": 21,
+      "examples": [
+        "arles-plaza-painted-1",
+        "provence-field-photo-1",
+        "oxford-courtyard-photo-2",
+        "oxford-courtyard-photo-0"
+      ],
+      "seconds": 99.27753348462284,
+      "vram": {
+        "sampled_device_peak_bytes": 19449184256,
+        "allocated_peak_bytes": 14780115456,
+        "reserved_peak_bytes": 17270046720,
+        "seconds": 99.27753348462284
+      }
+    },
+    {
+      "terminal_mse": 0.055422413162887096,
+      "rgb_loss": 0.032483301125466824,
+      "weighted_loss": 0.07008763074612324,
+      "preclip_gradient_norm": 0.3710278868675232,
+      "loss_scale": 64.0,
+      "step": 22,
+      "examples": [
+        "provence-field-painted-2",
+        "provence-field-painted-1",
+        "arles-plaza-photo-0",
+        "arles-plaza-photo-2"
+      ],
+      "seconds": 98.75272741820663,
+      "vram": {
+        "sampled_device_peak_bytes": 19449184256,
+        "allocated_peak_bytes": 14780115456,
+        "reserved_peak_bytes": 17270046720,
+        "seconds": 98.75272741820663
+      }
+    },
+    {
+      "terminal_mse": 0.06550904829055071,
+      "rgb_loss": 0.041388485580682755,
+      "weighted_loss": 0.08419468446209982,
+      "preclip_gradient_norm": 0.2705637216567993,
+      "loss_scale": 64.0,
+      "step": 23,
+      "examples": [
+        "oxford-courtyard-painted-1",
+        "arles-plaza-photo-3",
+        "oxford-courtyard-painted-2",
+        "amusement-park-photo-0"
+      ],
+      "seconds": 96.35505406558514,
+      "vram": {
+        "sampled_device_peak_bytes": 19449184256,
+        "allocated_peak_bytes": 14780115456,
+        "reserved_peak_bytes": 17270046720,
+        "seconds": 96.35505406558514
+      }
+    },
+    {
+      "terminal_mse": 0.04904791060835123,
+      "rgb_loss": 0.03282745974138379,
+      "weighted_loss": 0.0638685052872241,
+      "preclip_gradient_norm": 0.34711167216300964,
+      "loss_scale": 64.0,
+      "step": 24,
+      "examples": [
+        "oxford-courtyard-photo-3",
+        "amusement-park-painted-2",
+        "provence-field-photo-2",
+        "arles-plaza-photo-1"
+      ],
+      "seconds": 94.17591349221766,
+      "vram": {
+        "sampled_device_peak_bytes": 19449184256,
+        "allocated_peak_bytes": 14780115456,
+        "reserved_peak_bytes": 17270046720,
+        "seconds": 94.17591349221766
+      }
+    },
+    {
+      "terminal_mse": 0.046897019259631634,
+      "rgb_loss": 0.03183417161926627,
+      "weighted_loss": 0.06126917471191748,
+      "preclip_gradient_norm": 0.19080327451229095,
+      "loss_scale": 64.0,
+      "step": 25,
+      "examples": [
+        "provence-field-photo-2",
+        "arles-plaza-painted-3",
+        "amusement-park-photo-0",
+        "provence-field-photo-3"
+      ],
+      "seconds": 96.95982705429196,
+      "vram": {
+        "sampled_device_peak_bytes": 19449184256,
+        "allocated_peak_bytes": 14780115456,
+        "reserved_peak_bytes": 17270046720,
+        "seconds": 96.95982705429196
+      }
+    }
+  ],
+  "dev": {
+    "10": {
+      "mean_terminal_mse": 0.06014245096594095,
+      "mean_rgb_loss": 0.03714931453578174,
+      "examples": [
+        {
+          "id": "paris-boulevard-photo-0",
+          "terminal_mse": 0.07551412284374237,
+          "rgb_loss": 0.05119332671165466
+        },
+        {
+          "id": "paris-boulevard-photo-1",
+          "terminal_mse": 0.07638514041900635,
+          "rgb_loss": 0.0486612543463707
+        },
+        {
+          "id": "paris-boulevard-painted-0",
+          "terminal_mse": 0.07003618776798248,
+          "rgb_loss": 0.04156849533319473
+        },
+        {
+          "id": "paris-boulevard-painted-1",
+          "terminal_mse": 0.05459069460630417,
+          "rgb_loss": 0.03243393078446388
+        },
+        {
+          "id": "times-square-photo-0",
+          "terminal_mse": 0.05387703329324722,
+          "rgb_loss": 0.03475687652826309
+        },
+        {
+          "id": "times-square-photo-1",
+          "terminal_mse": 0.05444313958287239,
+          "rgb_loss": 0.03290793299674988
+        },
+        {
+          "id": "times-square-painted-0",
+          "terminal_mse": 0.046048134565353394,
+          "rgb_loss": 0.02305772714316845
+        },
+        {
+          "id": "times-square-painted-1",
+          "terminal_mse": 0.05024515464901924,
+          "rgb_loss": 0.032614972442388535
+        }
+      ]
+    },
+    "25": {
+      "mean_terminal_mse": 0.056257765740156174,
+      "mean_rgb_loss": 0.03392384550534189,
+      "examples": [
+        {
+          "id": "paris-boulevard-photo-0",
+          "terminal_mse": 0.07469554245471954,
+          "rgb_loss": 0.04231501370668411
+        },
+        {
+          "id": "paris-boulevard-photo-1",
+          "terminal_mse": 0.06305626779794693,
+          "rgb_loss": 0.04183744639158249
+        },
+        {
+          "id": "paris-boulevard-painted-0",
+          "terminal_mse": 0.06708728522062302,
+          "rgb_loss": 0.041026484221220016
+        },
+        {
+          "id": "paris-boulevard-painted-1",
+          "terminal_mse": 0.05034027248620987,
+          "rgb_loss": 0.03045315481722355
+        },
+        {
+          "id": "times-square-photo-0",
+          "terminal_mse": 0.05115990713238716,
+          "rgb_loss": 0.032020874321460724
+        },
+        {
+          "id": "times-square-photo-1",
+          "terminal_mse": 0.06245197728276253,
+          "rgb_loss": 0.03587885573506355
+        },
+        {
+          "id": "times-square-painted-0",
+          "terminal_mse": 0.039575885981321335,
+          "rgb_loss": 0.021271683275699615
+        },
+        {
+          "id": "times-square-painted-1",
+          "terminal_mse": 0.04169498756527901,
+          "rgb_loss": 0.02658725157380104
+        }
+      ]
+    }
+  },
+  "calibration": {
+    "rgb_weight": 0.451469434297694,
+    "rgb_targets_sha256": "ad3d60f02563c0898f6300c057f67de5e54e3e61e019b30958f131cc292de89c",
+    "calibration_rows": [
+      {
+        "id": "amusement-park-photo-0",
+        "terminal_mse": 0.12948071956634521,
+        "rgb_loss": 0.0655791386961937,
+        "mse_norm": 1.0034180879592896,
+        "rgb_norm": 0.5099923610687256
+      },
+      {
+        "id": "amusement-park-painted-0",
+        "terminal_mse": 0.07953082025051117,
+        "rgb_loss": 0.038739487528800964,
+        "mse_norm": 0.6233955025672913,
+        "rgb_norm": 0.43161389231681824
+      },
+      {
+        "id": "arles-plaza-photo-0",
+        "terminal_mse": 0.08078743517398834,
+        "rgb_loss": 0.035029999911785126,
+        "mse_norm": 0.8065047264099121,
+        "rgb_norm": 0.33147794008255005
+      },
+      {
+        "id": "arles-plaza-painted-0",
+        "terminal_mse": 0.07065175473690033,
+        "rgb_loss": 0.04122976213693619,
+        "mse_norm": 0.6233040690422058,
+        "rgb_norm": 0.47595566511154175
+      },
+      {
+        "id": "oxford-courtyard-photo-0",
+        "terminal_mse": 0.04750245437026024,
+        "rgb_loss": 0.025676492601633072,
+        "mse_norm": 0.4578147232532501,
+        "rgb_norm": 0.358832985162735
+      },
+      {
+        "id": "oxford-courtyard-painted-0",
+        "terminal_mse": 0.0856897309422493,
+        "rgb_loss": 0.03489222750067711,
+        "mse_norm": 1.1401890516281128,
+        "rgb_norm": 0.7132804989814758
+      },
+      {
+        "id": "provence-field-photo-0",
+        "terminal_mse": 0.054634615778923035,
+        "rgb_loss": 0.03345201537013054,
+        "mse_norm": 0.49965065717697144,
+        "rgb_norm": 0.2996160089969635
+      },
+      {
+        "id": "provence-field-painted-0",
+        "terminal_mse": 0.08850915729999542,
+        "rgb_loss": 0.04460000991821289,
+        "mse_norm": 0.8040549159049988,
+        "rgb_norm": 0.3330475687980652
+      }
+    ],
+    "vae_parity": {
+      "tiled_float_max_abs": 0.0,
+      "teacher_uint8_max_abs": 0,
+      "teacher_uint8_differing_pixels": 0,
+      "teacher_float_to_native_uint8_max_abs": 0.990386962890625,
+      "protected_core_equal": true
+    },
+    "initial_dev": {
+      "mean_terminal_mse": 0.08825202193111181,
+      "mean_rgb_loss": 0.04195190500468016,
+      "examples": [
+        {
+          "id": "paris-boulevard-photo-0",
+          "terminal_mse": 0.09621214121580124,
+          "rgb_loss": 0.048646681010723114
+        },
+        {
+          "id": "paris-boulevard-photo-1",
+          "terminal_mse": 0.08952058106660843,
+          "rgb_loss": 0.04267864674329758
+        },
+        {
+          "id": "paris-boulevard-painted-0",
+          "terminal_mse": 0.10116802155971527,
+          "rgb_loss": 0.05029416084289551
+        },
+        {
+          "id": "paris-boulevard-painted-1",
+          "terminal_mse": 0.06655298918485641,
+          "rgb_loss": 0.031048625707626343
+        },
+        {
+          "id": "times-square-photo-0",
+          "terminal_mse": 0.1014016643166542,
+          "rgb_loss": 0.04874783009290695
+        },
+        {
+          "id": "times-square-photo-1",
+          "terminal_mse": 0.0813286080956459,
+          "rgb_loss": 0.047081101685762405
+        },
+        {
+          "id": "times-square-painted-0",
+          "terminal_mse": 0.08299943059682846,
+          "rgb_loss": 0.031450510025024414
+        },
+        {
+          "id": "times-square-painted-1",
+          "terminal_mse": 0.08683273941278458,
+          "rgb_loss": 0.03566768392920494
+        }
+      ]
+    },
+    "preparation_memory": {
+      "gpu": "GRID A100D-20C",
+      "visible_devices": 1,
+      "nvidia_smi_start": "GRID A100D-20C, 20480, 415, 550.90.07",
+      "device_total_bytes": 21470511104,
+      "budget_bytes": 20000000000,
+      "allocator_limit_bytes": 17400776704,
+      "device_used_at_start_bytes": 2062352384,
+      "device_used_peak_bytes": 19434504192,
+      "sample_count": 4447,
+      "sample_interval_s": 0.075,
+      "torch_version": "2.6.0+cu124",
+      "cuda_version": "12.4",
+      "stages": {
+        "load_training_models": {
+          "sampled_device_peak_bytes": 7951351808,
+          "allocated_peak_bytes": 5618940416,
+          "reserved_peak_bytes": 5809111040,
+          "seconds": 2.6905653178691864
+        },
+        "rgb_targets": {
+          "sampled_device_peak_bytes": 15460401152,
+          "allocated_peak_bytes": 9710876160,
+          "reserved_peak_bytes": 13304332288,
+          "seconds": 30.19836536515504
+        },
+        "gradient_calibration": {
+          "sampled_device_peak_bytes": 19434504192,
+          "allocated_peak_bytes": 14802432000,
+          "reserved_peak_bytes": 17265852416,
+          "seconds": 277.3705374021083
+        },
+        "development_00": {
+          "sampled_device_peak_bytes": 17299603456,
+          "allocated_peak_bytes": 9877821952,
+          "reserved_peak_bytes": 15120465920,
+          "seconds": 29.418934936635196
+        },
+        "update_01": {
+          "sampled_device_peak_bytes": 19310772224,
+          "allocated_peak_bytes": 14781245952,
+          "reserved_peak_bytes": 17131634688,
+          "seconds": 133.8036257736385
+        }
+      },
+      "measurement_error": null
+    }
+  },
+  "native_parity": {
+    "id": "paris-boulevard-photo-0",
+    "trajectory_max_abs": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "schedule": {
+      "nominal_steps": 6,
+      "effective_steps": 6,
+      "unet_calls": 18,
+      "seed": 725000,
+      "condition_samples": 36,
+      "tiles_per_update": 3,
+      "anchor_unet_calls": 0,
+      "adapter_sha256": "e1529de5e7d169665792140c3f556dbc30aef234352899b6394133c96c5bcce9",
+      "solver": "euler",
+      "solver_orders": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "teacher_indices": null,
+      "strength": 0.84,
+      "max_edit_strength": 1.0,
+      "guidance": 5.45,
+      "tile_px": [
+        1024,
+        1024
+      ],
+      "guide_sha256": "dd8caa0fd59a7489149e41bacc936851d995c14b605cec977b147bf612ce09aa",
+      "protected_mask_sha256": "2581fb645375a388d6165c13fed7e8eeef222f645224621e7334451a2d042251",
+      "protected_pixels": 242976,
+      "initial_noise_sha256": "a1347a0f1d99fd010bea7b78b6776ea197d45dd0d2f61013b07f7b9c3b2a1704",
+      "first_crop_unet_inputs_sha256": [
+        "d399cf04dafbb3951e11d5c17b4ef8d394685d64f4cb2cf7f8ece2d643e7b5b4",
+        "a4735cec8071f31e39a5c89fa2e55563f2d2f7bf468f39208e848b954da5edfc",
+        "11a24aa73537c4e2b93efb3fa0444c2a4c64f3f9071a34d5c0e1934e47261b7e"
+      ],
+      "outside_distance_sha256": "342b6e56f9f5043e8ecdc83aed6f02c522ac1f005f86ac47c2bf14c98a390a32",
+      "start_sigma": 11.476850509643555,
+      "terminal_sigma": 0.0,
+      "last_denoise_sigma": 0.04131447896361351,
+      "start_timestep": 958.0,
+      "active_sigmas": [
+        11.476850509643555,
+        5.057287693023682,
+        1.9987214803695679,
+        0.685212254524231,
+        0.19352157413959503,
+        0.04131447896361351,
+        0.0
+      ],
+      "active_timesteps": [
+        958.0,
+        797.6807250976562,
+        562.1017456054688,
+        245.90635681152344,
+        37.99884796142578,
+        1.0
+      ],
+      "outpaint_seconds": 4.149223782122135,
+      "outpaint_cuda_elapsed_seconds": 4.14906494140625,
+      "total_unet_calls": 18
+    }
+  },
+  "adapter_sha256": "e1529de5e7d169665792140c3f556dbc30aef234352899b6394133c96c5bcce9",
+  "status": "completed",
+  "memory": {
+    "gpu": "GRID A100D-20C",
+    "visible_devices": 1,
+    "nvidia_smi_start": "GRID A100D-20C, 20480, 415, 550.90.07",
+    "device_total_bytes": 21470511104,
+    "budget_bytes": 20000000000,
+    "allocator_limit_bytes": 17400776704,
+    "device_used_at_start_bytes": 2062352384,
+    "device_used_peak_bytes": 19451281408,
+    "sample_count": 19364,
+    "sample_interval_s": 0.075,
+    "torch_version": "2.6.0+cu124",
+    "cuda_version": "12.4",
+    "stages": {
+      "load_training_models": {
+        "sampled_device_peak_bytes": 7951351808,
+        "allocated_peak_bytes": 5618940416,
+        "reserved_peak_bytes": 5809111040,
+        "seconds": 2.3547601141035557
+      },
+      "update_11": {
+        "sampled_device_peak_bytes": 18882953216,
+        "allocated_peak_bytes": 14780115456,
+        "reserved_peak_bytes": 16714301440,
+        "seconds": 99.67860853485763
+      },
+      "update_12": {
+        "sampled_device_peak_bytes": 19447087104,
+        "allocated_peak_bytes": 14780115456,
+        "reserved_peak_bytes": 17267949568,
+        "seconds": 96.35868121590465
+      },
+      "update_13": {
+        "sampled_device_peak_bytes": 19451281408,
+        "allocated_peak_bytes": 14780115456,
+        "reserved_peak_bytes": 17272143872,
+        "seconds": 95.67242138646543
+      },
+      "update_14": {
+        "sampled_device_peak_bytes": 19449184256,
+        "allocated_peak_bytes": 14780115456,
+        "reserved_peak_bytes": 17270046720,
+        "seconds": 97.15986660961062
+      },
+      "update_15": {
+        "sampled_device_peak_bytes": 19449184256,
+        "allocated_peak_bytes": 14780115456,
+        "reserved_peak_bytes": 17270046720,
+        "seconds": 95.62177618499845
+      },
+      "update_16": {
+        "sampled_device_peak_bytes": 19449184256,
+        "allocated_peak_bytes": 14780115456,
+        "reserved_peak_bytes": 17270046720,
+        "seconds": 93.11515337508172
+      },
+      "update_17": {
+        "sampled_device_peak_bytes": 19449184256,
+        "allocated_peak_bytes": 14780115456,
+        "reserved_peak_bytes": 17270046720,
+        "seconds": 94.51262144744396
+      },
+      "update_18": {
+        "sampled_device_peak_bytes": 19449184256,
+        "allocated_peak_bytes": 14780115456,
+        "reserved_peak_bytes": 17270046720,
+        "seconds": 97.90462268143892
+      },
+      "update_19": {
+        "sampled_device_peak_bytes": 19449184256,
+        "allocated_peak_bytes": 14780115456,
+        "reserved_peak_bytes": 17270046720,
+        "seconds": 96.46908217668533
+      },
+      "update_20": {
+        "sampled_device_peak_bytes": 19449184256,
+        "allocated_peak_bytes": 14780115456,
+        "reserved_peak_bytes": 17270046720,
+        "seconds": 97.8301893575117
+      },
+      "update_21": {
+        "sampled_device_peak_bytes": 19449184256,
+        "allocated_peak_bytes": 14780115456,
+        "reserved_peak_bytes": 17270046720,
+        "seconds": 99.27753348462284
+      },
+      "update_22": {
+        "sampled_device_peak_bytes": 19449184256,
+        "allocated_peak_bytes": 14780115456,
+        "reserved_peak_bytes": 17270046720,
+        "seconds": 98.75272741820663
+      },
+      "update_23": {
+        "sampled_device_peak_bytes": 19449184256,
+        "allocated_peak_bytes": 14780115456,
+        "reserved_peak_bytes": 17270046720,
+        "seconds": 96.35505406558514
+      },
+      "update_24": {
+        "sampled_device_peak_bytes": 19449184256,
+        "allocated_peak_bytes": 14780115456,
+        "reserved_peak_bytes": 17270046720,
+        "seconds": 94.17591349221766
+      },
+      "update_25": {
+        "sampled_device_peak_bytes": 19449184256,
+        "allocated_peak_bytes": 14780115456,
+        "reserved_peak_bytes": 17270046720,
+        "seconds": 96.95982705429196
+      },
+      "development_25": {
+        "sampled_device_peak_bytes": 17056333824,
+        "allocated_peak_bytes": 9754854400,
+        "reserved_peak_bytes": 14877196288,
+        "seconds": 26.846167313866317
+      },
+      "verify_deployment": {
+        "sampled_device_peak_bytes": 17916166144,
+        "allocated_peak_bytes": 11355429376,
+        "reserved_peak_bytes": 15734931456,
+        "seconds": 8.6409826958552
+      }
+    },
+    "measurement_error": null
+  },
+  "optimizer_seconds": 2497.4479177249596
+}
