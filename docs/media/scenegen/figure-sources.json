@@ -35,14 +35,16 @@
           "submission/experiments/fast_gen/cache_wider_teacher.py",
           "submission/experiments/fast_gen/train_wider_six.py"
         ],
-        "representative_frames": "fastgen"
+        "representative_frames": "fastgen",
+        "flat_fastgen_selection_source": "submission/experiments/fast_gen/results/error-roi/demo/summary.json"
       },
       "wider-scene-overview.png": {
         "conditions": [
           "submitted flat",
           "native wider",
           "flat Karras 12",
-          "wider distilled 6"
+          "wider distilled 6",
+          "flat six-step Euler LoRA with learned crop (evaluated)"
         ],
         "wide_evidence": "submission/experiments/fast_gen/results/wider-motion/summary.json",
         "world_sha256": "037a478440b445d9234b46d481fb580c773ba0571f8a545482cd89d621ff3fda",
@@ -108,6 +110,23 @@
             ],
             "contact_sheet_sha256": "7af39dd995705fe2a07adf8cabc4c1c11da1a00498a0298e312a6cee7bf47bb2"
           }
+        },
+        "flat_fastgen_selection": {
+          "source": "submission/experiments/fast_gen/results/error-roi/demo/summary.json",
+          "reference": "19-step flat return-camera render",
+          "scene_count": 3,
+          "threshold_absrel": 0.05,
+          "representative": "karras_12",
+          "metrics": {
+            "karras_12": {
+              "mean_return_depth_absrel": 0.03540825595458349,
+              "passes_at_5_percent": 3
+            },
+            "learned_crop_6": {
+              "mean_return_depth_absrel": 0.07182531307140987,
+              "passes_at_5_percent": 1
+            }
+          }
         }
       }
     }
@@ -157,8 +176,8 @@
     "fastgen-timing.png": "3f8f62d24ca38615a0227c92393d08d6e36cb639db1de9d569d301a6e9ac011d",
     "baseline-workflow.png": "0877a12e19f615651866bbafae30ee5d3a0f4917c7cb52fdcd83ae5fc5f9cf43",
     "wider-workflow.png": "9089c278e5c6b343befb3ad1d66c79302ae84c020a4d9579ff4a4bcbfce3472e",
-    "fastgen-workflow.png": "cc23ebec323d0cab1ba2d622950c65c1aec9380044a236c8172c17ac55423cd2",
-    "wider-scene-overview.png": "86de8e0aa35de00849dec9898934b002c5d823aa0f368c8c076db98d123047b1"
+    "fastgen-workflow.png": "29dc683ee6764b6a4652270310bc1d7adf6f5b7a17d99e8251b1d57b6fddb897",
+    "wider-scene-overview.png": "9da6687d26821928407ba2e9a763f8fdecbd63273a5caae2e593115231146b4a"
   },
   "fastgen_timing": {
     "flat": "submission/experiments/fast_gen/results/reproduction/flat-fastgen-timing.json",

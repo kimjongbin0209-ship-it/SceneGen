@@ -27,7 +27,7 @@ The system combines established techniques for coupled diffusion, spatially vary
 
 ![SceneGen shared model workflow with the Tea Terraces anchor, panorama, calibrated depth, camera paths in the Gaussian field, output renders, and Baseline, Wider, and FastGen branches](docs/media/scenegen/wider-scene-overview.png)
 
-*Figure 1. SceneGen uses a common SDXL anchor and branches into the flat and wider canvases. The detailed wider path shows the recorded Tea Terraces panorama, depth, and repair. The numbered inset marks camera poses on sampled centers from the final Gaussian scene. The four output panels render that same field. The bottom row shows where the two FastGen schedules enter their respective reconstruction paths.* [Figure sources and camera poses](docs/media/scenegen/figure-sources.json)
+*Figure 1. SceneGen uses a common SDXL anchor and branches into the flat and wider canvases. The detailed wider path shows the recorded Tea Terraces panorama, depth, and repair. The numbered inset marks camera poses on sampled centers from the final Gaussian scene. The four output panels render that same field. The lower branches mark the two representative FastGen schedules in purple and show the evaluated flat six-step variant.* [Figure sources and camera poses](docs/media/scenegen/figure-sources.json)
 
 <details>
 <summary>Detailed sampler, depth, and background update graph</summary>
@@ -95,9 +95,11 @@ The flat and cylindrical pipelines generate different content beyond the anchor.
 
 ## FastGen
 
-The flat accelerator changes only the shared Euler Karras schedule. The wider accelerator distills the 30-step endpoint into a six-step rank-four LoRA student with the same conditioning and initial noise. The fitting uses masked latent MSE and a multiscale RGB term. Inference loads the resulting adapter and runs the existing wider reconstruction and repair stages. [Training implementation](submission/experiments/fast_gen/train_wider_six.py) · [Evaluation record](submission/experiments/fast_gen/results/wider-motion/summary.json)
+The representative flat accelerator changes only the shared Euler Karras schedule. The wider accelerator distills the 30-step endpoint into a six-step rank-four LoRA student with the same conditioning and initial noise. The fitting uses masked latent MSE and a multiscale RGB term. Inference loads the resulting adapter and runs the existing wider reconstruction and repair stages. [Training implementation](submission/experiments/fast_gen/train_wider_six.py) · [Evaluation record](submission/experiments/fast_gen/results/wider-motion/summary.json)
 
 ![FastGen routes comparing flat Karras sampling with offline wider LoRA distillation and six-step inference](docs/media/scenegen/fastgen-workflow.png)
+
+The flat six-step Euler LoRA with learned crop averaged **7.18%** return-view depth AbsRel against the 19-step reference and passed the 5% benchmark in **1/3** showcase scenes. Twelve-step Karras averaged **3.54%** and passed in **3/3**, which is why we feature it as the flat accelerator. [Three-scene comparison](submission/experiments/fast_gen/results/error-roi/demo/summary.json) · [Flat six-step Tea Terraces tour](submission/experiments/fast_gen/results/error-roi/demo/ghibli-tea-valley/selected-forward.mp4)
 
 The two illustrated tours share the Tea Terraces anchor and use their canvas-specific camera paths. Times and depth errors below average the three evaluation scenes.
 
