@@ -33,6 +33,7 @@ class WidePrediction:
         self.unet = unet
         self.data = {key: tensor.to("cuda") for key, tensor in tensors.items()}
         self.sigmas = torch.tensor(schedule["active_sigmas"], dtype=torch.float32)
+        self.device_sigmas = self.sigmas.to("cuda")
         self.timesteps = torch.tensor(schedule["active_timesteps"], device="cuda", dtype=torch.float32)
         self.guidance = cfg["guidance"]
         self.grid, (tile_w, tile_h) = native.tile_grid(cfg, self.data["guide"].shape, scale, "cuda")
@@ -53,19 +54,21 @@ class WidePrediction:
                          return_dict=False)[0].float()
 
     def project(self, state, step):
-        reference = self.data["guide"] + self.sigmas[step] * self.data["noise"]
+        reference = self.data["guide"] + self.device_sigmas[step] * self.data["noise"]
         return torch.where(self.data["edit"] & (self.data["first_active"] <= step), state, reference)
 
     def transition(self, state, step, tiles):
         sigma = self.sigmas[step]
+        device_sigma = self.device_sigmas[step]
         height, width = state.shape[-2:]
         fusion = torch.zeros_like(state)
         for (rows, cols, _, _, gain), raw in zip(self.grid, tiles, strict=True):
             negative, positive = raw.chunk(2)
             epsilon = negative + self.guidance * (positive - negative)
-            clean = state[..., rows, cols] - sigma * epsilon
+            clean = state[..., rows, cols] - device_sigma * epsilon
             fusion = fusion + F.pad(gain * clean, (cols.start, width - cols.stop, rows.start, height - rows.stop))
-        epsilon = (state - fusion) / sigma
+        # Native crop fusion divides by a CUDA tensor before Diffusers Euler uses CPU scalars.
+        epsilon = (state - fusion) / device_sigma
         clean = state - sigma * epsilon
         derivative = (state - clean) / sigma
         previous = state + derivative * (self.sigmas[step + 1] - sigma)
