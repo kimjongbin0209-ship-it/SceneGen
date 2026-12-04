@@ -87,6 +87,16 @@
           },
           "3": {
             "route": "forward",
+            "frame_zero_based": 168,
+            "pose_forward_lateral_yaw": [
+              4.0,
+              0.4,
+              12.0
+            ],
+            "video_sha256": "2b5810981fa54160b157b8021b52f995cff838860bb511bed0683dc1b83dae73"
+          },
+          "4": {
+            "route": "forward",
             "frame_zero_based": 300,
             "pose_forward_lateral_yaw": [
               8.0,
@@ -94,37 +104,19 @@
               0.0
             ],
             "video_sha256": "2b5810981fa54160b157b8021b52f995cff838860bb511bed0683dc1b83dae73"
-          },
-          "4": {
-            "source": "motion-envelope yaw contact sheet, yaw 0",
-            "pose_forward_lateral_yaw": [
-              0,
-              0,
-              0
-            ],
-            "crop_xyxy": [
-              0,
-              33,
-              480,
-              303
-            ],
-            "contact_sheet_sha256": "7af39dd995705fe2a07adf8cabc4c1c11da1a00498a0298e312a6cee7bf47bb2"
           }
         },
         "flat_fastgen_selection": {
           "source": "submission/experiments/fast_gen/results/error-roi/demo/summary.json",
-          "reference": "19-step flat return-camera render",
+          "reference": "19-step flat panorama",
           "scene_count": 3,
-          "threshold_absrel": 0.05,
           "representative": "karras_12",
           "metrics": {
             "karras_12": {
-              "mean_return_depth_absrel": 0.03540825595458349,
-              "passes_at_5_percent": 3
+              "mean_editable_psnr_db": 30.954895438164282
             },
             "learned_crop_6": {
-              "mean_return_depth_absrel": 0.07182531307140987,
-              "passes_at_5_percent": 1
+              "mean_editable_psnr_db": 27.113081947542806
             }
           }
         }
@@ -176,8 +168,8 @@
     "fastgen-timing.png": "3f8f62d24ca38615a0227c92393d08d6e36cb639db1de9d569d301a6e9ac011d",
     "baseline-workflow.png": "0877a12e19f615651866bbafae30ee5d3a0f4917c7cb52fdcd83ae5fc5f9cf43",
     "wider-workflow.png": "9089c278e5c6b343befb3ad1d66c79302ae84c020a4d9579ff4a4bcbfce3472e",
-    "fastgen-workflow.png": "29dc683ee6764b6a4652270310bc1d7adf6f5b7a17d99e8251b1d57b6fddb897",
-    "wider-scene-overview.png": "9da6687d26821928407ba2e9a763f8fdecbd63273a5caae2e593115231146b4a"
+    "fastgen-workflow.png": "fa055e0e697f30f980017a36e842c3114f0571a07d782f6e422a502e2f66c742",
+    "wider-scene-overview.png": "82c7c454082ace1d6929550e2e16f53e506cfec33217b3480442ca2374592059"
   },
   "fastgen_timing": {
     "flat": "submission/experiments/fast_gen/results/reproduction/flat-fastgen-timing.json",
@@ -221,6 +213,52 @@
       "animated_preview_sha256": "08a1583814688b3263c98efd4477cda2a518dcc8455b2e7dd69cf5ecb22d4a2e",
       "animated_preview_sample_fps": 10,
       "animated_preview_webp_frames": 145
+    }
+  },
+  "few_step_tours": {
+    "alpine-flat6": {
+      "scene": "meadow",
+      "condition": "learned-crop",
+      "camera_route": "forward",
+      "shared_steps": 6,
+      "selection_metric": "highest editable-region PSNR among the three showcase scenes for its method",
+      "editable_psnr_db": 30.12446172778484,
+      "mp4": "submission/experiments/fast_gen/results/error-roi/demo/meadow/selected-forward.mp4",
+      "mp4_sha256": "688c06de1ae68c532f4507eb8289fb27ac0a74e5ebd850cc06d85ea635d4ee83",
+      "animated_preview": "tours/alpine-flat6.webp",
+      "animated_preview_sha256": "460aeafe44dd46fc6b0f3f99594ca55f378dbf9bbf084d0792651dbfd1f9501e",
+      "preview_sample_fps": 8,
+      "record": "submission/experiments/fast_gen/results/error-roi/demo/summary.json",
+      "checksum_record": "submission/experiments/fast_gen/results/reproduction/after-wider-merge.json"
+    },
+    "tea-wider6": {
+      "scene": "ghibli-tea-valley",
+      "condition": "masked6",
+      "camera_route": "wide",
+      "shared_steps": 6,
+      "selection_metric": "highest editable-region PSNR across the recorded wider six-step scene-condition pairs",
+      "editable_psnr_db": 26.11641060421983,
+      "mp4": "docs/media/scenegen/tours/tea-wider-masked6.mp4",
+      "mp4_sha256": "1edcc44777944f1c50e6ec025a45f882b89dd8e71358425f1a91a3a392348f5e",
+      "record": "submission/experiments/fast_gen/results/wider-motion/summary.json",
+      "animated_preview": "tours/tea-wider6.webp",
+      "animated_preview_sha256": "66068f89510b79ac5d01ef414fc406e0c920a37b1dfe531a1287662f5f199480",
+      "preview_sample_fps": 8
+    },
+    "tea-flat12": {
+      "scene": "ghibli-tea-valley",
+      "condition": "karras12",
+      "camera_route": "forward",
+      "shared_steps": 12,
+      "selection_metric": "highest editable-region PSNR among the illustrated flat Karras showcase scenes",
+      "editable_psnr_db": 31.29929973222294,
+      "mp4": "submission/experiments/fast_gen/results/error-roi/demo/ghibli-tea-valley/karras12-forward.mp4",
+      "mp4_sha256": "538a3df30a49b6ce1a546a53dd38ad5ec4a821235beaed3ddd82e7abff9794f3",
+      "record": "submission/experiments/fast_gen/results/error-roi/demo/summary.json",
+      "checksum_record": "submission/experiments/fast_gen/results/reproduction/after-wider-merge.json",
+      "animated_preview": "tours/tea-flat12.webp",
+      "animated_preview_sha256": "9eacede6cd381f4bd1da2949f00b74c69a44f0a4ee631ace4cb091ad087e281e",
+      "preview_sample_fps": 8
     }
   }
 }

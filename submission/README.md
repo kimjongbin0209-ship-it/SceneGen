@@ -156,6 +156,23 @@ python audit_ablation_seams.py --input "$config" --tour-record "$tour_record" \
 
 Use `measurements.json` and `replayed-seams.json` in the study video directory for Table 2. To derive the probe coordinates from a fresh independent world, replace `--pairs-from comparison/tea-terraces/seam-probes.json` with `--baseline "$work/independent/ghibli-tea-valley/final/world.npz"`.
 
+### Write-up and poster reproduction map
+
+Run these commands from the submission directory after the KCLOUD setup above. The stored timings refer to the recorded KCLOUD vGPU. The camera inputs, seed records, settings, and weights are part of the package.
+
+| Report result | Generation and evaluation | Recorded evidence |
+| --- | --- | --- |
+| Table 1, flat controls | Run the fixed-geometry and fixed-RGB experiments in the [Tea Terraces control guide](comparison/tea-terraces/README.md). | [Seam probes and matched measurements](comparison/tea-terraces/measurements.json) |
+| Table 2, motion envelopes | Build the flat worlds with [Synchronized scenes and forward tours](#synchronized-scenes-and-forward-tours). Rebuild the native wider worlds with [Wider-motion tours](#wider-motion-tours). Run `motion_envelope.py` on both worlds and render both with the same `inputs/wide-tour.json`. | [Motion envelope and support values](../docs/wider-motion.md#이동-범위), [current wider replay](experiments/fast_gen/results/wider-motion/summary.json) |
+| Table 3 and Figures 2 and 4, staged wider geometry | Use the matching cylinder presets below and the original study's [disocclusion settings and fill poses](../docs/wider-motion.md#바뀐-점). Rebuild both depth remaps with the same prompt and panorama seed. For Tea Terraces use the vista presets. The [plot command](../docs/results.md#피겨-재생성) regenerates figures from the stored measurement inputs. | [Staged motion records](../docs/wider-motion.md#이동-범위), [depth-stretch inputs](../docs/media/wider-motion/motion-overview-inputs.json) |
+| Table 4 and Figures 3 and 5, flat FastGen | Use the baseline build above for 25 steps, and run [the 12-step Karras and six-step learned-crop recipes](experiments/fast_gen/README.md#kcloud-재현). Use the same inputs with 19 shared steps for the PSNR reference. Render with `inputs/candidate-tour.json`. | [Flat quality](experiments/fast_gen/results/error-roi/demo/summary.json), [matched timing](experiments/fast_gen/results/reproduction/flat-fastgen-timing.json), [post-merge replay](experiments/fast_gen/results/reproduction/after-wider-merge.json) |
+| Table 4 and Figures 3 and 5, wider FastGen | Run `replay_wider_motion.py` with each of `native`, `karras6`, `masked6`, `distilled6`, and `lcm6` as `--case` values. The entry point rebuilds each selected world, fills it, renders the camera paths, and measures coverage. | [Wider Euler results](experiments/fast_gen/results/wider-motion/summary.json), [team LCM results](experiments/fast_gen/results/wider-motion/lcm/summary.json) |
+
+The geometry comparison presets are under [inputs/canvas](inputs/canvas). Compare `cyl-2x1-soft.json` and `cyl-3x1-tall-soft.json` for the canvas stages, then run `fill_disocclusion.py` with stride two for the recorded early-fill configuration. Compare `cyl-3x1-tall-s1-vista.json` with `cyl-3x1-tall-s1-vista-shape.json` for the Tea Terraces depth control. The corresponding Indigo Lane and Alpine Pasture pair uses `cyl-3x1-tall-s1-far.json` and `cyl-3x1-tall-s1-shape.json`. Keep the RGB panorama fixed for the depth control.
+
+The [media manifest](../docs/media/scenegen/figure-sources.json) lists the frame numbers, camera positions, fill pose, and checksums for the workflow, figure cuts, and README clips.
+
+
 ### Source and data package
 
 The generation inputs are the team prompts, seeds and camera recipes in [unified-scene.json](inputs/unified-scene.json) and [candidate-tour.json](inputs/candidate-tour.json). The original generation and benchmark commands appear above. The [FastGen study](experiments/fast_gen/README.md) adds the 12-step Karras comparison and the six-step learned crop, with commands for the same three scenes. It includes team-trained weights for the original six-step crop, the wider-motion endpoint student and the LCM-LoRA comparison, along with checksums, prompts, seeds, numerical evidence and tours. The archive also includes the wider-motion presets, camera paths, fill code, media and FastGen reproduction. Codex assisted with implementation and text prompt drafts. [CreativeGen source and data requirements](https://generative-models.kaist.ac.kr/creativegen/#what-to-submit)

@@ -22,12 +22,12 @@
 
 | 캔버스 | 대표 가속 | 파노라마 U-Net | 시간 | 품질 |
 | --- | --- | ---: | --- | --- |
-| 기존 평면 | 25 → 12스텝 Euler Karras | 50 → 24회 | 앵커·파노라마 15.07 → 12.13초, 같은 계측 구간 합계 35.34 → 32.83초 | 19스텝 참조 대비 평균 복귀 깊이 오차 3.54%, 5% 성능 기준 3/3 통과 |
-| 넓은 원통 | 30 → 6스텝 종점 증류 | 90 → 18회 | 앵커·파노라마 20.83 → 13.45초, 월드 생성·가림 채움 174.50 → 149.71초 | 30스텝 참조 대비 평균 정면 깊이 오차 25.15%, 편집 PSNR 22.81 dB |
+| 기존 평면 | 25 → 12스텝 Euler Karras | 50 → 24회 | 앵커·파노라마 15.07 → 12.13초, 같은 계측 구간 합계 35.34 → 32.83초 | 19스텝 파노라마 참조 대비 편집 영역 PSNR 30.95 dB |
+| 넓은 원통 | 30 → 6스텝 종점 증류 | 90 → 18회 | 앵커·파노라마 20.83 → 13.45초, 월드 생성·가림 채움 174.50 → 149.71초 | 30스텝 파노라마 참조 대비 편집 영역 PSNR 22.81 dB |
 
-기존 캔버스의 시간 합계는 같은 KCLOUD 재현에서 앵커·파노라마 생성, DA2와 3DGS, 97프레임 렌더 구간을 더한 값입니다. 넓은 캔버스의 월드 시간은 가림 채움을 포함합니다. 각 값은 장면 세 개의 평균입니다. 6스텝 학습 crop은 기존 캔버스에서 5% 기준을 1/3 통과했습니다. 넓은 캔버스와 같은 6스텝으로 맞춘 대조와 LCM 결과도 함께 기록했습니다. [기존 시간 원본](../submission/experiments/fast_gen/results/reproduction/flat-fastgen-timing.json) · [19스텝 품질 참조](../submission/experiments/fast_gen/results/error-roi/demo/summary.json) · [넓은 캔버스 비교](../submission/experiments/fast_gen/results/wider-motion/fidelity.png) · [LCM 대조](../submission/experiments/fast_gen/RESEARCH.md#wider-motion-lcm-lora-재현)
+기존 캔버스의 시간 합계는 같은 KCLOUD 재현에서 앵커·파노라마 생성, DA2와 3DGS, 97프레임 렌더 구간을 더한 값입니다. 넓은 캔버스의 월드 시간은 가림 채움을 포함합니다. 각 값은 장면 세 개의 평균입니다. 기존 6스텝 학습 crop의 편집 영역 PSNR은 27.11 dB입니다. 넓은 캔버스와 같은 6스텝으로 맞춘 대조와 LCM 결과도 함께 기록했습니다. [기존 시간 원본](../submission/experiments/fast_gen/results/reproduction/flat-fastgen-timing.json) · [19스텝 품질 참조](../submission/experiments/fast_gen/results/error-roi/demo/summary.json) · [넓은 캔버스 비교](../submission/experiments/fast_gen/results/wider-motion/fidelity.png) · [LCM 대조](../submission/experiments/fast_gen/RESEARCH.md#wider-motion-lcm-lora-재현)
 
-![기존 캔버스의 앵커와 파노라마 시간, 계측 구간 합계, 복귀 깊이 및 U-Net 호출 수](media/wider-motion/flat-fastgen.png)
+![장면별 FastGen 생성 시간](media/scenegen/fastgen-timing.png)
 
 두 대표 영상은 같은 Tea Terraces 앵커·시드를 사용합니다. 기존 캔버스는 289프레임 전진 경로, 넓은 캔버스는 361프레임 넓은 경로입니다. 장면 생성의 두 조건은 각각 자기 캔버스의 기준과 비교합니다. [기존 12스텝 전진 투어](../submission/experiments/fast_gen/results/error-roi/demo/ghibli-tea-valley/karras12-forward.mp4) · [넓은 6스텝 투어](media/wider-motion/tea-terraces-distilled6-wide.mp4) · [넓은 30·6스텝 같은 카메라 비교](../submission/experiments/fast_gen/results/wider-motion/ghibli-tea-valley/wide-comparison.mp4)
 

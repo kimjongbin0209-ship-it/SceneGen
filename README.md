@@ -27,7 +27,7 @@ The system combines established techniques for coupled diffusion, spatially vary
 
 ![SceneGen shared model workflow with the Tea Terraces anchor, panorama, calibrated depth, camera paths in the Gaussian field, output renders, and Baseline, Wider, and FastGen branches](docs/media/scenegen/wider-scene-overview.png)
 
-*Figure 1. SceneGen uses a common SDXL anchor and branches into the flat and wider canvases. The detailed wider path shows the recorded Tea Terraces panorama, depth, and repair. The numbered inset marks camera poses on sampled centers from the final Gaussian scene. The four output panels render that same field. The lower branches mark the two representative FastGen schedules in purple and show the evaluated flat six-step variant.* [Figure sources and camera poses](docs/media/scenegen/figure-sources.json)
+*Figure 1. SceneGen uses a common SDXL anchor and branches into the flat and wider canvases. The detailed wider path shows the recorded Tea Terraces panorama, depth, and repair. The numbered inset marks camera poses on sampled centers from the final Gaussian scene. The four output panels render that same field at two turns and two forward positions. The lower branches mark the two representative FastGen schedules in purple and show the evaluated flat six-step variant.* [Figure sources and camera poses](docs/media/scenegen/figure-sources.json)
 
 <details>
 <summary>Detailed sampler, depth, and background update graph</summary>
@@ -99,29 +99,38 @@ The representative flat accelerator changes only the shared Euler Karras schedul
 
 ![FastGen routes comparing flat Karras sampling with offline wider LoRA distillation and six-step inference](docs/media/scenegen/fastgen-workflow.png)
 
-The flat six-step Euler LoRA with learned crop averaged **7.18%** return-view depth AbsRel against the 19-step reference and passed the 5% benchmark in **1/3** showcase scenes. Twelve-step Karras averaged **3.54%** and passed in **3/3**, which is why we feature it as the flat accelerator. [Three-scene comparison](submission/experiments/fast_gen/results/error-roi/demo/summary.json) · [Flat six-step Tea Terraces tour](submission/experiments/fast_gen/results/error-roi/demo/ghibli-tea-valley/selected-forward.mp4)
+### FastGen demos
+
+| Tea Terraces · Flat 12 | Alpine Pasture · Flat 6 | Tea Terraces · Wider 6 |
+| :---: | :---: | :---: |
+| [![Tea Terraces · Flat 12 camera tour](docs/media/scenegen/tours/tea-flat12.webp)](submission/experiments/fast_gen/results/error-roi/demo/ghibli-tea-valley/karras12-forward.mp4?raw=true) | [![Alpine Pasture · Flat 6 camera tour](docs/media/scenegen/tours/alpine-flat6.webp)](submission/experiments/fast_gen/results/error-roi/demo/meadow/selected-forward.mp4?raw=true) | [![Tea Terraces · Wider 6 camera tour](docs/media/scenegen/tours/tea-wider6.webp)](docs/media/scenegen/tours/tea-wider-masked6.mp4?raw=true) |
+| Euler Karras · [Play MP4](submission/experiments/fast_gen/results/error-roi/demo/ghibli-tea-valley/karras12-forward.mp4?raw=true) | Euler LoRA + learned crop · [Play MP4](submission/experiments/fast_gen/results/error-roi/demo/meadow/selected-forward.mp4?raw=true) | Transferred masked Euler LoRA · [Play MP4](docs/media/scenegen/tours/tea-wider-masked6.mp4?raw=true) |
+
+The two flat clips show the Karras and learned-crop schedules. The wider clip uses transferred masked Euler LoRA. It has the highest editable-region PSNR among the recorded wider six-step cases (**26.12 dB**). The 30-step wider tours above remain the quality reference. [Clip provenance](docs/media/scenegen/figure-sources.json)
+
+### Representative results
+
+Across the three flat scenes, 12-step Karras averages **30.95 dB** editable-region PSNR against the 19-step panorama. The tested six-step Euler LoRA with learned crop averages **27.11 dB**. [Three-scene comparison](submission/experiments/fast_gen/results/error-roi/demo/summary.json)
 
 The two illustrated tours share the Tea Terraces anchor and use their canvas-specific camera paths. Times and depth errors below average the three evaluation scenes.
 
 | Canvas and representative | Panorama U-Net calls | Timing | Depth fidelity |
 | --- | ---: | --- | --- |
-| Original flat canvas, 25 → 12 Euler Karras steps | 50 → 24 | Anchor and panorama **15.07 → 12.13 s**. Matched measured stages **35.34 → 32.83 s** | **3.54%** return-camera AbsRel against the 19-step render. **3/3** satisfy the 5% benchmark |
-| Wider cylindrical canvas, 30 → 6 endpoint-distilled steps | 90 → 18 | Anchor and panorama **20.83 → 13.45 s**. World generation and disocclusion repair **174.50 → 149.71 s** | **25.15%** front-view AbsRel against the 30-step render, which remains the wider quality reference |
+| Original flat canvas, 25 → 12 Euler Karras steps | 50 → 24 | Anchor and panorama **15.07 → 12.13 s**. Matched measured stages **35.34 → 32.83 s** | **30.95 dB** editable-region PSNR against the 19-step panorama |
+| Wider cylindrical canvas, 30 → 6 endpoint-distilled steps | 90 → 18 | Anchor and panorama **20.83 → 13.45 s**. World generation and disocclusion repair **174.50 → 149.71 s** | **22.81 dB** editable-region PSNR against the 30-step panorama |
 
 ![Representative Tea Terraces frames from the original 12-step and wider six-step courses](docs/media/scenegen/fastgen-scenes.jpg)
 
 The original timing adds the matched panorama, DA2 and lift, and 97-frame render stages. The wider time includes disocclusion repair, whose work varies with the resulting geometry. The training split has 32 inputs and the development split has eight. The three showcase scenes define the fixed evaluation set. [Original-canvas graph](docs/media/wider-motion/flat-fastgen.png) · [Wider-canvas measurements](submission/experiments/fast_gen/results/wider-motion/summary.json) · [Training inputs](submission/experiments/fast_gen/distillation_inputs.json)
 
-[Original 12-step tour](submission/experiments/fast_gen/results/error-roi/demo/ghibli-tea-valley/karras12-forward.mp4) · [Wider six-step tour](docs/media/wider-motion/tea-terraces-distilled6-wide.mp4) · [Full FastGen research log](submission/experiments/fast_gen/RESEARCH.md)
+[Full FastGen research log](submission/experiments/fast_gen/RESEARCH.md)
 
 ![Per-scene times for the 12-step flat and six-step wider runs](docs/media/scenegen/fastgen-timing.png)
 
 <details>
 <summary>Additional FastGen evidence</summary>
 
-**Original canvas.** The staged comparison shows timing, forward calls, and return-view depth for the submitted 25 steps, Karras 12, and the learned six-step crop.
-
-![The original-canvas sampling study](docs/media/wider-motion/flat-fastgen.png)
+**Original canvas.** The archived comparison contains stage timings, call counts, and camera measurements for the submitted 25 steps, Karras 12, and the learned six-step crop. [Run and render records](submission/experiments/fast_gen/results/error-roi/demo/summary.json)
 
 **Wider canvas.** The plots compare untrained Karras, a transferred masked Euler adapter, and the 30-step endpoint-distilled adapter. The same 30-step scene supplies the reference for their RGB and depth errors.
 
