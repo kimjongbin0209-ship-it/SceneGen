@@ -103,7 +103,7 @@ def outpaint(pipe, scene, settings, guide, exact, outside, scheduler_type, stats
     guide_latent = pipe.vae.encode(image).latent_dist.mode() * pipe.vae.config.scaling_factor
     edit = torch.from_numpy((~exact).astype("f4")).to(device)[None, None]
     edit = torch.nn.functional.max_pool2d(edit, scale, scale) > 0
-    first = start_steps(settings, exact, outside, scale, device)
+    first = start_steps(settings | {"steps": STEPS}, exact, outside, scale, device)
     if int(first[edit].min()) != 0:
         raise ValueError("Wider LCM expects a full-strength far region.")
     positive, _, pooled, _ = pipe.encode_prompt(
@@ -111,7 +111,8 @@ def outpaint(pipe, scene, settings, guide, exact, outside, scheduler_type, stats
         device=device, do_classifier_free_guidance=False,
     )
     scheduler = scheduler_type.from_config(pipe.scheduler.config, use_karras_sigmas=True)
-    scheduler.set_timesteps(STEPS, device=device)
+    # Keep the submitted 30-step schedule's initial sigma and use six LCM update times.
+    scheduler.set_timesteps(settings["steps"], device=device)
     times, sigmas = distilled_grid(scheduler.alphas_cumprod, float(scheduler.timesteps[0]), float(scheduler.sigmas[0]))
     model = WideLCMPrediction(pipe.unet, settings, {
         "guide": guide_latent, "noise": noise, "edit": edit, "first_active": first,

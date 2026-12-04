@@ -275,7 +275,7 @@ def instrument(stage, steps, output, *, teacher_indices=None, solver="euler", tr
                 from wider_lcm import outpaint as outpaint_wide_lcm
 
                 rgb, summary = outpaint_wide_lcm(
-                    pipe, scene, active_settings, guide, exact, outside, native_scheduler, stats, noise, renoise_bank,
+                    pipe, scene, settings, guide, exact, outside, native_scheduler, stats, noise, renoise_bank,
                 )
             elif is_lcm:
                 from lcm_sampling import outpaint as outpaint_lcm
